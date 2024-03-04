@@ -1,0 +1,17 @@
+Manifest-Version: 1.0
+Automatic-Module-Name: mde.coursework.group_ad.ui
+Bundle-ManifestVersion: 2
+Bundle-Name: mde.coursework.group_ad.ui
+Bundle-Vendor: My Company
+Bundle-Version: 1.0.0.qualifier
+Bundle-SymbolicName: mde.coursework.group_ad.ui; singleton:=true
+Bundle-ActivationPolicy: lazy
+Require-Bundle: mde.coursework.group_ad,
+ mde.coursework.group_ad.ide,
+ org.eclipse.xtext.ui,
+ org.eclipse.xtext.ui.shared,
+ org.eclipse.xtext.ui.codetemplates.ui,
+ org.eclipse.ui.editors;bundle-version="3.14.300",
+ org.eclipse.ui.ide;bundle-version="3.18.500"
+Import-Package: org.apache.log4j
+Bundle-RequiredExecutionEnvironment: JavaSE-17
