@@ -4,6 +4,6 @@ generate domainmodel "http://www.coursework.mde/group_ad/Domainmodel"
 
 Model:
 	greetings+=Greeting*;
-	
+		
 Greeting:
 	'Hello' name=ID '!';
