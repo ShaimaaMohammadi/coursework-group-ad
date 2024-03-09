@@ -8,5 +8,21 @@ Bundle-SymbolicName: mde.coursework.group_ad; singleton:=true
 Bundle-ActivationPolicy: lazy
 Require-Bundle: org.eclipse.xtext,
  org.eclipse.xtext.xbase,
- org.eclipse.equinox.common;bundle-version="3.16.0"
+ org.eclipse.equinox.common;bundle-version="3.16.0",
+ org.eclipse.emf.ecore,
+ org.eclipse.xtext.xbase.lib;bundle-version="2.34.0",
+ org.eclipse.emf.common,
+ org.antlr.runtime;bundle-version="[3.2.0,3.2.1)"
 Bundle-RequiredExecutionEnvironment: JavaSE-17
+Export-Package: mde.coursework.group_ad.scoping,
+ mde.coursework.group_ad.parser.antlr.internal,
+ mde.coursework.group_ad.generator,
+ mde.coursework.group_ad.serializer,
+ mde.coursework.group_ad.domainmodel.impl,
+ mde.coursework.group_ad.validation,
+ mde.coursework.group_ad,
+ mde.coursework.group_ad.services,
+ mde.coursework.group_ad.parser.antlr,
+ mde.coursework.group_ad.domainmodel.util,
+ mde.coursework.group_ad.domainmodel
+Import-Package: org.apache.log4j

@@ -8,5 +8,8 @@ Bundle-SymbolicName: mde.coursework.group_ad.ide; singleton:=true
 Bundle-ActivationPolicy: lazy
 Require-Bundle: mde.coursework.group_ad,
  org.eclipse.xtext.ide,
- org.eclipse.xtext.xbase.ide
+ org.eclipse.xtext.xbase.ide,
+ org.antlr.runtime;bundle-version="[3.2.0,3.2.1)"
 Bundle-RequiredExecutionEnvironment: JavaSE-17
+Export-Package: mde.coursework.group_ad.ide.contentassist.antlr.internal,
+ mde.coursework.group_ad.ide.contentassist.antlr

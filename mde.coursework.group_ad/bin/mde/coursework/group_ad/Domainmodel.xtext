@@ -2,8 +2,63 @@ grammar mde.coursework.group_ad.Domainmodel with org.eclipse.xtext.common.Termin
 
 generate domainmodel "http://www.coursework.mde/group_ad/Domainmodel"
 
-Model:
-	greetings+=Greeting*;
-	
-Greeting:
-	'Hello' name=ID '!';
+DomainModel:
+    elements+=Element*
+;
+
+Element:
+    CreateMap | CreateDrone | CreateObstacles | CreateEnvironment | AddToEnvironment | RemoveFromEnvironment |
+    SetDroneStart |
+    SetDroneEnd    
+;
+
+CreateMap:
+    'create map' name=ID '('
+    'x =' x=INT
+    'y =' y=INT
+    'z =' z=INT
+    ')'
+;
+
+CreateDrone:
+    'create drone' name=ID '{'
+    'speed =' speed=INT
+    'weight =' weight=INT
+    'lift =' lift=INT
+    'energy =' energy=INT
+    '}'
+;
+
+CreateObstacles:
+    'create obstacles' name=ID '('
+    coordinates+=Coordinates+
+    ')'
+;
+
+Coordinates:
+    '[' x=INT ',' y=INT ',' z=INT ']'
+;
+
+CreateEnvironment:
+    'create environment' name=ID '('
+    'map =' map=[CreateMap]
+    'obstacles =' '[' obstacles+=[CreateObstacles] ']'
+    'drones =' '[' drones+=[CreateDrone] ']'     
+    ')'
+;
+
+AddToEnvironment:
+    'add' element=[Element] 'to' environment=[CreateEnvironment]
+;
+
+RemoveFromEnvironment:
+    'remove' element=[Element] 'from' environment=[CreateEnvironment]
+;
+
+SetDroneStart:
+    'set' drone=[CreateDrone] 'start' '(' 'x=' x=INT 'y=' y=INT 'z=' z=INT ')'
+;
+
+SetDroneEnd:
+    'set' drone=[CreateDrone] 'end' '(' 'x=' x=INT 'y=' y=INT 'z=' z=INT ')'
+;
