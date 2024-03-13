@@ -14,9 +14,8 @@ import org.eclipse.emf.ecore.EObject;
  * The following features are supported:
  * </p>
  * <ul>
- *   <li>{@link mde.coursework.group_ad.domainmodel.Coordinates#getX <em>X</em>}</li>
- *   <li>{@link mde.coursework.group_ad.domainmodel.Coordinates#getY <em>Y</em>}</li>
- *   <li>{@link mde.coursework.group_ad.domainmodel.Coordinates#getZ <em>Z</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.Coordinates#getExplicit <em>Explicit</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.Coordinates#getSimple <em>Simple</em>}</li>
  * </ul>
  *
  * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getCoordinates()
@@ -26,69 +25,47 @@ import org.eclipse.emf.ecore.EObject;
 public interface Coordinates extends EObject
 {
   /**
-   * Returns the value of the '<em><b>X</b></em>' attribute.
+   * Returns the value of the '<em><b>Explicit</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the value of the '<em>X</em>' attribute.
-   * @see #setX(int)
-   * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getCoordinates_X()
-   * @model
+   * @return the value of the '<em>Explicit</em>' containment reference.
+   * @see #setExplicit(ExplicitCoordinates)
+   * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getCoordinates_Explicit()
+   * @model containment="true"
    * @generated
    */
-  int getX();
+  ExplicitCoordinates getExplicit();
 
   /**
-   * Sets the value of the '{@link mde.coursework.group_ad.domainmodel.Coordinates#getX <em>X</em>}' attribute.
+   * Sets the value of the '{@link mde.coursework.group_ad.domainmodel.Coordinates#getExplicit <em>Explicit</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @param value the new value of the '<em>X</em>' attribute.
-   * @see #getX()
+   * @param value the new value of the '<em>Explicit</em>' containment reference.
+   * @see #getExplicit()
    * @generated
    */
-  void setX(int value);
+  void setExplicit(ExplicitCoordinates value);
 
   /**
-   * Returns the value of the '<em><b>Y</b></em>' attribute.
+   * Returns the value of the '<em><b>Simple</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the value of the '<em>Y</em>' attribute.
-   * @see #setY(int)
-   * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getCoordinates_Y()
-   * @model
+   * @return the value of the '<em>Simple</em>' containment reference.
+   * @see #setSimple(SimpleCoordinates)
+   * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getCoordinates_Simple()
+   * @model containment="true"
    * @generated
    */
-  int getY();
+  SimpleCoordinates getSimple();
 
   /**
-   * Sets the value of the '{@link mde.coursework.group_ad.domainmodel.Coordinates#getY <em>Y</em>}' attribute.
+   * Sets the value of the '{@link mde.coursework.group_ad.domainmodel.Coordinates#getSimple <em>Simple</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Y</em>' attribute.
-   * @see #getY()
+   * @param value the new value of the '<em>Simple</em>' containment reference.
+   * @see #getSimple()
    * @generated
    */
-  void setY(int value);
-
-  /**
-   * Returns the value of the '<em><b>Z</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Z</em>' attribute.
-   * @see #setZ(int)
-   * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getCoordinates_Z()
-   * @model
-   * @generated
-   */
-  int getZ();
-
-  /**
-   * Sets the value of the '{@link mde.coursework.group_ad.domainmodel.Coordinates#getZ <em>Z</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Z</em>' attribute.
-   * @see #getZ()
-   * @generated
-   */
-  void setZ(int value);
+  void setSimple(SimpleCoordinates value);
 
 } // Coordinates

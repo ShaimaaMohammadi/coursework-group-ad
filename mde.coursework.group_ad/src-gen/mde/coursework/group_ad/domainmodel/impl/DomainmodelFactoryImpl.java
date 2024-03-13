@@ -67,15 +67,23 @@ public class DomainmodelFactoryImpl extends EFactoryImpl implements DomainmodelF
     {
       case DomainmodelPackage.DOMAIN_MODEL: return createDomainModel();
       case DomainmodelPackage.ELEMENT: return createElement();
-      case DomainmodelPackage.CREATE_MAP: return createCreateMap();
-      case DomainmodelPackage.CREATE_DRONE: return createCreateDrone();
-      case DomainmodelPackage.CREATE_OBSTACLES: return createCreateObstacles();
       case DomainmodelPackage.COORDINATES: return createCoordinates();
+      case DomainmodelPackage.EXPLICIT_COORDINATES: return createExplicitCoordinates();
+      case DomainmodelPackage.SIMPLE_COORDINATES: return createSimpleCoordinates();
+      case DomainmodelPackage.CREATE_MAP: return createCreateMap();
+      case DomainmodelPackage.CREATE_PAYLOAD: return createCreatePayload();
+      case DomainmodelPackage.CREATE_DRONE: return createCreateDrone();
+      case DomainmodelPackage.MOVE_COMMAND: return createMoveCommand();
+      case DomainmodelPackage.CONFIG_COMMAND: return createConfigCommand();
+      case DomainmodelPackage.DIMENSION_COMMAND: return createDimensionCommand();
+      case DomainmodelPackage.INTERACTION_COMMAND: return createInteractionCommand();
+      case DomainmodelPackage.CREATE_OBSTACLE: return createCreateObstacle();
       case DomainmodelPackage.CREATE_ENVIRONMENT: return createCreateEnvironment();
       case DomainmodelPackage.ADD_TO_ENVIRONMENT: return createAddToEnvironment();
       case DomainmodelPackage.REMOVE_FROM_ENVIRONMENT: return createRemoveFromEnvironment();
       case DomainmodelPackage.SET_DRONE_START: return createSetDroneStart();
       case DomainmodelPackage.SET_DRONE_END: return createSetDroneEnd();
+      case DomainmodelPackage.CREATE_MANEUVER: return createCreateManeuver();
       default:
         throw new IllegalArgumentException("The class '" + eClass.getName() + "' is not a valid classifier");
     }
@@ -111,10 +119,58 @@ public class DomainmodelFactoryImpl extends EFactoryImpl implements DomainmodelF
    * @generated
    */
   @Override
+  public Coordinates createCoordinates()
+  {
+    CoordinatesImpl coordinates = new CoordinatesImpl();
+    return coordinates;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public ExplicitCoordinates createExplicitCoordinates()
+  {
+    ExplicitCoordinatesImpl explicitCoordinates = new ExplicitCoordinatesImpl();
+    return explicitCoordinates;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public SimpleCoordinates createSimpleCoordinates()
+  {
+    SimpleCoordinatesImpl simpleCoordinates = new SimpleCoordinatesImpl();
+    return simpleCoordinates;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public CreateMap createCreateMap()
   {
     CreateMapImpl createMap = new CreateMapImpl();
     return createMap;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public CreatePayload createCreatePayload()
+  {
+    CreatePayloadImpl createPayload = new CreatePayloadImpl();
+    return createPayload;
   }
 
   /**
@@ -135,10 +191,10 @@ public class DomainmodelFactoryImpl extends EFactoryImpl implements DomainmodelF
    * @generated
    */
   @Override
-  public CreateObstacles createCreateObstacles()
+  public MoveCommand createMoveCommand()
   {
-    CreateObstaclesImpl createObstacles = new CreateObstaclesImpl();
-    return createObstacles;
+    MoveCommandImpl moveCommand = new MoveCommandImpl();
+    return moveCommand;
   }
 
   /**
@@ -147,10 +203,46 @@ public class DomainmodelFactoryImpl extends EFactoryImpl implements DomainmodelF
    * @generated
    */
   @Override
-  public Coordinates createCoordinates()
+  public ConfigCommand createConfigCommand()
   {
-    CoordinatesImpl coordinates = new CoordinatesImpl();
-    return coordinates;
+    ConfigCommandImpl configCommand = new ConfigCommandImpl();
+    return configCommand;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public DimensionCommand createDimensionCommand()
+  {
+    DimensionCommandImpl dimensionCommand = new DimensionCommandImpl();
+    return dimensionCommand;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public InteractionCommand createInteractionCommand()
+  {
+    InteractionCommandImpl interactionCommand = new InteractionCommandImpl();
+    return interactionCommand;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public CreateObstacle createCreateObstacle()
+  {
+    CreateObstacleImpl createObstacle = new CreateObstacleImpl();
+    return createObstacle;
   }
 
   /**
@@ -211,6 +303,18 @@ public class DomainmodelFactoryImpl extends EFactoryImpl implements DomainmodelF
   {
     SetDroneEndImpl setDroneEnd = new SetDroneEndImpl();
     return setDroneEnd;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public CreateManeuver createCreateManeuver()
+  {
+    CreateManeuverImpl createManeuver = new CreateManeuverImpl();
+    return createManeuver;
   }
 
   /**

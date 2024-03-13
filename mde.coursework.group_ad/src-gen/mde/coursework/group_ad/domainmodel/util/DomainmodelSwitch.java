@@ -87,11 +87,40 @@ public class DomainmodelSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
+      case DomainmodelPackage.COORDINATES:
+      {
+        Coordinates coordinates = (Coordinates)theEObject;
+        T result = caseCoordinates(coordinates);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DomainmodelPackage.EXPLICIT_COORDINATES:
+      {
+        ExplicitCoordinates explicitCoordinates = (ExplicitCoordinates)theEObject;
+        T result = caseExplicitCoordinates(explicitCoordinates);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DomainmodelPackage.SIMPLE_COORDINATES:
+      {
+        SimpleCoordinates simpleCoordinates = (SimpleCoordinates)theEObject;
+        T result = caseSimpleCoordinates(simpleCoordinates);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
       case DomainmodelPackage.CREATE_MAP:
       {
         CreateMap createMap = (CreateMap)theEObject;
         T result = caseCreateMap(createMap);
         if (result == null) result = caseElement(createMap);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DomainmodelPackage.CREATE_PAYLOAD:
+      {
+        CreatePayload createPayload = (CreatePayload)theEObject;
+        T result = caseCreatePayload(createPayload);
+        if (result == null) result = caseElement(createPayload);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -103,18 +132,41 @@ public class DomainmodelSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case DomainmodelPackage.CREATE_OBSTACLES:
+      case DomainmodelPackage.MOVE_COMMAND:
       {
-        CreateObstacles createObstacles = (CreateObstacles)theEObject;
-        T result = caseCreateObstacles(createObstacles);
-        if (result == null) result = caseElement(createObstacles);
+        MoveCommand moveCommand = (MoveCommand)theEObject;
+        T result = caseMoveCommand(moveCommand);
+        if (result == null) result = caseElement(moveCommand);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case DomainmodelPackage.COORDINATES:
+      case DomainmodelPackage.CONFIG_COMMAND:
       {
-        Coordinates coordinates = (Coordinates)theEObject;
-        T result = caseCoordinates(coordinates);
+        ConfigCommand configCommand = (ConfigCommand)theEObject;
+        T result = caseConfigCommand(configCommand);
+        if (result == null) result = caseElement(configCommand);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DomainmodelPackage.DIMENSION_COMMAND:
+      {
+        DimensionCommand dimensionCommand = (DimensionCommand)theEObject;
+        T result = caseDimensionCommand(dimensionCommand);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DomainmodelPackage.INTERACTION_COMMAND:
+      {
+        InteractionCommand interactionCommand = (InteractionCommand)theEObject;
+        T result = caseInteractionCommand(interactionCommand);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DomainmodelPackage.CREATE_OBSTACLE:
+      {
+        CreateObstacle createObstacle = (CreateObstacle)theEObject;
+        T result = caseCreateObstacle(createObstacle);
+        if (result == null) result = caseElement(createObstacle);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -158,6 +210,14 @@ public class DomainmodelSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
+      case DomainmodelPackage.CREATE_MANEUVER:
+      {
+        CreateManeuver createManeuver = (CreateManeuver)theEObject;
+        T result = caseCreateManeuver(createManeuver);
+        if (result == null) result = caseElement(createManeuver);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
       default: return defaultCase(theEObject);
     }
   }
@@ -195,6 +255,54 @@ public class DomainmodelSwitch<T> extends Switch<T>
   }
 
   /**
+   * Returns the result of interpreting the object as an instance of '<em>Coordinates</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Coordinates</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseCoordinates(Coordinates object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Explicit Coordinates</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Explicit Coordinates</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseExplicitCoordinates(ExplicitCoordinates object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Simple Coordinates</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Simple Coordinates</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseSimpleCoordinates(SimpleCoordinates object)
+  {
+    return null;
+  }
+
+  /**
    * Returns the result of interpreting the object as an instance of '<em>Create Map</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
@@ -206,6 +314,22 @@ public class DomainmodelSwitch<T> extends Switch<T>
    * @generated
    */
   public T caseCreateMap(CreateMap object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Create Payload</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Create Payload</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseCreatePayload(CreatePayload object)
   {
     return null;
   }
@@ -227,33 +351,81 @@ public class DomainmodelSwitch<T> extends Switch<T>
   }
 
   /**
-   * Returns the result of interpreting the object as an instance of '<em>Create Obstacles</em>'.
+   * Returns the result of interpreting the object as an instance of '<em>Move Command</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
    * returning a non-null result will terminate the switch.
    * <!-- end-user-doc -->
    * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Create Obstacles</em>'.
+   * @return the result of interpreting the object as an instance of '<em>Move Command</em>'.
    * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
    * @generated
    */
-  public T caseCreateObstacles(CreateObstacles object)
+  public T caseMoveCommand(MoveCommand object)
   {
     return null;
   }
 
   /**
-   * Returns the result of interpreting the object as an instance of '<em>Coordinates</em>'.
+   * Returns the result of interpreting the object as an instance of '<em>Config Command</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
    * returning a non-null result will terminate the switch.
    * <!-- end-user-doc -->
    * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Coordinates</em>'.
+   * @return the result of interpreting the object as an instance of '<em>Config Command</em>'.
    * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
    * @generated
    */
-  public T caseCoordinates(Coordinates object)
+  public T caseConfigCommand(ConfigCommand object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Dimension Command</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Dimension Command</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseDimensionCommand(DimensionCommand object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Interaction Command</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Interaction Command</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseInteractionCommand(InteractionCommand object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Create Obstacle</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Create Obstacle</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseCreateObstacle(CreateObstacle object)
   {
     return null;
   }
@@ -334,6 +506,22 @@ public class DomainmodelSwitch<T> extends Switch<T>
    * @generated
    */
   public T caseSetDroneEnd(SetDroneEnd object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Create Maneuver</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Create Maneuver</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseCreateManeuver(CreateManeuver object)
   {
     return null;
   }

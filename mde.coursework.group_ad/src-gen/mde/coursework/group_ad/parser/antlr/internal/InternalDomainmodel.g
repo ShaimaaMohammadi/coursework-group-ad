@@ -131,11 +131,11 @@ ruleElement returns [EObject current=null]
 		}
 		    |
 		{
-			newCompositeNode(grammarAccess.getElementAccess().getCreateObstaclesParserRuleCall_2());
+			newCompositeNode(grammarAccess.getElementAccess().getCreateObstacleParserRuleCall_2());
 		}
-		this_CreateObstacles_2=ruleCreateObstacles
+		this_CreateObstacle_2=ruleCreateObstacle
 		{
-			$current = $this_CreateObstacles_2.current;
+			$current = $this_CreateObstacle_2.current;
 			afterParserOrEnumRuleCall();
 		}
 		    |
@@ -183,6 +183,282 @@ ruleElement returns [EObject current=null]
 			$current = $this_SetDroneEnd_7.current;
 			afterParserOrEnumRuleCall();
 		}
+		    |
+		{
+			newCompositeNode(grammarAccess.getElementAccess().getCreatePayloadParserRuleCall_8());
+		}
+		this_CreatePayload_8=ruleCreatePayload
+		{
+			$current = $this_CreatePayload_8.current;
+			afterParserOrEnumRuleCall();
+		}
+		    |
+		{
+			newCompositeNode(grammarAccess.getElementAccess().getMoveCommandParserRuleCall_9());
+		}
+		this_MoveCommand_9=ruleMoveCommand
+		{
+			$current = $this_MoveCommand_9.current;
+			afterParserOrEnumRuleCall();
+		}
+		    |
+		{
+			newCompositeNode(grammarAccess.getElementAccess().getCreateManeuverParserRuleCall_10());
+		}
+		this_CreateManeuver_10=ruleCreateManeuver
+		{
+			$current = $this_CreateManeuver_10.current;
+			afterParserOrEnumRuleCall();
+		}
+		    |
+		{
+			newCompositeNode(grammarAccess.getElementAccess().getConfigCommandParserRuleCall_11());
+		}
+		this_ConfigCommand_11=ruleConfigCommand
+		{
+			$current = $this_ConfigCommand_11.current;
+			afterParserOrEnumRuleCall();
+		}
+	)
+;
+
+// Entry rule entryRuleCoordinates
+entryRuleCoordinates returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getCoordinatesRule()); }
+	iv_ruleCoordinates=ruleCoordinates
+	{ $current=$iv_ruleCoordinates.current; }
+	EOF;
+
+// Rule Coordinates
+ruleCoordinates returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		otherlv_0='('
+		{
+			newLeafNode(otherlv_0, grammarAccess.getCoordinatesAccess().getLeftParenthesisKeyword_0());
+		}
+		(
+			(
+				(
+					{
+						newCompositeNode(grammarAccess.getCoordinatesAccess().getExplicitExplicitCoordinatesParserRuleCall_1_0_0());
+					}
+					lv_explicit_1_0=ruleExplicitCoordinates
+					{
+						if ($current==null) {
+							$current = createModelElementForParent(grammarAccess.getCoordinatesRule());
+						}
+						set(
+							$current,
+							"explicit",
+							lv_explicit_1_0,
+							"mde.coursework.group_ad.Domainmodel.ExplicitCoordinates");
+						afterParserOrEnumRuleCall();
+					}
+				)
+			)
+			    |
+			(
+				(
+					{
+						newCompositeNode(grammarAccess.getCoordinatesAccess().getSimpleSimpleCoordinatesParserRuleCall_1_1_0());
+					}
+					lv_simple_2_0=ruleSimpleCoordinates
+					{
+						if ($current==null) {
+							$current = createModelElementForParent(grammarAccess.getCoordinatesRule());
+						}
+						set(
+							$current,
+							"simple",
+							lv_simple_2_0,
+							"mde.coursework.group_ad.Domainmodel.SimpleCoordinates");
+						afterParserOrEnumRuleCall();
+					}
+				)
+			)
+		)
+		otherlv_3=')'
+		{
+			newLeafNode(otherlv_3, grammarAccess.getCoordinatesAccess().getRightParenthesisKeyword_2());
+		}
+	)
+;
+
+// Entry rule entryRuleExplicitCoordinates
+entryRuleExplicitCoordinates returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getExplicitCoordinatesRule()); }
+	iv_ruleExplicitCoordinates=ruleExplicitCoordinates
+	{ $current=$iv_ruleExplicitCoordinates.current; }
+	EOF;
+
+// Rule ExplicitCoordinates
+ruleExplicitCoordinates returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		otherlv_0='x'
+		{
+			newLeafNode(otherlv_0, grammarAccess.getExplicitCoordinatesAccess().getXKeyword_0());
+		}
+		otherlv_1='='
+		{
+			newLeafNode(otherlv_1, grammarAccess.getExplicitCoordinatesAccess().getEqualsSignKeyword_1());
+		}
+		(
+			(
+				lv_x_2_0=RULE_INT
+				{
+					newLeafNode(lv_x_2_0, grammarAccess.getExplicitCoordinatesAccess().getXINTTerminalRuleCall_2_0());
+				}
+				{
+					if ($current==null) {
+						$current = createModelElement(grammarAccess.getExplicitCoordinatesRule());
+					}
+					setWithLastConsumed(
+						$current,
+						"x",
+						lv_x_2_0,
+						"org.eclipse.xtext.common.Terminals.INT");
+				}
+			)
+		)
+		otherlv_3='y'
+		{
+			newLeafNode(otherlv_3, grammarAccess.getExplicitCoordinatesAccess().getYKeyword_3());
+		}
+		otherlv_4='='
+		{
+			newLeafNode(otherlv_4, grammarAccess.getExplicitCoordinatesAccess().getEqualsSignKeyword_4());
+		}
+		(
+			(
+				lv_y_5_0=RULE_INT
+				{
+					newLeafNode(lv_y_5_0, grammarAccess.getExplicitCoordinatesAccess().getYINTTerminalRuleCall_5_0());
+				}
+				{
+					if ($current==null) {
+						$current = createModelElement(grammarAccess.getExplicitCoordinatesRule());
+					}
+					setWithLastConsumed(
+						$current,
+						"y",
+						lv_y_5_0,
+						"org.eclipse.xtext.common.Terminals.INT");
+				}
+			)
+		)
+		(
+			otherlv_6='z'
+			{
+				newLeafNode(otherlv_6, grammarAccess.getExplicitCoordinatesAccess().getZKeyword_6_0());
+			}
+			otherlv_7='='
+			{
+				newLeafNode(otherlv_7, grammarAccess.getExplicitCoordinatesAccess().getEqualsSignKeyword_6_1());
+			}
+			(
+				(
+					lv_z_8_0=RULE_INT
+					{
+						newLeafNode(lv_z_8_0, grammarAccess.getExplicitCoordinatesAccess().getZINTTerminalRuleCall_6_2_0());
+					}
+					{
+						if ($current==null) {
+							$current = createModelElement(grammarAccess.getExplicitCoordinatesRule());
+						}
+						setWithLastConsumed(
+							$current,
+							"z",
+							lv_z_8_0,
+							"org.eclipse.xtext.common.Terminals.INT");
+					}
+				)
+			)
+		)?
+	)
+;
+
+// Entry rule entryRuleSimpleCoordinates
+entryRuleSimpleCoordinates returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getSimpleCoordinatesRule()); }
+	iv_ruleSimpleCoordinates=ruleSimpleCoordinates
+	{ $current=$iv_ruleSimpleCoordinates.current; }
+	EOF;
+
+// Rule SimpleCoordinates
+ruleSimpleCoordinates returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		(
+			(
+				lv_x_0_0=RULE_INT
+				{
+					newLeafNode(lv_x_0_0, grammarAccess.getSimpleCoordinatesAccess().getXINTTerminalRuleCall_0_0());
+				}
+				{
+					if ($current==null) {
+						$current = createModelElement(grammarAccess.getSimpleCoordinatesRule());
+					}
+					setWithLastConsumed(
+						$current,
+						"x",
+						lv_x_0_0,
+						"org.eclipse.xtext.common.Terminals.INT");
+				}
+			)
+		)
+		(
+			(
+				lv_y_1_0=RULE_INT
+				{
+					newLeafNode(lv_y_1_0, grammarAccess.getSimpleCoordinatesAccess().getYINTTerminalRuleCall_1_0());
+				}
+				{
+					if ($current==null) {
+						$current = createModelElement(grammarAccess.getSimpleCoordinatesRule());
+					}
+					setWithLastConsumed(
+						$current,
+						"y",
+						lv_y_1_0,
+						"org.eclipse.xtext.common.Terminals.INT");
+				}
+			)
+		)
+		(
+			(
+				lv_z_2_0=RULE_INT
+				{
+					newLeafNode(lv_z_2_0, grammarAccess.getSimpleCoordinatesAccess().getZINTTerminalRuleCall_2_0());
+				}
+				{
+					if ($current==null) {
+						$current = createModelElement(grammarAccess.getSimpleCoordinatesRule());
+					}
+					setWithLastConsumed(
+						$current,
+						"z",
+						lv_z_2_0,
+						"org.eclipse.xtext.common.Terminals.INT");
+				}
+			)
+		)?
 	)
 ;
 
@@ -301,6 +577,99 @@ ruleCreateMap returns [EObject current=null]
 	)
 ;
 
+// Entry rule entryRuleCreatePayload
+entryRuleCreatePayload returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getCreatePayloadRule()); }
+	iv_ruleCreatePayload=ruleCreatePayload
+	{ $current=$iv_ruleCreatePayload.current; }
+	EOF;
+
+// Rule CreatePayload
+ruleCreatePayload returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		otherlv_0='create payload'
+		{
+			newLeafNode(otherlv_0, grammarAccess.getCreatePayloadAccess().getCreatePayloadKeyword_0());
+		}
+		(
+			(
+				lv_name_1_0=RULE_ID
+				{
+					newLeafNode(lv_name_1_0, grammarAccess.getCreatePayloadAccess().getNameIDTerminalRuleCall_1_0());
+				}
+				{
+					if ($current==null) {
+						$current = createModelElement(grammarAccess.getCreatePayloadRule());
+					}
+					setWithLastConsumed(
+						$current,
+						"name",
+						lv_name_1_0,
+						"org.eclipse.xtext.common.Terminals.ID");
+				}
+			)
+		)
+		otherlv_2='('
+		{
+			newLeafNode(otherlv_2, grammarAccess.getCreatePayloadAccess().getLeftParenthesisKeyword_2());
+		}
+		otherlv_3='weight ='
+		{
+			newLeafNode(otherlv_3, grammarAccess.getCreatePayloadAccess().getWeightKeyword_3());
+		}
+		(
+			(
+				lv_weight_4_0=RULE_INT
+				{
+					newLeafNode(lv_weight_4_0, grammarAccess.getCreatePayloadAccess().getWeightINTTerminalRuleCall_4_0());
+				}
+				{
+					if ($current==null) {
+						$current = createModelElement(grammarAccess.getCreatePayloadRule());
+					}
+					setWithLastConsumed(
+						$current,
+						"weight",
+						lv_weight_4_0,
+						"org.eclipse.xtext.common.Terminals.INT");
+				}
+			)
+		)
+		otherlv_5='size ='
+		{
+			newLeafNode(otherlv_5, grammarAccess.getCreatePayloadAccess().getSizeKeyword_5());
+		}
+		(
+			(
+				lv_size_6_0=RULE_INT
+				{
+					newLeafNode(lv_size_6_0, grammarAccess.getCreatePayloadAccess().getSizeINTTerminalRuleCall_6_0());
+				}
+				{
+					if ($current==null) {
+						$current = createModelElement(grammarAccess.getCreatePayloadRule());
+					}
+					setWithLastConsumed(
+						$current,
+						"size",
+						lv_size_6_0,
+						"org.eclipse.xtext.common.Terminals.INT");
+				}
+			)
+		)
+		otherlv_7=')'
+		{
+			newLeafNode(otherlv_7, grammarAccess.getCreatePayloadAccess().getRightParenthesisKeyword_7());
+		}
+	)
+;
+
 // Entry rule entryRuleCreateDrone
 entryRuleCreateDrone returns [EObject current=null]:
 	{ newCompositeNode(grammarAccess.getCreateDroneRule()); }
@@ -339,9 +708,9 @@ ruleCreateDrone returns [EObject current=null]
 				}
 			)
 		)
-		otherlv_2='{'
+		otherlv_2='('
 		{
-			newLeafNode(otherlv_2, grammarAccess.getCreateDroneAccess().getLeftCurlyBracketKeyword_2());
+			newLeafNode(otherlv_2, grammarAccess.getCreateDroneAccess().getLeftParenthesisKeyword_2());
 		}
 		otherlv_3='speed ='
 		{
@@ -431,90 +800,106 @@ ruleCreateDrone returns [EObject current=null]
 				}
 			)
 		)
-		otherlv_11='}'
+		otherlv_11='start ='
 		{
-			newLeafNode(otherlv_11, grammarAccess.getCreateDroneAccess().getRightCurlyBracketKeyword_11());
-		}
-	)
-;
-
-// Entry rule entryRuleCreateObstacles
-entryRuleCreateObstacles returns [EObject current=null]:
-	{ newCompositeNode(grammarAccess.getCreateObstaclesRule()); }
-	iv_ruleCreateObstacles=ruleCreateObstacles
-	{ $current=$iv_ruleCreateObstacles.current; }
-	EOF;
-
-// Rule CreateObstacles
-ruleCreateObstacles returns [EObject current=null]
-@init {
-	enterRule();
-}
-@after {
-	leaveRule();
-}:
-	(
-		otherlv_0='create obstacles'
-		{
-			newLeafNode(otherlv_0, grammarAccess.getCreateObstaclesAccess().getCreateObstaclesKeyword_0());
-		}
-		(
-			(
-				lv_name_1_0=RULE_ID
-				{
-					newLeafNode(lv_name_1_0, grammarAccess.getCreateObstaclesAccess().getNameIDTerminalRuleCall_1_0());
-				}
-				{
-					if ($current==null) {
-						$current = createModelElement(grammarAccess.getCreateObstaclesRule());
-					}
-					setWithLastConsumed(
-						$current,
-						"name",
-						lv_name_1_0,
-						"org.eclipse.xtext.common.Terminals.ID");
-				}
-			)
-		)
-		otherlv_2='('
-		{
-			newLeafNode(otherlv_2, grammarAccess.getCreateObstaclesAccess().getLeftParenthesisKeyword_2());
+			newLeafNode(otherlv_11, grammarAccess.getCreateDroneAccess().getStartKeyword_11());
 		}
 		(
 			(
 				{
-					newCompositeNode(grammarAccess.getCreateObstaclesAccess().getCoordinatesCoordinatesParserRuleCall_3_0());
+					newCompositeNode(grammarAccess.getCreateDroneAccess().getStartCoordinatesParserRuleCall_12_0());
 				}
-				lv_coordinates_3_0=ruleCoordinates
+				lv_start_12_0=ruleCoordinates
 				{
 					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getCreateObstaclesRule());
+						$current = createModelElementForParent(grammarAccess.getCreateDroneRule());
 					}
-					add(
+					set(
 						$current,
-						"coordinates",
-						lv_coordinates_3_0,
+						"start",
+						lv_start_12_0,
 						"mde.coursework.group_ad.Domainmodel.Coordinates");
 					afterParserOrEnumRuleCall();
 				}
 			)
-		)+
-		otherlv_4=')'
+		)
+		otherlv_13='end ='
 		{
-			newLeafNode(otherlv_4, grammarAccess.getCreateObstaclesAccess().getRightParenthesisKeyword_4());
+			newLeafNode(otherlv_13, grammarAccess.getCreateDroneAccess().getEndKeyword_13());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getCreateDroneAccess().getEndCoordinatesParserRuleCall_14_0());
+				}
+				lv_end_14_0=ruleCoordinates
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getCreateDroneRule());
+					}
+					set(
+						$current,
+						"end",
+						lv_end_14_0,
+						"mde.coursework.group_ad.Domainmodel.Coordinates");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		(
+			otherlv_15='payload ='
+			{
+				newLeafNode(otherlv_15, grammarAccess.getCreateDroneAccess().getPayloadKeyword_15_0());
+			}
+			(
+				(
+					{
+						if ($current==null) {
+							$current = createModelElement(grammarAccess.getCreateDroneRule());
+						}
+					}
+					otherlv_16=RULE_ID
+					{
+						newLeafNode(otherlv_16, grammarAccess.getCreateDroneAccess().getPayloadCreatePayloadCrossReference_15_1_0());
+					}
+				)
+			)
+		)?
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getCreateDroneAccess().getMovementsMoveCommandParserRuleCall_16_0());
+				}
+				lv_movements_17_0=ruleMoveCommand
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getCreateDroneRule());
+					}
+					add(
+						$current,
+						"movements",
+						lv_movements_17_0,
+						"mde.coursework.group_ad.Domainmodel.MoveCommand");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)*
+		otherlv_18=')'
+		{
+			newLeafNode(otherlv_18, grammarAccess.getCreateDroneAccess().getRightParenthesisKeyword_17());
 		}
 	)
 ;
 
-// Entry rule entryRuleCoordinates
-entryRuleCoordinates returns [EObject current=null]:
-	{ newCompositeNode(grammarAccess.getCoordinatesRule()); }
-	iv_ruleCoordinates=ruleCoordinates
-	{ $current=$iv_ruleCoordinates.current; }
+// Entry rule entryRuleMoveCommand
+entryRuleMoveCommand returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getMoveCommandRule()); }
+	iv_ruleMoveCommand=ruleMoveCommand
+	{ $current=$iv_ruleMoveCommand.current; }
 	EOF;
 
-// Rule Coordinates
-ruleCoordinates returns [EObject current=null]
+// Rule MoveCommand
+ruleMoveCommand returns [EObject current=null]
 @init {
 	enterRule();
 }
@@ -522,76 +907,439 @@ ruleCoordinates returns [EObject current=null]
 	leaveRule();
 }:
 	(
-		otherlv_0='['
+		otherlv_0='move'
 		{
-			newLeafNode(otherlv_0, grammarAccess.getCoordinatesAccess().getLeftSquareBracketKeyword_0());
+			newLeafNode(otherlv_0, grammarAccess.getMoveCommandAccess().getMoveKeyword_0());
 		}
 		(
 			(
-				lv_x_1_0=RULE_INT
 				{
-					newLeafNode(lv_x_1_0, grammarAccess.getCoordinatesAccess().getXINTTerminalRuleCall_1_0());
+					if ($current==null) {
+						$current = createModelElement(grammarAccess.getMoveCommandRule());
+					}
+				}
+				otherlv_1=RULE_ID
+				{
+					newLeafNode(otherlv_1, grammarAccess.getMoveCommandAccess().getDroneCreateDroneCrossReference_1_0());
+				}
+			)
+		)
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getMoveCommandAccess().getDirectionDirectionParserRuleCall_2_0());
+				}
+				lv_direction_2_0=ruleDirection
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getMoveCommandRule());
+					}
+					set(
+						$current,
+						"direction",
+						lv_direction_2_0,
+						"mde.coursework.group_ad.Domainmodel.Direction");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		(
+			(
+				lv_distance_3_0=RULE_INT
+				{
+					newLeafNode(lv_distance_3_0, grammarAccess.getMoveCommandAccess().getDistanceINTTerminalRuleCall_3_0());
 				}
 				{
 					if ($current==null) {
-						$current = createModelElement(grammarAccess.getCoordinatesRule());
+						$current = createModelElement(grammarAccess.getMoveCommandRule());
 					}
 					setWithLastConsumed(
 						$current,
-						"x",
-						lv_x_1_0,
+						"distance",
+						lv_distance_3_0,
 						"org.eclipse.xtext.common.Terminals.INT");
 				}
 			)
 		)
-		otherlv_2=','
+	)
+;
+
+// Entry rule entryRuleDirection
+entryRuleDirection returns [String current=null]:
+	{ newCompositeNode(grammarAccess.getDirectionRule()); }
+	iv_ruleDirection=ruleDirection
+	{ $current=$iv_ruleDirection.current.getText(); }
+	EOF;
+
+// Rule Direction
+ruleDirection returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		kw='up'
 		{
-			newLeafNode(otherlv_2, grammarAccess.getCoordinatesAccess().getCommaKeyword_2());
+			$current.merge(kw);
+			newLeafNode(kw, grammarAccess.getDirectionAccess().getUpKeyword_0());
+		}
+		    |
+		kw='down'
+		{
+			$current.merge(kw);
+			newLeafNode(kw, grammarAccess.getDirectionAccess().getDownKeyword_1());
+		}
+		    |
+		kw='left'
+		{
+			$current.merge(kw);
+			newLeafNode(kw, grammarAccess.getDirectionAccess().getLeftKeyword_2());
+		}
+		    |
+		kw='right'
+		{
+			$current.merge(kw);
+			newLeafNode(kw, grammarAccess.getDirectionAccess().getRightKeyword_3());
+		}
+		    |
+		kw='forward'
+		{
+			$current.merge(kw);
+			newLeafNode(kw, grammarAccess.getDirectionAccess().getForwardKeyword_4());
+		}
+		    |
+		kw='backward'
+		{
+			$current.merge(kw);
+			newLeafNode(kw, grammarAccess.getDirectionAccess().getBackwardKeyword_5());
+		}
+	)
+;
+
+// Entry rule entryRuleEnvironmentDimension
+entryRuleEnvironmentDimension returns [String current=null]:
+	{ newCompositeNode(grammarAccess.getEnvironmentDimensionRule()); }
+	iv_ruleEnvironmentDimension=ruleEnvironmentDimension
+	{ $current=$iv_ruleEnvironmentDimension.current.getText(); }
+	EOF;
+
+// Rule EnvironmentDimension
+ruleEnvironmentDimension returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		kw='2D'
+		{
+			$current.merge(kw);
+			newLeafNode(kw, grammarAccess.getEnvironmentDimensionAccess().getDKeyword_0());
+		}
+		    |
+		kw='3D'
+		{
+			$current.merge(kw);
+			newLeafNode(kw, grammarAccess.getEnvironmentDimensionAccess().getDKeyword_1());
+		}
+	)
+;
+
+// Entry rule entryRuleEnvironmentInteraction
+entryRuleEnvironmentInteraction returns [String current=null]:
+	{ newCompositeNode(grammarAccess.getEnvironmentInteractionRule()); }
+	iv_ruleEnvironmentInteraction=ruleEnvironmentInteraction
+	{ $current=$iv_ruleEnvironmentInteraction.current.getText(); }
+	EOF;
+
+// Rule EnvironmentInteraction
+ruleEnvironmentInteraction returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		kw='Manual'
+		{
+			$current.merge(kw);
+			newLeafNode(kw, grammarAccess.getEnvironmentInteractionAccess().getManualKeyword_0());
+		}
+		    |
+		kw='Automatic'
+		{
+			$current.merge(kw);
+			newLeafNode(kw, grammarAccess.getEnvironmentInteractionAccess().getAutomaticKeyword_1());
+		}
+	)
+;
+
+// Entry rule entryRuleConfigCommand
+entryRuleConfigCommand returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getConfigCommandRule()); }
+	iv_ruleConfigCommand=ruleConfigCommand
+	{ $current=$iv_ruleConfigCommand.current; }
+	EOF;
+
+// Rule ConfigCommand
+ruleConfigCommand returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		otherlv_0='config'
+		{
+			newLeafNode(otherlv_0, grammarAccess.getConfigCommandAccess().getConfigKeyword_0());
 		}
 		(
 			(
-				lv_y_3_0=RULE_INT
-				{
-					newLeafNode(lv_y_3_0, grammarAccess.getCoordinatesAccess().getYINTTerminalRuleCall_3_0());
-				}
-				{
-					if ($current==null) {
-						$current = createModelElement(grammarAccess.getCoordinatesRule());
+				(
+					{
+						newCompositeNode(grammarAccess.getConfigCommandAccess().getDimensionCommandDimensionCommandParserRuleCall_1_0_0());
 					}
-					setWithLastConsumed(
-						$current,
-						"y",
-						lv_y_3_0,
-						"org.eclipse.xtext.common.Terminals.INT");
-				}
+					lv_dimensionCommand_1_0=ruleDimensionCommand
+					{
+						if ($current==null) {
+							$current = createModelElementForParent(grammarAccess.getConfigCommandRule());
+						}
+						set(
+							$current,
+							"dimensionCommand",
+							lv_dimensionCommand_1_0,
+							"mde.coursework.group_ad.Domainmodel.DimensionCommand");
+						afterParserOrEnumRuleCall();
+					}
+				)
+			)
+			    |
+			(
+				(
+					{
+						newCompositeNode(grammarAccess.getConfigCommandAccess().getInteractionCommandInteractionCommandParserRuleCall_1_1_0());
+					}
+					lv_interactionCommand_2_0=ruleInteractionCommand
+					{
+						if ($current==null) {
+							$current = createModelElementForParent(grammarAccess.getConfigCommandRule());
+						}
+						set(
+							$current,
+							"interactionCommand",
+							lv_interactionCommand_2_0,
+							"mde.coursework.group_ad.Domainmodel.InteractionCommand");
+						afterParserOrEnumRuleCall();
+					}
+				)
 			)
 		)
-		otherlv_4=','
+	)
+;
+
+// Entry rule entryRuleDimensionCommand
+entryRuleDimensionCommand returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getDimensionCommandRule()); }
+	iv_ruleDimensionCommand=ruleDimensionCommand
+	{ $current=$iv_ruleDimensionCommand.current; }
+	EOF;
+
+// Rule DimensionCommand
+ruleDimensionCommand returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		otherlv_0='dimension'
 		{
-			newLeafNode(otherlv_4, grammarAccess.getCoordinatesAccess().getCommaKeyword_4());
+			newLeafNode(otherlv_0, grammarAccess.getDimensionCommandAccess().getDimensionKeyword_0());
 		}
 		(
 			(
-				lv_z_5_0=RULE_INT
 				{
-					newLeafNode(lv_z_5_0, grammarAccess.getCoordinatesAccess().getZINTTerminalRuleCall_5_0());
+					newCompositeNode(grammarAccess.getDimensionCommandAccess().getDimensionEnvironmentDimensionParserRuleCall_1_0());
 				}
+				lv_dimension_1_0=ruleEnvironmentDimension
 				{
 					if ($current==null) {
-						$current = createModelElement(grammarAccess.getCoordinatesRule());
+						$current = createModelElementForParent(grammarAccess.getDimensionCommandRule());
 					}
-					setWithLastConsumed(
+					set(
 						$current,
-						"z",
-						lv_z_5_0,
-						"org.eclipse.xtext.common.Terminals.INT");
+						"dimension",
+						lv_dimension_1_0,
+						"mde.coursework.group_ad.Domainmodel.EnvironmentDimension");
+					afterParserOrEnumRuleCall();
 				}
 			)
 		)
-		otherlv_6=']'
+	)
+;
+
+// Entry rule entryRuleInteractionCommand
+entryRuleInteractionCommand returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getInteractionCommandRule()); }
+	iv_ruleInteractionCommand=ruleInteractionCommand
+	{ $current=$iv_ruleInteractionCommand.current; }
+	EOF;
+
+// Rule InteractionCommand
+ruleInteractionCommand returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		otherlv_0='interaction'
 		{
-			newLeafNode(otherlv_6, grammarAccess.getCoordinatesAccess().getRightSquareBracketKeyword_6());
+			newLeafNode(otherlv_0, grammarAccess.getInteractionCommandAccess().getInteractionKeyword_0());
 		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getInteractionCommandAccess().getInteractionEnvironmentInteractionParserRuleCall_1_0());
+				}
+				lv_interaction_1_0=ruleEnvironmentInteraction
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getInteractionCommandRule());
+					}
+					set(
+						$current,
+						"interaction",
+						lv_interaction_1_0,
+						"mde.coursework.group_ad.Domainmodel.EnvironmentInteraction");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+	)
+;
+
+// Entry rule entryRuleCreateObstacle
+entryRuleCreateObstacle returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getCreateObstacleRule()); }
+	iv_ruleCreateObstacle=ruleCreateObstacle
+	{ $current=$iv_ruleCreateObstacle.current; }
+	EOF;
+
+// Rule CreateObstacle
+ruleCreateObstacle returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		(
+			otherlv_0='create obstacle'
+			{
+				newLeafNode(otherlv_0, grammarAccess.getCreateObstacleAccess().getCreateObstacleKeyword_0_0());
+			}
+			(
+				(
+					lv_name_1_0=RULE_ID
+					{
+						newLeafNode(lv_name_1_0, grammarAccess.getCreateObstacleAccess().getNameIDTerminalRuleCall_0_1_0());
+					}
+					{
+						if ($current==null) {
+							$current = createModelElement(grammarAccess.getCreateObstacleRule());
+						}
+						setWithLastConsumed(
+							$current,
+							"name",
+							lv_name_1_0,
+							"org.eclipse.xtext.common.Terminals.ID");
+					}
+				)
+			)
+			otherlv_2='('
+			{
+				newLeafNode(otherlv_2, grammarAccess.getCreateObstacleAccess().getLeftParenthesisKeyword_0_2());
+			}
+			(
+				(
+					{
+						newCompositeNode(grammarAccess.getCreateObstacleAccess().getCoordinatesCoordinatesParserRuleCall_0_3_0());
+					}
+					lv_coordinates_3_0=ruleCoordinates
+					{
+						if ($current==null) {
+							$current = createModelElementForParent(grammarAccess.getCreateObstacleRule());
+						}
+						add(
+							$current,
+							"coordinates",
+							lv_coordinates_3_0,
+							"mde.coursework.group_ad.Domainmodel.Coordinates");
+						afterParserOrEnumRuleCall();
+					}
+				)
+			)+
+			otherlv_4=')'
+			{
+				newLeafNode(otherlv_4, grammarAccess.getCreateObstacleAccess().getRightParenthesisKeyword_0_4());
+			}
+		)
+		    |
+		(
+			otherlv_5='create obstacle'
+			{
+				newLeafNode(otherlv_5, grammarAccess.getCreateObstacleAccess().getCreateObstacleKeyword_1_0());
+			}
+			(
+				(
+					lv_name_6_0=RULE_ID
+					{
+						newLeafNode(lv_name_6_0, grammarAccess.getCreateObstacleAccess().getNameIDTerminalRuleCall_1_1_0());
+					}
+					{
+						if ($current==null) {
+							$current = createModelElement(grammarAccess.getCreateObstacleRule());
+						}
+						setWithLastConsumed(
+							$current,
+							"name",
+							lv_name_6_0,
+							"org.eclipse.xtext.common.Terminals.ID");
+					}
+				)
+			)
+			otherlv_7='from'
+			{
+				newLeafNode(otherlv_7, grammarAccess.getCreateObstacleAccess().getFromKeyword_1_2());
+			}
+			(
+				(
+					lv_path_8_0=RULE_STRING
+					{
+						newLeafNode(lv_path_8_0, grammarAccess.getCreateObstacleAccess().getPathSTRINGTerminalRuleCall_1_3_0());
+					}
+					{
+						if ($current==null) {
+							$current = createModelElement(grammarAccess.getCreateObstacleRule());
+						}
+						setWithLastConsumed(
+							$current,
+							"path",
+							lv_path_8_0,
+							"org.eclipse.xtext.common.Terminals.STRING");
+					}
+				)
+			)
+		)
 	)
 ;
 
@@ -671,7 +1419,7 @@ ruleCreateEnvironment returns [EObject current=null]
 				}
 				otherlv_7=RULE_ID
 				{
-					newLeafNode(otherlv_7, grammarAccess.getCreateEnvironmentAccess().getObstaclesCreateObstaclesCrossReference_7_0());
+					newLeafNode(otherlv_7, grammarAccess.getCreateEnvironmentAccess().getObstaclesCreateObstacleCrossReference_7_0());
 				}
 			)
 		)
@@ -1041,6 +1789,74 @@ ruleSetDroneEnd returns [EObject current=null]
 		otherlv_10=')'
 		{
 			newLeafNode(otherlv_10, grammarAccess.getSetDroneEndAccess().getRightParenthesisKeyword_10());
+		}
+	)
+;
+
+// Entry rule entryRuleCreateManeuver
+entryRuleCreateManeuver returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getCreateManeuverRule()); }
+	iv_ruleCreateManeuver=ruleCreateManeuver
+	{ $current=$iv_ruleCreateManeuver.current; }
+	EOF;
+
+// Rule CreateManeuver
+ruleCreateManeuver returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		otherlv_0='create maneuver'
+		{
+			newLeafNode(otherlv_0, grammarAccess.getCreateManeuverAccess().getCreateManeuverKeyword_0());
+		}
+		(
+			(
+				lv_name_1_0=RULE_ID
+				{
+					newLeafNode(lv_name_1_0, grammarAccess.getCreateManeuverAccess().getNameIDTerminalRuleCall_1_0());
+				}
+				{
+					if ($current==null) {
+						$current = createModelElement(grammarAccess.getCreateManeuverRule());
+					}
+					setWithLastConsumed(
+						$current,
+						"name",
+						lv_name_1_0,
+						"org.eclipse.xtext.common.Terminals.ID");
+				}
+			)
+		)
+		otherlv_2='('
+		{
+			newLeafNode(otherlv_2, grammarAccess.getCreateManeuverAccess().getLeftParenthesisKeyword_2());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getCreateManeuverAccess().getMovesMoveCommandParserRuleCall_3_0());
+				}
+				lv_moves_3_0=ruleMoveCommand
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getCreateManeuverRule());
+					}
+					add(
+						$current,
+						"moves",
+						lv_moves_3_0,
+						"mde.coursework.group_ad.Domainmodel.MoveCommand");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)+
+		otherlv_4=')'
+		{
+			newLeafNode(otherlv_4, grammarAccess.getCreateManeuverAccess().getRightParenthesisKeyword_4());
 		}
 	)
 ;

@@ -8,15 +8,17 @@ import org.eclipse.xtext.generator.AbstractGenerator
 import org.eclipse.xtext.generator.IFileSystemAccess2
 import org.eclipse.xtext.generator.IGeneratorContext
 
+import mde.coursework.group_ad.domainmodel.*
 
-import mde.coursework.group_ad.domainmodel.Element
-import mde.coursework.group_ad.domainmodel.CreateMap
-//import mde.coursework.group_ad.domainmodel.CreateDrone
-import mde.coursework.group_ad.domainmodel.CreateObstacles
-import mde.coursework.group_ad.domainmodel.CreateEnvironment
-import mde.coursework.group_ad.domainmodel.SetDroneStart
-import mde.coursework.group_ad.domainmodel.SetDroneEnd
+import java.nio.file.Files
+import java.nio.file.Paths
+import java.io.IOException
 
+import java.util.List;
+import java.util.ArrayList;
+import java.nio.charset.StandardCharsets
+import mde.coursework.group_ad.domainmodel.Coordinates
+import java.lang.String
 
 /**
  * Generates code from your model files on save.
@@ -27,6 +29,7 @@ class DomainmodelGenerator extends AbstractGenerator {
 
 	override void doGenerate(Resource resource, IFileSystemAccess2 fsa, IGeneratorContext context) {
         val stringBuilder = new StringBuilder()
+        var configDimension = "2D"
         
         stringBuilder.append('''
         	from node import Node
@@ -40,25 +43,63 @@ class DomainmodelGenerator extends AbstractGenerator {
         // Iterate over all elements in the resource
         for (element : resource.allContents.toIterable.filter(Element)) {
             switch (element) {
-                CreateMap: {
+            	ConfigCommand: {            		
+            		var ConfigCommand configCommand = element;
+	                // Check if it has a DimensionCommand
+	                if (configCommand.getDimensionCommand() != null) {
+	                    // Access the dimension property
+	                    configDimension = configCommand.getDimensionCommand().getDimension();
+	                }            		
+
+            	}
+            	
+            	CreateDrone: {
+            		createDroneCommand(element, configDimension, stringBuilder)
+            	}            	
+                CreateMap: {                	
+                	var createEnv = ''''''
+    				if (configDimension == "2D") {
+                		createEnv = '''grid_sizes = («element.x», «element.y»)'''
+                	} else if (configDimension === "3D") {
+                		createEnv = '''grid_sizes = («element.x», «element.y», «element.z»)'''
+                	}     
+                	
                     stringBuilder.append('''
-						grid_size = «element.x»
+						«createEnv»
 					''')
                 }
-
                 SetDroneStart: {
-                    stringBuilder.append('''start = Node(«element.x», «element.y», «element.z»)
-					''')
+                	var startCommand = ''''''
+                	if (configDimension == "2D") {
+                		startCommand = '''start = Node2(«element.x», «element.y», «element.z»)'''
+                	} else if (configDimension === "3D") {
+                		startCommand = '''start = Node(«element.x», «element.y», «element.z»)'''                		
+                	}              	
+                	
+                    stringBuilder.append(startCommand)
                 }
                 SetDroneEnd: {
-                    stringBuilder.append('''goal = Node(«element.x», «element.y», «element.z»)
-					''')
+                	var startCommand = ''''''
+                	if (configDimension == "2D") {
+                		startCommand = '''end = Node2(«element.x», «element.y», «element.z»)'''
+                	} else if (configDimension == "3D") {
+                		startCommand = '''end = Node(«element.x», «element.y», «element.z»)'''                		
+                	}   
                 }
-                CreateObstacles: {
-                    val obstacles = element.coordinates.map [ coord | '''(«coord.x», «coord.y», «coord.z»)''' ].join(", ")
-                    stringBuilder.append('''
-						grid = create_grid(grid_size)
-						set_obstacles(grid, [«obstacles»])
+                CreateObstacle: {
+                	if (element.path !== null) {
+		                val coordinates = readCoordinatesFromCsv(element.path, element.getName(), configDimension)
+		                stringBuilder.append(coordinates)		                
+            		} else {
+	                    var coordinatesList = element.getCoordinates();            			
+	                    var orrd = processCoordinatesBasedObstacle(coordinatesList, fsa, element.getName());          
+	                    stringBuilder.append(orrd)            			
+            		}                	
+                }
+                CreateEnvironment: {
+                    stringBuilder.append('''	
+                    					
+						env = set_environment(grid_sizes, obstacles)
 					''')
                 }
             }
@@ -69,10 +110,65 @@ class DomainmodelGenerator extends AbstractGenerator {
 			
 			vis.visualize_3d_cubed(grid, start, goal, path)
 		''')
-
-        // Write the generated code to a Python file
         fsa.generateFile('GeneratedCode.py', stringBuilder.toString)
-
 	}
 	
+	private def createDroneCommand(CreateDrone element, String configDimension, StringBuilder stringBuilder) {
+	    val Coordinates start = element.getStart();
+	    val Coordinates end = element.getEnd();
+	    val String startCommand = generateCoordinateCommand(start, "start", configDimension);
+	    val String endCommand = generateCoordinateCommand(end, "end", configDimension);
+	    stringBuilder.append(startCommand).append("\n").append(endCommand);
+	}
+		
+	private def String generateCoordinateCommand(Coordinates coordinates, String type, String configDimension) {
+	    val int x = coordinates.getExplicit() != null ? coordinates.getExplicit().getX() : coordinates.getSimple().getX();
+	    val int y = coordinates.getExplicit() != null ? coordinates.getExplicit().getY() : coordinates.getSimple().getY();
+	    val int z = coordinates.getExplicit() != null ? coordinates.getExplicit().getZ() : coordinates.getSimple().getZ();
+	
+	    if ("2D".equals(configDimension)) {
+	        return String.format("%s = Node2(%d, %d)", type, x, y);
+	    } else if ("3D".equals(configDimension)) {
+	        return String.format("%s = Node(%d, %d, %d)", type, x, y, z);
+	    } else {
+	        return ""; // Handle unexpected dimension value appropriately
+	    }
+	}		
+	
+    private def readCoordinatesFromCsv(String path, String obstacleName, String configDimension) {
+	    var sb = new StringBuilder();	    
+	    try {
+	        val lines = Files.readAllLines(Paths.get(String.format("%s.csv", path)), StandardCharsets.UTF_8)
+	        for (line : lines) {
+				var List<String> parts = line.split(",").toList
+            	if (configDimension == "2D") {
+            		sb.append("[%s, %s ]".format(parts.get(0), parts.get(1)))
+            	} else if (configDimension == "3D") {
+            		sb.append("[%s, %s, %s]".format(parts.get(0), parts.get(1), parts.get(2)))
+            	}   
+				
+	        }
+	    } catch (IOException e) {
+	        e.printStackTrace()
+	    }
+	    return '''
+	    
+	    obstacles  = [ «sb» ]'''
+	}	
+	
+    private def processCoordinatesBasedObstacle(List<Coordinates> coordinates, IFileSystemAccess2 fsa, String obstacleName) {
+        var sb = new StringBuilder();
+	    sb.append('''obstacle: «obstacleName»\nCoordinates:\n''')	
+	    for (coord : coordinates) {
+	        switch coord {
+	            ExplicitCoordinates: {
+	                sb.append('''Explicit - x: «coord.x», y: «coord.y», z: «coord.z»\n''')
+	            }
+	            SimpleCoordinates: {
+	                sb.append('''Simple - x: «coord.x», y: «coord.y», z: «coord.z»\n''')
+	            }
+	        }
+	    }	
+	    return sb
+    }
 }

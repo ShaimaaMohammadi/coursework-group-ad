@@ -4,18 +4,26 @@
 package mde.coursework.group_ad.domainmodel.impl;
 
 import mde.coursework.group_ad.domainmodel.AddToEnvironment;
+import mde.coursework.group_ad.domainmodel.ConfigCommand;
 import mde.coursework.group_ad.domainmodel.Coordinates;
 import mde.coursework.group_ad.domainmodel.CreateDrone;
 import mde.coursework.group_ad.domainmodel.CreateEnvironment;
+import mde.coursework.group_ad.domainmodel.CreateManeuver;
 import mde.coursework.group_ad.domainmodel.CreateMap;
-import mde.coursework.group_ad.domainmodel.CreateObstacles;
+import mde.coursework.group_ad.domainmodel.CreateObstacle;
+import mde.coursework.group_ad.domainmodel.CreatePayload;
+import mde.coursework.group_ad.domainmodel.DimensionCommand;
 import mde.coursework.group_ad.domainmodel.DomainModel;
 import mde.coursework.group_ad.domainmodel.DomainmodelFactory;
 import mde.coursework.group_ad.domainmodel.DomainmodelPackage;
 import mde.coursework.group_ad.domainmodel.Element;
+import mde.coursework.group_ad.domainmodel.ExplicitCoordinates;
+import mde.coursework.group_ad.domainmodel.InteractionCommand;
+import mde.coursework.group_ad.domainmodel.MoveCommand;
 import mde.coursework.group_ad.domainmodel.RemoveFromEnvironment;
 import mde.coursework.group_ad.domainmodel.SetDroneEnd;
 import mde.coursework.group_ad.domainmodel.SetDroneStart;
+import mde.coursework.group_ad.domainmodel.SimpleCoordinates;
 
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
@@ -51,7 +59,35 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * <!-- end-user-doc -->
    * @generated
    */
+  private EClass coordinatesEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  private EClass explicitCoordinatesEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  private EClass simpleCoordinatesEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
   private EClass createMapEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  private EClass createPayloadEClass = null;
 
   /**
    * <!-- begin-user-doc -->
@@ -65,14 +101,35 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * <!-- end-user-doc -->
    * @generated
    */
-  private EClass createObstaclesEClass = null;
+  private EClass moveCommandEClass = null;
 
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    */
-  private EClass coordinatesEClass = null;
+  private EClass configCommandEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  private EClass dimensionCommandEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  private EClass interactionCommandEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  private EClass createObstacleEClass = null;
 
   /**
    * <!-- begin-user-doc -->
@@ -108,6 +165,13 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   private EClass setDroneEndEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  private EClass createManeuverEClass = null;
 
   /**
    * Creates an instance of the model <b>Package</b>, registered with
@@ -210,6 +274,127 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
+  public EClass getCoordinates()
+  {
+    return coordinatesEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getCoordinates_Explicit()
+  {
+    return (EReference)coordinatesEClass.getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getCoordinates_Simple()
+  {
+    return (EReference)coordinatesEClass.getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EClass getExplicitCoordinates()
+  {
+    return explicitCoordinatesEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getExplicitCoordinates_X()
+  {
+    return (EAttribute)explicitCoordinatesEClass.getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getExplicitCoordinates_Y()
+  {
+    return (EAttribute)explicitCoordinatesEClass.getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getExplicitCoordinates_Z()
+  {
+    return (EAttribute)explicitCoordinatesEClass.getEStructuralFeatures().get(2);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EClass getSimpleCoordinates()
+  {
+    return simpleCoordinatesEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getSimpleCoordinates_X()
+  {
+    return (EAttribute)simpleCoordinatesEClass.getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getSimpleCoordinates_Y()
+  {
+    return (EAttribute)simpleCoordinatesEClass.getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getSimpleCoordinates_Z()
+  {
+    return (EAttribute)simpleCoordinatesEClass.getEStructuralFeatures().get(2);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public EClass getCreateMap()
   {
     return createMapEClass;
@@ -257,6 +442,50 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
   public EAttribute getCreateMap_Z()
   {
     return (EAttribute)createMapEClass.getEStructuralFeatures().get(3);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EClass getCreatePayload()
+  {
+    return createPayloadEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getCreatePayload_Name()
+  {
+    return (EAttribute)createPayloadEClass.getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getCreatePayload_Weight()
+  {
+    return (EAttribute)createPayloadEClass.getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getCreatePayload_Size()
+  {
+    return (EAttribute)createPayloadEClass.getEStructuralFeatures().get(2);
   }
 
   /**
@@ -331,9 +560,9 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
-  public EClass getCreateObstacles()
+  public EReference getCreateDrone_Start()
   {
-    return createObstaclesEClass;
+    return (EReference)createDroneEClass.getEStructuralFeatures().get(5);
   }
 
   /**
@@ -342,9 +571,9 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
-  public EAttribute getCreateObstacles_Name()
+  public EReference getCreateDrone_End()
   {
-    return (EAttribute)createObstaclesEClass.getEStructuralFeatures().get(0);
+    return (EReference)createDroneEClass.getEStructuralFeatures().get(6);
   }
 
   /**
@@ -353,9 +582,9 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
-  public EReference getCreateObstacles_Coordinates()
+  public EReference getCreateDrone_Payload()
   {
-    return (EReference)createObstaclesEClass.getEStructuralFeatures().get(1);
+    return (EReference)createDroneEClass.getEStructuralFeatures().get(7);
   }
 
   /**
@@ -364,9 +593,9 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
-  public EClass getCoordinates()
+  public EReference getCreateDrone_Movements()
   {
-    return coordinatesEClass;
+    return (EReference)createDroneEClass.getEStructuralFeatures().get(8);
   }
 
   /**
@@ -375,9 +604,9 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
-  public EAttribute getCoordinates_X()
+  public EClass getMoveCommand()
   {
-    return (EAttribute)coordinatesEClass.getEStructuralFeatures().get(0);
+    return moveCommandEClass;
   }
 
   /**
@@ -386,9 +615,9 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
-  public EAttribute getCoordinates_Y()
+  public EReference getMoveCommand_Drone()
   {
-    return (EAttribute)coordinatesEClass.getEStructuralFeatures().get(1);
+    return (EReference)moveCommandEClass.getEStructuralFeatures().get(0);
   }
 
   /**
@@ -397,9 +626,141 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
-  public EAttribute getCoordinates_Z()
+  public EAttribute getMoveCommand_Direction()
   {
-    return (EAttribute)coordinatesEClass.getEStructuralFeatures().get(2);
+    return (EAttribute)moveCommandEClass.getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getMoveCommand_Distance()
+  {
+    return (EAttribute)moveCommandEClass.getEStructuralFeatures().get(2);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EClass getConfigCommand()
+  {
+    return configCommandEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getConfigCommand_DimensionCommand()
+  {
+    return (EReference)configCommandEClass.getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getConfigCommand_InteractionCommand()
+  {
+    return (EReference)configCommandEClass.getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EClass getDimensionCommand()
+  {
+    return dimensionCommandEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getDimensionCommand_Dimension()
+  {
+    return (EAttribute)dimensionCommandEClass.getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EClass getInteractionCommand()
+  {
+    return interactionCommandEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getInteractionCommand_Interaction()
+  {
+    return (EAttribute)interactionCommandEClass.getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EClass getCreateObstacle()
+  {
+    return createObstacleEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getCreateObstacle_Name()
+  {
+    return (EAttribute)createObstacleEClass.getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getCreateObstacle_Coordinates()
+  {
+    return (EReference)createObstacleEClass.getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getCreateObstacle_Path()
+  {
+    return (EAttribute)createObstacleEClass.getEStructuralFeatures().get(2);
   }
 
   /**
@@ -639,6 +1000,39 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
+  public EClass getCreateManeuver()
+  {
+    return createManeuverEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getCreateManeuver_Name()
+  {
+    return (EAttribute)createManeuverEClass.getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getCreateManeuver_Moves()
+  {
+    return (EReference)createManeuverEClass.getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public DomainmodelFactory getDomainmodelFactory()
   {
     return (DomainmodelFactory)getEFactoryInstance();
@@ -669,11 +1063,30 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
 
     elementEClass = createEClass(ELEMENT);
 
+    coordinatesEClass = createEClass(COORDINATES);
+    createEReference(coordinatesEClass, COORDINATES__EXPLICIT);
+    createEReference(coordinatesEClass, COORDINATES__SIMPLE);
+
+    explicitCoordinatesEClass = createEClass(EXPLICIT_COORDINATES);
+    createEAttribute(explicitCoordinatesEClass, EXPLICIT_COORDINATES__X);
+    createEAttribute(explicitCoordinatesEClass, EXPLICIT_COORDINATES__Y);
+    createEAttribute(explicitCoordinatesEClass, EXPLICIT_COORDINATES__Z);
+
+    simpleCoordinatesEClass = createEClass(SIMPLE_COORDINATES);
+    createEAttribute(simpleCoordinatesEClass, SIMPLE_COORDINATES__X);
+    createEAttribute(simpleCoordinatesEClass, SIMPLE_COORDINATES__Y);
+    createEAttribute(simpleCoordinatesEClass, SIMPLE_COORDINATES__Z);
+
     createMapEClass = createEClass(CREATE_MAP);
     createEAttribute(createMapEClass, CREATE_MAP__NAME);
     createEAttribute(createMapEClass, CREATE_MAP__X);
     createEAttribute(createMapEClass, CREATE_MAP__Y);
     createEAttribute(createMapEClass, CREATE_MAP__Z);
+
+    createPayloadEClass = createEClass(CREATE_PAYLOAD);
+    createEAttribute(createPayloadEClass, CREATE_PAYLOAD__NAME);
+    createEAttribute(createPayloadEClass, CREATE_PAYLOAD__WEIGHT);
+    createEAttribute(createPayloadEClass, CREATE_PAYLOAD__SIZE);
 
     createDroneEClass = createEClass(CREATE_DRONE);
     createEAttribute(createDroneEClass, CREATE_DRONE__NAME);
@@ -681,15 +1094,30 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
     createEAttribute(createDroneEClass, CREATE_DRONE__WEIGHT);
     createEAttribute(createDroneEClass, CREATE_DRONE__LIFT);
     createEAttribute(createDroneEClass, CREATE_DRONE__ENERGY);
+    createEReference(createDroneEClass, CREATE_DRONE__START);
+    createEReference(createDroneEClass, CREATE_DRONE__END);
+    createEReference(createDroneEClass, CREATE_DRONE__PAYLOAD);
+    createEReference(createDroneEClass, CREATE_DRONE__MOVEMENTS);
 
-    createObstaclesEClass = createEClass(CREATE_OBSTACLES);
-    createEAttribute(createObstaclesEClass, CREATE_OBSTACLES__NAME);
-    createEReference(createObstaclesEClass, CREATE_OBSTACLES__COORDINATES);
+    moveCommandEClass = createEClass(MOVE_COMMAND);
+    createEReference(moveCommandEClass, MOVE_COMMAND__DRONE);
+    createEAttribute(moveCommandEClass, MOVE_COMMAND__DIRECTION);
+    createEAttribute(moveCommandEClass, MOVE_COMMAND__DISTANCE);
 
-    coordinatesEClass = createEClass(COORDINATES);
-    createEAttribute(coordinatesEClass, COORDINATES__X);
-    createEAttribute(coordinatesEClass, COORDINATES__Y);
-    createEAttribute(coordinatesEClass, COORDINATES__Z);
+    configCommandEClass = createEClass(CONFIG_COMMAND);
+    createEReference(configCommandEClass, CONFIG_COMMAND__DIMENSION_COMMAND);
+    createEReference(configCommandEClass, CONFIG_COMMAND__INTERACTION_COMMAND);
+
+    dimensionCommandEClass = createEClass(DIMENSION_COMMAND);
+    createEAttribute(dimensionCommandEClass, DIMENSION_COMMAND__DIMENSION);
+
+    interactionCommandEClass = createEClass(INTERACTION_COMMAND);
+    createEAttribute(interactionCommandEClass, INTERACTION_COMMAND__INTERACTION);
+
+    createObstacleEClass = createEClass(CREATE_OBSTACLE);
+    createEAttribute(createObstacleEClass, CREATE_OBSTACLE__NAME);
+    createEReference(createObstacleEClass, CREATE_OBSTACLE__COORDINATES);
+    createEAttribute(createObstacleEClass, CREATE_OBSTACLE__PATH);
 
     createEnvironmentEClass = createEClass(CREATE_ENVIRONMENT);
     createEAttribute(createEnvironmentEClass, CREATE_ENVIRONMENT__NAME);
@@ -716,6 +1144,10 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
     createEAttribute(setDroneEndEClass, SET_DRONE_END__X);
     createEAttribute(setDroneEndEClass, SET_DRONE_END__Y);
     createEAttribute(setDroneEndEClass, SET_DRONE_END__Z);
+
+    createManeuverEClass = createEClass(CREATE_MANEUVER);
+    createEAttribute(createManeuverEClass, CREATE_MANEUVER__NAME);
+    createEReference(createManeuverEClass, CREATE_MANEUVER__MOVES);
   }
 
   /**
@@ -748,13 +1180,17 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
 
     // Add supertypes to classes
     createMapEClass.getESuperTypes().add(this.getElement());
+    createPayloadEClass.getESuperTypes().add(this.getElement());
     createDroneEClass.getESuperTypes().add(this.getElement());
-    createObstaclesEClass.getESuperTypes().add(this.getElement());
+    moveCommandEClass.getESuperTypes().add(this.getElement());
+    configCommandEClass.getESuperTypes().add(this.getElement());
+    createObstacleEClass.getESuperTypes().add(this.getElement());
     createEnvironmentEClass.getESuperTypes().add(this.getElement());
     addToEnvironmentEClass.getESuperTypes().add(this.getElement());
     removeFromEnvironmentEClass.getESuperTypes().add(this.getElement());
     setDroneStartEClass.getESuperTypes().add(this.getElement());
     setDroneEndEClass.getESuperTypes().add(this.getElement());
+    createManeuverEClass.getESuperTypes().add(this.getElement());
 
     // Initialize classes and features; add operations and parameters
     initEClass(domainModelEClass, DomainModel.class, "DomainModel", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
@@ -762,11 +1198,30 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
 
     initEClass(elementEClass, Element.class, "Element", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 
+    initEClass(coordinatesEClass, Coordinates.class, "Coordinates", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+    initEReference(getCoordinates_Explicit(), this.getExplicitCoordinates(), null, "explicit", null, 0, 1, Coordinates.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEReference(getCoordinates_Simple(), this.getSimpleCoordinates(), null, "simple", null, 0, 1, Coordinates.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+    initEClass(explicitCoordinatesEClass, ExplicitCoordinates.class, "ExplicitCoordinates", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+    initEAttribute(getExplicitCoordinates_X(), ecorePackage.getEInt(), "x", null, 0, 1, ExplicitCoordinates.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEAttribute(getExplicitCoordinates_Y(), ecorePackage.getEInt(), "y", null, 0, 1, ExplicitCoordinates.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEAttribute(getExplicitCoordinates_Z(), ecorePackage.getEInt(), "z", null, 0, 1, ExplicitCoordinates.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+    initEClass(simpleCoordinatesEClass, SimpleCoordinates.class, "SimpleCoordinates", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+    initEAttribute(getSimpleCoordinates_X(), ecorePackage.getEInt(), "x", null, 0, 1, SimpleCoordinates.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEAttribute(getSimpleCoordinates_Y(), ecorePackage.getEInt(), "y", null, 0, 1, SimpleCoordinates.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEAttribute(getSimpleCoordinates_Z(), ecorePackage.getEInt(), "z", null, 0, 1, SimpleCoordinates.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
     initEClass(createMapEClass, CreateMap.class, "CreateMap", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEAttribute(getCreateMap_Name(), ecorePackage.getEString(), "name", null, 0, 1, CreateMap.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEAttribute(getCreateMap_X(), ecorePackage.getEInt(), "x", null, 0, 1, CreateMap.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEAttribute(getCreateMap_Y(), ecorePackage.getEInt(), "y", null, 0, 1, CreateMap.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEAttribute(getCreateMap_Z(), ecorePackage.getEInt(), "z", null, 0, 1, CreateMap.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+    initEClass(createPayloadEClass, CreatePayload.class, "CreatePayload", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+    initEAttribute(getCreatePayload_Name(), ecorePackage.getEString(), "name", null, 0, 1, CreatePayload.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEAttribute(getCreatePayload_Weight(), ecorePackage.getEInt(), "weight", null, 0, 1, CreatePayload.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEAttribute(getCreatePayload_Size(), ecorePackage.getEInt(), "size", null, 0, 1, CreatePayload.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(createDroneEClass, CreateDrone.class, "CreateDrone", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEAttribute(getCreateDrone_Name(), ecorePackage.getEString(), "name", null, 0, 1, CreateDrone.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
@@ -774,20 +1229,35 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
     initEAttribute(getCreateDrone_Weight(), ecorePackage.getEInt(), "weight", null, 0, 1, CreateDrone.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEAttribute(getCreateDrone_Lift(), ecorePackage.getEInt(), "lift", null, 0, 1, CreateDrone.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEAttribute(getCreateDrone_Energy(), ecorePackage.getEInt(), "energy", null, 0, 1, CreateDrone.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEReference(getCreateDrone_Start(), this.getCoordinates(), null, "start", null, 0, 1, CreateDrone.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEReference(getCreateDrone_End(), this.getCoordinates(), null, "end", null, 0, 1, CreateDrone.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEReference(getCreateDrone_Payload(), this.getCreatePayload(), null, "payload", null, 0, 1, CreateDrone.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEReference(getCreateDrone_Movements(), this.getMoveCommand(), null, "movements", null, 0, -1, CreateDrone.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
-    initEClass(createObstaclesEClass, CreateObstacles.class, "CreateObstacles", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEAttribute(getCreateObstacles_Name(), ecorePackage.getEString(), "name", null, 0, 1, CreateObstacles.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEReference(getCreateObstacles_Coordinates(), this.getCoordinates(), null, "coordinates", null, 0, -1, CreateObstacles.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEClass(moveCommandEClass, MoveCommand.class, "MoveCommand", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+    initEReference(getMoveCommand_Drone(), this.getCreateDrone(), null, "drone", null, 0, 1, MoveCommand.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEAttribute(getMoveCommand_Direction(), ecorePackage.getEString(), "direction", null, 0, 1, MoveCommand.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEAttribute(getMoveCommand_Distance(), ecorePackage.getEInt(), "distance", null, 0, 1, MoveCommand.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
-    initEClass(coordinatesEClass, Coordinates.class, "Coordinates", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEAttribute(getCoordinates_X(), ecorePackage.getEInt(), "x", null, 0, 1, Coordinates.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEAttribute(getCoordinates_Y(), ecorePackage.getEInt(), "y", null, 0, 1, Coordinates.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEAttribute(getCoordinates_Z(), ecorePackage.getEInt(), "z", null, 0, 1, Coordinates.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEClass(configCommandEClass, ConfigCommand.class, "ConfigCommand", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+    initEReference(getConfigCommand_DimensionCommand(), this.getDimensionCommand(), null, "dimensionCommand", null, 0, 1, ConfigCommand.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEReference(getConfigCommand_InteractionCommand(), this.getInteractionCommand(), null, "interactionCommand", null, 0, 1, ConfigCommand.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+    initEClass(dimensionCommandEClass, DimensionCommand.class, "DimensionCommand", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+    initEAttribute(getDimensionCommand_Dimension(), ecorePackage.getEString(), "dimension", null, 0, 1, DimensionCommand.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+    initEClass(interactionCommandEClass, InteractionCommand.class, "InteractionCommand", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+    initEAttribute(getInteractionCommand_Interaction(), ecorePackage.getEString(), "interaction", null, 0, 1, InteractionCommand.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+    initEClass(createObstacleEClass, CreateObstacle.class, "CreateObstacle", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+    initEAttribute(getCreateObstacle_Name(), ecorePackage.getEString(), "name", null, 0, 1, CreateObstacle.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEReference(getCreateObstacle_Coordinates(), this.getCoordinates(), null, "coordinates", null, 0, -1, CreateObstacle.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEAttribute(getCreateObstacle_Path(), ecorePackage.getEString(), "path", null, 0, 1, CreateObstacle.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(createEnvironmentEClass, CreateEnvironment.class, "CreateEnvironment", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEAttribute(getCreateEnvironment_Name(), ecorePackage.getEString(), "name", null, 0, 1, CreateEnvironment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getCreateEnvironment_Map(), this.getCreateMap(), null, "map", null, 0, 1, CreateEnvironment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEReference(getCreateEnvironment_Obstacles(), this.getCreateObstacles(), null, "obstacles", null, 0, -1, CreateEnvironment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEReference(getCreateEnvironment_Obstacles(), this.getCreateObstacle(), null, "obstacles", null, 0, -1, CreateEnvironment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getCreateEnvironment_Drones(), this.getCreateDrone(), null, "drones", null, 0, -1, CreateEnvironment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(addToEnvironmentEClass, AddToEnvironment.class, "AddToEnvironment", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
@@ -809,6 +1279,10 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
     initEAttribute(getSetDroneEnd_X(), ecorePackage.getEInt(), "x", null, 0, 1, SetDroneEnd.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEAttribute(getSetDroneEnd_Y(), ecorePackage.getEInt(), "y", null, 0, 1, SetDroneEnd.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEAttribute(getSetDroneEnd_Z(), ecorePackage.getEInt(), "z", null, 0, 1, SetDroneEnd.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+    initEClass(createManeuverEClass, CreateManeuver.class, "CreateManeuver", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+    initEAttribute(getCreateManeuver_Name(), ecorePackage.getEString(), "name", null, 0, 1, CreateManeuver.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEReference(getCreateManeuver_Moves(), this.getMoveCommand(), null, "moves", null, 0, -1, CreateManeuver.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     // Create resource
     createResource(eNS_URI);

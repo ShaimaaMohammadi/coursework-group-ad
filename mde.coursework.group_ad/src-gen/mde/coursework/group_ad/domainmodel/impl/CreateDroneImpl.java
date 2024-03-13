@@ -3,14 +3,26 @@
  */
 package mde.coursework.group_ad.domainmodel.impl;
 
+import java.util.Collection;
+
+import mde.coursework.group_ad.domainmodel.Coordinates;
 import mde.coursework.group_ad.domainmodel.CreateDrone;
+import mde.coursework.group_ad.domainmodel.CreatePayload;
 import mde.coursework.group_ad.domainmodel.DomainmodelPackage;
+import mde.coursework.group_ad.domainmodel.MoveCommand;
 
 import org.eclipse.emf.common.notify.Notification;
+import org.eclipse.emf.common.notify.NotificationChain;
+
+import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
+
+import org.eclipse.emf.ecore.util.EObjectContainmentEList;
+import org.eclipse.emf.ecore.util.InternalEList;
 
 /**
  * <!-- begin-user-doc -->
@@ -25,6 +37,10 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
  *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreateDroneImpl#getWeight <em>Weight</em>}</li>
  *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreateDroneImpl#getLift <em>Lift</em>}</li>
  *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreateDroneImpl#getEnergy <em>Energy</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreateDroneImpl#getStart <em>Start</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreateDroneImpl#getEnd <em>End</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreateDroneImpl#getPayload <em>Payload</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreateDroneImpl#getMovements <em>Movements</em>}</li>
  * </ul>
  *
  * @generated
@@ -130,6 +146,46 @@ public class CreateDroneImpl extends ElementImpl implements CreateDrone
    * @ordered
    */
   protected int energy = ENERGY_EDEFAULT;
+
+  /**
+   * The cached value of the '{@link #getStart() <em>Start</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getStart()
+   * @generated
+   * @ordered
+   */
+  protected Coordinates start;
+
+  /**
+   * The cached value of the '{@link #getEnd() <em>End</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getEnd()
+   * @generated
+   * @ordered
+   */
+  protected Coordinates end;
+
+  /**
+   * The cached value of the '{@link #getPayload() <em>Payload</em>}' reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getPayload()
+   * @generated
+   * @ordered
+   */
+  protected CreatePayload payload;
+
+  /**
+   * The cached value of the '{@link #getMovements() <em>Movements</em>}' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getMovements()
+   * @generated
+   * @ordered
+   */
+  protected EList<MoveCommand> movements;
 
   /**
    * <!-- begin-user-doc -->
@@ -283,6 +339,186 @@ public class CreateDroneImpl extends ElementImpl implements CreateDrone
    * @generated
    */
   @Override
+  public Coordinates getStart()
+  {
+    return start;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public NotificationChain basicSetStart(Coordinates newStart, NotificationChain msgs)
+  {
+    Coordinates oldStart = start;
+    start = newStart;
+    if (eNotificationRequired())
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CREATE_DRONE__START, oldStart, newStart);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setStart(Coordinates newStart)
+  {
+    if (newStart != start)
+    {
+      NotificationChain msgs = null;
+      if (start != null)
+        msgs = ((InternalEObject)start).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DomainmodelPackage.CREATE_DRONE__START, null, msgs);
+      if (newStart != null)
+        msgs = ((InternalEObject)newStart).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DomainmodelPackage.CREATE_DRONE__START, null, msgs);
+      msgs = basicSetStart(newStart, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CREATE_DRONE__START, newStart, newStart));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public Coordinates getEnd()
+  {
+    return end;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public NotificationChain basicSetEnd(Coordinates newEnd, NotificationChain msgs)
+  {
+    Coordinates oldEnd = end;
+    end = newEnd;
+    if (eNotificationRequired())
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CREATE_DRONE__END, oldEnd, newEnd);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setEnd(Coordinates newEnd)
+  {
+    if (newEnd != end)
+    {
+      NotificationChain msgs = null;
+      if (end != null)
+        msgs = ((InternalEObject)end).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DomainmodelPackage.CREATE_DRONE__END, null, msgs);
+      if (newEnd != null)
+        msgs = ((InternalEObject)newEnd).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DomainmodelPackage.CREATE_DRONE__END, null, msgs);
+      msgs = basicSetEnd(newEnd, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CREATE_DRONE__END, newEnd, newEnd));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public CreatePayload getPayload()
+  {
+    if (payload != null && payload.eIsProxy())
+    {
+      InternalEObject oldPayload = (InternalEObject)payload;
+      payload = (CreatePayload)eResolveProxy(oldPayload);
+      if (payload != oldPayload)
+      {
+        if (eNotificationRequired())
+          eNotify(new ENotificationImpl(this, Notification.RESOLVE, DomainmodelPackage.CREATE_DRONE__PAYLOAD, oldPayload, payload));
+      }
+    }
+    return payload;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public CreatePayload basicGetPayload()
+  {
+    return payload;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setPayload(CreatePayload newPayload)
+  {
+    CreatePayload oldPayload = payload;
+    payload = newPayload;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CREATE_DRONE__PAYLOAD, oldPayload, payload));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EList<MoveCommand> getMovements()
+  {
+    if (movements == null)
+    {
+      movements = new EObjectContainmentEList<MoveCommand>(MoveCommand.class, this, DomainmodelPackage.CREATE_DRONE__MOVEMENTS);
+    }
+    return movements;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs)
+  {
+    switch (featureID)
+    {
+      case DomainmodelPackage.CREATE_DRONE__START:
+        return basicSetStart(null, msgs);
+      case DomainmodelPackage.CREATE_DRONE__END:
+        return basicSetEnd(null, msgs);
+      case DomainmodelPackage.CREATE_DRONE__MOVEMENTS:
+        return ((InternalEList<?>)getMovements()).basicRemove(otherEnd, msgs);
+    }
+    return super.eInverseRemove(otherEnd, featureID, msgs);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public Object eGet(int featureID, boolean resolve, boolean coreType)
   {
     switch (featureID)
@@ -297,6 +533,15 @@ public class CreateDroneImpl extends ElementImpl implements CreateDrone
         return getLift();
       case DomainmodelPackage.CREATE_DRONE__ENERGY:
         return getEnergy();
+      case DomainmodelPackage.CREATE_DRONE__START:
+        return getStart();
+      case DomainmodelPackage.CREATE_DRONE__END:
+        return getEnd();
+      case DomainmodelPackage.CREATE_DRONE__PAYLOAD:
+        if (resolve) return getPayload();
+        return basicGetPayload();
+      case DomainmodelPackage.CREATE_DRONE__MOVEMENTS:
+        return getMovements();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -306,6 +551,7 @@ public class CreateDroneImpl extends ElementImpl implements CreateDrone
    * <!-- end-user-doc -->
    * @generated
    */
+  @SuppressWarnings("unchecked")
   @Override
   public void eSet(int featureID, Object newValue)
   {
@@ -325,6 +571,19 @@ public class CreateDroneImpl extends ElementImpl implements CreateDrone
         return;
       case DomainmodelPackage.CREATE_DRONE__ENERGY:
         setEnergy((Integer)newValue);
+        return;
+      case DomainmodelPackage.CREATE_DRONE__START:
+        setStart((Coordinates)newValue);
+        return;
+      case DomainmodelPackage.CREATE_DRONE__END:
+        setEnd((Coordinates)newValue);
+        return;
+      case DomainmodelPackage.CREATE_DRONE__PAYLOAD:
+        setPayload((CreatePayload)newValue);
+        return;
+      case DomainmodelPackage.CREATE_DRONE__MOVEMENTS:
+        getMovements().clear();
+        getMovements().addAll((Collection<? extends MoveCommand>)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -355,6 +614,18 @@ public class CreateDroneImpl extends ElementImpl implements CreateDrone
       case DomainmodelPackage.CREATE_DRONE__ENERGY:
         setEnergy(ENERGY_EDEFAULT);
         return;
+      case DomainmodelPackage.CREATE_DRONE__START:
+        setStart((Coordinates)null);
+        return;
+      case DomainmodelPackage.CREATE_DRONE__END:
+        setEnd((Coordinates)null);
+        return;
+      case DomainmodelPackage.CREATE_DRONE__PAYLOAD:
+        setPayload((CreatePayload)null);
+        return;
+      case DomainmodelPackage.CREATE_DRONE__MOVEMENTS:
+        getMovements().clear();
+        return;
     }
     super.eUnset(featureID);
   }
@@ -379,6 +650,14 @@ public class CreateDroneImpl extends ElementImpl implements CreateDrone
         return lift != LIFT_EDEFAULT;
       case DomainmodelPackage.CREATE_DRONE__ENERGY:
         return energy != ENERGY_EDEFAULT;
+      case DomainmodelPackage.CREATE_DRONE__START:
+        return start != null;
+      case DomainmodelPackage.CREATE_DRONE__END:
+        return end != null;
+      case DomainmodelPackage.CREATE_DRONE__PAYLOAD:
+        return payload != null;
+      case DomainmodelPackage.CREATE_DRONE__MOVEMENTS:
+        return movements != null && !movements.isEmpty();
     }
     return super.eIsSet(featureID);
   }

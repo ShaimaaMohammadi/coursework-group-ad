@@ -5,9 +5,9 @@ package mde.coursework.group_ad.domainmodel.impl;
 
 import java.util.Collection;
 
-import mde.coursework.group_ad.domainmodel.Coordinates;
-import mde.coursework.group_ad.domainmodel.CreateObstacles;
+import mde.coursework.group_ad.domainmodel.CreateManeuver;
 import mde.coursework.group_ad.domainmodel.DomainmodelPackage;
+import mde.coursework.group_ad.domainmodel.MoveCommand;
 
 import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.common.notify.NotificationChain;
@@ -24,19 +24,19 @@ import org.eclipse.emf.ecore.util.InternalEList;
 
 /**
  * <!-- begin-user-doc -->
- * An implementation of the model object '<em><b>Create Obstacles</b></em>'.
+ * An implementation of the model object '<em><b>Create Maneuver</b></em>'.
  * <!-- end-user-doc -->
  * <p>
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreateObstaclesImpl#getName <em>Name</em>}</li>
- *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreateObstaclesImpl#getCoordinates <em>Coordinates</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreateManeuverImpl#getName <em>Name</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreateManeuverImpl#getMoves <em>Moves</em>}</li>
  * </ul>
  *
  * @generated
  */
-public class CreateObstaclesImpl extends ElementImpl implements CreateObstacles
+public class CreateManeuverImpl extends ElementImpl implements CreateManeuver
 {
   /**
    * The default value of the '{@link #getName() <em>Name</em>}' attribute.
@@ -59,21 +59,21 @@ public class CreateObstaclesImpl extends ElementImpl implements CreateObstacles
   protected String name = NAME_EDEFAULT;
 
   /**
-   * The cached value of the '{@link #getCoordinates() <em>Coordinates</em>}' containment reference list.
+   * The cached value of the '{@link #getMoves() <em>Moves</em>}' containment reference list.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #getCoordinates()
+   * @see #getMoves()
    * @generated
    * @ordered
    */
-  protected EList<Coordinates> coordinates;
+  protected EList<MoveCommand> moves;
 
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    */
-  protected CreateObstaclesImpl()
+  protected CreateManeuverImpl()
   {
     super();
   }
@@ -86,7 +86,7 @@ public class CreateObstaclesImpl extends ElementImpl implements CreateObstacles
   @Override
   protected EClass eStaticClass()
   {
-    return DomainmodelPackage.Literals.CREATE_OBSTACLES;
+    return DomainmodelPackage.Literals.CREATE_MANEUVER;
   }
 
   /**
@@ -111,7 +111,7 @@ public class CreateObstaclesImpl extends ElementImpl implements CreateObstacles
     String oldName = name;
     name = newName;
     if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CREATE_OBSTACLES__NAME, oldName, name));
+      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CREATE_MANEUVER__NAME, oldName, name));
   }
 
   /**
@@ -120,13 +120,13 @@ public class CreateObstaclesImpl extends ElementImpl implements CreateObstacles
    * @generated
    */
   @Override
-  public EList<Coordinates> getCoordinates()
+  public EList<MoveCommand> getMoves()
   {
-    if (coordinates == null)
+    if (moves == null)
     {
-      coordinates = new EObjectContainmentEList<Coordinates>(Coordinates.class, this, DomainmodelPackage.CREATE_OBSTACLES__COORDINATES);
+      moves = new EObjectContainmentEList<MoveCommand>(MoveCommand.class, this, DomainmodelPackage.CREATE_MANEUVER__MOVES);
     }
-    return coordinates;
+    return moves;
   }
 
   /**
@@ -139,8 +139,8 @@ public class CreateObstaclesImpl extends ElementImpl implements CreateObstacles
   {
     switch (featureID)
     {
-      case DomainmodelPackage.CREATE_OBSTACLES__COORDINATES:
-        return ((InternalEList<?>)getCoordinates()).basicRemove(otherEnd, msgs);
+      case DomainmodelPackage.CREATE_MANEUVER__MOVES:
+        return ((InternalEList<?>)getMoves()).basicRemove(otherEnd, msgs);
     }
     return super.eInverseRemove(otherEnd, featureID, msgs);
   }
@@ -155,10 +155,10 @@ public class CreateObstaclesImpl extends ElementImpl implements CreateObstacles
   {
     switch (featureID)
     {
-      case DomainmodelPackage.CREATE_OBSTACLES__NAME:
+      case DomainmodelPackage.CREATE_MANEUVER__NAME:
         return getName();
-      case DomainmodelPackage.CREATE_OBSTACLES__COORDINATES:
-        return getCoordinates();
+      case DomainmodelPackage.CREATE_MANEUVER__MOVES:
+        return getMoves();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -174,12 +174,12 @@ public class CreateObstaclesImpl extends ElementImpl implements CreateObstacles
   {
     switch (featureID)
     {
-      case DomainmodelPackage.CREATE_OBSTACLES__NAME:
+      case DomainmodelPackage.CREATE_MANEUVER__NAME:
         setName((String)newValue);
         return;
-      case DomainmodelPackage.CREATE_OBSTACLES__COORDINATES:
-        getCoordinates().clear();
-        getCoordinates().addAll((Collection<? extends Coordinates>)newValue);
+      case DomainmodelPackage.CREATE_MANEUVER__MOVES:
+        getMoves().clear();
+        getMoves().addAll((Collection<? extends MoveCommand>)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -195,11 +195,11 @@ public class CreateObstaclesImpl extends ElementImpl implements CreateObstacles
   {
     switch (featureID)
     {
-      case DomainmodelPackage.CREATE_OBSTACLES__NAME:
+      case DomainmodelPackage.CREATE_MANEUVER__NAME:
         setName(NAME_EDEFAULT);
         return;
-      case DomainmodelPackage.CREATE_OBSTACLES__COORDINATES:
-        getCoordinates().clear();
+      case DomainmodelPackage.CREATE_MANEUVER__MOVES:
+        getMoves().clear();
         return;
     }
     super.eUnset(featureID);
@@ -215,10 +215,10 @@ public class CreateObstaclesImpl extends ElementImpl implements CreateObstacles
   {
     switch (featureID)
     {
-      case DomainmodelPackage.CREATE_OBSTACLES__NAME:
+      case DomainmodelPackage.CREATE_MANEUVER__NAME:
         return NAME_EDEFAULT == null ? name != null : !NAME_EDEFAULT.equals(name);
-      case DomainmodelPackage.CREATE_OBSTACLES__COORDINATES:
-        return coordinates != null && !coordinates.isEmpty();
+      case DomainmodelPackage.CREATE_MANEUVER__MOVES:
+        return moves != null && !moves.isEmpty();
     }
     return super.eIsSet(featureID);
   }
@@ -240,4 +240,4 @@ public class CreateObstaclesImpl extends ElementImpl implements CreateObstacles
     return result.toString();
   }
 
-} //CreateObstaclesImpl
+} //CreateManeuverImpl

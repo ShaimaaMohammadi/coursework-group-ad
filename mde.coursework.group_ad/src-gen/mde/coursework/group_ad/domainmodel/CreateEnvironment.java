@@ -72,7 +72,7 @@ public interface CreateEnvironment extends Element
 
   /**
    * Returns the value of the '<em><b>Obstacles</b></em>' reference list.
-   * The list contents are of type {@link mde.coursework.group_ad.domainmodel.CreateObstacles}.
+   * The list contents are of type {@link mde.coursework.group_ad.domainmodel.CreateObstacle}.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @return the value of the '<em>Obstacles</em>' reference list.
@@ -80,7 +80,7 @@ public interface CreateEnvironment extends Element
    * @model
    * @generated
    */
-  EList<CreateObstacles> getObstacles();
+  EList<CreateObstacle> getObstacles();
 
   /**
    * Returns the value of the '<em><b>Drones</b></em>' reference list.

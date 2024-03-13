@@ -42,6 +42,33 @@ public interface DomainmodelFactory extends EFactory
   Element createElement();
 
   /**
+   * Returns a new object of class '<em>Coordinates</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Coordinates</em>'.
+   * @generated
+   */
+  Coordinates createCoordinates();
+
+  /**
+   * Returns a new object of class '<em>Explicit Coordinates</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Explicit Coordinates</em>'.
+   * @generated
+   */
+  ExplicitCoordinates createExplicitCoordinates();
+
+  /**
+   * Returns a new object of class '<em>Simple Coordinates</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Simple Coordinates</em>'.
+   * @generated
+   */
+  SimpleCoordinates createSimpleCoordinates();
+
+  /**
    * Returns a new object of class '<em>Create Map</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -49,6 +76,15 @@ public interface DomainmodelFactory extends EFactory
    * @generated
    */
   CreateMap createCreateMap();
+
+  /**
+   * Returns a new object of class '<em>Create Payload</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Create Payload</em>'.
+   * @generated
+   */
+  CreatePayload createCreatePayload();
 
   /**
    * Returns a new object of class '<em>Create Drone</em>'.
@@ -60,22 +96,49 @@ public interface DomainmodelFactory extends EFactory
   CreateDrone createCreateDrone();
 
   /**
-   * Returns a new object of class '<em>Create Obstacles</em>'.
+   * Returns a new object of class '<em>Move Command</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return a new object of class '<em>Create Obstacles</em>'.
+   * @return a new object of class '<em>Move Command</em>'.
    * @generated
    */
-  CreateObstacles createCreateObstacles();
+  MoveCommand createMoveCommand();
 
   /**
-   * Returns a new object of class '<em>Coordinates</em>'.
+   * Returns a new object of class '<em>Config Command</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return a new object of class '<em>Coordinates</em>'.
+   * @return a new object of class '<em>Config Command</em>'.
    * @generated
    */
-  Coordinates createCoordinates();
+  ConfigCommand createConfigCommand();
+
+  /**
+   * Returns a new object of class '<em>Dimension Command</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Dimension Command</em>'.
+   * @generated
+   */
+  DimensionCommand createDimensionCommand();
+
+  /**
+   * Returns a new object of class '<em>Interaction Command</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Interaction Command</em>'.
+   * @generated
+   */
+  InteractionCommand createInteractionCommand();
+
+  /**
+   * Returns a new object of class '<em>Create Obstacle</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Create Obstacle</em>'.
+   * @generated
+   */
+  CreateObstacle createCreateObstacle();
 
   /**
    * Returns a new object of class '<em>Create Environment</em>'.
@@ -121,6 +184,15 @@ public interface DomainmodelFactory extends EFactory
    * @generated
    */
   SetDroneEnd createSetDroneEnd();
+
+  /**
+   * Returns a new object of class '<em>Create Maneuver</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Create Maneuver</em>'.
+   * @generated
+   */
+  CreateManeuver createCreateManeuver();
 
   /**
    * Returns the package supported by this factory.

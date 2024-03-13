@@ -3,23 +3,36 @@
  */
 package mde.coursework.group_ad.generator;
 
+import com.google.common.base.Objects;
 import com.google.common.collect.Iterables;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.List;
+import mde.coursework.group_ad.domainmodel.ConfigCommand;
 import mde.coursework.group_ad.domainmodel.Coordinates;
+import mde.coursework.group_ad.domainmodel.CreateDrone;
+import mde.coursework.group_ad.domainmodel.CreateEnvironment;
 import mde.coursework.group_ad.domainmodel.CreateMap;
-import mde.coursework.group_ad.domainmodel.CreateObstacles;
+import mde.coursework.group_ad.domainmodel.CreateObstacle;
+import mde.coursework.group_ad.domainmodel.DimensionCommand;
 import mde.coursework.group_ad.domainmodel.Element;
+import mde.coursework.group_ad.domainmodel.ExplicitCoordinates;
 import mde.coursework.group_ad.domainmodel.SetDroneEnd;
 import mde.coursework.group_ad.domainmodel.SetDroneStart;
+import mde.coursework.group_ad.domainmodel.SimpleCoordinates;
+import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.xtend2.lib.StringConcatenation;
 import org.eclipse.xtext.generator.AbstractGenerator;
 import org.eclipse.xtext.generator.IFileSystemAccess2;
 import org.eclipse.xtext.generator.IGeneratorContext;
-import org.eclipse.xtext.xbase.lib.Functions.Function1;
+import org.eclipse.xtext.xbase.lib.Conversions;
+import org.eclipse.xtext.xbase.lib.Exceptions;
 import org.eclipse.xtext.xbase.lib.IterableExtensions;
 import org.eclipse.xtext.xbase.lib.IteratorExtensions;
-import org.eclipse.xtext.xbase.lib.ListExtensions;
 
 /**
  * Generates code from your model files on save.
@@ -31,6 +44,7 @@ public class DomainmodelGenerator extends AbstractGenerator {
   @Override
   public void doGenerate(final Resource resource, final IFileSystemAccess2 fsa, final IGeneratorContext context) {
     final StringBuilder stringBuilder = new StringBuilder();
+    String configDimension = "2D";
     StringConcatenation _builder = new StringConcatenation();
     _builder.append("from node import Node");
     _builder.newLine();
@@ -45,76 +59,158 @@ public class DomainmodelGenerator extends AbstractGenerator {
     Iterable<Element> _filter = Iterables.<Element>filter(IteratorExtensions.<EObject>toIterable(resource.getAllContents()), Element.class);
     for (final Element element : _filter) {
       boolean _matched = false;
-      if (element instanceof CreateMap) {
+      if (element instanceof ConfigCommand) {
         _matched=true;
-        StringConcatenation _builder_1 = new StringConcatenation();
-        _builder_1.append("grid_size = ");
-        int _x = ((CreateMap)element).getX();
-        _builder_1.append(_x);
-        _builder_1.newLineIfNotEmpty();
-        stringBuilder.append(_builder_1);
+        ConfigCommand configCommand = ((ConfigCommand)element);
+        DimensionCommand _dimensionCommand = configCommand.getDimensionCommand();
+        boolean _notEquals = (!Objects.equal(_dimensionCommand, null));
+        if (_notEquals) {
+          configDimension = configCommand.getDimensionCommand().getDimension();
+        }
+      }
+      if (!_matched) {
+        if (element instanceof CreateDrone) {
+          _matched=true;
+          this.createDroneCommand(((CreateDrone)element), configDimension, stringBuilder);
+        }
+      }
+      if (!_matched) {
+        if (element instanceof CreateMap) {
+          _matched=true;
+          StringConcatenation _builder_1 = new StringConcatenation();
+          String createEnv = _builder_1.toString();
+          boolean _equals = Objects.equal(configDimension, "2D");
+          if (_equals) {
+            StringConcatenation _builder_2 = new StringConcatenation();
+            _builder_2.append("grid_sizes = (");
+            int _x = ((CreateMap)element).getX();
+            _builder_2.append(_x);
+            _builder_2.append(", ");
+            int _y = ((CreateMap)element).getY();
+            _builder_2.append(_y);
+            _builder_2.append(")");
+            createEnv = _builder_2.toString();
+          } else {
+            if ((configDimension == "3D")) {
+              StringConcatenation _builder_3 = new StringConcatenation();
+              _builder_3.append("grid_sizes = (");
+              int _x_1 = ((CreateMap)element).getX();
+              _builder_3.append(_x_1);
+              _builder_3.append(", ");
+              int _y_1 = ((CreateMap)element).getY();
+              _builder_3.append(_y_1);
+              _builder_3.append(", ");
+              int _z = ((CreateMap)element).getZ();
+              _builder_3.append(_z);
+              _builder_3.append(")");
+              createEnv = _builder_3.toString();
+            }
+          }
+          StringConcatenation _builder_4 = new StringConcatenation();
+          _builder_4.append(createEnv);
+          _builder_4.newLineIfNotEmpty();
+          stringBuilder.append(_builder_4);
+        }
       }
       if (!_matched) {
         if (element instanceof SetDroneStart) {
           _matched=true;
           StringConcatenation _builder_1 = new StringConcatenation();
-          _builder_1.append("start = Node(");
-          int _x = ((SetDroneStart)element).getX();
-          _builder_1.append(_x);
-          _builder_1.append(", ");
-          int _y = ((SetDroneStart)element).getY();
-          _builder_1.append(_y);
-          _builder_1.append(", ");
-          int _z = ((SetDroneStart)element).getZ();
-          _builder_1.append(_z);
-          _builder_1.append(")");
-          _builder_1.newLineIfNotEmpty();
-          stringBuilder.append(_builder_1);
+          String startCommand = _builder_1.toString();
+          boolean _equals = Objects.equal(configDimension, "2D");
+          if (_equals) {
+            StringConcatenation _builder_2 = new StringConcatenation();
+            _builder_2.append("start = Node2(");
+            int _x = ((SetDroneStart)element).getX();
+            _builder_2.append(_x);
+            _builder_2.append(", ");
+            int _y = ((SetDroneStart)element).getY();
+            _builder_2.append(_y);
+            _builder_2.append(", ");
+            int _z = ((SetDroneStart)element).getZ();
+            _builder_2.append(_z);
+            _builder_2.append(")");
+            startCommand = _builder_2.toString();
+          } else {
+            if ((configDimension == "3D")) {
+              StringConcatenation _builder_3 = new StringConcatenation();
+              _builder_3.append("start = Node(");
+              int _x_1 = ((SetDroneStart)element).getX();
+              _builder_3.append(_x_1);
+              _builder_3.append(", ");
+              int _y_1 = ((SetDroneStart)element).getY();
+              _builder_3.append(_y_1);
+              _builder_3.append(", ");
+              int _z_1 = ((SetDroneStart)element).getZ();
+              _builder_3.append(_z_1);
+              _builder_3.append(")");
+              startCommand = _builder_3.toString();
+            }
+          }
+          stringBuilder.append(startCommand);
         }
       }
       if (!_matched) {
         if (element instanceof SetDroneEnd) {
           _matched=true;
           StringConcatenation _builder_1 = new StringConcatenation();
-          _builder_1.append("goal = Node(");
-          int _x = ((SetDroneEnd)element).getX();
-          _builder_1.append(_x);
-          _builder_1.append(", ");
-          int _y = ((SetDroneEnd)element).getY();
-          _builder_1.append(_y);
-          _builder_1.append(", ");
-          int _z = ((SetDroneEnd)element).getZ();
-          _builder_1.append(_z);
-          _builder_1.append(")");
-          _builder_1.newLineIfNotEmpty();
-          stringBuilder.append(_builder_1);
+          String startCommand = _builder_1.toString();
+          boolean _equals = Objects.equal(configDimension, "2D");
+          if (_equals) {
+            StringConcatenation _builder_2 = new StringConcatenation();
+            _builder_2.append("end = Node2(");
+            int _x = ((SetDroneEnd)element).getX();
+            _builder_2.append(_x);
+            _builder_2.append(", ");
+            int _y = ((SetDroneEnd)element).getY();
+            _builder_2.append(_y);
+            _builder_2.append(", ");
+            int _z = ((SetDroneEnd)element).getZ();
+            _builder_2.append(_z);
+            _builder_2.append(")");
+            startCommand = _builder_2.toString();
+          } else {
+            boolean _equals_1 = Objects.equal(configDimension, "3D");
+            if (_equals_1) {
+              StringConcatenation _builder_3 = new StringConcatenation();
+              _builder_3.append("end = Node(");
+              int _x_1 = ((SetDroneEnd)element).getX();
+              _builder_3.append(_x_1);
+              _builder_3.append(", ");
+              int _y_1 = ((SetDroneEnd)element).getY();
+              _builder_3.append(_y_1);
+              _builder_3.append(", ");
+              int _z_1 = ((SetDroneEnd)element).getZ();
+              _builder_3.append(_z_1);
+              _builder_3.append(")");
+              startCommand = _builder_3.toString();
+            }
+          }
         }
       }
       if (!_matched) {
-        if (element instanceof CreateObstacles) {
+        if (element instanceof CreateObstacle) {
           _matched=true;
-          final Function1<Coordinates, String> _function = (Coordinates coord) -> {
-            StringConcatenation _builder_1 = new StringConcatenation();
-            _builder_1.append("(");
-            int _x = coord.getX();
-            _builder_1.append(_x);
-            _builder_1.append(", ");
-            int _y = coord.getY();
-            _builder_1.append(_y);
-            _builder_1.append(", ");
-            int _z = coord.getZ();
-            _builder_1.append(_z);
-            _builder_1.append(")");
-            return _builder_1.toString();
-          };
-          final String obstacles = IterableExtensions.join(ListExtensions.<Coordinates, String>map(((CreateObstacles)element).getCoordinates(), _function), ", ");
+          String _path = ((CreateObstacle)element).getPath();
+          boolean _tripleNotEquals = (_path != null);
+          if (_tripleNotEquals) {
+            final String coordinates = this.readCoordinatesFromCsv(((CreateObstacle)element).getPath(), ((CreateObstacle)element).getName(), configDimension);
+            stringBuilder.append(coordinates);
+          } else {
+            EList<Coordinates> coordinatesList = ((CreateObstacle)element).getCoordinates();
+            StringBuilder orrd = this.processCoordinatesBasedObstacle(coordinatesList, fsa, ((CreateObstacle)element).getName());
+            stringBuilder.append(orrd);
+          }
+        }
+      }
+      if (!_matched) {
+        if (element instanceof CreateEnvironment) {
+          _matched=true;
           StringConcatenation _builder_1 = new StringConcatenation();
-          _builder_1.append("grid = create_grid(grid_size)");
+          _builder_1.append("                    \t\t\t\t\t");
           _builder_1.newLine();
-          _builder_1.append("set_obstacles(grid, [");
-          _builder_1.append(obstacles);
-          _builder_1.append("])");
-          _builder_1.newLineIfNotEmpty();
+          _builder_1.append("env = set_environment(grid_sizes, obstacles)");
+          _builder_1.newLine();
           stringBuilder.append(_builder_1);
         }
       }
@@ -127,5 +223,137 @@ public class DomainmodelGenerator extends AbstractGenerator {
     _builder_1.newLine();
     stringBuilder.append(_builder_1);
     fsa.generateFile("GeneratedCode.py", stringBuilder.toString());
+  }
+
+  private StringBuilder createDroneCommand(final CreateDrone element, final String configDimension, final StringBuilder stringBuilder) {
+    StringBuilder _xblockexpression = null;
+    {
+      final Coordinates start = element.getStart();
+      final Coordinates end = element.getEnd();
+      final String startCommand = this.generateCoordinateCommand(start, "start", configDimension);
+      final String endCommand = this.generateCoordinateCommand(end, "end", configDimension);
+      _xblockexpression = stringBuilder.append(startCommand).append("\n").append(endCommand);
+    }
+    return _xblockexpression;
+  }
+
+  private String generateCoordinateCommand(final Coordinates coordinates, final String type, final String configDimension) {
+    int _xifexpression = (int) 0;
+    ExplicitCoordinates _explicit = coordinates.getExplicit();
+    boolean _notEquals = (!Objects.equal(_explicit, null));
+    if (_notEquals) {
+      _xifexpression = coordinates.getExplicit().getX();
+    } else {
+      _xifexpression = coordinates.getSimple().getX();
+    }
+    final int x = _xifexpression;
+    int _xifexpression_1 = (int) 0;
+    ExplicitCoordinates _explicit_1 = coordinates.getExplicit();
+    boolean _notEquals_1 = (!Objects.equal(_explicit_1, null));
+    if (_notEquals_1) {
+      _xifexpression_1 = coordinates.getExplicit().getY();
+    } else {
+      _xifexpression_1 = coordinates.getSimple().getY();
+    }
+    final int y = _xifexpression_1;
+    int _xifexpression_2 = (int) 0;
+    ExplicitCoordinates _explicit_2 = coordinates.getExplicit();
+    boolean _notEquals_2 = (!Objects.equal(_explicit_2, null));
+    if (_notEquals_2) {
+      _xifexpression_2 = coordinates.getExplicit().getZ();
+    } else {
+      _xifexpression_2 = coordinates.getSimple().getZ();
+    }
+    final int z = _xifexpression_2;
+    boolean _equals = "2D".equals(configDimension);
+    if (_equals) {
+      return String.format("%s = Node2(%d, %d)", type, Integer.valueOf(x), Integer.valueOf(y));
+    } else {
+      boolean _equals_1 = "3D".equals(configDimension);
+      if (_equals_1) {
+        return String.format("%s = Node(%d, %d, %d)", type, Integer.valueOf(x), Integer.valueOf(y), Integer.valueOf(z));
+      } else {
+        return "";
+      }
+    }
+  }
+
+  private String readCoordinatesFromCsv(final String path, final String obstacleName, final String configDimension) {
+    StringBuilder sb = new StringBuilder();
+    try {
+      final List<String> lines = Files.readAllLines(Paths.get(String.format("%s.csv", path)), StandardCharsets.UTF_8);
+      for (final String line : lines) {
+        {
+          List<String> parts = IterableExtensions.<String>toList(((Iterable<String>)Conversions.doWrapArray(line.split(","))));
+          boolean _equals = Objects.equal(configDimension, "2D");
+          if (_equals) {
+            sb.append(String.format("[%s, %s ]", parts.get(0), parts.get(1)));
+          } else {
+            boolean _equals_1 = Objects.equal(configDimension, "3D");
+            if (_equals_1) {
+              sb.append(String.format("[%s, %s, %s]", parts.get(0), parts.get(1), parts.get(2)));
+            }
+          }
+        }
+      }
+    } catch (final Throwable _t) {
+      if (_t instanceof IOException) {
+        final IOException e = (IOException)_t;
+        e.printStackTrace();
+      } else {
+        throw Exceptions.sneakyThrow(_t);
+      }
+    }
+    StringConcatenation _builder = new StringConcatenation();
+    _builder.newLine();
+    _builder.append("obstacles  = [ ");
+    _builder.append(sb);
+    _builder.append(" ]");
+    return _builder.toString();
+  }
+
+  private StringBuilder processCoordinatesBasedObstacle(final List<Coordinates> coordinates, final IFileSystemAccess2 fsa, final String obstacleName) {
+    StringBuilder sb = new StringBuilder();
+    StringConcatenation _builder = new StringConcatenation();
+    _builder.append("obstacle: ");
+    _builder.append(obstacleName);
+    _builder.append("\\nCoordinates:\\n");
+    sb.append(_builder);
+    for (final Coordinates coord : coordinates) {
+      boolean _matched = false;
+      if (coord instanceof ExplicitCoordinates) {
+        _matched=true;
+        StringConcatenation _builder_1 = new StringConcatenation();
+        _builder_1.append("Explicit - x: ");
+        int _x = ((ExplicitCoordinates)coord).getX();
+        _builder_1.append(_x);
+        _builder_1.append(", y: ");
+        int _y = ((ExplicitCoordinates)coord).getY();
+        _builder_1.append(_y);
+        _builder_1.append(", z: ");
+        int _z = ((ExplicitCoordinates)coord).getZ();
+        _builder_1.append(_z);
+        _builder_1.append("\\n");
+        sb.append(_builder_1);
+      }
+      if (!_matched) {
+        if (coord instanceof SimpleCoordinates) {
+          _matched=true;
+          StringConcatenation _builder_1 = new StringConcatenation();
+          _builder_1.append("Simple - x: ");
+          int _x = ((SimpleCoordinates)coord).getX();
+          _builder_1.append(_x);
+          _builder_1.append(", y: ");
+          int _y = ((SimpleCoordinates)coord).getY();
+          _builder_1.append(_y);
+          _builder_1.append(", z: ");
+          int _z = ((SimpleCoordinates)coord).getZ();
+          _builder_1.append(_z);
+          _builder_1.append("\\n");
+          sb.append(_builder_1);
+        }
+      }
+    }
+    return sb;
   }
 }

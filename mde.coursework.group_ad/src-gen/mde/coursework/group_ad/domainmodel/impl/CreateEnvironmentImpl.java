@@ -8,7 +8,7 @@ import java.util.Collection;
 import mde.coursework.group_ad.domainmodel.CreateDrone;
 import mde.coursework.group_ad.domainmodel.CreateEnvironment;
 import mde.coursework.group_ad.domainmodel.CreateMap;
-import mde.coursework.group_ad.domainmodel.CreateObstacles;
+import mde.coursework.group_ad.domainmodel.CreateObstacle;
 import mde.coursework.group_ad.domainmodel.DomainmodelPackage;
 
 import org.eclipse.emf.common.notify.Notification;
@@ -78,7 +78,7 @@ public class CreateEnvironmentImpl extends ElementImpl implements CreateEnvironm
    * @generated
    * @ordered
    */
-  protected EList<CreateObstacles> obstacles;
+  protected EList<CreateObstacle> obstacles;
 
   /**
    * The cached value of the '{@link #getDrones() <em>Drones</em>}' reference list.
@@ -187,11 +187,11 @@ public class CreateEnvironmentImpl extends ElementImpl implements CreateEnvironm
    * @generated
    */
   @Override
-  public EList<CreateObstacles> getObstacles()
+  public EList<CreateObstacle> getObstacles()
   {
     if (obstacles == null)
     {
-      obstacles = new EObjectResolvingEList<CreateObstacles>(CreateObstacles.class, this, DomainmodelPackage.CREATE_ENVIRONMENT__OBSTACLES);
+      obstacles = new EObjectResolvingEList<CreateObstacle>(CreateObstacle.class, this, DomainmodelPackage.CREATE_ENVIRONMENT__OBSTACLES);
     }
     return obstacles;
   }
@@ -253,7 +253,7 @@ public class CreateEnvironmentImpl extends ElementImpl implements CreateEnvironm
         return;
       case DomainmodelPackage.CREATE_ENVIRONMENT__OBSTACLES:
         getObstacles().clear();
-        getObstacles().addAll((Collection<? extends CreateObstacles>)newValue);
+        getObstacles().addAll((Collection<? extends CreateObstacle>)newValue);
         return;
       case DomainmodelPackage.CREATE_ENVIRONMENT__DRONES:
         getDrones().clear();

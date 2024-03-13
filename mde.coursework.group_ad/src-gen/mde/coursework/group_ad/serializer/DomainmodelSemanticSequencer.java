@@ -6,16 +6,24 @@ package mde.coursework.group_ad.serializer;
 import com.google.inject.Inject;
 import java.util.Set;
 import mde.coursework.group_ad.domainmodel.AddToEnvironment;
+import mde.coursework.group_ad.domainmodel.ConfigCommand;
 import mde.coursework.group_ad.domainmodel.Coordinates;
 import mde.coursework.group_ad.domainmodel.CreateDrone;
 import mde.coursework.group_ad.domainmodel.CreateEnvironment;
+import mde.coursework.group_ad.domainmodel.CreateManeuver;
 import mde.coursework.group_ad.domainmodel.CreateMap;
-import mde.coursework.group_ad.domainmodel.CreateObstacles;
+import mde.coursework.group_ad.domainmodel.CreateObstacle;
+import mde.coursework.group_ad.domainmodel.CreatePayload;
+import mde.coursework.group_ad.domainmodel.DimensionCommand;
 import mde.coursework.group_ad.domainmodel.DomainModel;
 import mde.coursework.group_ad.domainmodel.DomainmodelPackage;
+import mde.coursework.group_ad.domainmodel.ExplicitCoordinates;
+import mde.coursework.group_ad.domainmodel.InteractionCommand;
+import mde.coursework.group_ad.domainmodel.MoveCommand;
 import mde.coursework.group_ad.domainmodel.RemoveFromEnvironment;
 import mde.coursework.group_ad.domainmodel.SetDroneEnd;
 import mde.coursework.group_ad.domainmodel.SetDroneStart;
+import mde.coursework.group_ad.domainmodel.SimpleCoordinates;
 import mde.coursework.group_ad.services.DomainmodelGrammarAccess;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EPackage;
@@ -44,6 +52,9 @@ public class DomainmodelSemanticSequencer extends AbstractDelegatingSemanticSequ
 			case DomainmodelPackage.ADD_TO_ENVIRONMENT:
 				sequence_AddToEnvironment(context, (AddToEnvironment) semanticObject); 
 				return; 
+			case DomainmodelPackage.CONFIG_COMMAND:
+				sequence_ConfigCommand(context, (ConfigCommand) semanticObject); 
+				return; 
 			case DomainmodelPackage.COORDINATES:
 				sequence_Coordinates(context, (Coordinates) semanticObject); 
 				return; 
@@ -53,14 +64,32 @@ public class DomainmodelSemanticSequencer extends AbstractDelegatingSemanticSequ
 			case DomainmodelPackage.CREATE_ENVIRONMENT:
 				sequence_CreateEnvironment(context, (CreateEnvironment) semanticObject); 
 				return; 
+			case DomainmodelPackage.CREATE_MANEUVER:
+				sequence_CreateManeuver(context, (CreateManeuver) semanticObject); 
+				return; 
 			case DomainmodelPackage.CREATE_MAP:
 				sequence_CreateMap(context, (CreateMap) semanticObject); 
 				return; 
-			case DomainmodelPackage.CREATE_OBSTACLES:
-				sequence_CreateObstacles(context, (CreateObstacles) semanticObject); 
+			case DomainmodelPackage.CREATE_OBSTACLE:
+				sequence_CreateObstacle(context, (CreateObstacle) semanticObject); 
+				return; 
+			case DomainmodelPackage.CREATE_PAYLOAD:
+				sequence_CreatePayload(context, (CreatePayload) semanticObject); 
+				return; 
+			case DomainmodelPackage.DIMENSION_COMMAND:
+				sequence_DimensionCommand(context, (DimensionCommand) semanticObject); 
 				return; 
 			case DomainmodelPackage.DOMAIN_MODEL:
 				sequence_DomainModel(context, (DomainModel) semanticObject); 
+				return; 
+			case DomainmodelPackage.EXPLICIT_COORDINATES:
+				sequence_ExplicitCoordinates(context, (ExplicitCoordinates) semanticObject); 
+				return; 
+			case DomainmodelPackage.INTERACTION_COMMAND:
+				sequence_InteractionCommand(context, (InteractionCommand) semanticObject); 
+				return; 
+			case DomainmodelPackage.MOVE_COMMAND:
+				sequence_MoveCommand(context, (MoveCommand) semanticObject); 
 				return; 
 			case DomainmodelPackage.REMOVE_FROM_ENVIRONMENT:
 				sequence_RemoveFromEnvironment(context, (RemoveFromEnvironment) semanticObject); 
@@ -70,6 +99,9 @@ public class DomainmodelSemanticSequencer extends AbstractDelegatingSemanticSequ
 				return; 
 			case DomainmodelPackage.SET_DRONE_START:
 				sequence_SetDroneStart(context, (SetDroneStart) semanticObject); 
+				return; 
+			case DomainmodelPackage.SIMPLE_COORDINATES:
+				sequence_SimpleCoordinates(context, (SimpleCoordinates) semanticObject); 
 				return; 
 			}
 		if (errorAcceptor != null)
@@ -103,26 +135,29 @@ public class DomainmodelSemanticSequencer extends AbstractDelegatingSemanticSequ
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     Element returns ConfigCommand
+	 *     ConfigCommand returns ConfigCommand
+	 *
+	 * Constraint:
+	 *     (dimensionCommand=DimensionCommand | interactionCommand=InteractionCommand)
+	 * </pre>
+	 */
+	protected void sequence_ConfigCommand(ISerializationContext context, ConfigCommand semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
 	 *     Coordinates returns Coordinates
 	 *
 	 * Constraint:
-	 *     (x=INT y=INT z=INT)
+	 *     (explicit=ExplicitCoordinates | simple=SimpleCoordinates)
 	 * </pre>
 	 */
 	protected void sequence_Coordinates(ISerializationContext context, Coordinates semanticObject) {
-		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.COORDINATES__X) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.COORDINATES__X));
-			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.COORDINATES__Y) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.COORDINATES__Y));
-			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.COORDINATES__Z) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.COORDINATES__Z));
-		}
-		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getCoordinatesAccess().getXINTTerminalRuleCall_1_0(), semanticObject.getX());
-		feeder.accept(grammarAccess.getCoordinatesAccess().getYINTTerminalRuleCall_3_0(), semanticObject.getY());
-		feeder.accept(grammarAccess.getCoordinatesAccess().getZINTTerminalRuleCall_5_0(), semanticObject.getZ());
-		feeder.finish();
+		genericSequencer.createSequence(context, semanticObject);
 	}
 	
 	
@@ -133,29 +168,21 @@ public class DomainmodelSemanticSequencer extends AbstractDelegatingSemanticSequ
 	 *     CreateDrone returns CreateDrone
 	 *
 	 * Constraint:
-	 *     (name=ID speed=INT weight=INT lift=INT energy=INT)
+	 *     (
+	 *         name=ID 
+	 *         speed=INT 
+	 *         weight=INT 
+	 *         lift=INT 
+	 *         energy=INT 
+	 *         start=Coordinates 
+	 *         end=Coordinates 
+	 *         payload=[CreatePayload|ID]? 
+	 *         movements+=MoveCommand*
+	 *     )
 	 * </pre>
 	 */
 	protected void sequence_CreateDrone(ISerializationContext context, CreateDrone semanticObject) {
-		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.CREATE_DRONE__NAME) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.CREATE_DRONE__NAME));
-			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.CREATE_DRONE__SPEED) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.CREATE_DRONE__SPEED));
-			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.CREATE_DRONE__WEIGHT) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.CREATE_DRONE__WEIGHT));
-			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.CREATE_DRONE__LIFT) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.CREATE_DRONE__LIFT));
-			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.CREATE_DRONE__ENERGY) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.CREATE_DRONE__ENERGY));
-		}
-		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getCreateDroneAccess().getNameIDTerminalRuleCall_1_0(), semanticObject.getName());
-		feeder.accept(grammarAccess.getCreateDroneAccess().getSpeedINTTerminalRuleCall_4_0(), semanticObject.getSpeed());
-		feeder.accept(grammarAccess.getCreateDroneAccess().getWeightINTTerminalRuleCall_6_0(), semanticObject.getWeight());
-		feeder.accept(grammarAccess.getCreateDroneAccess().getLiftINTTerminalRuleCall_8_0(), semanticObject.getLift());
-		feeder.accept(grammarAccess.getCreateDroneAccess().getEnergyINTTerminalRuleCall_10_0(), semanticObject.getEnergy());
-		feeder.finish();
+		genericSequencer.createSequence(context, semanticObject);
 	}
 	
 	
@@ -166,10 +193,25 @@ public class DomainmodelSemanticSequencer extends AbstractDelegatingSemanticSequ
 	 *     CreateEnvironment returns CreateEnvironment
 	 *
 	 * Constraint:
-	 *     (name=ID map=[CreateMap|ID] obstacles+=[CreateObstacles|ID] drones+=[CreateDrone|ID])
+	 *     (name=ID map=[CreateMap|ID] obstacles+=[CreateObstacle|ID] drones+=[CreateDrone|ID])
 	 * </pre>
 	 */
 	protected void sequence_CreateEnvironment(ISerializationContext context, CreateEnvironment semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     Element returns CreateManeuver
+	 *     CreateManeuver returns CreateManeuver
+	 *
+	 * Constraint:
+	 *     (name=ID moves+=MoveCommand+)
+	 * </pre>
+	 */
+	protected void sequence_CreateManeuver(ISerializationContext context, CreateManeuver semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
 	}
 	
@@ -207,15 +249,62 @@ public class DomainmodelSemanticSequencer extends AbstractDelegatingSemanticSequ
 	/**
 	 * <pre>
 	 * Contexts:
-	 *     Element returns CreateObstacles
-	 *     CreateObstacles returns CreateObstacles
+	 *     Element returns CreateObstacle
+	 *     CreateObstacle returns CreateObstacle
 	 *
 	 * Constraint:
-	 *     (name=ID coordinates+=Coordinates+)
+	 *     ((name=ID coordinates+=Coordinates+) | (name=ID path=STRING))
 	 * </pre>
 	 */
-	protected void sequence_CreateObstacles(ISerializationContext context, CreateObstacles semanticObject) {
+	protected void sequence_CreateObstacle(ISerializationContext context, CreateObstacle semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     Element returns CreatePayload
+	 *     CreatePayload returns CreatePayload
+	 *
+	 * Constraint:
+	 *     (name=ID weight=INT size=INT)
+	 * </pre>
+	 */
+	protected void sequence_CreatePayload(ISerializationContext context, CreatePayload semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.CREATE_PAYLOAD__NAME) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.CREATE_PAYLOAD__NAME));
+			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.CREATE_PAYLOAD__WEIGHT) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.CREATE_PAYLOAD__WEIGHT));
+			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.CREATE_PAYLOAD__SIZE) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.CREATE_PAYLOAD__SIZE));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getCreatePayloadAccess().getNameIDTerminalRuleCall_1_0(), semanticObject.getName());
+		feeder.accept(grammarAccess.getCreatePayloadAccess().getWeightINTTerminalRuleCall_4_0(), semanticObject.getWeight());
+		feeder.accept(grammarAccess.getCreatePayloadAccess().getSizeINTTerminalRuleCall_6_0(), semanticObject.getSize());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     DimensionCommand returns DimensionCommand
+	 *
+	 * Constraint:
+	 *     dimension=EnvironmentDimension
+	 * </pre>
+	 */
+	protected void sequence_DimensionCommand(ISerializationContext context, DimensionCommand semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.DIMENSION_COMMAND__DIMENSION) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.DIMENSION_COMMAND__DIMENSION));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getDimensionCommandAccess().getDimensionEnvironmentDimensionParserRuleCall_1_0(), semanticObject.getDimension());
+		feeder.finish();
 	}
 	
 	
@@ -230,6 +319,67 @@ public class DomainmodelSemanticSequencer extends AbstractDelegatingSemanticSequ
 	 */
 	protected void sequence_DomainModel(ISerializationContext context, DomainModel semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     ExplicitCoordinates returns ExplicitCoordinates
+	 *
+	 * Constraint:
+	 *     (x=INT y=INT z=INT?)
+	 * </pre>
+	 */
+	protected void sequence_ExplicitCoordinates(ISerializationContext context, ExplicitCoordinates semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     InteractionCommand returns InteractionCommand
+	 *
+	 * Constraint:
+	 *     interaction=EnvironmentInteraction
+	 * </pre>
+	 */
+	protected void sequence_InteractionCommand(ISerializationContext context, InteractionCommand semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.INTERACTION_COMMAND__INTERACTION) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.INTERACTION_COMMAND__INTERACTION));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getInteractionCommandAccess().getInteractionEnvironmentInteractionParserRuleCall_1_0(), semanticObject.getInteraction());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     Element returns MoveCommand
+	 *     MoveCommand returns MoveCommand
+	 *
+	 * Constraint:
+	 *     (drone=[CreateDrone|ID] direction=Direction distance=INT)
+	 * </pre>
+	 */
+	protected void sequence_MoveCommand(ISerializationContext context, MoveCommand semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.MOVE_COMMAND__DRONE) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.MOVE_COMMAND__DRONE));
+			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.MOVE_COMMAND__DIRECTION) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.MOVE_COMMAND__DIRECTION));
+			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.MOVE_COMMAND__DISTANCE) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.MOVE_COMMAND__DISTANCE));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getMoveCommandAccess().getDroneCreateDroneIDTerminalRuleCall_1_0_1(), semanticObject.eGet(DomainmodelPackage.Literals.MOVE_COMMAND__DRONE, false));
+		feeder.accept(grammarAccess.getMoveCommandAccess().getDirectionDirectionParserRuleCall_2_0(), semanticObject.getDirection());
+		feeder.accept(grammarAccess.getMoveCommandAccess().getDistanceINTTerminalRuleCall_3_0(), semanticObject.getDistance());
+		feeder.finish();
 	}
 	
 	
@@ -314,6 +464,20 @@ public class DomainmodelSemanticSequencer extends AbstractDelegatingSemanticSequ
 		feeder.accept(grammarAccess.getSetDroneStartAccess().getYINTTerminalRuleCall_7_0(), semanticObject.getY());
 		feeder.accept(grammarAccess.getSetDroneStartAccess().getZINTTerminalRuleCall_9_0(), semanticObject.getZ());
 		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     SimpleCoordinates returns SimpleCoordinates
+	 *
+	 * Constraint:
+	 *     (x=INT y=INT z=INT?)
+	 * </pre>
+	 */
+	protected void sequence_SimpleCoordinates(ISerializationContext context, SimpleCoordinates semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
 	}
 	
 	

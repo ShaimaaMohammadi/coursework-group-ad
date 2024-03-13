@@ -5,10 +5,14 @@ package mde.coursework.group_ad.domainmodel.impl;
 
 import mde.coursework.group_ad.domainmodel.Coordinates;
 import mde.coursework.group_ad.domainmodel.DomainmodelPackage;
+import mde.coursework.group_ad.domainmodel.ExplicitCoordinates;
+import mde.coursework.group_ad.domainmodel.SimpleCoordinates;
 
 import org.eclipse.emf.common.notify.Notification;
+import org.eclipse.emf.common.notify.NotificationChain;
 
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
 import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
@@ -21,9 +25,8 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CoordinatesImpl#getX <em>X</em>}</li>
- *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CoordinatesImpl#getY <em>Y</em>}</li>
- *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CoordinatesImpl#getZ <em>Z</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CoordinatesImpl#getExplicit <em>Explicit</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CoordinatesImpl#getSimple <em>Simple</em>}</li>
  * </ul>
  *
  * @generated
@@ -31,64 +34,24 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
 public class CoordinatesImpl extends MinimalEObjectImpl.Container implements Coordinates
 {
   /**
-   * The default value of the '{@link #getX() <em>X</em>}' attribute.
+   * The cached value of the '{@link #getExplicit() <em>Explicit</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #getX()
+   * @see #getExplicit()
    * @generated
    * @ordered
    */
-  protected static final int X_EDEFAULT = 0;
+  protected ExplicitCoordinates explicit;
 
   /**
-   * The cached value of the '{@link #getX() <em>X</em>}' attribute.
+   * The cached value of the '{@link #getSimple() <em>Simple</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #getX()
+   * @see #getSimple()
    * @generated
    * @ordered
    */
-  protected int x = X_EDEFAULT;
-
-  /**
-   * The default value of the '{@link #getY() <em>Y</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getY()
-   * @generated
-   * @ordered
-   */
-  protected static final int Y_EDEFAULT = 0;
-
-  /**
-   * The cached value of the '{@link #getY() <em>Y</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getY()
-   * @generated
-   * @ordered
-   */
-  protected int y = Y_EDEFAULT;
-
-  /**
-   * The default value of the '{@link #getZ() <em>Z</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getZ()
-   * @generated
-   * @ordered
-   */
-  protected static final int Z_EDEFAULT = 0;
-
-  /**
-   * The cached value of the '{@link #getZ() <em>Z</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getZ()
-   * @generated
-   * @ordered
-   */
-  protected int z = Z_EDEFAULT;
+  protected SimpleCoordinates simple;
 
   /**
    * <!-- begin-user-doc -->
@@ -117,9 +80,9 @@ public class CoordinatesImpl extends MinimalEObjectImpl.Container implements Coo
    * @generated
    */
   @Override
-  public int getX()
+  public ExplicitCoordinates getExplicit()
   {
-    return x;
+    return explicit;
   }
 
   /**
@@ -127,13 +90,16 @@ public class CoordinatesImpl extends MinimalEObjectImpl.Container implements Coo
    * <!-- end-user-doc -->
    * @generated
    */
-  @Override
-  public void setX(int newX)
+  public NotificationChain basicSetExplicit(ExplicitCoordinates newExplicit, NotificationChain msgs)
   {
-    int oldX = x;
-    x = newX;
+    ExplicitCoordinates oldExplicit = explicit;
+    explicit = newExplicit;
     if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.COORDINATES__X, oldX, x));
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DomainmodelPackage.COORDINATES__EXPLICIT, oldExplicit, newExplicit);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
   }
 
   /**
@@ -142,9 +108,20 @@ public class CoordinatesImpl extends MinimalEObjectImpl.Container implements Coo
    * @generated
    */
   @Override
-  public int getY()
+  public void setExplicit(ExplicitCoordinates newExplicit)
   {
-    return y;
+    if (newExplicit != explicit)
+    {
+      NotificationChain msgs = null;
+      if (explicit != null)
+        msgs = ((InternalEObject)explicit).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DomainmodelPackage.COORDINATES__EXPLICIT, null, msgs);
+      if (newExplicit != null)
+        msgs = ((InternalEObject)newExplicit).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DomainmodelPackage.COORDINATES__EXPLICIT, null, msgs);
+      msgs = basicSetExplicit(newExplicit, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.COORDINATES__EXPLICIT, newExplicit, newExplicit));
   }
 
   /**
@@ -153,12 +130,26 @@ public class CoordinatesImpl extends MinimalEObjectImpl.Container implements Coo
    * @generated
    */
   @Override
-  public void setY(int newY)
+  public SimpleCoordinates getSimple()
   {
-    int oldY = y;
-    y = newY;
+    return simple;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public NotificationChain basicSetSimple(SimpleCoordinates newSimple, NotificationChain msgs)
+  {
+    SimpleCoordinates oldSimple = simple;
+    simple = newSimple;
     if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.COORDINATES__Y, oldY, y));
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DomainmodelPackage.COORDINATES__SIMPLE, oldSimple, newSimple);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
   }
 
   /**
@@ -167,9 +158,20 @@ public class CoordinatesImpl extends MinimalEObjectImpl.Container implements Coo
    * @generated
    */
   @Override
-  public int getZ()
+  public void setSimple(SimpleCoordinates newSimple)
   {
-    return z;
+    if (newSimple != simple)
+    {
+      NotificationChain msgs = null;
+      if (simple != null)
+        msgs = ((InternalEObject)simple).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DomainmodelPackage.COORDINATES__SIMPLE, null, msgs);
+      if (newSimple != null)
+        msgs = ((InternalEObject)newSimple).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DomainmodelPackage.COORDINATES__SIMPLE, null, msgs);
+      msgs = basicSetSimple(newSimple, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.COORDINATES__SIMPLE, newSimple, newSimple));
   }
 
   /**
@@ -178,12 +180,16 @@ public class CoordinatesImpl extends MinimalEObjectImpl.Container implements Coo
    * @generated
    */
   @Override
-  public void setZ(int newZ)
+  public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs)
   {
-    int oldZ = z;
-    z = newZ;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.COORDINATES__Z, oldZ, z));
+    switch (featureID)
+    {
+      case DomainmodelPackage.COORDINATES__EXPLICIT:
+        return basicSetExplicit(null, msgs);
+      case DomainmodelPackage.COORDINATES__SIMPLE:
+        return basicSetSimple(null, msgs);
+    }
+    return super.eInverseRemove(otherEnd, featureID, msgs);
   }
 
   /**
@@ -196,12 +202,10 @@ public class CoordinatesImpl extends MinimalEObjectImpl.Container implements Coo
   {
     switch (featureID)
     {
-      case DomainmodelPackage.COORDINATES__X:
-        return getX();
-      case DomainmodelPackage.COORDINATES__Y:
-        return getY();
-      case DomainmodelPackage.COORDINATES__Z:
-        return getZ();
+      case DomainmodelPackage.COORDINATES__EXPLICIT:
+        return getExplicit();
+      case DomainmodelPackage.COORDINATES__SIMPLE:
+        return getSimple();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -216,14 +220,11 @@ public class CoordinatesImpl extends MinimalEObjectImpl.Container implements Coo
   {
     switch (featureID)
     {
-      case DomainmodelPackage.COORDINATES__X:
-        setX((Integer)newValue);
+      case DomainmodelPackage.COORDINATES__EXPLICIT:
+        setExplicit((ExplicitCoordinates)newValue);
         return;
-      case DomainmodelPackage.COORDINATES__Y:
-        setY((Integer)newValue);
-        return;
-      case DomainmodelPackage.COORDINATES__Z:
-        setZ((Integer)newValue);
+      case DomainmodelPackage.COORDINATES__SIMPLE:
+        setSimple((SimpleCoordinates)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -239,14 +240,11 @@ public class CoordinatesImpl extends MinimalEObjectImpl.Container implements Coo
   {
     switch (featureID)
     {
-      case DomainmodelPackage.COORDINATES__X:
-        setX(X_EDEFAULT);
+      case DomainmodelPackage.COORDINATES__EXPLICIT:
+        setExplicit((ExplicitCoordinates)null);
         return;
-      case DomainmodelPackage.COORDINATES__Y:
-        setY(Y_EDEFAULT);
-        return;
-      case DomainmodelPackage.COORDINATES__Z:
-        setZ(Z_EDEFAULT);
+      case DomainmodelPackage.COORDINATES__SIMPLE:
+        setSimple((SimpleCoordinates)null);
         return;
     }
     super.eUnset(featureID);
@@ -262,35 +260,12 @@ public class CoordinatesImpl extends MinimalEObjectImpl.Container implements Coo
   {
     switch (featureID)
     {
-      case DomainmodelPackage.COORDINATES__X:
-        return x != X_EDEFAULT;
-      case DomainmodelPackage.COORDINATES__Y:
-        return y != Y_EDEFAULT;
-      case DomainmodelPackage.COORDINATES__Z:
-        return z != Z_EDEFAULT;
+      case DomainmodelPackage.COORDINATES__EXPLICIT:
+        return explicit != null;
+      case DomainmodelPackage.COORDINATES__SIMPLE:
+        return simple != null;
     }
     return super.eIsSet(featureID);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public String toString()
-  {
-    if (eIsProxy()) return super.toString();
-
-    StringBuilder result = new StringBuilder(super.toString());
-    result.append(" (x: ");
-    result.append(x);
-    result.append(", y: ");
-    result.append(y);
-    result.append(", z: ");
-    result.append(z);
-    result.append(')');
-    return result.toString();
   }
 
 } //CoordinatesImpl

@@ -3,6 +3,7 @@
  */
 package mde.coursework.group_ad.domainmodel;
 
+import org.eclipse.emf.common.util.EList;
 
 /**
  * <!-- begin-user-doc -->
@@ -18,6 +19,10 @@ package mde.coursework.group_ad.domainmodel;
  *   <li>{@link mde.coursework.group_ad.domainmodel.CreateDrone#getWeight <em>Weight</em>}</li>
  *   <li>{@link mde.coursework.group_ad.domainmodel.CreateDrone#getLift <em>Lift</em>}</li>
  *   <li>{@link mde.coursework.group_ad.domainmodel.CreateDrone#getEnergy <em>Energy</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.CreateDrone#getStart <em>Start</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.CreateDrone#getEnd <em>End</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.CreateDrone#getPayload <em>Payload</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.CreateDrone#getMovements <em>Movements</em>}</li>
  * </ul>
  *
  * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getCreateDrone()
@@ -135,5 +140,83 @@ public interface CreateDrone extends Element
    * @generated
    */
   void setEnergy(int value);
+
+  /**
+   * Returns the value of the '<em><b>Start</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Start</em>' containment reference.
+   * @see #setStart(Coordinates)
+   * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getCreateDrone_Start()
+   * @model containment="true"
+   * @generated
+   */
+  Coordinates getStart();
+
+  /**
+   * Sets the value of the '{@link mde.coursework.group_ad.domainmodel.CreateDrone#getStart <em>Start</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Start</em>' containment reference.
+   * @see #getStart()
+   * @generated
+   */
+  void setStart(Coordinates value);
+
+  /**
+   * Returns the value of the '<em><b>End</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>End</em>' containment reference.
+   * @see #setEnd(Coordinates)
+   * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getCreateDrone_End()
+   * @model containment="true"
+   * @generated
+   */
+  Coordinates getEnd();
+
+  /**
+   * Sets the value of the '{@link mde.coursework.group_ad.domainmodel.CreateDrone#getEnd <em>End</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>End</em>' containment reference.
+   * @see #getEnd()
+   * @generated
+   */
+  void setEnd(Coordinates value);
+
+  /**
+   * Returns the value of the '<em><b>Payload</b></em>' reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Payload</em>' reference.
+   * @see #setPayload(CreatePayload)
+   * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getCreateDrone_Payload()
+   * @model
+   * @generated
+   */
+  CreatePayload getPayload();
+
+  /**
+   * Sets the value of the '{@link mde.coursework.group_ad.domainmodel.CreateDrone#getPayload <em>Payload</em>}' reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Payload</em>' reference.
+   * @see #getPayload()
+   * @generated
+   */
+  void setPayload(CreatePayload value);
+
+  /**
+   * Returns the value of the '<em><b>Movements</b></em>' containment reference list.
+   * The list contents are of type {@link mde.coursework.group_ad.domainmodel.MoveCommand}.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Movements</em>' containment reference list.
+   * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getCreateDrone_Movements()
+   * @model containment="true"
+   * @generated
+   */
+  EList<MoveCommand> getMovements();
 
 } // CreateDrone

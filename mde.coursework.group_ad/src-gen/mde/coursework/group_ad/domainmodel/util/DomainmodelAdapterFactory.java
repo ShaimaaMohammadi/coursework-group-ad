@@ -86,9 +86,29 @@ public class DomainmodelAdapterFactory extends AdapterFactoryImpl
         return createElementAdapter();
       }
       @Override
+      public Adapter caseCoordinates(Coordinates object)
+      {
+        return createCoordinatesAdapter();
+      }
+      @Override
+      public Adapter caseExplicitCoordinates(ExplicitCoordinates object)
+      {
+        return createExplicitCoordinatesAdapter();
+      }
+      @Override
+      public Adapter caseSimpleCoordinates(SimpleCoordinates object)
+      {
+        return createSimpleCoordinatesAdapter();
+      }
+      @Override
       public Adapter caseCreateMap(CreateMap object)
       {
         return createCreateMapAdapter();
+      }
+      @Override
+      public Adapter caseCreatePayload(CreatePayload object)
+      {
+        return createCreatePayloadAdapter();
       }
       @Override
       public Adapter caseCreateDrone(CreateDrone object)
@@ -96,14 +116,29 @@ public class DomainmodelAdapterFactory extends AdapterFactoryImpl
         return createCreateDroneAdapter();
       }
       @Override
-      public Adapter caseCreateObstacles(CreateObstacles object)
+      public Adapter caseMoveCommand(MoveCommand object)
       {
-        return createCreateObstaclesAdapter();
+        return createMoveCommandAdapter();
       }
       @Override
-      public Adapter caseCoordinates(Coordinates object)
+      public Adapter caseConfigCommand(ConfigCommand object)
       {
-        return createCoordinatesAdapter();
+        return createConfigCommandAdapter();
+      }
+      @Override
+      public Adapter caseDimensionCommand(DimensionCommand object)
+      {
+        return createDimensionCommandAdapter();
+      }
+      @Override
+      public Adapter caseInteractionCommand(InteractionCommand object)
+      {
+        return createInteractionCommandAdapter();
+      }
+      @Override
+      public Adapter caseCreateObstacle(CreateObstacle object)
+      {
+        return createCreateObstacleAdapter();
       }
       @Override
       public Adapter caseCreateEnvironment(CreateEnvironment object)
@@ -129,6 +164,11 @@ public class DomainmodelAdapterFactory extends AdapterFactoryImpl
       public Adapter caseSetDroneEnd(SetDroneEnd object)
       {
         return createSetDroneEndAdapter();
+      }
+      @Override
+      public Adapter caseCreateManeuver(CreateManeuver object)
+      {
+        return createCreateManeuverAdapter();
       }
       @Override
       public Adapter defaultCase(EObject object)
@@ -183,6 +223,51 @@ public class DomainmodelAdapterFactory extends AdapterFactoryImpl
   }
 
   /**
+   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.Coordinates <em>Coordinates</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see mde.coursework.group_ad.domainmodel.Coordinates
+   * @generated
+   */
+  public Adapter createCoordinatesAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.ExplicitCoordinates <em>Explicit Coordinates</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see mde.coursework.group_ad.domainmodel.ExplicitCoordinates
+   * @generated
+   */
+  public Adapter createExplicitCoordinatesAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.SimpleCoordinates <em>Simple Coordinates</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see mde.coursework.group_ad.domainmodel.SimpleCoordinates
+   * @generated
+   */
+  public Adapter createSimpleCoordinatesAdapter()
+  {
+    return null;
+  }
+
+  /**
    * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.CreateMap <em>Create Map</em>}'.
    * <!-- begin-user-doc -->
    * This default implementation returns null so that we can easily ignore cases;
@@ -193,6 +278,21 @@ public class DomainmodelAdapterFactory extends AdapterFactoryImpl
    * @generated
    */
   public Adapter createCreateMapAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.CreatePayload <em>Create Payload</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see mde.coursework.group_ad.domainmodel.CreatePayload
+   * @generated
+   */
+  public Adapter createCreatePayloadAdapter()
   {
     return null;
   }
@@ -213,31 +313,76 @@ public class DomainmodelAdapterFactory extends AdapterFactoryImpl
   }
 
   /**
-   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.CreateObstacles <em>Create Obstacles</em>}'.
+   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.MoveCommand <em>Move Command</em>}'.
    * <!-- begin-user-doc -->
    * This default implementation returns null so that we can easily ignore cases;
    * it's useful to ignore a case when inheritance will catch all the cases anyway.
    * <!-- end-user-doc -->
    * @return the new adapter.
-   * @see mde.coursework.group_ad.domainmodel.CreateObstacles
+   * @see mde.coursework.group_ad.domainmodel.MoveCommand
    * @generated
    */
-  public Adapter createCreateObstaclesAdapter()
+  public Adapter createMoveCommandAdapter()
   {
     return null;
   }
 
   /**
-   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.Coordinates <em>Coordinates</em>}'.
+   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.ConfigCommand <em>Config Command</em>}'.
    * <!-- begin-user-doc -->
    * This default implementation returns null so that we can easily ignore cases;
    * it's useful to ignore a case when inheritance will catch all the cases anyway.
    * <!-- end-user-doc -->
    * @return the new adapter.
-   * @see mde.coursework.group_ad.domainmodel.Coordinates
+   * @see mde.coursework.group_ad.domainmodel.ConfigCommand
    * @generated
    */
-  public Adapter createCoordinatesAdapter()
+  public Adapter createConfigCommandAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.DimensionCommand <em>Dimension Command</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see mde.coursework.group_ad.domainmodel.DimensionCommand
+   * @generated
+   */
+  public Adapter createDimensionCommandAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.InteractionCommand <em>Interaction Command</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see mde.coursework.group_ad.domainmodel.InteractionCommand
+   * @generated
+   */
+  public Adapter createInteractionCommandAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.CreateObstacle <em>Create Obstacle</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see mde.coursework.group_ad.domainmodel.CreateObstacle
+   * @generated
+   */
+  public Adapter createCreateObstacleAdapter()
   {
     return null;
   }
@@ -313,6 +458,21 @@ public class DomainmodelAdapterFactory extends AdapterFactoryImpl
    * @generated
    */
   public Adapter createSetDroneEndAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.CreateManeuver <em>Create Maneuver</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see mde.coursework.group_ad.domainmodel.CreateManeuver
+   * @generated
+   */
+  public Adapter createCreateManeuverAdapter()
   {
     return null;
   }
