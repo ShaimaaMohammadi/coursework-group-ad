@@ -1,5 +1,5 @@
 import heapq
-from node import Node
+from node import Node3
 
 
 def heuristic(node, goal):
@@ -13,10 +13,9 @@ def get_neighbors(node, grid, grid_size):
         (0, 1, 0), (0, -1, 0),  # Up & Down
         (1, 0, 0), (-1, 0, 0)   # Right & Left
     ]
-    return [Node(node.x + dx, node.y + dy, node.z + dz) for dx, dy, dz in directions if
-            0 <= node.x + dx < grid_size and 0 <= node.y + dy < grid_size and 0 <= node.z + dz < grid_size and
+    return [Node3(node.x + dx, node.y + dy, node.z + dz) for dx, dy, dz in directions if
+            0 <= node.x + dx < grid_size[0] and 0 <= node.y + dy < grid_size[1] and 0 <= node.z + dz < grid_size[2] and
             grid[node.x + dx][node.y + dy][node.z + dz] != 0]
-
 
 
 def reconstruct_path(came_from, current):
@@ -31,7 +30,6 @@ def reconstruct_path(came_from, current):
 
 
 def a_star(start, goal, grid, grid_size):
-    """Performs the A* search algorithm."""
     open_set = []
     heapq.heappush(open_set, (0, start))
     came_from = {}

@@ -1,12 +1,13 @@
 import matplotlib
 import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
+import matplotlib.colors as mcolors
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 import numpy as np
 
+from node import Node2, Node3
 
 matplotlib.use('Qt5Agg')
-
 
 
 def visualize_3d_route(grid, start, goal, path):
@@ -37,6 +38,7 @@ def visualize_3d_route(grid, start, goal, path):
 
     plt.show()
 
+
 def draw_cube(ax, center, size=1):
     """Draws a cube with a given size and center position."""
     o = size / 2.0  # offset
@@ -57,14 +59,16 @@ def draw_cube(ax, center, size=1):
 
 
 def visualize_3d_cubed(grid, start, goal, path):
+    start = Node3(start[0], start[1], start[2])
+    goal = Node3(goal[0], goal[1], goal[2])
+
     fig = plt.figure()
     ax = fig.add_subplot(111, projection='3d')
-    grid_size = len(grid)
 
     # Plotting obstacles as cubes
     obstacle_indices = np.where(grid == 0)
     for x, y, z in zip(*obstacle_indices):
-        draw_cube(ax, (x + 0.5, y + 0.5, z + 0.5), size=1, )  # +0.5 to center cube in grid cell
+        draw_cube(ax, (x + 0.5, y + 0.5, z + 0.5), size=1)  # +0.5 to center cube in grid cell
 
     # Plotting the start and goal with larger dots for visibility
     ax.scatter(start.x + 0.5, start.y + 0.5, start.z + 0.5, color='green', s=100, label='Start')
@@ -84,3 +88,120 @@ def visualize_3d_cubed(grid, start, goal, path):
     ax.legend()
 
     plt.show()
+
+
+def visualize_2d_route(grid, start, goal, path):
+    start = Node2(start[0], start[1])
+    goal = Node2(goal[0], goal[1])
+    fig, ax = plt.subplots()
+
+    # Plotting the grid
+    cmap = mcolors.ListedColormap(['white', 'black'])
+    ax.imshow(np.transpose(grid), cmap=cmap)
+
+    # Plotting obstacles
+    # Note: This step may be redundant with imshow if your grid already represents obstacles.
+
+    # Plotting the start and goal
+    ax.plot(start.x, start.y, "go", label='Start')  # green dot
+    ax.plot(goal.x, goal.y, "ro", label='Goal')  # red dot
+
+    # Plotting the path
+    if path:
+        px, py = zip(*[(p.x, p.y) for p in path])
+        ax.plot(px, py, "b-", linewidth=2, label='Path')  # blue line for path
+
+    # Setting up the plot
+    ax.set_xlabel('X')
+    ax.set_ylabel('Y')
+    ax.xaxis.set_major_locator(ticker.MaxNLocator(integer=True))
+    ax.yaxis.set_major_locator(ticker.MaxNLocator(integer=True))
+    plt.gca().invert_yaxis()
+    ax.legend()
+
+    plt.show()
+
+
+def visualise_route(grid, start, goal, path, mode):
+    if mode == "2d":
+        visualize_2d_route(grid, start, goal, path)
+    elif mode == "3d":
+        visualize_3d_cubed(grid, start, goal, path)
+
+
+def visualize_drones_2d(grid, starts, goals, paths):
+    """Visualizes the 2D grid, obstacles, starts and goals for multiple drones, and their paths."""
+    fig, ax = plt.subplots()
+
+    # Plotting the grid
+    cmap = mcolors.ListedColormap(['white', 'black'])
+    ax.imshow(np.transpose(grid), cmap=cmap)
+
+    # Plotting the starts and goals for each drone
+    for start, goal, path in zip(starts, goals, paths):
+        ax.plot(start[1], start[0], "go")  # green dot for start
+        ax.plot(goal[1], goal[0], "ro")  # red dot for goal
+
+        # Plotting the path for each drone
+        if path:
+            px, py = zip(*path)
+            ax.plot(py, px, "-", linewidth=2)  # Assumes path is a list of (x,y) tuples
+
+    # Setting up the plot
+    ax.set_xlabel('X')
+    ax.set_ylabel('Y')
+    ax.xaxis.set_major_locator(ticker.MaxNLocator(integer=True))
+    ax.yaxis.set_major_locator(ticker.MaxNLocator(integer=True))
+    plt.gca().invert_yaxis()
+
+    plt.show()
+
+
+def visualise_drones(grid, starts, goals, paths, mode):
+    """Visualizes routes for multiple drones."""
+    if mode == "2d":
+        visualize_drones_2d(grid, starts, goals, paths)
+    # elif mode == "3d":
+        # visualize_3d_cubed(grid, starts, goals, paths)
+
+
+def visualise_env_2d(grid):
+    fig, ax = plt.subplots()
+
+    # Plotting the grid
+    cmap = mcolors.ListedColormap(['white', 'black'])
+    ax.imshow(np.transpose(grid), cmap=cmap)
+
+    # Setting up the plot
+    ax.set_xlabel('X')
+    ax.set_ylabel('Y')
+    ax.xaxis.set_major_locator(ticker.MaxNLocator(integer=True))
+    ax.yaxis.set_major_locator(ticker.MaxNLocator(integer=True))
+    plt.gca().invert_yaxis()
+
+    plt.show()
+
+
+def visualise_env_3d(grid):
+    fig = plt.figure()
+    ax = fig.add_subplot(111, projection='3d')
+
+    # Plotting obstacles as cubes
+    obstacle_indices = np.where(grid == 0)
+    for x, y, z in zip(*obstacle_indices):
+        draw_cube(ax, (x + 0.5, y + 0.5, z + 0.5), size=1)  # +0.5 to center cube in grid cell
+
+    ax.set_xlabel('X')
+    ax.set_ylabel('Y')
+    ax.set_zlabel('Z')
+
+    plt.show()
+
+
+def visualise_env(grid, mode):
+    if mode == "2d":
+        visualise_env_2d(grid)
+    elif mode == "3d":
+        visualise_env_3d(grid)
+
+
