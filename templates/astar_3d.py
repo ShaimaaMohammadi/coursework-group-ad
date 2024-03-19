@@ -53,3 +53,7 @@ def a_star(start, goal, grid, grid_size):
                     heapq.heappush(open_set, (f_score[neighbor], neighbor))
 
     return None
+
+
+def calculate_many_paths(starts, goals, env, grid_sizes):
+    return [a_star(start, goal, env, grid_sizes) for start, goal in zip(starts, goals)]

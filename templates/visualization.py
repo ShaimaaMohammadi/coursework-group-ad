@@ -173,7 +173,7 @@ def visualise_env(grid, mode):
         visualise_env_3d(grid)
 
 
-def setup_multiple_vis(ax, grid_sizes, obstacles, starts, goals):
+def setup_multiple_vis_2d(ax, grid_sizes, obstacles, starts, goals):
     """Set up the initial visualization environment."""
     ax.set_xlim(-1, grid_sizes[1])
     ax.set_ylim(-1, grid_sizes[0])
@@ -188,7 +188,7 @@ def setup_multiple_vis(ax, grid_sizes, obstacles, starts, goals):
         ax.plot(goal[1], goal[0], 'rx', markersize=10)  # Goal point
 
 
-def init(drones, drone_labels):
+def init_2d(drones, drone_labels):
     """Initialization function for the animation."""
     for drone in drones:
         drone.set_data([], [])
@@ -211,7 +211,7 @@ def update_multiple_2d(frame, paths, drones, drone_labels):
     return drones + drone_labels
 
 
-def visualize_multiple_2d(grid_sizes, obstacles, starts, goals, paths, setup_visualization_func=setup_multiple_vis, update_func=update_multiple_2d, init_func=init):
+def visualize_multiple_2d(grid_sizes, obstacles, starts, goals, paths, setup_visualization_func=setup_multiple_vis_2d, update_func=update_multiple_2d, init_func=init_2d):
     fig, ax = plt.subplots()  # Figure and Axes for plotting
 
     # Initialize drone positions for plotting
@@ -228,3 +228,79 @@ def visualize_multiple_2d(grid_sizes, obstacles, starts, goals, paths, setup_vis
     ani = FuncAnimation(fig, update_func, fargs=(paths, drones, drone_labels), frames=max_length, init_func=lambda: init_func(drones, drone_labels), blit=True, interval=500, repeat=False)
 
     plt.show()  # Display the animation
+
+
+def setup_multiple_vis_3d(ax, grid_sizes, obstacles, starts, goals):
+    """Set up the initial visualization environment for 3D."""
+    ax.set_xlim(-1, grid_sizes[1])
+    ax.set_ylim(-1, grid_sizes[0])
+    ax.set_zlim(-1, grid_sizes[2])
+
+    ax.set_xlabel('X')
+    ax.set_ylabel('Y')
+    ax.set_zlabel('Z')
+
+    # Plot obstacles, start points, and goal points in 3D
+    for obs in obstacles:
+        ax.scatter(obs[1], obs[0], obs[2], c='k', marker='s')  # Obstacle
+    for start in starts:
+        ax.scatter(start[1], start[0], start[2], c='g', marker='o')  # Start point
+    for goal in goals:
+        ax.scatter(goal[1], goal[0], goal[2], c='r', marker='x')  # Goal point
+
+
+def init_3d(drones, drone_labels):
+    """Initialization function for the animation in 3D."""
+    for drone in drones:
+        drone.set_data([], [])
+        drone.set_3d_properties([])
+    for label in drone_labels:
+        label.set_position((-1, -1))  # Move labels out of view initially
+    return drones + drone_labels
+
+
+def update_multiple_3d(frame, paths, drones, drone_labels):
+    """Update function for the 3D animation."""
+    for i, (path, drone) in enumerate(zip(paths, drones)):
+        if frame < len(path):
+            x, y, z = path[frame][1], path[frame][0], path[frame][2]
+            drone.set_data([x], [y])  # Update drone position
+            drone.set_3d_properties([z])  # Update drone height
+            drone_labels[i].set_position((x, y))  # Update drone label position
+            drone_labels[i].set_3d_properties(z, zdir='z')  # Update label height
+        else:
+            x, y, z = path[-1][1], path[-1][0], path[-1][2]
+            drone.set_data([x], [y])  # Keep drone at final position
+            drone.set_3d_properties([z])
+            drone_labels[i].set_position((x, y))
+            drone_labels[i].set_3d_properties(z, zdir='z')
+    return drones + drone_labels
+
+
+def visualize_multiple_3d(grid_sizes, obstacles, starts, goals, paths):
+    fig = plt.figure()
+    ax = fig.add_subplot(111, projection='3d')  # 3D Axes
+
+    # Initialize drone positions for plotting in 3D
+    drones = [ax.plot([], [], [], 'bo', markersize=8)[0] for _ in starts]
+
+    # Initialize text annotations for each drone in 3D
+    drone_labels = [ax.text(start[1], start[0], start[2], f'{i + 1}', color='white', ha='center', va='center') for
+                    i, start in enumerate(starts)]
+
+    setup_multiple_vis_3d(ax, grid_sizes, obstacles, starts, goals)  # Prepare the visualization setup
+
+    max_length = max(len(path) for path in paths)  # Determine the longest path
+
+    # Create the animation for 3D
+    ani = FuncAnimation(fig, update_multiple_3d, fargs=(paths, drones, drone_labels), frames=max_length,
+                        init_func=lambda: init_3d(drones, drone_labels), blit=False, interval=500, repeat=False)
+
+    plt.show()  # Display the animation
+
+
+def visualize_multiple(grid_sizes, obstacles, starts, goals, paths, mode):
+    if mode == "2d":
+        visualize_multiple_2d(grid_sizes, obstacles, starts, goals, paths)
+    elif mode == "3d":
+        visualize_multiple_3d(grid_sizes, obstacles, starts, goals, paths)
