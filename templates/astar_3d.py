@@ -7,7 +7,6 @@ def heuristic(node, goal):
 
 
 def get_neighbors(node, grid, grid_size):
-    """Optimized neighbor finding that accounts for grid boundaries, obstacles, and excludes diagonal routes."""
     directions = [
         (0, 0, 1), (0, 0, -1),  # Forward & Backward
         (0, 1, 0), (0, -1, 0),  # Up & Down
@@ -19,7 +18,6 @@ def get_neighbors(node, grid, grid_size):
 
 
 def reconstruct_path(came_from, current):
-    """Reconstructs the path from the came_from map."""
     path = []
     while current in came_from:
         path.append(current)
@@ -30,6 +28,9 @@ def reconstruct_path(came_from, current):
 
 
 def a_star(start, goal, grid, grid_size):
+    start = Node3(start[0], start[1], start[2])
+    goal = Node3(goal[0], goal[1], goal[2])
+
     open_set = []
     heapq.heappush(open_set, (0, start))
     came_from = {}
