@@ -58,7 +58,7 @@ public class DomainmodelParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getSetDroneStartAccess().getGroup(), "rule__SetDroneStart__Group__0");
 			builder.put(grammarAccess.getSetDroneEndAccess().getGroup(), "rule__SetDroneEnd__Group__0");
 			builder.put(grammarAccess.getCreateManeuverAccess().getGroup(), "rule__CreateManeuver__Group__0");
-			builder.put(grammarAccess.getDomainModelAccess().getElementsAssignment(), "rule__DomainModel__ElementsAssignment");
+			builder.put(grammarAccess.getDroneProgramAccess().getElementsAssignment(), "rule__DroneProgram__ElementsAssignment");
 			builder.put(grammarAccess.getCoordinatesAccess().getExplicitAssignment_1_0(), "rule__Coordinates__ExplicitAssignment_1_0");
 			builder.put(grammarAccess.getCoordinatesAccess().getSimpleAssignment_1_1(), "rule__Coordinates__SimpleAssignment_1_1");
 			builder.put(grammarAccess.getExplicitCoordinatesAccess().getXAssignment_2(), "rule__ExplicitCoordinates__XAssignment_2");
@@ -68,9 +68,7 @@ public class DomainmodelParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getSimpleCoordinatesAccess().getYAssignment_1(), "rule__SimpleCoordinates__YAssignment_1");
 			builder.put(grammarAccess.getSimpleCoordinatesAccess().getZAssignment_2(), "rule__SimpleCoordinates__ZAssignment_2");
 			builder.put(grammarAccess.getCreateMapAccess().getNameAssignment_1(), "rule__CreateMap__NameAssignment_1");
-			builder.put(grammarAccess.getCreateMapAccess().getXAssignment_4(), "rule__CreateMap__XAssignment_4");
-			builder.put(grammarAccess.getCreateMapAccess().getYAssignment_6(), "rule__CreateMap__YAssignment_6");
-			builder.put(grammarAccess.getCreateMapAccess().getZAssignment_8(), "rule__CreateMap__ZAssignment_8");
+			builder.put(grammarAccess.getCreateMapAccess().getAreaAssignment_4(), "rule__CreateMap__AreaAssignment_4");
 			builder.put(grammarAccess.getCreatePayloadAccess().getNameAssignment_1(), "rule__CreatePayload__NameAssignment_1");
 			builder.put(grammarAccess.getCreatePayloadAccess().getWeightAssignment_4(), "rule__CreatePayload__WeightAssignment_4");
 			builder.put(grammarAccess.getCreatePayloadAccess().getSizeAssignment_6(), "rule__CreatePayload__SizeAssignment_6");

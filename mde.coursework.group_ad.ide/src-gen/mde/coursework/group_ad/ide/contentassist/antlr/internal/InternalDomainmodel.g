@@ -49,25 +49,25 @@ import mde.coursework.group_ad.services.DomainmodelGrammarAccess;
 	}
 }
 
-// Entry rule entryRuleDomainModel
-entryRuleDomainModel
+// Entry rule entryRuleDroneProgram
+entryRuleDroneProgram
 :
-{ before(grammarAccess.getDomainModelRule()); }
-	 ruleDomainModel
-{ after(grammarAccess.getDomainModelRule()); } 
+{ before(grammarAccess.getDroneProgramRule()); }
+	 ruleDroneProgram
+{ after(grammarAccess.getDroneProgramRule()); } 
 	 EOF 
 ;
 
-// Rule DomainModel
-ruleDomainModel 
+// Rule DroneProgram
+ruleDroneProgram 
 	@init {
 		int stackSize = keepStackSize();
 	}
 	:
 	(
-		{ before(grammarAccess.getDomainModelAccess().getElementsAssignment()); }
-		(rule__DomainModel__ElementsAssignment)*
-		{ after(grammarAccess.getDomainModelAccess().getElementsAssignment()); }
+		{ before(grammarAccess.getDroneProgramAccess().getElementsAssignment()); }
+		(rule__DroneProgram__ElementsAssignment)*
+		{ after(grammarAccess.getDroneProgramAccess().getElementsAssignment()); }
 	)
 ;
 finally {
@@ -1361,9 +1361,9 @@ rule__CreateMap__Group__3__Impl
 	}
 :
 (
-	{ before(grammarAccess.getCreateMapAccess().getXKeyword_3()); }
-	'x ='
-	{ after(grammarAccess.getCreateMapAccess().getXKeyword_3()); }
+	{ before(grammarAccess.getCreateMapAccess().getAreaKeyword_3()); }
+	'area ='
+	{ after(grammarAccess.getCreateMapAccess().getAreaKeyword_3()); }
 )
 ;
 finally {
@@ -1388,9 +1388,9 @@ rule__CreateMap__Group__4__Impl
 	}
 :
 (
-	{ before(grammarAccess.getCreateMapAccess().getXAssignment_4()); }
-	(rule__CreateMap__XAssignment_4)
-	{ after(grammarAccess.getCreateMapAccess().getXAssignment_4()); }
+	{ before(grammarAccess.getCreateMapAccess().getAreaAssignment_4()); }
+	(rule__CreateMap__AreaAssignment_4)
+	{ after(grammarAccess.getCreateMapAccess().getAreaAssignment_4()); }
 )
 ;
 finally {
@@ -1403,7 +1403,6 @@ rule__CreateMap__Group__5
 	}
 :
 	rule__CreateMap__Group__5__Impl
-	rule__CreateMap__Group__6
 ;
 finally {
 	restoreStackSize(stackSize);
@@ -1415,116 +1414,9 @@ rule__CreateMap__Group__5__Impl
 	}
 :
 (
-	{ before(grammarAccess.getCreateMapAccess().getYKeyword_5()); }
-	'y ='
-	{ after(grammarAccess.getCreateMapAccess().getYKeyword_5()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__CreateMap__Group__6
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__CreateMap__Group__6__Impl
-	rule__CreateMap__Group__7
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__CreateMap__Group__6__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getCreateMapAccess().getYAssignment_6()); }
-	(rule__CreateMap__YAssignment_6)
-	{ after(grammarAccess.getCreateMapAccess().getYAssignment_6()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__CreateMap__Group__7
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__CreateMap__Group__7__Impl
-	rule__CreateMap__Group__8
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__CreateMap__Group__7__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getCreateMapAccess().getZKeyword_7()); }
-	'z ='
-	{ after(grammarAccess.getCreateMapAccess().getZKeyword_7()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__CreateMap__Group__8
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__CreateMap__Group__8__Impl
-	rule__CreateMap__Group__9
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__CreateMap__Group__8__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getCreateMapAccess().getZAssignment_8()); }
-	(rule__CreateMap__ZAssignment_8)
-	{ after(grammarAccess.getCreateMapAccess().getZAssignment_8()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__CreateMap__Group__9
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__CreateMap__Group__9__Impl
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__CreateMap__Group__9__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getCreateMapAccess().getRightParenthesisKeyword_9()); }
+	{ before(grammarAccess.getCreateMapAccess().getRightParenthesisKeyword_5()); }
 	')'
-	{ after(grammarAccess.getCreateMapAccess().getRightParenthesisKeyword_9()); }
+	{ after(grammarAccess.getCreateMapAccess().getRightParenthesisKeyword_5()); }
 )
 ;
 finally {
@@ -4138,15 +4030,15 @@ finally {
 }
 
 
-rule__DomainModel__ElementsAssignment
+rule__DroneProgram__ElementsAssignment
 	@init {
 		int stackSize = keepStackSize();
 	}
 :
 	(
-		{ before(grammarAccess.getDomainModelAccess().getElementsElementParserRuleCall_0()); }
+		{ before(grammarAccess.getDroneProgramAccess().getElementsElementParserRuleCall_0()); }
 		ruleElement
-		{ after(grammarAccess.getDomainModelAccess().getElementsElementParserRuleCall_0()); }
+		{ after(grammarAccess.getDroneProgramAccess().getElementsElementParserRuleCall_0()); }
 	)
 ;
 finally {
@@ -4288,45 +4180,15 @@ finally {
 	restoreStackSize(stackSize);
 }
 
-rule__CreateMap__XAssignment_4
+rule__CreateMap__AreaAssignment_4
 	@init {
 		int stackSize = keepStackSize();
 	}
 :
 	(
-		{ before(grammarAccess.getCreateMapAccess().getXINTTerminalRuleCall_4_0()); }
-		RULE_INT
-		{ after(grammarAccess.getCreateMapAccess().getXINTTerminalRuleCall_4_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__CreateMap__YAssignment_6
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getCreateMapAccess().getYINTTerminalRuleCall_6_0()); }
-		RULE_INT
-		{ after(grammarAccess.getCreateMapAccess().getYINTTerminalRuleCall_6_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__CreateMap__ZAssignment_8
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getCreateMapAccess().getZINTTerminalRuleCall_8_0()); }
-		RULE_INT
-		{ after(grammarAccess.getCreateMapAccess().getZINTTerminalRuleCall_8_0()); }
+		{ before(grammarAccess.getCreateMapAccess().getAreaCoordinatesParserRuleCall_4_0()); }
+		ruleCoordinates
+		{ after(grammarAccess.getCreateMapAccess().getAreaCoordinatesParserRuleCall_4_0()); }
 	)
 ;
 finally {

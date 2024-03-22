@@ -9,21 +9,21 @@ import org.eclipse.emf.ecore.EObject;
 
 /**
  * <!-- begin-user-doc -->
- * A representation of the model object '<em><b>Domain Model</b></em>'.
+ * A representation of the model object '<em><b>Drone Program</b></em>'.
  * <!-- end-user-doc -->
  *
  * <p>
  * The following features are supported:
  * </p>
  * <ul>
- *   <li>{@link mde.coursework.group_ad.domainmodel.DomainModel#getElements <em>Elements</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.DroneProgram#getElements <em>Elements</em>}</li>
  * </ul>
  *
- * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getDomainModel()
+ * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getDroneProgram()
  * @model
  * @generated
  */
-public interface DomainModel extends EObject
+public interface DroneProgram extends EObject
 {
   /**
    * Returns the value of the '<em><b>Elements</b></em>' containment reference list.
@@ -31,10 +31,10 @@ public interface DomainModel extends EObject
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @return the value of the '<em>Elements</em>' containment reference list.
-   * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getDomainModel_Elements()
+   * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getDroneProgram_Elements()
    * @model containment="true"
    * @generated
    */
   EList<Element> getElements();
 
-} // DomainModel
+} // DroneProgram

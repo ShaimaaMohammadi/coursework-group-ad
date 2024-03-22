@@ -5,51 +5,49 @@
 '='=24
 'Automatic'=20
 'Manual'=19
-'['=50
-']'=51
-'add'=53
+'['=48
+']'=49
+'add'=51
+'area ='=28
 'backward'=16
-'config'=42
-'create drone'=34
-'create environment'=47
-'create maneuver'=62
+'config'=40
+'create drone'=32
+'create environment'=45
+'create maneuver'=60
 'create map'=27
-'create obstacle'=45
-'create payload'=31
-'dimension'=43
+'create obstacle'=43
+'create payload'=29
+'dimension'=41
 'down'=12
-'drones ='=52
-'end ='=39
-'end'=61
-'energy ='=37
+'drones ='=50
+'end ='=37
+'end'=59
+'energy ='=35
 'forward'=15
-'from'=46
-'interaction'=44
+'from'=44
+'interaction'=42
 'left'=13
-'lift ='=36
-'map ='=48
-'move'=41
-'obstacles ='=49
-'payload ='=40
-'remove'=55
+'lift ='=34
+'map ='=46
+'move'=39
+'obstacles ='=47
+'payload ='=38
+'remove'=53
 'right'=14
-'set'=56
-'size ='=33
-'speed ='=35
-'start ='=38
-'start'=57
-'to'=54
+'set'=54
+'size ='=31
+'speed ='=33
+'start ='=36
+'start'=55
+'to'=52
 'up'=11
-'weight ='=32
-'x ='=28
+'weight ='=30
 'x'=23
-'x='=58
-'y ='=29
+'x='=56
 'y'=25
-'y='=59
-'z ='=30
+'y='=57
 'z'=26
-'z='=60
+'z='=58
 RULE_ANY_OTHER=10
 RULE_ID=5
 RULE_INT=4
@@ -107,5 +105,3 @@ T__57=57
 T__58=58
 T__59=59
 T__60=60
-T__61=61
-T__62=62

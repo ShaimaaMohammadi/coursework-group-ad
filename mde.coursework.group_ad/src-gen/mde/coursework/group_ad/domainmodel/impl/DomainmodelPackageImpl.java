@@ -13,9 +13,9 @@ import mde.coursework.group_ad.domainmodel.CreateMap;
 import mde.coursework.group_ad.domainmodel.CreateObstacle;
 import mde.coursework.group_ad.domainmodel.CreatePayload;
 import mde.coursework.group_ad.domainmodel.DimensionCommand;
-import mde.coursework.group_ad.domainmodel.DomainModel;
 import mde.coursework.group_ad.domainmodel.DomainmodelFactory;
 import mde.coursework.group_ad.domainmodel.DomainmodelPackage;
+import mde.coursework.group_ad.domainmodel.DroneProgram;
 import mde.coursework.group_ad.domainmodel.Element;
 import mde.coursework.group_ad.domainmodel.ExplicitCoordinates;
 import mde.coursework.group_ad.domainmodel.InteractionCommand;
@@ -45,7 +45,7 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * <!-- end-user-doc -->
    * @generated
    */
-  private EClass domainModelEClass = null;
+  private EClass droneProgramEClass = null;
 
   /**
    * <!-- begin-user-doc -->
@@ -241,9 +241,9 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
-  public EClass getDomainModel()
+  public EClass getDroneProgram()
   {
-    return domainModelEClass;
+    return droneProgramEClass;
   }
 
   /**
@@ -252,9 +252,9 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
-  public EReference getDomainModel_Elements()
+  public EReference getDroneProgram_Elements()
   {
-    return (EReference)domainModelEClass.getEStructuralFeatures().get(0);
+    return (EReference)droneProgramEClass.getEStructuralFeatures().get(0);
   }
 
   /**
@@ -417,31 +417,9 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
-  public EAttribute getCreateMap_X()
+  public EReference getCreateMap_Area()
   {
-    return (EAttribute)createMapEClass.getEStructuralFeatures().get(1);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EAttribute getCreateMap_Y()
-  {
-    return (EAttribute)createMapEClass.getEStructuralFeatures().get(2);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EAttribute getCreateMap_Z()
-  {
-    return (EAttribute)createMapEClass.getEStructuralFeatures().get(3);
+    return (EReference)createMapEClass.getEStructuralFeatures().get(1);
   }
 
   /**
@@ -1058,8 +1036,8 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
     isCreated = true;
 
     // Create classes and their features
-    domainModelEClass = createEClass(DOMAIN_MODEL);
-    createEReference(domainModelEClass, DOMAIN_MODEL__ELEMENTS);
+    droneProgramEClass = createEClass(DRONE_PROGRAM);
+    createEReference(droneProgramEClass, DRONE_PROGRAM__ELEMENTS);
 
     elementEClass = createEClass(ELEMENT);
 
@@ -1079,9 +1057,7 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
 
     createMapEClass = createEClass(CREATE_MAP);
     createEAttribute(createMapEClass, CREATE_MAP__NAME);
-    createEAttribute(createMapEClass, CREATE_MAP__X);
-    createEAttribute(createMapEClass, CREATE_MAP__Y);
-    createEAttribute(createMapEClass, CREATE_MAP__Z);
+    createEReference(createMapEClass, CREATE_MAP__AREA);
 
     createPayloadEClass = createEClass(CREATE_PAYLOAD);
     createEAttribute(createPayloadEClass, CREATE_PAYLOAD__NAME);
@@ -1193,8 +1169,8 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
     createManeuverEClass.getESuperTypes().add(this.getElement());
 
     // Initialize classes and features; add operations and parameters
-    initEClass(domainModelEClass, DomainModel.class, "DomainModel", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEReference(getDomainModel_Elements(), this.getElement(), null, "elements", null, 0, -1, DomainModel.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEClass(droneProgramEClass, DroneProgram.class, "DroneProgram", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+    initEReference(getDroneProgram_Elements(), this.getElement(), null, "elements", null, 0, -1, DroneProgram.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(elementEClass, Element.class, "Element", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 
@@ -1214,9 +1190,7 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
 
     initEClass(createMapEClass, CreateMap.class, "CreateMap", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEAttribute(getCreateMap_Name(), ecorePackage.getEString(), "name", null, 0, 1, CreateMap.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEAttribute(getCreateMap_X(), ecorePackage.getEInt(), "x", null, 0, 1, CreateMap.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEAttribute(getCreateMap_Y(), ecorePackage.getEInt(), "y", null, 0, 1, CreateMap.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEAttribute(getCreateMap_Z(), ecorePackage.getEInt(), "z", null, 0, 1, CreateMap.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEReference(getCreateMap_Area(), this.getCoordinates(), null, "area", null, 0, 1, CreateMap.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(createPayloadEClass, CreatePayload.class, "CreatePayload", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEAttribute(getCreatePayload_Name(), ecorePackage.getEString(), "name", null, 0, 1, CreatePayload.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);

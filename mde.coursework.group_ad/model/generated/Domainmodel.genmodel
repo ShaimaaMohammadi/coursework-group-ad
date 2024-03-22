@@ -6,8 +6,8 @@
     complianceLevel="11.0" copyrightFields="false" runtimeVersion="2.29">
   <genPackages prefix="Domainmodel" basePackage="mde.coursework.group_ad" disposableProviderFactory="true"
       fileExtensions="dmodel" ecorePackage="Domainmodel.ecore#/">
-    <genClasses ecoreClass="Domainmodel.ecore#//DomainModel">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//DomainModel/elements"/>
+    <genClasses ecoreClass="Domainmodel.ecore#//DroneProgram">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//DroneProgram/elements"/>
     </genClasses>
     <genClasses ecoreClass="Domainmodel.ecore#//Element"/>
     <genClasses ecoreClass="Domainmodel.ecore#//Coordinates">
@@ -26,9 +26,7 @@
     </genClasses>
     <genClasses ecoreClass="Domainmodel.ecore#//CreateMap">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//CreateMap/name"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//CreateMap/x"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//CreateMap/y"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//CreateMap/z"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//CreateMap/area"/>
     </genClasses>
     <genClasses ecoreClass="Domainmodel.ecore#//CreatePayload">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//CreatePayload/name"/>

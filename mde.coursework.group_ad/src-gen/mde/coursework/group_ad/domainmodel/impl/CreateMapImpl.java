@@ -3,12 +3,15 @@
  */
 package mde.coursework.group_ad.domainmodel.impl;
 
+import mde.coursework.group_ad.domainmodel.Coordinates;
 import mde.coursework.group_ad.domainmodel.CreateMap;
 import mde.coursework.group_ad.domainmodel.DomainmodelPackage;
 
 import org.eclipse.emf.common.notify.Notification;
+import org.eclipse.emf.common.notify.NotificationChain;
 
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
 
@@ -21,9 +24,7 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
  * </p>
  * <ul>
  *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreateMapImpl#getName <em>Name</em>}</li>
- *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreateMapImpl#getX <em>X</em>}</li>
- *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreateMapImpl#getY <em>Y</em>}</li>
- *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreateMapImpl#getZ <em>Z</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreateMapImpl#getArea <em>Area</em>}</li>
  * </ul>
  *
  * @generated
@@ -51,64 +52,14 @@ public class CreateMapImpl extends ElementImpl implements CreateMap
   protected String name = NAME_EDEFAULT;
 
   /**
-   * The default value of the '{@link #getX() <em>X</em>}' attribute.
+   * The cached value of the '{@link #getArea() <em>Area</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #getX()
+   * @see #getArea()
    * @generated
    * @ordered
    */
-  protected static final int X_EDEFAULT = 0;
-
-  /**
-   * The cached value of the '{@link #getX() <em>X</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getX()
-   * @generated
-   * @ordered
-   */
-  protected int x = X_EDEFAULT;
-
-  /**
-   * The default value of the '{@link #getY() <em>Y</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getY()
-   * @generated
-   * @ordered
-   */
-  protected static final int Y_EDEFAULT = 0;
-
-  /**
-   * The cached value of the '{@link #getY() <em>Y</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getY()
-   * @generated
-   * @ordered
-   */
-  protected int y = Y_EDEFAULT;
-
-  /**
-   * The default value of the '{@link #getZ() <em>Z</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getZ()
-   * @generated
-   * @ordered
-   */
-  protected static final int Z_EDEFAULT = 0;
-
-  /**
-   * The cached value of the '{@link #getZ() <em>Z</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getZ()
-   * @generated
-   * @ordered
-   */
-  protected int z = Z_EDEFAULT;
+  protected Coordinates area;
 
   /**
    * <!-- begin-user-doc -->
@@ -162,9 +113,9 @@ public class CreateMapImpl extends ElementImpl implements CreateMap
    * @generated
    */
   @Override
-  public int getX()
+  public Coordinates getArea()
   {
-    return x;
+    return area;
   }
 
   /**
@@ -172,13 +123,16 @@ public class CreateMapImpl extends ElementImpl implements CreateMap
    * <!-- end-user-doc -->
    * @generated
    */
-  @Override
-  public void setX(int newX)
+  public NotificationChain basicSetArea(Coordinates newArea, NotificationChain msgs)
   {
-    int oldX = x;
-    x = newX;
+    Coordinates oldArea = area;
+    area = newArea;
     if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CREATE_MAP__X, oldX, x));
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CREATE_MAP__AREA, oldArea, newArea);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
   }
 
   /**
@@ -187,9 +141,20 @@ public class CreateMapImpl extends ElementImpl implements CreateMap
    * @generated
    */
   @Override
-  public int getY()
+  public void setArea(Coordinates newArea)
   {
-    return y;
+    if (newArea != area)
+    {
+      NotificationChain msgs = null;
+      if (area != null)
+        msgs = ((InternalEObject)area).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DomainmodelPackage.CREATE_MAP__AREA, null, msgs);
+      if (newArea != null)
+        msgs = ((InternalEObject)newArea).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DomainmodelPackage.CREATE_MAP__AREA, null, msgs);
+      msgs = basicSetArea(newArea, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CREATE_MAP__AREA, newArea, newArea));
   }
 
   /**
@@ -198,37 +163,14 @@ public class CreateMapImpl extends ElementImpl implements CreateMap
    * @generated
    */
   @Override
-  public void setY(int newY)
+  public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs)
   {
-    int oldY = y;
-    y = newY;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CREATE_MAP__Y, oldY, y));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public int getZ()
-  {
-    return z;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setZ(int newZ)
-  {
-    int oldZ = z;
-    z = newZ;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CREATE_MAP__Z, oldZ, z));
+    switch (featureID)
+    {
+      case DomainmodelPackage.CREATE_MAP__AREA:
+        return basicSetArea(null, msgs);
+    }
+    return super.eInverseRemove(otherEnd, featureID, msgs);
   }
 
   /**
@@ -243,12 +185,8 @@ public class CreateMapImpl extends ElementImpl implements CreateMap
     {
       case DomainmodelPackage.CREATE_MAP__NAME:
         return getName();
-      case DomainmodelPackage.CREATE_MAP__X:
-        return getX();
-      case DomainmodelPackage.CREATE_MAP__Y:
-        return getY();
-      case DomainmodelPackage.CREATE_MAP__Z:
-        return getZ();
+      case DomainmodelPackage.CREATE_MAP__AREA:
+        return getArea();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -266,14 +204,8 @@ public class CreateMapImpl extends ElementImpl implements CreateMap
       case DomainmodelPackage.CREATE_MAP__NAME:
         setName((String)newValue);
         return;
-      case DomainmodelPackage.CREATE_MAP__X:
-        setX((Integer)newValue);
-        return;
-      case DomainmodelPackage.CREATE_MAP__Y:
-        setY((Integer)newValue);
-        return;
-      case DomainmodelPackage.CREATE_MAP__Z:
-        setZ((Integer)newValue);
+      case DomainmodelPackage.CREATE_MAP__AREA:
+        setArea((Coordinates)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -292,14 +224,8 @@ public class CreateMapImpl extends ElementImpl implements CreateMap
       case DomainmodelPackage.CREATE_MAP__NAME:
         setName(NAME_EDEFAULT);
         return;
-      case DomainmodelPackage.CREATE_MAP__X:
-        setX(X_EDEFAULT);
-        return;
-      case DomainmodelPackage.CREATE_MAP__Y:
-        setY(Y_EDEFAULT);
-        return;
-      case DomainmodelPackage.CREATE_MAP__Z:
-        setZ(Z_EDEFAULT);
+      case DomainmodelPackage.CREATE_MAP__AREA:
+        setArea((Coordinates)null);
         return;
     }
     super.eUnset(featureID);
@@ -317,12 +243,8 @@ public class CreateMapImpl extends ElementImpl implements CreateMap
     {
       case DomainmodelPackage.CREATE_MAP__NAME:
         return NAME_EDEFAULT == null ? name != null : !NAME_EDEFAULT.equals(name);
-      case DomainmodelPackage.CREATE_MAP__X:
-        return x != X_EDEFAULT;
-      case DomainmodelPackage.CREATE_MAP__Y:
-        return y != Y_EDEFAULT;
-      case DomainmodelPackage.CREATE_MAP__Z:
-        return z != Z_EDEFAULT;
+      case DomainmodelPackage.CREATE_MAP__AREA:
+        return area != null;
     }
     return super.eIsSet(featureID);
   }
@@ -340,12 +262,6 @@ public class CreateMapImpl extends ElementImpl implements CreateMap
     StringBuilder result = new StringBuilder(super.toString());
     result.append(" (name: ");
     result.append(name);
-    result.append(", x: ");
-    result.append(x);
-    result.append(", y: ");
-    result.append(y);
-    result.append(", z: ");
-    result.append(z);
     result.append(')');
     return result.toString();
   }

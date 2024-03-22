@@ -73,10 +73,10 @@ public class DomainmodelSwitch<T> extends Switch<T>
   {
     switch (classifierID)
     {
-      case DomainmodelPackage.DOMAIN_MODEL:
+      case DomainmodelPackage.DRONE_PROGRAM:
       {
-        DomainModel domainModel = (DomainModel)theEObject;
-        T result = caseDomainModel(domainModel);
+        DroneProgram droneProgram = (DroneProgram)theEObject;
+        T result = caseDroneProgram(droneProgram);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -223,17 +223,17 @@ public class DomainmodelSwitch<T> extends Switch<T>
   }
 
   /**
-   * Returns the result of interpreting the object as an instance of '<em>Domain Model</em>'.
+   * Returns the result of interpreting the object as an instance of '<em>Drone Program</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
    * returning a non-null result will terminate the switch.
    * <!-- end-user-doc -->
    * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Domain Model</em>'.
+   * @return the result of interpreting the object as an instance of '<em>Drone Program</em>'.
    * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
    * @generated
    */
-  public T caseDomainModel(DomainModel object)
+  public T caseDroneProgram(DroneProgram object)
   {
     return null;
   }

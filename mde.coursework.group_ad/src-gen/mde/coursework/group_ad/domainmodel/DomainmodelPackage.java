@@ -58,14 +58,14 @@ public interface DomainmodelPackage extends EPackage
   DomainmodelPackage eINSTANCE = mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl.init();
 
   /**
-   * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.impl.DomainModelImpl <em>Domain Model</em>}' class.
+   * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.impl.DroneProgramImpl <em>Drone Program</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see mde.coursework.group_ad.domainmodel.impl.DomainModelImpl
-   * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getDomainModel()
+   * @see mde.coursework.group_ad.domainmodel.impl.DroneProgramImpl
+   * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getDroneProgram()
    * @generated
    */
-  int DOMAIN_MODEL = 0;
+  int DRONE_PROGRAM = 0;
 
   /**
    * The feature id for the '<em><b>Elements</b></em>' containment reference list.
@@ -74,16 +74,16 @@ public interface DomainmodelPackage extends EPackage
    * @generated
    * @ordered
    */
-  int DOMAIN_MODEL__ELEMENTS = 0;
+  int DRONE_PROGRAM__ELEMENTS = 0;
 
   /**
-   * The number of structural features of the '<em>Domain Model</em>' class.
+   * The number of structural features of the '<em>Drone Program</em>' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int DOMAIN_MODEL_FEATURE_COUNT = 1;
+  int DRONE_PROGRAM_FEATURE_COUNT = 1;
 
   /**
    * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.impl.ElementImpl <em>Element</em>}' class.
@@ -253,31 +253,13 @@ public interface DomainmodelPackage extends EPackage
   int CREATE_MAP__NAME = ELEMENT_FEATURE_COUNT + 0;
 
   /**
-   * The feature id for the '<em><b>X</b></em>' attribute.
+   * The feature id for the '<em><b>Area</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int CREATE_MAP__X = ELEMENT_FEATURE_COUNT + 1;
-
-  /**
-   * The feature id for the '<em><b>Y</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CREATE_MAP__Y = ELEMENT_FEATURE_COUNT + 2;
-
-  /**
-   * The feature id for the '<em><b>Z</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CREATE_MAP__Z = ELEMENT_FEATURE_COUNT + 3;
+  int CREATE_MAP__AREA = ELEMENT_FEATURE_COUNT + 1;
 
   /**
    * The number of structural features of the '<em>Create Map</em>' class.
@@ -286,7 +268,7 @@ public interface DomainmodelPackage extends EPackage
    * @generated
    * @ordered
    */
-  int CREATE_MAP_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 4;
+  int CREATE_MAP_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 2;
 
   /**
    * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.impl.CreatePayloadImpl <em>Create Payload</em>}' class.
@@ -897,25 +879,25 @@ public interface DomainmodelPackage extends EPackage
 
 
   /**
-   * Returns the meta object for class '{@link mde.coursework.group_ad.domainmodel.DomainModel <em>Domain Model</em>}'.
+   * Returns the meta object for class '{@link mde.coursework.group_ad.domainmodel.DroneProgram <em>Drone Program</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Domain Model</em>'.
-   * @see mde.coursework.group_ad.domainmodel.DomainModel
+   * @return the meta object for class '<em>Drone Program</em>'.
+   * @see mde.coursework.group_ad.domainmodel.DroneProgram
    * @generated
    */
-  EClass getDomainModel();
+  EClass getDroneProgram();
 
   /**
-   * Returns the meta object for the containment reference list '{@link mde.coursework.group_ad.domainmodel.DomainModel#getElements <em>Elements</em>}'.
+   * Returns the meta object for the containment reference list '{@link mde.coursework.group_ad.domainmodel.DroneProgram#getElements <em>Elements</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @return the meta object for the containment reference list '<em>Elements</em>'.
-   * @see mde.coursework.group_ad.domainmodel.DomainModel#getElements()
-   * @see #getDomainModel()
+   * @see mde.coursework.group_ad.domainmodel.DroneProgram#getElements()
+   * @see #getDroneProgram()
    * @generated
    */
-  EReference getDomainModel_Elements();
+  EReference getDroneProgram_Elements();
 
   /**
    * Returns the meta object for class '{@link mde.coursework.group_ad.domainmodel.Element <em>Element</em>}'.
@@ -1067,37 +1049,15 @@ public interface DomainmodelPackage extends EPackage
   EAttribute getCreateMap_Name();
 
   /**
-   * Returns the meta object for the attribute '{@link mde.coursework.group_ad.domainmodel.CreateMap#getX <em>X</em>}'.
+   * Returns the meta object for the containment reference '{@link mde.coursework.group_ad.domainmodel.CreateMap#getArea <em>Area</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>X</em>'.
-   * @see mde.coursework.group_ad.domainmodel.CreateMap#getX()
+   * @return the meta object for the containment reference '<em>Area</em>'.
+   * @see mde.coursework.group_ad.domainmodel.CreateMap#getArea()
    * @see #getCreateMap()
    * @generated
    */
-  EAttribute getCreateMap_X();
-
-  /**
-   * Returns the meta object for the attribute '{@link mde.coursework.group_ad.domainmodel.CreateMap#getY <em>Y</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Y</em>'.
-   * @see mde.coursework.group_ad.domainmodel.CreateMap#getY()
-   * @see #getCreateMap()
-   * @generated
-   */
-  EAttribute getCreateMap_Y();
-
-  /**
-   * Returns the meta object for the attribute '{@link mde.coursework.group_ad.domainmodel.CreateMap#getZ <em>Z</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Z</em>'.
-   * @see mde.coursework.group_ad.domainmodel.CreateMap#getZ()
-   * @see #getCreateMap()
-   * @generated
-   */
-  EAttribute getCreateMap_Z();
+  EReference getCreateMap_Area();
 
   /**
    * Returns the meta object for class '{@link mde.coursework.group_ad.domainmodel.CreatePayload <em>Create Payload</em>}'.
@@ -1693,14 +1653,14 @@ public interface DomainmodelPackage extends EPackage
   interface Literals
   {
     /**
-     * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.impl.DomainModelImpl <em>Domain Model</em>}' class.
+     * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.impl.DroneProgramImpl <em>Drone Program</em>}' class.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
-     * @see mde.coursework.group_ad.domainmodel.impl.DomainModelImpl
-     * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getDomainModel()
+     * @see mde.coursework.group_ad.domainmodel.impl.DroneProgramImpl
+     * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getDroneProgram()
      * @generated
      */
-    EClass DOMAIN_MODEL = eINSTANCE.getDomainModel();
+    EClass DRONE_PROGRAM = eINSTANCE.getDroneProgram();
 
     /**
      * The meta object literal for the '<em><b>Elements</b></em>' containment reference list feature.
@@ -1708,7 +1668,7 @@ public interface DomainmodelPackage extends EPackage
      * <!-- end-user-doc -->
      * @generated
      */
-    EReference DOMAIN_MODEL__ELEMENTS = eINSTANCE.getDomainModel_Elements();
+    EReference DRONE_PROGRAM__ELEMENTS = eINSTANCE.getDroneProgram_Elements();
 
     /**
      * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.impl.ElementImpl <em>Element</em>}' class.
@@ -1833,28 +1793,12 @@ public interface DomainmodelPackage extends EPackage
     EAttribute CREATE_MAP__NAME = eINSTANCE.getCreateMap_Name();
 
     /**
-     * The meta object literal for the '<em><b>X</b></em>' attribute feature.
+     * The meta object literal for the '<em><b>Area</b></em>' containment reference feature.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
      * @generated
      */
-    EAttribute CREATE_MAP__X = eINSTANCE.getCreateMap_X();
-
-    /**
-     * The meta object literal for the '<em><b>Y</b></em>' attribute feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EAttribute CREATE_MAP__Y = eINSTANCE.getCreateMap_Y();
-
-    /**
-     * The meta object literal for the '<em><b>Z</b></em>' attribute feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EAttribute CREATE_MAP__Z = eINSTANCE.getCreateMap_Z();
+    EReference CREATE_MAP__AREA = eINSTANCE.getCreateMap_Area();
 
     /**
      * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.impl.CreatePayloadImpl <em>Create Payload</em>}' class.

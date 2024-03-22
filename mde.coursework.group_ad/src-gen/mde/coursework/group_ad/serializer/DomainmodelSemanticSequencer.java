@@ -15,8 +15,8 @@ import mde.coursework.group_ad.domainmodel.CreateMap;
 import mde.coursework.group_ad.domainmodel.CreateObstacle;
 import mde.coursework.group_ad.domainmodel.CreatePayload;
 import mde.coursework.group_ad.domainmodel.DimensionCommand;
-import mde.coursework.group_ad.domainmodel.DomainModel;
 import mde.coursework.group_ad.domainmodel.DomainmodelPackage;
+import mde.coursework.group_ad.domainmodel.DroneProgram;
 import mde.coursework.group_ad.domainmodel.ExplicitCoordinates;
 import mde.coursework.group_ad.domainmodel.InteractionCommand;
 import mde.coursework.group_ad.domainmodel.MoveCommand;
@@ -79,8 +79,8 @@ public class DomainmodelSemanticSequencer extends AbstractDelegatingSemanticSequ
 			case DomainmodelPackage.DIMENSION_COMMAND:
 				sequence_DimensionCommand(context, (DimensionCommand) semanticObject); 
 				return; 
-			case DomainmodelPackage.DOMAIN_MODEL:
-				sequence_DomainModel(context, (DomainModel) semanticObject); 
+			case DomainmodelPackage.DRONE_PROGRAM:
+				sequence_DroneProgram(context, (DroneProgram) semanticObject); 
 				return; 
 			case DomainmodelPackage.EXPLICIT_COORDINATES:
 				sequence_ExplicitCoordinates(context, (ExplicitCoordinates) semanticObject); 
@@ -223,25 +223,19 @@ public class DomainmodelSemanticSequencer extends AbstractDelegatingSemanticSequ
 	 *     CreateMap returns CreateMap
 	 *
 	 * Constraint:
-	 *     (name=ID x=INT y=INT z=INT)
+	 *     (name=ID area=Coordinates)
 	 * </pre>
 	 */
 	protected void sequence_CreateMap(ISerializationContext context, CreateMap semanticObject) {
 		if (errorAcceptor != null) {
 			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.CREATE_MAP__NAME) == ValueTransient.YES)
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.CREATE_MAP__NAME));
-			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.CREATE_MAP__X) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.CREATE_MAP__X));
-			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.CREATE_MAP__Y) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.CREATE_MAP__Y));
-			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.CREATE_MAP__Z) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.CREATE_MAP__Z));
+			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.CREATE_MAP__AREA) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.CREATE_MAP__AREA));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
 		feeder.accept(grammarAccess.getCreateMapAccess().getNameIDTerminalRuleCall_1_0(), semanticObject.getName());
-		feeder.accept(grammarAccess.getCreateMapAccess().getXINTTerminalRuleCall_4_0(), semanticObject.getX());
-		feeder.accept(grammarAccess.getCreateMapAccess().getYINTTerminalRuleCall_6_0(), semanticObject.getY());
-		feeder.accept(grammarAccess.getCreateMapAccess().getZINTTerminalRuleCall_8_0(), semanticObject.getZ());
+		feeder.accept(grammarAccess.getCreateMapAccess().getAreaCoordinatesParserRuleCall_4_0(), semanticObject.getArea());
 		feeder.finish();
 	}
 	
@@ -311,13 +305,13 @@ public class DomainmodelSemanticSequencer extends AbstractDelegatingSemanticSequ
 	/**
 	 * <pre>
 	 * Contexts:
-	 *     DomainModel returns DomainModel
+	 *     DroneProgram returns DroneProgram
 	 *
 	 * Constraint:
 	 *     elements+=Element+
 	 * </pre>
 	 */
-	protected void sequence_DomainModel(ISerializationContext context, DomainModel semanticObject) {
+	protected void sequence_DroneProgram(ISerializationContext context, DroneProgram semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
 	}
 	

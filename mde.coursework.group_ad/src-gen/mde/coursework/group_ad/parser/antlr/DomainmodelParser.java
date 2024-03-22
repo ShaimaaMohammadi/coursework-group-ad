@@ -27,7 +27,7 @@ public class DomainmodelParser extends AbstractAntlrParser {
 
 	@Override 
 	protected String getDefaultRuleName() {
-		return "DomainModel";
+		return "DroneProgram";
 	}
 
 	public DomainmodelGrammarAccess getGrammarAccess() {

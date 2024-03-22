@@ -43,7 +43,7 @@ import mde.coursework.group_ad.services.DomainmodelGrammarAccess;
 
     @Override
     protected String getFirstRuleName() {
-    	return "DomainModel";
+    	return "DroneProgram";
    	}
 
    	@Override
@@ -60,15 +60,15 @@ import mde.coursework.group_ad.services.DomainmodelGrammarAccess;
     }
 }
 
-// Entry rule entryRuleDomainModel
-entryRuleDomainModel returns [EObject current=null]:
-	{ newCompositeNode(grammarAccess.getDomainModelRule()); }
-	iv_ruleDomainModel=ruleDomainModel
-	{ $current=$iv_ruleDomainModel.current; }
+// Entry rule entryRuleDroneProgram
+entryRuleDroneProgram returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getDroneProgramRule()); }
+	iv_ruleDroneProgram=ruleDroneProgram
+	{ $current=$iv_ruleDroneProgram.current; }
 	EOF;
 
-// Rule DomainModel
-ruleDomainModel returns [EObject current=null]
+// Rule DroneProgram
+ruleDroneProgram returns [EObject current=null]
 @init {
 	enterRule();
 }
@@ -78,12 +78,12 @@ ruleDomainModel returns [EObject current=null]
 	(
 		(
 			{
-				newCompositeNode(grammarAccess.getDomainModelAccess().getElementsElementParserRuleCall_0());
+				newCompositeNode(grammarAccess.getDroneProgramAccess().getElementsElementParserRuleCall_0());
 			}
 			lv_elements_0_0=ruleElement
 			{
 				if ($current==null) {
-					$current = createModelElementForParent(grammarAccess.getDomainModelRule());
+					$current = createModelElementForParent(grammarAccess.getDroneProgramRule());
 				}
 				add(
 					$current,
@@ -504,75 +504,32 @@ ruleCreateMap returns [EObject current=null]
 		{
 			newLeafNode(otherlv_2, grammarAccess.getCreateMapAccess().getLeftParenthesisKeyword_2());
 		}
-		otherlv_3='x ='
+		otherlv_3='area ='
 		{
-			newLeafNode(otherlv_3, grammarAccess.getCreateMapAccess().getXKeyword_3());
+			newLeafNode(otherlv_3, grammarAccess.getCreateMapAccess().getAreaKeyword_3());
 		}
 		(
 			(
-				lv_x_4_0=RULE_INT
 				{
-					newLeafNode(lv_x_4_0, grammarAccess.getCreateMapAccess().getXINTTerminalRuleCall_4_0());
+					newCompositeNode(grammarAccess.getCreateMapAccess().getAreaCoordinatesParserRuleCall_4_0());
 				}
+				lv_area_4_0=ruleCoordinates
 				{
 					if ($current==null) {
-						$current = createModelElement(grammarAccess.getCreateMapRule());
+						$current = createModelElementForParent(grammarAccess.getCreateMapRule());
 					}
-					setWithLastConsumed(
+					set(
 						$current,
-						"x",
-						lv_x_4_0,
-						"org.eclipse.xtext.common.Terminals.INT");
+						"area",
+						lv_area_4_0,
+						"mde.coursework.group_ad.Domainmodel.Coordinates");
+					afterParserOrEnumRuleCall();
 				}
 			)
 		)
-		otherlv_5='y ='
+		otherlv_5=')'
 		{
-			newLeafNode(otherlv_5, grammarAccess.getCreateMapAccess().getYKeyword_5());
-		}
-		(
-			(
-				lv_y_6_0=RULE_INT
-				{
-					newLeafNode(lv_y_6_0, grammarAccess.getCreateMapAccess().getYINTTerminalRuleCall_6_0());
-				}
-				{
-					if ($current==null) {
-						$current = createModelElement(grammarAccess.getCreateMapRule());
-					}
-					setWithLastConsumed(
-						$current,
-						"y",
-						lv_y_6_0,
-						"org.eclipse.xtext.common.Terminals.INT");
-				}
-			)
-		)
-		otherlv_7='z ='
-		{
-			newLeafNode(otherlv_7, grammarAccess.getCreateMapAccess().getZKeyword_7());
-		}
-		(
-			(
-				lv_z_8_0=RULE_INT
-				{
-					newLeafNode(lv_z_8_0, grammarAccess.getCreateMapAccess().getZINTTerminalRuleCall_8_0());
-				}
-				{
-					if ($current==null) {
-						$current = createModelElement(grammarAccess.getCreateMapRule());
-					}
-					setWithLastConsumed(
-						$current,
-						"z",
-						lv_z_8_0,
-						"org.eclipse.xtext.common.Terminals.INT");
-				}
-			)
-		)
-		otherlv_9=')'
-		{
-			newLeafNode(otherlv_9, grammarAccess.getCreateMapAccess().getRightParenthesisKeyword_9());
+			newLeafNode(otherlv_5, grammarAccess.getCreateMapAccess().getRightParenthesisKeyword_5());
 		}
 	)
 ;

@@ -23,12 +23,12 @@ import org.eclipse.xtext.service.GrammarProvider;
 @Singleton
 public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGrammarElementFinder {
 	
-	public class DomainModelElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "mde.coursework.group_ad.Domainmodel.DomainModel");
+	public class DroneProgramElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "mde.coursework.group_ad.Domainmodel.DroneProgram");
 		private final Assignment cElementsAssignment = (Assignment)rule.eContents().get(1);
 		private final RuleCall cElementsElementParserRuleCall_0 = (RuleCall)cElementsAssignment.eContents().get(0);
 		
-		//DomainModel:
+		//DroneProgram:
 		//    elements+=Element*
 		//;
 		@Override public ParserRule getRule() { return rule; }
@@ -255,30 +255,20 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 		private final Assignment cNameAssignment_1 = (Assignment)cGroup.eContents().get(1);
 		private final RuleCall cNameIDTerminalRuleCall_1_0 = (RuleCall)cNameAssignment_1.eContents().get(0);
 		private final Keyword cLeftParenthesisKeyword_2 = (Keyword)cGroup.eContents().get(2);
-		private final Keyword cXKeyword_3 = (Keyword)cGroup.eContents().get(3);
-		private final Assignment cXAssignment_4 = (Assignment)cGroup.eContents().get(4);
-		private final RuleCall cXINTTerminalRuleCall_4_0 = (RuleCall)cXAssignment_4.eContents().get(0);
-		private final Keyword cYKeyword_5 = (Keyword)cGroup.eContents().get(5);
-		private final Assignment cYAssignment_6 = (Assignment)cGroup.eContents().get(6);
-		private final RuleCall cYINTTerminalRuleCall_6_0 = (RuleCall)cYAssignment_6.eContents().get(0);
-		private final Keyword cZKeyword_7 = (Keyword)cGroup.eContents().get(7);
-		private final Assignment cZAssignment_8 = (Assignment)cGroup.eContents().get(8);
-		private final RuleCall cZINTTerminalRuleCall_8_0 = (RuleCall)cZAssignment_8.eContents().get(0);
-		private final Keyword cRightParenthesisKeyword_9 = (Keyword)cGroup.eContents().get(9);
+		private final Keyword cAreaKeyword_3 = (Keyword)cGroup.eContents().get(3);
+		private final Assignment cAreaAssignment_4 = (Assignment)cGroup.eContents().get(4);
+		private final RuleCall cAreaCoordinatesParserRuleCall_4_0 = (RuleCall)cAreaAssignment_4.eContents().get(0);
+		private final Keyword cRightParenthesisKeyword_5 = (Keyword)cGroup.eContents().get(5);
 		
 		//CreateMap:
 		//    'create map' name=ID '('
-		//    'x =' x=INT
-		//    'y =' y=INT
-		//    'z =' z=INT
+		//        'area =' area=Coordinates
 		//    ')'
 		//;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'create map' name=ID '('
-		//'x =' x=INT
-		//'y =' y=INT
-		//'z =' z=INT
+		//    'area =' area=Coordinates
 		//')'
 		public Group getGroup() { return cGroup; }
 		
@@ -294,35 +284,17 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 		//'('
 		public Keyword getLeftParenthesisKeyword_2() { return cLeftParenthesisKeyword_2; }
 		
-		//'x ='
-		public Keyword getXKeyword_3() { return cXKeyword_3; }
+		//'area ='
+		public Keyword getAreaKeyword_3() { return cAreaKeyword_3; }
 		
-		//x=INT
-		public Assignment getXAssignment_4() { return cXAssignment_4; }
+		//area=Coordinates
+		public Assignment getAreaAssignment_4() { return cAreaAssignment_4; }
 		
-		//INT
-		public RuleCall getXINTTerminalRuleCall_4_0() { return cXINTTerminalRuleCall_4_0; }
-		
-		//'y ='
-		public Keyword getYKeyword_5() { return cYKeyword_5; }
-		
-		//y=INT
-		public Assignment getYAssignment_6() { return cYAssignment_6; }
-		
-		//INT
-		public RuleCall getYINTTerminalRuleCall_6_0() { return cYINTTerminalRuleCall_6_0; }
-		
-		//'z ='
-		public Keyword getZKeyword_7() { return cZKeyword_7; }
-		
-		//z=INT
-		public Assignment getZAssignment_8() { return cZAssignment_8; }
-		
-		//INT
-		public RuleCall getZINTTerminalRuleCall_8_0() { return cZINTTerminalRuleCall_8_0; }
+		//Coordinates
+		public RuleCall getAreaCoordinatesParserRuleCall_4_0() { return cAreaCoordinatesParserRuleCall_4_0; }
 		
 		//')'
-		public Keyword getRightParenthesisKeyword_9() { return cRightParenthesisKeyword_9; }
+		public Keyword getRightParenthesisKeyword_5() { return cRightParenthesisKeyword_5; }
 	}
 	public class CreatePayloadElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "mde.coursework.group_ad.Domainmodel.CreatePayload");
@@ -1198,7 +1170,7 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 	}
 	
 	
-	private final DomainModelElements pDomainModel;
+	private final DroneProgramElements pDroneProgram;
 	private final ElementElements pElement;
 	private final CoordinatesElements pCoordinates;
 	private final ExplicitCoordinatesElements pExplicitCoordinates;
@@ -1230,7 +1202,7 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 			TerminalsGrammarAccess gaTerminals) {
 		this.grammar = internalFindGrammar(grammarProvider);
 		this.gaTerminals = gaTerminals;
-		this.pDomainModel = new DomainModelElements();
+		this.pDroneProgram = new DroneProgramElements();
 		this.pElement = new ElementElements();
 		this.pCoordinates = new CoordinatesElements();
 		this.pExplicitCoordinates = new ExplicitCoordinatesElements();
@@ -1281,15 +1253,15 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 	}
 
 	
-	//DomainModel:
+	//DroneProgram:
 	//    elements+=Element*
 	//;
-	public DomainModelElements getDomainModelAccess() {
-		return pDomainModel;
+	public DroneProgramElements getDroneProgramAccess() {
+		return pDroneProgram;
 	}
 	
-	public ParserRule getDomainModelRule() {
-		return getDomainModelAccess().getRule();
+	public ParserRule getDroneProgramRule() {
+		return getDroneProgramAccess().getRule();
 	}
 	
 	//Element:
@@ -1341,9 +1313,7 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 	
 	//CreateMap:
 	//    'create map' name=ID '('
-	//    'x =' x=INT
-	//    'y =' y=INT
-	//    'z =' z=INT
+	//        'area =' area=Coordinates
 	//    ')'
 	//;
 	public CreateMapElements getCreateMapAccess() {

@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.nio.charset.StandardCharsets
 import mde.coursework.group_ad.domainmodel.Coordinates
 import java.lang.String
+import org.eclipse.xtext.EcoreUtil2
 
 /**
  * Generates code from your model files on save.
@@ -28,6 +29,7 @@ import java.lang.String
 class DomainmodelGenerator extends AbstractGenerator {
 
 	override void doGenerate(Resource resource, IFileSystemAccess2 fsa, IGeneratorContext context) {
+		val model = resource.contents.head as DroneProgram
         val stringBuilder = new StringBuilder()
         var configDimension = "2D"
         
@@ -38,102 +40,91 @@ class DomainmodelGenerator extends AbstractGenerator {
         	import visualization as vis
         	
 		''')
-        
+		
+		createMapCommand(model, configDimension, stringBuilder)              
+		createDroneCommand2(model, configDimension, stringBuilder)
+       	createObstacle(model, configDimension, stringBuilder, fsa)
+        createEnvironmentCommand(stringBuilder)
 
-        // Iterate over all elements in the resource
-        for (element : resource.allContents.toIterable.filter(Element)) {
-            switch (element) {
-            	ConfigCommand: {            		
-            		var ConfigCommand configCommand = element;
-	                // Check if it has a DimensionCommand
-	                if (configCommand.getDimensionCommand() != null) {
-	                    // Access the dimension property
-	                    configDimension = configCommand.getDimensionCommand().getDimension();
-	                }            		
 
-            	}
-            	
-            	CreateDrone: {
-            		createDroneCommand(element, configDimension, stringBuilder)
-            	}            	
-                CreateMap: {                	
-                	var createEnv = ''''''
-    				if (configDimension == "2D") {
-                		createEnv = '''grid_sizes = («element.x», «element.y»)'''
-                	} else if (configDimension === "3D") {
-                		createEnv = '''grid_sizes = («element.x», «element.y», «element.z»)'''
-                	}     
-                	
-                    stringBuilder.append('''
-						«createEnv»
-					''')
-                }
-                SetDroneStart: {
-                	var startCommand = ''''''
-                	if (configDimension == "2D") {
-                		startCommand = '''start = Node2(«element.x», «element.y», «element.z»)'''
-                	} else if (configDimension === "3D") {
-                		startCommand = '''start = Node(«element.x», «element.y», «element.z»)'''                		
-                	}              	
-                	
-                    stringBuilder.append(startCommand)
-                }
-                SetDroneEnd: {
-                	var startCommand = ''''''
-                	if (configDimension == "2D") {
-                		startCommand = '''end = Node2(«element.x», «element.y», «element.z»)'''
-                	} else if (configDimension == "3D") {
-                		startCommand = '''end = Node(«element.x», «element.y», «element.z»)'''                		
-                	}   
-                }
-                CreateObstacle: {
-                	if (element.path !== null) {
-		                val coordinates = readCoordinatesFromCsv(element.path, element.getName(), configDimension)
-		                stringBuilder.append(coordinates)		                
-            		} else {
-	                    var coordinatesList = element.getCoordinates();            			
-	                    var orrd = processCoordinatesBasedObstacle(coordinatesList, fsa, element.getName());          
-	                    stringBuilder.append(orrd)            			
-            		}                	
-                }
-                CreateEnvironment: {
-                    stringBuilder.append('''	
-                    					
-						env = set_environment(grid_sizes, obstacles)
-					''')
-                }
-            }
-        }
+		createPath(model, configDimension, stringBuilder)
+		createVisualisation(model, configDimension, stringBuilder)
 
-        stringBuilder.append('''
-			path = a_star(start, goal, grid, grid_size)
-			
-			vis.visualize_3d_cubed(grid, start, goal, path)
-		''')
         fsa.generateFile('GeneratedCode.py', stringBuilder.toString)
 	}
 	
-	private def createDroneCommand(CreateDrone element, String configDimension, StringBuilder stringBuilder) {
-	    val Coordinates start = element.getStart();
-	    val Coordinates end = element.getEnd();
-	    val String startCommand = generateCoordinateCommand(start, "start", configDimension);
-	    val String endCommand = generateCoordinateCommand(end, "end", configDimension);
-	    stringBuilder.append(startCommand).append("\n").append(endCommand);
-	}
-		
-	private def String generateCoordinateCommand(Coordinates coordinates, String type, String configDimension) {
-	    val int x = coordinates.getExplicit() != null ? coordinates.getExplicit().getX() : coordinates.getSimple().getX();
-	    val int y = coordinates.getExplicit() != null ? coordinates.getExplicit().getY() : coordinates.getSimple().getY();
-	    val int z = coordinates.getExplicit() != null ? coordinates.getExplicit().getZ() : coordinates.getSimple().getZ();
 	
-	    if ("2D".equals(configDimension)) {
-	        return String.format("%s = Node2(%d, %d)", type, x, y);
-	    } else if ("3D".equals(configDimension)) {
-	        return String.format("%s = Node(%d, %d, %d)", type, x, y, z);
-	    } else {
-	        return ""; // Handle unexpected dimension value appropriately
-	    }
-	}		
+	private def createEnvironmentCommand(StringBuilder stringBuilder) {
+        stringBuilder.append('''	
+        					
+			env = set_environment(grid_sizes, obstacles)
+		''')
+		
+	}
+	
+	private def createPath(DroneProgram program, String configDimension, StringBuilder stringBuilder) {
+		var pathOutput = ''''''
+		
+		val allDrones = EcoreUtil2.getAllContentsOfType(program, CreateDrone)		
+		if (allDrones.size() > 1) {
+			pathOutput = '''paths = astar.calculate_many_paths(starts, goals, env, grid_sizes)'''
+		}
+		else {
+			pathOutput = '''path = a_star(start, goal, env, grid_sizes)'''			
+		}
+		
+		stringBuilder
+			.append('\n')
+			.append(pathOutput)
+	}
+	
+	private def createVisualisation(DroneProgram program, String configDimension, StringBuilder stringBuilder) {
+		var visualisationOutput = ''''''
+		
+		val allDrones = EcoreUtil2.getAllContentsOfType(program, CreateDrone)		
+		if (allDrones.size() > 1) {
+			if (configDimension == "2D") {
+				visualisationOutput = '''visualize_multiple_2d(grid_sizes, obstacles, starts, goals, paths)'''				
+			} else if (configDimension == "3D") {
+				visualisationOutput = '''visualize_multiple_3d(grid_sizes, obstacles, starts, goals, paths)'''						
+			}
+		}
+		else {
+			if (configDimension == "2D") {
+				visualisationOutput = '''vis.visualise_route(env, start, goal, path, "2d")'''		
+			} else if (configDimension == "3D") {
+				visualisationOutput = '''vis.visualise_route(env, start, goal, path, "3d")'''					
+			}			
+		}
+		
+		stringBuilder
+			.append('\n')
+			.append(visualisationOutput)		
+	}	
+	
+	private def createObstacle(DroneProgram program, String configDimension, StringBuilder stringBuilder, IFileSystemAccess2 fsa) {
+		val allObstacles = EcoreUtil2.getAllContentsOfType(program, CreateObstacle)
+	    var sb = new StringBuilder();	    
+		
+	    sb.append('''obstacles = [''')	
+		
+		for (CreateObstacle obstacle : allObstacles ) {
+			if (obstacle.path !== null) {
+	            val coordinates = readCoordinatesFromCsv(obstacle.path, obstacle.getName(), configDimension)
+	            stringBuilder.append(coordinates)		                
+			} else {
+	            var coordinatesList = obstacle.getCoordinates();            			
+	            var orrd = processCoordinatesBasedObstacle(obstacle, fsa, obstacle.getName());          
+       			sb.append(orrd)
+			}               
+			
+		}
+	    sb.append(''']''')	
+		
+		stringBuilder		
+			.append('\n')
+			.append(sb)
+	}
 	
     private def readCoordinatesFromCsv(String path, String obstacleName, String configDimension) {
 	    var sb = new StringBuilder();	    
@@ -156,19 +147,92 @@ class DomainmodelGenerator extends AbstractGenerator {
 	    obstacles  = [ «sb» ]'''
 	}	
 	
-    private def processCoordinatesBasedObstacle(List<Coordinates> coordinates, IFileSystemAccess2 fsa, String obstacleName) {
-        var sb = new StringBuilder();
-	    sb.append('''obstacle: «obstacleName»\nCoordinates:\n''')	
-	    for (coord : coordinates) {
-	        switch coord {
-	            ExplicitCoordinates: {
-	                sb.append('''Explicit - x: «coord.x», y: «coord.y», z: «coord.z»\n''')
-	            }
-	            SimpleCoordinates: {
-	                sb.append('''Simple - x: «coord.x», y: «coord.y», z: «coord.z»\n''')
-	            }
-	        }
+	
+    private def processCoordinatesBasedObstacle(CreateObstacle obstacle, IFileSystemAccess2 fsa, String obstacleName) {
+		var List<String> obstacleCoordinates = newArrayList	
+    	for (Coordinates coord : obstacle.getCoordinates()) {
+		    obstacleCoordinates += getCoordinate(coord)
 	    }	
-	    return sb
+        return obstacleCoordinates.join(',')        
     }
+	
+	
+		
+	private def setDroneStartCommand(SetDroneStart element, String configDimension, StringBuilder stringBuilder) {
+    	//val	startCommand = getCoordinate(element)
+    	
+        stringBuilder.append('''
+        	start
+        ''')
+	}
+
+
+	private def setDroneEndCommand(SetDroneEnd element, String configDimension, StringBuilder stringBuilder) {
+		var startCommand = ''''''
+		if (configDimension == "2D") {
+			startCommand = '''end = Node2(«element.x», «element.y», «element.z»)'''
+		} else if (configDimension == "3D") {
+			startCommand = '''end = Node(«element.x», «element.y», «element.z»)'''                		
+		}   
+		
+		stringBuilder.append(startCommand)
+                	
+	}
+	
+	
+	private def createMapCommand(DroneProgram program, String configDimension, StringBuilder stringBuilder) { 	
+    	
+    	// To do - get single element
+    	val maps = EcoreUtil2.getAllContentsOfType(program, CreateMap)
+	    if (maps.empty) return null
+    	var map = maps.get(0)    	
+    	
+    	val String mapArea = getCoordinate(map.getArea())
+    	
+        stringBuilder
+	    	.append('\n')
+	    	.append('''grid_sizes = «mapArea»''')
+	    	.append('\n')      	
+	}
+	
+	private def createDroneCommand2(DroneProgram program, String configDimension, StringBuilder stringBuilder) {
+		val allDrones = EcoreUtil2.getAllContentsOfType(program, CreateDrone)		
+	
+		var List<String> droneStartCoordinates = newArrayList
+		var List<String> droneEndCoordinates = newArrayList
+		
+		for (CreateDrone drone : allDrones) {
+			droneStartCoordinates += getCoordinate(drone.getStart())
+			droneEndCoordinates += getCoordinate(drone.getEnd())
+		}
+		
+		val startCStr = droneStartCoordinates.join(',')
+		val endCStr = droneEndCoordinates.join(',')
+		
+	    stringBuilder
+		    .append('''start = « if (allDrones.size() > 1) '''[''' »«startCStr»« if (allDrones.size() > 1) ''']''' » ''' )
+		    .append("\n")
+		    .append('''goals =  « if (allDrones.size() > 1) '''[''' »«endCStr»« if (allDrones.size() > 1) ''']''' » ''' )
+	}
+	
+
+	
+
+    
+    private def getCoordinate(Coordinates c) {    	
+    	val x = c.getExplicit() != null ? c.getExplicit().getX() :
+        	c.getSimple() != null ? c.getSimple().getX() : null;
+    	var y = c.getExplicit() != null ? c.getExplicit().getY() :
+        	c.getSimple() != null ? c.getSimple().getY() : null;
+    	var z = c.getExplicit() != null ? c.getExplicit().getZ() :
+        	c.getSimple() != null ? c.getSimple().getZ() : null;
+    	
+    	
+	    if (z == null) {
+	        return '''(«x»,«y»)'''
+	    } else {
+	        return '''(«x»,«y»,«z»)'''
+	    }
+    }
+    	
 }

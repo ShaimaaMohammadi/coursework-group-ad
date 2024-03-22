@@ -24,13 +24,13 @@ public interface DomainmodelFactory extends EFactory
   DomainmodelFactory eINSTANCE = mde.coursework.group_ad.domainmodel.impl.DomainmodelFactoryImpl.init();
 
   /**
-   * Returns a new object of class '<em>Domain Model</em>'.
+   * Returns a new object of class '<em>Drone Program</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return a new object of class '<em>Domain Model</em>'.
+   * @return a new object of class '<em>Drone Program</em>'.
    * @generated
    */
-  DomainModel createDomainModel();
+  DroneProgram createDroneProgram();
 
   /**
    * Returns a new object of class '<em>Element</em>'.

@@ -65,7 +65,7 @@ public class DomainmodelFactoryImpl extends EFactoryImpl implements DomainmodelF
   {
     switch (eClass.getClassifierID())
     {
-      case DomainmodelPackage.DOMAIN_MODEL: return createDomainModel();
+      case DomainmodelPackage.DRONE_PROGRAM: return createDroneProgram();
       case DomainmodelPackage.ELEMENT: return createElement();
       case DomainmodelPackage.COORDINATES: return createCoordinates();
       case DomainmodelPackage.EXPLICIT_COORDINATES: return createExplicitCoordinates();
@@ -95,10 +95,10 @@ public class DomainmodelFactoryImpl extends EFactoryImpl implements DomainmodelF
    * @generated
    */
   @Override
-  public DomainModel createDomainModel()
+  public DroneProgram createDroneProgram()
   {
-    DomainModelImpl domainModel = new DomainModelImpl();
-    return domainModel;
+    DroneProgramImpl droneProgram = new DroneProgramImpl();
+    return droneProgram;
   }
 
   /**

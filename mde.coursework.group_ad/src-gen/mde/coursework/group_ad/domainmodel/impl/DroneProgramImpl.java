@@ -5,8 +5,8 @@ package mde.coursework.group_ad.domainmodel.impl;
 
 import java.util.Collection;
 
-import mde.coursework.group_ad.domainmodel.DomainModel;
 import mde.coursework.group_ad.domainmodel.DomainmodelPackage;
+import mde.coursework.group_ad.domainmodel.DroneProgram;
 import mde.coursework.group_ad.domainmodel.Element;
 
 import org.eclipse.emf.common.notify.NotificationChain;
@@ -23,18 +23,18 @@ import org.eclipse.emf.ecore.util.InternalEList;
 
 /**
  * <!-- begin-user-doc -->
- * An implementation of the model object '<em><b>Domain Model</b></em>'.
+ * An implementation of the model object '<em><b>Drone Program</b></em>'.
  * <!-- end-user-doc -->
  * <p>
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link mde.coursework.group_ad.domainmodel.impl.DomainModelImpl#getElements <em>Elements</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.impl.DroneProgramImpl#getElements <em>Elements</em>}</li>
  * </ul>
  *
  * @generated
  */
-public class DomainModelImpl extends MinimalEObjectImpl.Container implements DomainModel
+public class DroneProgramImpl extends MinimalEObjectImpl.Container implements DroneProgram
 {
   /**
    * The cached value of the '{@link #getElements() <em>Elements</em>}' containment reference list.
@@ -51,7 +51,7 @@ public class DomainModelImpl extends MinimalEObjectImpl.Container implements Dom
    * <!-- end-user-doc -->
    * @generated
    */
-  protected DomainModelImpl()
+  protected DroneProgramImpl()
   {
     super();
   }
@@ -64,7 +64,7 @@ public class DomainModelImpl extends MinimalEObjectImpl.Container implements Dom
   @Override
   protected EClass eStaticClass()
   {
-    return DomainmodelPackage.Literals.DOMAIN_MODEL;
+    return DomainmodelPackage.Literals.DRONE_PROGRAM;
   }
 
   /**
@@ -77,7 +77,7 @@ public class DomainModelImpl extends MinimalEObjectImpl.Container implements Dom
   {
     if (elements == null)
     {
-      elements = new EObjectContainmentEList<Element>(Element.class, this, DomainmodelPackage.DOMAIN_MODEL__ELEMENTS);
+      elements = new EObjectContainmentEList<Element>(Element.class, this, DomainmodelPackage.DRONE_PROGRAM__ELEMENTS);
     }
     return elements;
   }
@@ -92,7 +92,7 @@ public class DomainModelImpl extends MinimalEObjectImpl.Container implements Dom
   {
     switch (featureID)
     {
-      case DomainmodelPackage.DOMAIN_MODEL__ELEMENTS:
+      case DomainmodelPackage.DRONE_PROGRAM__ELEMENTS:
         return ((InternalEList<?>)getElements()).basicRemove(otherEnd, msgs);
     }
     return super.eInverseRemove(otherEnd, featureID, msgs);
@@ -108,7 +108,7 @@ public class DomainModelImpl extends MinimalEObjectImpl.Container implements Dom
   {
     switch (featureID)
     {
-      case DomainmodelPackage.DOMAIN_MODEL__ELEMENTS:
+      case DomainmodelPackage.DRONE_PROGRAM__ELEMENTS:
         return getElements();
     }
     return super.eGet(featureID, resolve, coreType);
@@ -125,7 +125,7 @@ public class DomainModelImpl extends MinimalEObjectImpl.Container implements Dom
   {
     switch (featureID)
     {
-      case DomainmodelPackage.DOMAIN_MODEL__ELEMENTS:
+      case DomainmodelPackage.DRONE_PROGRAM__ELEMENTS:
         getElements().clear();
         getElements().addAll((Collection<? extends Element>)newValue);
         return;
@@ -143,7 +143,7 @@ public class DomainModelImpl extends MinimalEObjectImpl.Container implements Dom
   {
     switch (featureID)
     {
-      case DomainmodelPackage.DOMAIN_MODEL__ELEMENTS:
+      case DomainmodelPackage.DRONE_PROGRAM__ELEMENTS:
         getElements().clear();
         return;
     }
@@ -160,10 +160,10 @@ public class DomainModelImpl extends MinimalEObjectImpl.Container implements Dom
   {
     switch (featureID)
     {
-      case DomainmodelPackage.DOMAIN_MODEL__ELEMENTS:
+      case DomainmodelPackage.DRONE_PROGRAM__ELEMENTS:
         return elements != null && !elements.isEmpty();
     }
     return super.eIsSet(featureID);
   }
 
-} //DomainModelImpl
+} //DroneProgramImpl

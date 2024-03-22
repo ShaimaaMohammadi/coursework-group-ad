@@ -4,6 +4,16 @@
 package mde.coursework.group_ad.validation;
 
 
+import org.eclipse.emf.common.util.EList;
+import org.eclipse.xtext.validation.Check;
+import org.eclipse.xtext.validation.ValidationMessageAcceptor;
+import mde.coursework.group_ad.domainmodel.CreateDrone;
+import mde.coursework.group_ad.domainmodel.Coordinates;
+
+import mde.coursework.group_ad.domainmodel.*;
+
+
+
 /**
  * This class contains custom validation rules. 
  *
@@ -11,15 +21,129 @@ package mde.coursework.group_ad.validation;
  */
 public class DomainmodelValidator extends AbstractDomainmodelValidator {
 	
-//	public static final String INVALID_NAME = "invalidName";
-//
-//	@Check
-//	public void checkGreetingStartsWithCapital(Greeting greeting) {
-//		if (!Character.isUpperCase(greeting.getName().charAt(0))) {
-//			warning("Name should start with a capital",
-//					DomainmodelPackage.Literals.GREETING__NAME,
-//					INVALID_NAME);
-//		}
-//	}
+    @Check
+    public void checkDroneStartEndNotSame(CreateDrone drone) {
+        if (drone.getStart() != null && drone.getEnd() != null) {
+            // Use helper methods to extract coordinates
+            Integer startX = extractX(drone.getStart());
+            Integer startY = extractY(drone.getStart());
+            Integer startZ = extractZ(drone.getStart());
+
+            Integer endX = extractX(drone.getEnd());
+            Integer endY = extractY(drone.getEnd());
+            Integer endZ = extractZ(drone.getEnd());
+
+            // Check if start and end coordinates are the same
+            boolean sameCoordinates = startX.equals(endX) && startY.equals(endY) && (startZ == null ? endZ == null : startZ.equals(endZ));
+
+            if (sameCoordinates) {
+                error("Drone's start and end coordinates must not be the same",
+                      DomainmodelPackage.Literals.CREATE_DRONE__END,
+                      ValidationMessageAcceptor.INSIGNIFICANT_INDEX,
+                      "start-end-same-error");
+            }
+        }
+    }
+    
+    @Check
+    public void checkDroneCoordinatesNotOnObstacles(CreateDrone drone) {
+    	DroneProgram model = (DroneProgram) drone.eContainer();
+        if (model != null) {
+            for (Element element : model.getElements()) {
+                if (element instanceof CreateObstacle) {
+                    CreateObstacle obstacle = (CreateObstacle) element;
+                    checkObstacleCoordinates(drone.getStart(), obstacle, "Start");
+                    checkObstacleCoordinates(drone.getEnd(), obstacle, "End");
+                }
+            }
+        }
+    }
+    
+    @Check
+    public void checkDroneCoordinatesWithinMap(CreateDrone drone) {
+        CreateMap map = findMapForDrone(drone);
+        if (map != null) {
+            if (!coordinatesWithinMap(drone.getStart(), map)) {
+                error("Drone's start coordinates are outside the map boundaries",
+                      DomainmodelPackage.Literals.CREATE_DRONE__START,
+                      ValidationMessageAcceptor.INSIGNIFICANT_INDEX,
+                      "drone-start-outside-map");
+            }
+            if (!coordinatesWithinMap(drone.getEnd(), map)) {
+                error("Drone's end coordinates are outside the map boundaries",
+                      DomainmodelPackage.Literals.CREATE_DRONE__END,
+                      ValidationMessageAcceptor.INSIGNIFICANT_INDEX,
+                      "drone-end-outside-map");
+            }
+        }
+    }
+    
+    private void checkObstacleCoordinates(Coordinates droneCoordinates, CreateObstacle obstacle, String pointType) {
+        EList<Coordinates> obstacleCoordinates = obstacle.getCoordinates();
+        for (Coordinates obstacleCoord : obstacleCoordinates) {
+            if (coordinatesMatch(droneCoordinates, obstacleCoord)) {
+                error("Drone's " + pointType + " coordinates must not coincide with obstacle coordinates",
+                      DomainmodelPackage.Literals.CREATE_DRONE__START, // Use _END for "End" pointType
+                      ValidationMessageAcceptor.INSIGNIFICANT_INDEX,
+                      pointType.toLowerCase() + "-coordinates-obstacle-error");
+            }
+        }
+    }
+    
+    private boolean coordinatesMatch(Coordinates c1, Coordinates c2) {
+        Integer x1 = extractX(c1), y1 = extractY(c1), z1 = extractZ(c1);
+        Integer x2 = extractX(c2), y2 = extractY(c2), z2 = extractZ(c2);
+        
+        return x1.equals(x2) && y1.equals(y2) && (z1 == null ? z2 == null : z1.equals(z2));
+    }
+        
+    
+
+    
+    private CreateMap findMapForDrone(CreateDrone drone) {
+    	DroneProgram model = (DroneProgram) drone.eContainer();
+        for (Element element : model.getElements()) {
+            if (element instanceof CreateEnvironment) {
+                CreateEnvironment environment = (CreateEnvironment) element;
+                if (environment.getDrones().contains(drone)) {
+                    return environment.getMap();
+                }
+            }
+        }
+        return null;
+    }
+    
+    private boolean coordinatesWithinMap(Coordinates coordinates, CreateMap map) {
+        Integer x = extractX(coordinates);
+        Integer y = extractY(coordinates);
+        Integer z = extractZ(coordinates);
+        
+        Integer mapX = extractX(map.getArea());
+        Integer mapY = extractY(map.getArea());
+        Integer mapZ = extractZ(map.getArea());
+
+
+        return x >= 0 && x <= mapX && y >= 0 && y <= mapY && 
+               (z == null || (z >= 0 && z <= mapZ));
+    }
+    
+    private Integer extractX(Coordinates c) {
+    	if (c.getExplicit() != null) {
+    		return c.getExplicit().getX();
+    	} else if (c.getSimple() != null ) {
+    		return c.getSimple().getX();
+    	}    		
+        return null;
+    }
+
+    private Integer extractY(Coordinates c) {
+        return c.getExplicit() != null ? c.getExplicit().getY() :
+        	c.getSimple() != null ? c.getSimple().getY() : null;
+    }
+
+    private Integer extractZ(Coordinates c) {
+        return c.getExplicit() != null ? c.getExplicit().getZ() :
+        	c.getSimple() != null ? c.getSimple().getZ() : null;
+    }
 	
 }

@@ -76,9 +76,9 @@ public class DomainmodelAdapterFactory extends AdapterFactoryImpl
     new DomainmodelSwitch<Adapter>()
     {
       @Override
-      public Adapter caseDomainModel(DomainModel object)
+      public Adapter caseDroneProgram(DroneProgram object)
       {
-        return createDomainModelAdapter();
+        return createDroneProgramAdapter();
       }
       @Override
       public Adapter caseElement(Element object)
@@ -193,16 +193,16 @@ public class DomainmodelAdapterFactory extends AdapterFactoryImpl
 
 
   /**
-   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.DomainModel <em>Domain Model</em>}'.
+   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.DroneProgram <em>Drone Program</em>}'.
    * <!-- begin-user-doc -->
    * This default implementation returns null so that we can easily ignore cases;
    * it's useful to ignore a case when inheritance will catch all the cases anyway.
    * <!-- end-user-doc -->
    * @return the new adapter.
-   * @see mde.coursework.group_ad.domainmodel.DomainModel
+   * @see mde.coursework.group_ad.domainmodel.DroneProgram
    * @generated
    */
-  public Adapter createDomainModelAdapter()
+  public Adapter createDroneProgramAdapter()
   {
     return null;
   }

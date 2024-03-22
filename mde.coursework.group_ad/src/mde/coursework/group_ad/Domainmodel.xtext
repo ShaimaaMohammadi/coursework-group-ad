@@ -2,7 +2,7 @@ grammar mde.coursework.group_ad.Domainmodel with org.eclipse.xtext.common.Termin
 
 generate domainmodel "http://www.coursework.mde/group_ad/Domainmodel"
 
-DomainModel:
+DroneProgram:
     elements+=Element*
 ;
 
@@ -27,9 +27,7 @@ SimpleCoordinates:
 
 CreateMap:
     'create map' name=ID '('
-    'x =' x=INT
-    'y =' y=INT
-    'z =' z=INT
+    	'area =' area=Coordinates  
     ')'
 ;
 
