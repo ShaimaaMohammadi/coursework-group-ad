@@ -5,8 +5,10 @@ import matplotlib.colors as mcolors
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 from matplotlib.animation import FuncAnimation
 import numpy as np
+from collections import namedtuple
 
-from node import Node2, Node3
+Node3 = namedtuple('Node3', 'x y z')
+Node2 = namedtuple('Node2', 'x y')
 
 matplotlib.use('Qt5Agg')
 
@@ -124,6 +126,10 @@ def visualize_2d_route(grid, start, goal, path):
 
 
 def visualise_route(grid, start, goal, path, mode):
+    if path is None or not path:
+        print("No possible path found")
+        return
+
     if mode == "2d":
         visualize_2d_route(grid, start, goal, path)
     elif mode == "3d":
@@ -300,7 +306,12 @@ def visualize_multiple_3d(grid_sizes, obstacles, starts, goals, paths):
 
 
 def visualize_multiple(grid_sizes, obstacles, starts, goals, paths, mode):
+    if paths is None or not paths or all(path is None for path in paths):
+        print("No possible path found")
+        return
+
     if mode == "2d":
         visualize_multiple_2d(grid_sizes, obstacles, starts, goals, paths)
     elif mode == "3d":
         visualize_multiple_3d(grid_sizes, obstacles, starts, goals, paths)
+

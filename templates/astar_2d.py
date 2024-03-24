@@ -1,5 +1,7 @@
 import heapq
-from node import Node2
+from collections import namedtuple
+
+Node2 = namedtuple('Node2', 'x y')
 
 
 def heuristic(node, goal):
