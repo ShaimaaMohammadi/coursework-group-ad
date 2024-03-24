@@ -125,14 +125,16 @@ def visualize_2d_route(grid, start, goal, path):
     plt.show()
 
 
-def visualise_route(grid, start, goal, path, mode):
+def visualise_route(grid, start, goal, path):
     if path is None or not path:
         print("No possible path found")
         return
 
-    if mode == "2d":
+    mode = grid.ndim
+
+    if mode == 2:
         visualize_2d_route(grid, start, goal, path)
-    elif mode == "3d":
+    elif mode == 3:
         visualize_3d_cubed(grid, start, goal, path)
 
 
@@ -172,20 +174,20 @@ def visualise_env_3d(grid):
     plt.show()
 
 
-def visualise_env(grid, mode):
-    if mode == "2d":
+def visualise_env(grid):
+    mode = grid.ndim
+
+    if mode == 2:
         visualise_env_2d(grid)
-    elif mode == "3d":
+    elif mode == 3:
         visualise_env_3d(grid)
 
 
 def setup_multiple_vis_2d(ax, grid_sizes, obstacles, starts, goals):
-    """Set up the initial visualization environment."""
     ax.set_xlim(-1, grid_sizes[1])
     ax.set_ylim(-1, grid_sizes[0])
     plt.grid()
 
-    # Plot obstacles, start points, and goal points
     for obs in obstacles:
         ax.plot(obs[1], obs[0], 'ks', markersize=10)  # Obstacle
     for start in starts:
@@ -305,13 +307,15 @@ def visualize_multiple_3d(grid_sizes, obstacles, starts, goals, paths):
     plt.show()  # Display the animation
 
 
-def visualize_multiple(grid_sizes, obstacles, starts, goals, paths, mode):
+def visualize_multiple(grid_sizes, obstacles, starts, goals, paths):
     if paths is None or not paths or all(path is None for path in paths):
         print("No possible path found")
         return
 
-    if mode == "2d":
+    mode = len(grid_sizes)
+
+    if mode == 2:
         visualize_multiple_2d(grid_sizes, obstacles, starts, goals, paths)
-    elif mode == "3d":
+    elif mode == 3:
         visualize_multiple_3d(grid_sizes, obstacles, starts, goals, paths)
 

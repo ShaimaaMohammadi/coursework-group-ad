@@ -1,5 +1,5 @@
 from grid_utilities import set_environment
-from astar_3d import a_star
+from astar import a_star
 import visualization as vis
 
 
@@ -14,4 +14,4 @@ goal = (4, 3, 4)
 
 path = a_star(start, goal, env, grid_sizes)
 
-vis.visualise_route(env, start, goal, path, "3d")
+vis.visualise_route(env, start, goal, path)

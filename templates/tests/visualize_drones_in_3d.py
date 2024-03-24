@@ -1,5 +1,5 @@
 from grid_utilities import set_environment
-import astar_3d as astar
+from astar import calculate_many_paths
 from visualization import visualize_multiple
 
 grid_sizes = (7, 7, 7)
@@ -11,6 +11,6 @@ goals = [(4, 1, 3), (1, 2, 2), (6, 0, 6)]
 
 env = set_environment(grid_sizes, obstacles)
 
-paths = astar.calculate_many_paths(starts, goals, env, grid_sizes)
+paths = calculate_many_paths(starts, goals, env, grid_sizes)
 
-visualize_multiple(grid_sizes, obstacles, starts, goals, paths, "3d")
+visualize_multiple(grid_sizes, obstacles, starts, goals, paths)

@@ -8,4 +8,4 @@ obstacles = [(1, 1, 1), (2, 2, 3), (3, 3, 3), (4, 2, 5), (3, 4, 3), (3, 1, 3), (
 
 env = set_environment(grid_sizes, obstacles)
 
-vis.visualise_env(env, "3d")
+vis.visualise_env(env)
