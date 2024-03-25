@@ -12,26 +12,15 @@ import java.util.ArrayList;
 
 @SuppressWarnings("all")
 public class InternalDomainmodelLexer extends Lexer {
-    public static final int T__50=50;
     public static final int T__19=19;
     public static final int T__15=15;
-    public static final int T__59=59;
     public static final int T__16=16;
     public static final int T__17=17;
     public static final int T__18=18;
     public static final int T__11=11;
-    public static final int T__55=55;
     public static final int T__12=12;
-    public static final int T__56=56;
     public static final int T__13=13;
-    public static final int T__57=57;
     public static final int T__14=14;
-    public static final int T__58=58;
-    public static final int T__51=51;
-    public static final int T__52=52;
-    public static final int T__53=53;
-    public static final int T__54=54;
-    public static final int T__60=60;
     public static final int RULE_ID=5;
     public static final int T__26=26;
     public static final int T__27=27;
@@ -60,12 +49,8 @@ public class InternalDomainmodelLexer extends Lexer {
     public static final int T__32=32;
     public static final int RULE_WS=9;
     public static final int RULE_ANY_OTHER=10;
-    public static final int T__48=48;
-    public static final int T__49=49;
     public static final int T__44=44;
     public static final int T__45=45;
-    public static final int T__46=46;
-    public static final int T__47=47;
     public static final int T__40=40;
     public static final int T__41=41;
     public static final int T__42=42;
@@ -89,10 +74,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__11;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:11:7: ( 'up' )
-            // InternalDomainmodel.g:11:9: 'up'
+            // InternalDomainmodel.g:11:7: ( '2D' )
+            // InternalDomainmodel.g:11:9: '2D'
             {
-            match("up"); 
+            match("2D"); 
 
 
             }
@@ -110,10 +95,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__12;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:12:7: ( 'down' )
-            // InternalDomainmodel.g:12:9: 'down'
+            // InternalDomainmodel.g:12:7: ( '3D' )
+            // InternalDomainmodel.g:12:9: '3D'
             {
-            match("down"); 
+            match("3D"); 
 
 
             }
@@ -131,10 +116,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__13;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:13:7: ( 'left' )
-            // InternalDomainmodel.g:13:9: 'left'
+            // InternalDomainmodel.g:13:7: ( 'Manual' )
+            // InternalDomainmodel.g:13:9: 'Manual'
             {
-            match("left"); 
+            match("Manual"); 
 
 
             }
@@ -152,10 +137,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__14;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:14:7: ( 'right' )
-            // InternalDomainmodel.g:14:9: 'right'
+            // InternalDomainmodel.g:14:7: ( 'Automatic' )
+            // InternalDomainmodel.g:14:9: 'Automatic'
             {
-            match("right"); 
+            match("Automatic"); 
 
 
             }
@@ -173,11 +158,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__15;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:15:7: ( 'forward' )
-            // InternalDomainmodel.g:15:9: 'forward'
+            // InternalDomainmodel.g:15:7: ( '(' )
+            // InternalDomainmodel.g:15:9: '('
             {
-            match("forward"); 
-
+            match('('); 
 
             }
 
@@ -194,11 +178,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__16;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:16:7: ( 'backward' )
-            // InternalDomainmodel.g:16:9: 'backward'
+            // InternalDomainmodel.g:16:7: ( ')' )
+            // InternalDomainmodel.g:16:9: ')'
             {
-            match("backward"); 
-
+            match(')'); 
 
             }
 
@@ -215,10 +198,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__17;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:17:7: ( '2D' )
-            // InternalDomainmodel.g:17:9: '2D'
+            // InternalDomainmodel.g:17:7: ( 'create map' )
+            // InternalDomainmodel.g:17:9: 'create map'
             {
-            match("2D"); 
+            match("create map"); 
 
 
             }
@@ -236,10 +219,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__18;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:18:7: ( '3D' )
-            // InternalDomainmodel.g:18:9: '3D'
+            // InternalDomainmodel.g:18:7: ( 'area =' )
+            // InternalDomainmodel.g:18:9: 'area ='
             {
-            match("3D"); 
+            match("area ="); 
 
 
             }
@@ -257,10 +240,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__19;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:19:7: ( 'Manual' )
-            // InternalDomainmodel.g:19:9: 'Manual'
+            // InternalDomainmodel.g:19:7: ( 'create payload' )
+            // InternalDomainmodel.g:19:9: 'create payload'
             {
-            match("Manual"); 
+            match("create payload"); 
 
 
             }
@@ -278,10 +261,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__20;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:20:7: ( 'Automatic' )
-            // InternalDomainmodel.g:20:9: 'Automatic'
+            // InternalDomainmodel.g:20:7: ( 'weight =' )
+            // InternalDomainmodel.g:20:9: 'weight ='
             {
-            match("Automatic"); 
+            match("weight ="); 
 
 
             }
@@ -299,10 +282,11 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__21;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:21:7: ( '(' )
-            // InternalDomainmodel.g:21:9: '('
+            // InternalDomainmodel.g:21:7: ( 'size =' )
+            // InternalDomainmodel.g:21:9: 'size ='
             {
-            match('('); 
+            match("size ="); 
+
 
             }
 
@@ -319,10 +303,11 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__22;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:22:7: ( ')' )
-            // InternalDomainmodel.g:22:9: ')'
+            // InternalDomainmodel.g:22:7: ( 'create drone' )
+            // InternalDomainmodel.g:22:9: 'create drone'
             {
-            match(')'); 
+            match("create drone"); 
+
 
             }
 
@@ -339,10 +324,11 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__23;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:23:7: ( 'x' )
-            // InternalDomainmodel.g:23:9: 'x'
+            // InternalDomainmodel.g:23:7: ( 'name =' )
+            // InternalDomainmodel.g:23:9: 'name ='
             {
-            match('x'); 
+            match("name ="); 
+
 
             }
 
@@ -359,10 +345,11 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__24;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:24:7: ( '=' )
-            // InternalDomainmodel.g:24:9: '='
+            // InternalDomainmodel.g:24:7: ( 'mass =' )
+            // InternalDomainmodel.g:24:9: 'mass ='
             {
-            match('='); 
+            match("mass ="); 
+
 
             }
 
@@ -379,10 +366,11 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__25;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:25:7: ( 'y' )
-            // InternalDomainmodel.g:25:9: 'y'
+            // InternalDomainmodel.g:25:7: ( 'speed =' )
+            // InternalDomainmodel.g:25:9: 'speed ='
             {
-            match('y'); 
+            match("speed ="); 
+
 
             }
 
@@ -399,10 +387,11 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__26;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:26:7: ( 'z' )
-            // InternalDomainmodel.g:26:9: 'z'
+            // InternalDomainmodel.g:26:7: ( 'energy =' )
+            // InternalDomainmodel.g:26:9: 'energy ='
             {
-            match('z'); 
+            match("energy ="); 
+
 
             }
 
@@ -419,10 +408,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__27;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:27:7: ( 'create map' )
-            // InternalDomainmodel.g:27:9: 'create map'
+            // InternalDomainmodel.g:27:7: ( 'start =' )
+            // InternalDomainmodel.g:27:9: 'start ='
             {
-            match("create map"); 
+            match("start ="); 
 
 
             }
@@ -440,10 +429,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__28;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:28:7: ( 'area =' )
-            // InternalDomainmodel.g:28:9: 'area ='
+            // InternalDomainmodel.g:28:7: ( 'end =' )
+            // InternalDomainmodel.g:28:9: 'end ='
             {
-            match("area ="); 
+            match("end ="); 
 
 
             }
@@ -461,10 +450,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__29;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:29:7: ( 'create payload' )
-            // InternalDomainmodel.g:29:9: 'create payload'
+            // InternalDomainmodel.g:29:7: ( 'payload =' )
+            // InternalDomainmodel.g:29:9: 'payload ='
             {
-            match("create payload"); 
+            match("payload ="); 
 
 
             }
@@ -482,10 +471,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__30;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:30:7: ( 'weight =' )
-            // InternalDomainmodel.g:30:9: 'weight ='
+            // InternalDomainmodel.g:30:7: ( 'config' )
+            // InternalDomainmodel.g:30:9: 'config'
             {
-            match("weight ="); 
+            match("config"); 
 
 
             }
@@ -503,10 +492,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__31;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:31:7: ( 'size =' )
-            // InternalDomainmodel.g:31:9: 'size ='
+            // InternalDomainmodel.g:31:7: ( 'dimension' )
+            // InternalDomainmodel.g:31:9: 'dimension'
             {
-            match("size ="); 
+            match("dimension"); 
 
 
             }
@@ -524,10 +513,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__32;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:32:7: ( 'create drone' )
-            // InternalDomainmodel.g:32:9: 'create drone'
+            // InternalDomainmodel.g:32:7: ( 'interaction' )
+            // InternalDomainmodel.g:32:9: 'interaction'
             {
-            match("create drone"); 
+            match("interaction"); 
 
 
             }
@@ -545,10 +534,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__33;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:33:7: ( 'speed =' )
-            // InternalDomainmodel.g:33:9: 'speed ='
+            // InternalDomainmodel.g:33:7: ( 'create obstacle' )
+            // InternalDomainmodel.g:33:9: 'create obstacle'
             {
-            match("speed ="); 
+            match("create obstacle"); 
 
 
             }
@@ -566,10 +555,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__34;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:34:7: ( 'lift =' )
-            // InternalDomainmodel.g:34:9: 'lift ='
+            // InternalDomainmodel.g:34:7: ( 'from' )
+            // InternalDomainmodel.g:34:9: 'from'
             {
-            match("lift ="); 
+            match("from"); 
 
 
             }
@@ -587,10 +576,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__35;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:35:7: ( 'energy =' )
-            // InternalDomainmodel.g:35:9: 'energy ='
+            // InternalDomainmodel.g:35:7: ( 'create environment' )
+            // InternalDomainmodel.g:35:9: 'create environment'
             {
-            match("energy ="); 
+            match("create environment"); 
 
 
             }
@@ -608,10 +597,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__36;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:36:7: ( 'start =' )
-            // InternalDomainmodel.g:36:9: 'start ='
+            // InternalDomainmodel.g:36:7: ( 'map =' )
+            // InternalDomainmodel.g:36:9: 'map ='
             {
-            match("start ="); 
+            match("map ="); 
 
 
             }
@@ -629,10 +618,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__37;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:37:7: ( 'end =' )
-            // InternalDomainmodel.g:37:9: 'end ='
+            // InternalDomainmodel.g:37:7: ( 'obstacles =' )
+            // InternalDomainmodel.g:37:9: 'obstacles ='
             {
-            match("end ="); 
+            match("obstacles ="); 
 
 
             }
@@ -650,11 +639,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__38;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:38:7: ( 'payload =' )
-            // InternalDomainmodel.g:38:9: 'payload ='
+            // InternalDomainmodel.g:38:7: ( '[' )
+            // InternalDomainmodel.g:38:9: '['
             {
-            match("payload ="); 
-
+            match('['); 
 
             }
 
@@ -671,11 +659,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__39;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:39:7: ( 'move' )
-            // InternalDomainmodel.g:39:9: 'move'
+            // InternalDomainmodel.g:39:7: ( ']' )
+            // InternalDomainmodel.g:39:9: ']'
             {
-            match("move"); 
-
+            match(']'); 
 
             }
 
@@ -692,11 +679,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__40;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:40:7: ( 'config' )
-            // InternalDomainmodel.g:40:9: 'config'
+            // InternalDomainmodel.g:40:7: ( ',' )
+            // InternalDomainmodel.g:40:9: ','
             {
-            match("config"); 
-
+            match(','); 
 
             }
 
@@ -713,10 +699,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__41;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:41:7: ( 'dimension' )
-            // InternalDomainmodel.g:41:9: 'dimension'
+            // InternalDomainmodel.g:41:7: ( 'drones =' )
+            // InternalDomainmodel.g:41:9: 'drones ='
             {
-            match("dimension"); 
+            match("drones ="); 
 
 
             }
@@ -734,10 +720,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__42;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:42:7: ( 'interaction' )
-            // InternalDomainmodel.g:42:9: 'interaction'
+            // InternalDomainmodel.g:42:7: ( 'add' )
+            // InternalDomainmodel.g:42:9: 'add'
             {
-            match("interaction"); 
+            match("add"); 
 
 
             }
@@ -755,10 +741,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__43;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:43:7: ( 'create obstacle' )
-            // InternalDomainmodel.g:43:9: 'create obstacle'
+            // InternalDomainmodel.g:43:7: ( 'to' )
+            // InternalDomainmodel.g:43:9: 'to'
             {
-            match("create obstacle"); 
+            match("to"); 
 
 
             }
@@ -776,10 +762,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__44;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:44:7: ( 'from' )
-            // InternalDomainmodel.g:44:9: 'from'
+            // InternalDomainmodel.g:44:7: ( 'remove' )
+            // InternalDomainmodel.g:44:9: 'remove'
             {
-            match("from"); 
+            match("remove"); 
 
 
             }
@@ -797,10 +783,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = T__45;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:45:7: ( 'create environment' )
-            // InternalDomainmodel.g:45:9: 'create environment'
+            // InternalDomainmodel.g:45:7: ( 'print drone stats' )
+            // InternalDomainmodel.g:45:9: 'print drone stats'
             {
-            match("create environment"); 
+            match("print drone stats"); 
 
 
             }
@@ -813,328 +799,15 @@ public class InternalDomainmodelLexer extends Lexer {
     }
     // $ANTLR end "T__45"
 
-    // $ANTLR start "T__46"
-    public final void mT__46() throws RecognitionException {
-        try {
-            int _type = T__46;
-            int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:46:7: ( 'map =' )
-            // InternalDomainmodel.g:46:9: 'map ='
-            {
-            match("map ="); 
-
-
-            }
-
-            state.type = _type;
-            state.channel = _channel;
-        }
-        finally {
-        }
-    }
-    // $ANTLR end "T__46"
-
-    // $ANTLR start "T__47"
-    public final void mT__47() throws RecognitionException {
-        try {
-            int _type = T__47;
-            int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:47:7: ( 'obstacles =' )
-            // InternalDomainmodel.g:47:9: 'obstacles ='
-            {
-            match("obstacles ="); 
-
-
-            }
-
-            state.type = _type;
-            state.channel = _channel;
-        }
-        finally {
-        }
-    }
-    // $ANTLR end "T__47"
-
-    // $ANTLR start "T__48"
-    public final void mT__48() throws RecognitionException {
-        try {
-            int _type = T__48;
-            int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:48:7: ( '[' )
-            // InternalDomainmodel.g:48:9: '['
-            {
-            match('['); 
-
-            }
-
-            state.type = _type;
-            state.channel = _channel;
-        }
-        finally {
-        }
-    }
-    // $ANTLR end "T__48"
-
-    // $ANTLR start "T__49"
-    public final void mT__49() throws RecognitionException {
-        try {
-            int _type = T__49;
-            int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:49:7: ( ']' )
-            // InternalDomainmodel.g:49:9: ']'
-            {
-            match(']'); 
-
-            }
-
-            state.type = _type;
-            state.channel = _channel;
-        }
-        finally {
-        }
-    }
-    // $ANTLR end "T__49"
-
-    // $ANTLR start "T__50"
-    public final void mT__50() throws RecognitionException {
-        try {
-            int _type = T__50;
-            int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:50:7: ( 'drones =' )
-            // InternalDomainmodel.g:50:9: 'drones ='
-            {
-            match("drones ="); 
-
-
-            }
-
-            state.type = _type;
-            state.channel = _channel;
-        }
-        finally {
-        }
-    }
-    // $ANTLR end "T__50"
-
-    // $ANTLR start "T__51"
-    public final void mT__51() throws RecognitionException {
-        try {
-            int _type = T__51;
-            int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:51:7: ( 'add' )
-            // InternalDomainmodel.g:51:9: 'add'
-            {
-            match("add"); 
-
-
-            }
-
-            state.type = _type;
-            state.channel = _channel;
-        }
-        finally {
-        }
-    }
-    // $ANTLR end "T__51"
-
-    // $ANTLR start "T__52"
-    public final void mT__52() throws RecognitionException {
-        try {
-            int _type = T__52;
-            int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:52:7: ( 'to' )
-            // InternalDomainmodel.g:52:9: 'to'
-            {
-            match("to"); 
-
-
-            }
-
-            state.type = _type;
-            state.channel = _channel;
-        }
-        finally {
-        }
-    }
-    // $ANTLR end "T__52"
-
-    // $ANTLR start "T__53"
-    public final void mT__53() throws RecognitionException {
-        try {
-            int _type = T__53;
-            int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:53:7: ( 'remove' )
-            // InternalDomainmodel.g:53:9: 'remove'
-            {
-            match("remove"); 
-
-
-            }
-
-            state.type = _type;
-            state.channel = _channel;
-        }
-        finally {
-        }
-    }
-    // $ANTLR end "T__53"
-
-    // $ANTLR start "T__54"
-    public final void mT__54() throws RecognitionException {
-        try {
-            int _type = T__54;
-            int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:54:7: ( 'set' )
-            // InternalDomainmodel.g:54:9: 'set'
-            {
-            match("set"); 
-
-
-            }
-
-            state.type = _type;
-            state.channel = _channel;
-        }
-        finally {
-        }
-    }
-    // $ANTLR end "T__54"
-
-    // $ANTLR start "T__55"
-    public final void mT__55() throws RecognitionException {
-        try {
-            int _type = T__55;
-            int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:55:7: ( 'start' )
-            // InternalDomainmodel.g:55:9: 'start'
-            {
-            match("start"); 
-
-
-            }
-
-            state.type = _type;
-            state.channel = _channel;
-        }
-        finally {
-        }
-    }
-    // $ANTLR end "T__55"
-
-    // $ANTLR start "T__56"
-    public final void mT__56() throws RecognitionException {
-        try {
-            int _type = T__56;
-            int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:56:7: ( 'x=' )
-            // InternalDomainmodel.g:56:9: 'x='
-            {
-            match("x="); 
-
-
-            }
-
-            state.type = _type;
-            state.channel = _channel;
-        }
-        finally {
-        }
-    }
-    // $ANTLR end "T__56"
-
-    // $ANTLR start "T__57"
-    public final void mT__57() throws RecognitionException {
-        try {
-            int _type = T__57;
-            int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:57:7: ( 'y=' )
-            // InternalDomainmodel.g:57:9: 'y='
-            {
-            match("y="); 
-
-
-            }
-
-            state.type = _type;
-            state.channel = _channel;
-        }
-        finally {
-        }
-    }
-    // $ANTLR end "T__57"
-
-    // $ANTLR start "T__58"
-    public final void mT__58() throws RecognitionException {
-        try {
-            int _type = T__58;
-            int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:58:7: ( 'z=' )
-            // InternalDomainmodel.g:58:9: 'z='
-            {
-            match("z="); 
-
-
-            }
-
-            state.type = _type;
-            state.channel = _channel;
-        }
-        finally {
-        }
-    }
-    // $ANTLR end "T__58"
-
-    // $ANTLR start "T__59"
-    public final void mT__59() throws RecognitionException {
-        try {
-            int _type = T__59;
-            int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:59:7: ( 'end' )
-            // InternalDomainmodel.g:59:9: 'end'
-            {
-            match("end"); 
-
-
-            }
-
-            state.type = _type;
-            state.channel = _channel;
-        }
-        finally {
-        }
-    }
-    // $ANTLR end "T__59"
-
-    // $ANTLR start "T__60"
-    public final void mT__60() throws RecognitionException {
-        try {
-            int _type = T__60;
-            int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:60:7: ( 'create maneuver' )
-            // InternalDomainmodel.g:60:9: 'create maneuver'
-            {
-            match("create maneuver"); 
-
-
-            }
-
-            state.type = _type;
-            state.channel = _channel;
-        }
-        finally {
-        }
-    }
-    // $ANTLR end "T__60"
-
     // $ANTLR start "RULE_ID"
     public final void mRULE_ID() throws RecognitionException {
         try {
             int _type = RULE_ID;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:4857:9: ( ( '^' )? ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )* )
-            // InternalDomainmodel.g:4857:11: ( '^' )? ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )*
+            // InternalDomainmodel.g:3801:9: ( ( '^' )? ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )* )
+            // InternalDomainmodel.g:3801:11: ( '^' )? ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )*
             {
-            // InternalDomainmodel.g:4857:11: ( '^' )?
+            // InternalDomainmodel.g:3801:11: ( '^' )?
             int alt1=2;
             int LA1_0 = input.LA(1);
 
@@ -1143,7 +816,7 @@ public class InternalDomainmodelLexer extends Lexer {
             }
             switch (alt1) {
                 case 1 :
-                    // InternalDomainmodel.g:4857:11: '^'
+                    // InternalDomainmodel.g:3801:11: '^'
                     {
                     match('^'); 
 
@@ -1161,7 +834,7 @@ public class InternalDomainmodelLexer extends Lexer {
                 recover(mse);
                 throw mse;}
 
-            // InternalDomainmodel.g:4857:40: ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )*
+            // InternalDomainmodel.g:3801:40: ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )*
             loop2:
             do {
                 int alt2=2;
@@ -1210,10 +883,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = RULE_INT;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:4859:10: ( ( '0' .. '9' )+ )
-            // InternalDomainmodel.g:4859:12: ( '0' .. '9' )+
+            // InternalDomainmodel.g:3803:10: ( ( '0' .. '9' )+ )
+            // InternalDomainmodel.g:3803:12: ( '0' .. '9' )+
             {
-            // InternalDomainmodel.g:4859:12: ( '0' .. '9' )+
+            // InternalDomainmodel.g:3803:12: ( '0' .. '9' )+
             int cnt3=0;
             loop3:
             do {
@@ -1227,7 +900,7 @@ public class InternalDomainmodelLexer extends Lexer {
 
                 switch (alt3) {
             	case 1 :
-            	    // InternalDomainmodel.g:4859:13: '0' .. '9'
+            	    // InternalDomainmodel.g:3803:13: '0' .. '9'
             	    {
             	    matchRange('0','9'); 
 
@@ -1259,10 +932,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = RULE_STRING;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:4861:13: ( ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' ) )
-            // InternalDomainmodel.g:4861:15: ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' )
+            // InternalDomainmodel.g:3805:13: ( ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' ) )
+            // InternalDomainmodel.g:3805:15: ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' )
             {
-            // InternalDomainmodel.g:4861:15: ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' )
+            // InternalDomainmodel.g:3805:15: ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' )
             int alt6=2;
             int LA6_0 = input.LA(1);
 
@@ -1280,10 +953,10 @@ public class InternalDomainmodelLexer extends Lexer {
             }
             switch (alt6) {
                 case 1 :
-                    // InternalDomainmodel.g:4861:16: '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"'
+                    // InternalDomainmodel.g:3805:16: '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"'
                     {
                     match('\"'); 
-                    // InternalDomainmodel.g:4861:20: ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )*
+                    // InternalDomainmodel.g:3805:20: ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )*
                     loop4:
                     do {
                         int alt4=3;
@@ -1299,7 +972,7 @@ public class InternalDomainmodelLexer extends Lexer {
 
                         switch (alt4) {
                     	case 1 :
-                    	    // InternalDomainmodel.g:4861:21: '\\\\' .
+                    	    // InternalDomainmodel.g:3805:21: '\\\\' .
                     	    {
                     	    match('\\'); 
                     	    matchAny(); 
@@ -1307,7 +980,7 @@ public class InternalDomainmodelLexer extends Lexer {
                     	    }
                     	    break;
                     	case 2 :
-                    	    // InternalDomainmodel.g:4861:28: ~ ( ( '\\\\' | '\"' ) )
+                    	    // InternalDomainmodel.g:3805:28: ~ ( ( '\\\\' | '\"' ) )
                     	    {
                     	    if ( (input.LA(1)>='\u0000' && input.LA(1)<='!')||(input.LA(1)>='#' && input.LA(1)<='[')||(input.LA(1)>=']' && input.LA(1)<='\uFFFF') ) {
                     	        input.consume();
@@ -1332,10 +1005,10 @@ public class InternalDomainmodelLexer extends Lexer {
                     }
                     break;
                 case 2 :
-                    // InternalDomainmodel.g:4861:48: '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\''
+                    // InternalDomainmodel.g:3805:48: '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\''
                     {
                     match('\''); 
-                    // InternalDomainmodel.g:4861:53: ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )*
+                    // InternalDomainmodel.g:3805:53: ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )*
                     loop5:
                     do {
                         int alt5=3;
@@ -1351,7 +1024,7 @@ public class InternalDomainmodelLexer extends Lexer {
 
                         switch (alt5) {
                     	case 1 :
-                    	    // InternalDomainmodel.g:4861:54: '\\\\' .
+                    	    // InternalDomainmodel.g:3805:54: '\\\\' .
                     	    {
                     	    match('\\'); 
                     	    matchAny(); 
@@ -1359,7 +1032,7 @@ public class InternalDomainmodelLexer extends Lexer {
                     	    }
                     	    break;
                     	case 2 :
-                    	    // InternalDomainmodel.g:4861:61: ~ ( ( '\\\\' | '\\'' ) )
+                    	    // InternalDomainmodel.g:3805:61: ~ ( ( '\\\\' | '\\'' ) )
                     	    {
                     	    if ( (input.LA(1)>='\u0000' && input.LA(1)<='&')||(input.LA(1)>='(' && input.LA(1)<='[')||(input.LA(1)>=']' && input.LA(1)<='\uFFFF') ) {
                     	        input.consume();
@@ -1402,12 +1075,12 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = RULE_ML_COMMENT;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:4863:17: ( '/*' ( options {greedy=false; } : . )* '*/' )
-            // InternalDomainmodel.g:4863:19: '/*' ( options {greedy=false; } : . )* '*/'
+            // InternalDomainmodel.g:3807:17: ( '/*' ( options {greedy=false; } : . )* '*/' )
+            // InternalDomainmodel.g:3807:19: '/*' ( options {greedy=false; } : . )* '*/'
             {
             match("/*"); 
 
-            // InternalDomainmodel.g:4863:24: ( options {greedy=false; } : . )*
+            // InternalDomainmodel.g:3807:24: ( options {greedy=false; } : . )*
             loop7:
             do {
                 int alt7=2;
@@ -1432,7 +1105,7 @@ public class InternalDomainmodelLexer extends Lexer {
 
                 switch (alt7) {
             	case 1 :
-            	    // InternalDomainmodel.g:4863:52: .
+            	    // InternalDomainmodel.g:3807:52: .
             	    {
             	    matchAny(); 
 
@@ -1462,12 +1135,12 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = RULE_SL_COMMENT;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:4865:17: ( '//' (~ ( ( '\\n' | '\\r' ) ) )* ( ( '\\r' )? '\\n' )? )
-            // InternalDomainmodel.g:4865:19: '//' (~ ( ( '\\n' | '\\r' ) ) )* ( ( '\\r' )? '\\n' )?
+            // InternalDomainmodel.g:3809:17: ( '//' (~ ( ( '\\n' | '\\r' ) ) )* ( ( '\\r' )? '\\n' )? )
+            // InternalDomainmodel.g:3809:19: '//' (~ ( ( '\\n' | '\\r' ) ) )* ( ( '\\r' )? '\\n' )?
             {
             match("//"); 
 
-            // InternalDomainmodel.g:4865:24: (~ ( ( '\\n' | '\\r' ) ) )*
+            // InternalDomainmodel.g:3809:24: (~ ( ( '\\n' | '\\r' ) ) )*
             loop8:
             do {
                 int alt8=2;
@@ -1480,7 +1153,7 @@ public class InternalDomainmodelLexer extends Lexer {
 
                 switch (alt8) {
             	case 1 :
-            	    // InternalDomainmodel.g:4865:24: ~ ( ( '\\n' | '\\r' ) )
+            	    // InternalDomainmodel.g:3809:24: ~ ( ( '\\n' | '\\r' ) )
             	    {
             	    if ( (input.LA(1)>='\u0000' && input.LA(1)<='\t')||(input.LA(1)>='\u000B' && input.LA(1)<='\f')||(input.LA(1)>='\u000E' && input.LA(1)<='\uFFFF') ) {
             	        input.consume();
@@ -1500,7 +1173,7 @@ public class InternalDomainmodelLexer extends Lexer {
                 }
             } while (true);
 
-            // InternalDomainmodel.g:4865:40: ( ( '\\r' )? '\\n' )?
+            // InternalDomainmodel.g:3809:40: ( ( '\\r' )? '\\n' )?
             int alt10=2;
             int LA10_0 = input.LA(1);
 
@@ -1509,9 +1182,9 @@ public class InternalDomainmodelLexer extends Lexer {
             }
             switch (alt10) {
                 case 1 :
-                    // InternalDomainmodel.g:4865:41: ( '\\r' )? '\\n'
+                    // InternalDomainmodel.g:3809:41: ( '\\r' )? '\\n'
                     {
-                    // InternalDomainmodel.g:4865:41: ( '\\r' )?
+                    // InternalDomainmodel.g:3809:41: ( '\\r' )?
                     int alt9=2;
                     int LA9_0 = input.LA(1);
 
@@ -1520,7 +1193,7 @@ public class InternalDomainmodelLexer extends Lexer {
                     }
                     switch (alt9) {
                         case 1 :
-                            // InternalDomainmodel.g:4865:41: '\\r'
+                            // InternalDomainmodel.g:3809:41: '\\r'
                             {
                             match('\r'); 
 
@@ -1552,10 +1225,10 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = RULE_WS;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:4867:9: ( ( ' ' | '\\t' | '\\r' | '\\n' )+ )
-            // InternalDomainmodel.g:4867:11: ( ' ' | '\\t' | '\\r' | '\\n' )+
+            // InternalDomainmodel.g:3811:9: ( ( ' ' | '\\t' | '\\r' | '\\n' )+ )
+            // InternalDomainmodel.g:3811:11: ( ' ' | '\\t' | '\\r' | '\\n' )+
             {
-            // InternalDomainmodel.g:4867:11: ( ' ' | '\\t' | '\\r' | '\\n' )+
+            // InternalDomainmodel.g:3811:11: ( ' ' | '\\t' | '\\r' | '\\n' )+
             int cnt11=0;
             loop11:
             do {
@@ -1609,8 +1282,8 @@ public class InternalDomainmodelLexer extends Lexer {
         try {
             int _type = RULE_ANY_OTHER;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalDomainmodel.g:4869:16: ( . )
-            // InternalDomainmodel.g:4869:18: .
+            // InternalDomainmodel.g:3813:16: ( . )
+            // InternalDomainmodel.g:3813:18: .
             {
             matchAny(); 
 
@@ -1625,8 +1298,8 @@ public class InternalDomainmodelLexer extends Lexer {
     // $ANTLR end "RULE_ANY_OTHER"
 
     public void mTokens() throws RecognitionException {
-        // InternalDomainmodel.g:1:8: ( T__11 | T__12 | T__13 | T__14 | T__15 | T__16 | T__17 | T__18 | T__19 | T__20 | T__21 | T__22 | T__23 | T__24 | T__25 | T__26 | T__27 | T__28 | T__29 | T__30 | T__31 | T__32 | T__33 | T__34 | T__35 | T__36 | T__37 | T__38 | T__39 | T__40 | T__41 | T__42 | T__43 | T__44 | T__45 | T__46 | T__47 | T__48 | T__49 | T__50 | T__51 | T__52 | T__53 | T__54 | T__55 | T__56 | T__57 | T__58 | T__59 | T__60 | RULE_ID | RULE_INT | RULE_STRING | RULE_ML_COMMENT | RULE_SL_COMMENT | RULE_WS | RULE_ANY_OTHER )
-        int alt12=57;
+        // InternalDomainmodel.g:1:8: ( T__11 | T__12 | T__13 | T__14 | T__15 | T__16 | T__17 | T__18 | T__19 | T__20 | T__21 | T__22 | T__23 | T__24 | T__25 | T__26 | T__27 | T__28 | T__29 | T__30 | T__31 | T__32 | T__33 | T__34 | T__35 | T__36 | T__37 | T__38 | T__39 | T__40 | T__41 | T__42 | T__43 | T__44 | T__45 | RULE_ID | RULE_INT | RULE_STRING | RULE_ML_COMMENT | RULE_SL_COMMENT | RULE_WS | RULE_ANY_OTHER )
+        int alt12=42;
         alt12 = dfa12.predict(input);
         switch (alt12) {
             case 1 :
@@ -1875,154 +1548,49 @@ public class InternalDomainmodelLexer extends Lexer {
                 }
                 break;
             case 36 :
-                // InternalDomainmodel.g:1:220: T__46
-                {
-                mT__46(); 
-
-                }
-                break;
-            case 37 :
-                // InternalDomainmodel.g:1:226: T__47
-                {
-                mT__47(); 
-
-                }
-                break;
-            case 38 :
-                // InternalDomainmodel.g:1:232: T__48
-                {
-                mT__48(); 
-
-                }
-                break;
-            case 39 :
-                // InternalDomainmodel.g:1:238: T__49
-                {
-                mT__49(); 
-
-                }
-                break;
-            case 40 :
-                // InternalDomainmodel.g:1:244: T__50
-                {
-                mT__50(); 
-
-                }
-                break;
-            case 41 :
-                // InternalDomainmodel.g:1:250: T__51
-                {
-                mT__51(); 
-
-                }
-                break;
-            case 42 :
-                // InternalDomainmodel.g:1:256: T__52
-                {
-                mT__52(); 
-
-                }
-                break;
-            case 43 :
-                // InternalDomainmodel.g:1:262: T__53
-                {
-                mT__53(); 
-
-                }
-                break;
-            case 44 :
-                // InternalDomainmodel.g:1:268: T__54
-                {
-                mT__54(); 
-
-                }
-                break;
-            case 45 :
-                // InternalDomainmodel.g:1:274: T__55
-                {
-                mT__55(); 
-
-                }
-                break;
-            case 46 :
-                // InternalDomainmodel.g:1:280: T__56
-                {
-                mT__56(); 
-
-                }
-                break;
-            case 47 :
-                // InternalDomainmodel.g:1:286: T__57
-                {
-                mT__57(); 
-
-                }
-                break;
-            case 48 :
-                // InternalDomainmodel.g:1:292: T__58
-                {
-                mT__58(); 
-
-                }
-                break;
-            case 49 :
-                // InternalDomainmodel.g:1:298: T__59
-                {
-                mT__59(); 
-
-                }
-                break;
-            case 50 :
-                // InternalDomainmodel.g:1:304: T__60
-                {
-                mT__60(); 
-
-                }
-                break;
-            case 51 :
-                // InternalDomainmodel.g:1:310: RULE_ID
+                // InternalDomainmodel.g:1:220: RULE_ID
                 {
                 mRULE_ID(); 
 
                 }
                 break;
-            case 52 :
-                // InternalDomainmodel.g:1:318: RULE_INT
+            case 37 :
+                // InternalDomainmodel.g:1:228: RULE_INT
                 {
                 mRULE_INT(); 
 
                 }
                 break;
-            case 53 :
-                // InternalDomainmodel.g:1:327: RULE_STRING
+            case 38 :
+                // InternalDomainmodel.g:1:237: RULE_STRING
                 {
                 mRULE_STRING(); 
 
                 }
                 break;
-            case 54 :
-                // InternalDomainmodel.g:1:339: RULE_ML_COMMENT
+            case 39 :
+                // InternalDomainmodel.g:1:249: RULE_ML_COMMENT
                 {
                 mRULE_ML_COMMENT(); 
 
                 }
                 break;
-            case 55 :
-                // InternalDomainmodel.g:1:355: RULE_SL_COMMENT
+            case 40 :
+                // InternalDomainmodel.g:1:265: RULE_SL_COMMENT
                 {
                 mRULE_SL_COMMENT(); 
 
                 }
                 break;
-            case 56 :
-                // InternalDomainmodel.g:1:371: RULE_WS
+            case 41 :
+                // InternalDomainmodel.g:1:281: RULE_WS
                 {
                 mRULE_WS(); 
 
                 }
                 break;
-            case 57 :
-                // InternalDomainmodel.g:1:379: RULE_ANY_OTHER
+            case 42 :
+                // InternalDomainmodel.g:1:289: RULE_ANY_OTHER
                 {
                 mRULE_ANY_OTHER(); 
 
@@ -2036,81 +1604,92 @@ public class InternalDomainmodelLexer extends Lexer {
 
     protected DFA12 dfa12 = new DFA12(this);
     static final String DFA12_eotS =
-        "\1\uffff\6\46\2\62\2\46\2\uffff\1\71\1\uffff\1\74\1\76\11\46\2\uffff\1\46\1\44\2\uffff\3\44\2\uffff\1\125\1\uffff\12\46\3\uffff\2\46\11\uffff\17\46\2\uffff\1\162\5\uffff\17\46\1\u0082\4\46\1\u0087\1\46\1\u008a\5\46\1\uffff\1\u0090\2\46\1\u0093\4\46\1\u0098\6\46\1\uffff\4\46\1\uffff\1\46\2\uffff\1\46\1\u00a5\1\uffff\2\46\1\uffff\2\46\2\uffff\1\u00aa\2\46\1\uffff\5\46\1\uffff\1\46\1\uffff\1\46\1\u00b5\2\46\1\uffff\4\46\1\uffff\1\u00bc\2\46\1\u00bf\2\46\1\u00c2\1\46\3\uffff\5\46\2\uffff\1\u00c9\1\46\1\uffff\1\46\4\uffff\4\46\1\uffff\1\u00d5\1\46\6\uffff\2\46\1\u00da\1\uffff\1\u00db\1\uffff\2\46\4\uffff\1\46\1\uffff\1\u00e1\1\uffff";
+        "\1\uffff\2\41\2\44\2\uffff\14\44\3\uffff\2\44\1\37\2\uffff\3\37\5\uffff\1\44\1\uffff\1\44\2\uffff\22\44\3\uffff\1\131\1\44\4\uffff\5\44\1\140\20\44\1\uffff\6\44\1\uffff\6\44\1\uffff\1\44\1\uffff\5\44\1\u0083\6\44\1\uffff\1\44\1\uffff\2\44\2\uffff\6\44\1\uffff\2\44\1\u0095\2\44\1\u0098\1\44\2\uffff\2\44\1\uffff\4\44\1\u00a0\1\uffff\1\44\4\uffff\2\44\1\uffff\2\44\1\uffff\1\44\6\uffff\3\44\1\u00af\1\u00b0\2\44\2\uffff\1\44\1\uffff\1\u00b4\1\uffff";
     static final String DFA12_eofS =
-        "\u00e2\uffff";
+        "\u00b5\uffff";
     static final String DFA12_minS =
-        "\1\0\1\160\1\151\2\145\1\157\1\141\2\104\1\141\1\165\2\uffff\1\60\1\uffff\2\60\1\157\1\144\2\145\1\156\2\141\1\156\1\142\2\uffff\1\157\1\101\2\uffff\2\0\1\52\2\uffff\1\60\1\uffff\1\167\1\155\1\157\2\146\1\147\1\155\1\162\1\157\1\143\3\uffff\1\156\1\164\11\uffff\1\145\1\156\1\145\1\144\1\151\1\172\1\145\1\141\1\164\1\144\1\171\1\166\1\160\1\164\1\163\2\uffff\1\60\5\uffff\1\156\1\145\1\156\2\164\1\150\1\157\1\167\1\155\1\153\1\165\1\157\1\141\1\146\1\141\1\60\1\147\2\145\1\162\1\60\1\162\1\40\1\154\1\145\1\40\1\145\1\164\1\uffff\1\60\1\156\1\145\1\60\1\40\1\164\1\166\1\141\1\60\1\167\1\141\1\155\1\164\1\151\1\40\1\uffff\1\150\1\40\1\144\1\164\1\uffff\1\147\2\uffff\1\157\1\60\1\uffff\1\162\1\141\1\uffff\2\163\2\uffff\1\60\1\145\1\162\1\uffff\1\141\1\154\1\141\1\145\1\147\1\uffff\1\164\1\uffff\2\40\1\171\1\141\1\uffff\1\141\1\143\1\151\1\40\1\uffff\1\60\1\144\1\162\1\60\1\164\1\40\1\60\1\40\3\uffff\1\40\1\144\1\143\1\154\1\157\2\uffff\1\60\1\144\1\uffff\1\151\1\144\3\uffff\1\40\1\164\1\145\1\156\1\uffff\1\60\1\143\1\141\5\uffff\1\151\1\163\1\60\1\uffff\1\60\1\156\1\157\1\40\4\uffff\1\156\1\uffff\1\60\1\uffff";
+        "\1\0\2\104\1\141\1\165\2\uffff\1\157\1\144\1\145\1\151\2\141\1\156\1\141\1\151\1\156\1\162\1\142\3\uffff\1\157\1\145\1\101\2\uffff\2\0\1\52\5\uffff\1\156\1\uffff\1\164\2\uffff\1\145\1\156\1\145\1\144\1\151\1\172\1\145\1\141\1\155\1\160\1\144\1\171\1\151\1\155\1\157\1\164\1\157\1\163\3\uffff\1\60\1\155\4\uffff\1\165\1\157\1\141\1\146\1\141\1\60\1\147\2\145\1\162\1\145\1\163\1\40\1\162\1\40\1\154\1\156\1\145\1\156\1\145\1\155\1\164\1\uffff\1\157\1\141\1\155\1\164\1\151\1\40\1\uffff\1\150\1\40\1\144\1\164\2\40\1\uffff\1\147\1\uffff\1\157\1\164\1\156\1\145\1\162\1\60\1\141\1\166\1\154\1\141\1\145\1\147\1\uffff\1\164\1\uffff\2\40\2\uffff\1\171\1\141\1\40\2\163\1\141\1\uffff\1\143\1\145\1\60\1\164\1\40\1\60\1\40\2\uffff\1\40\1\144\1\uffff\1\151\1\40\1\143\1\154\1\60\1\uffff\1\151\1\144\3\uffff\1\40\1\157\1\uffff\1\164\1\145\1\uffff\1\143\6\uffff\1\156\1\151\1\163\2\60\1\157\1\40\2\uffff\1\156\1\uffff\1\60\1\uffff";
     static final String DFA12_maxS =
-        "\1\uffff\1\160\1\162\2\151\1\162\1\141\2\104\1\141\1\165\2\uffff\1\172\1\uffff\2\172\2\162\1\145\1\164\1\156\1\141\1\157\1\156\1\142\2\uffff\1\157\1\172\2\uffff\2\uffff\1\57\2\uffff\1\172\1\uffff\1\167\1\155\1\157\2\146\1\147\1\155\1\162\1\157\1\143\3\uffff\1\156\1\164\11\uffff\1\145\1\156\1\145\1\144\1\151\1\172\1\145\1\141\1\164\1\145\1\171\1\166\1\160\1\164\1\163\2\uffff\1\172\5\uffff\1\156\1\145\1\156\2\164\1\150\1\157\1\167\1\155\1\153\1\165\1\157\1\141\1\146\1\141\1\172\1\147\2\145\1\162\1\172\1\162\1\172\1\154\1\145\1\40\1\145\1\164\1\uffff\1\172\1\156\1\145\1\172\1\40\1\164\1\166\1\141\1\172\1\167\1\141\1\155\1\164\1\151\1\40\1\uffff\1\150\1\40\1\144\1\164\1\uffff\1\147\2\uffff\1\157\1\172\1\uffff\1\162\1\141\1\uffff\2\163\2\uffff\1\172\1\145\1\162\1\uffff\1\141\1\154\1\141\1\145\1\147\1\uffff\1\164\1\uffff\1\40\1\172\1\171\1\141\1\uffff\1\141\1\143\1\151\1\40\1\uffff\1\172\1\144\1\162\1\172\1\164\1\40\1\172\1\40\3\uffff\1\40\1\144\1\143\1\154\1\157\2\uffff\1\172\1\144\1\uffff\1\151\1\160\3\uffff\1\40\1\164\1\145\1\156\1\uffff\1\172\1\143\1\141\5\uffff\1\151\1\163\1\172\1\uffff\1\172\1\160\1\157\1\40\4\uffff\1\156\1\uffff\1\172\1\uffff";
+        "\1\uffff\2\104\1\141\1\165\2\uffff\2\162\1\145\1\164\2\141\1\156\2\162\1\156\1\162\1\142\3\uffff\1\157\1\145\1\172\2\uffff\2\uffff\1\57\5\uffff\1\156\1\uffff\1\164\2\uffff\1\145\1\156\1\145\1\144\1\151\1\172\1\145\1\141\1\155\1\163\1\145\1\171\1\151\1\155\1\157\1\164\1\157\1\163\3\uffff\1\172\1\155\4\uffff\1\165\1\157\1\141\1\146\1\141\1\172\1\147\2\145\1\162\1\145\1\163\1\40\1\162\1\40\1\154\1\156\1\145\1\156\1\145\1\155\1\164\1\uffff\1\157\1\141\1\155\1\164\1\151\1\40\1\uffff\1\150\1\40\1\144\1\164\2\40\1\uffff\1\147\1\uffff\1\157\1\164\1\156\1\145\1\162\1\172\1\141\1\166\1\154\1\141\1\145\1\147\1\uffff\1\164\1\uffff\2\40\2\uffff\1\171\1\141\1\40\2\163\1\141\1\uffff\1\143\1\145\1\172\1\164\1\40\1\172\1\40\2\uffff\1\40\1\144\1\uffff\1\151\1\40\1\143\1\154\1\172\1\uffff\1\151\1\160\3\uffff\1\40\1\157\1\uffff\1\164\1\145\1\uffff\1\143\6\uffff\1\156\1\151\1\163\2\172\1\157\1\40\2\uffff\1\156\1\uffff\1\172\1\uffff";
     static final String DFA12_acceptS =
-        "\13\uffff\1\13\1\14\1\uffff\1\16\13\uffff\1\46\1\47\2\uffff\1\63\1\64\3\uffff\1\70\1\71\1\uffff\1\63\12\uffff\1\7\1\64\1\10\2\uffff\1\13\1\14\1\56\1\15\1\16\1\57\1\17\1\60\1\20\17\uffff\1\46\1\47\1\uffff\1\65\1\66\1\67\1\70\1\1\34\uffff\1\52\17\uffff\1\51\4\uffff\1\54\1\uffff\1\33\1\61\2\uffff\1\44\2\uffff\1\2\2\uffff\1\3\1\30\3\uffff\1\42\5\uffff\1\22\1\uffff\1\25\4\uffff\1\35\4\uffff\1\4\10\uffff\1\27\1\32\1\55\5\uffff\1\50\1\53\2\uffff\1\11\2\uffff\1\36\1\24\1\31\4\uffff\1\5\3\uffff\1\23\1\26\1\41\1\43\1\34\3\uffff\1\6\4\uffff\1\37\1\12\1\21\1\62\1\uffff\1\45\1\uffff\1\40";
+        "\5\uffff\1\5\1\6\14\uffff\1\34\1\35\1\36\3\uffff\1\44\1\45\3\uffff\1\51\1\52\1\1\1\45\1\2\1\uffff\1\44\1\uffff\1\5\1\6\22\uffff\1\34\1\35\1\36\2\uffff\1\46\1\47\1\50\1\51\26\uffff\1\41\6\uffff\1\40\6\uffff\1\32\1\uffff\1\22\14\uffff\1\10\1\uffff\1\13\2\uffff\1\15\1\16\6\uffff\1\30\7\uffff\1\17\1\21\2\uffff\1\43\5\uffff\1\3\2\uffff\1\24\1\12\1\20\2\uffff\1\37\2\uffff\1\42\1\uffff\1\7\1\11\1\14\1\27\1\31\1\23\7\uffff\1\4\1\25\1\uffff\1\33\1\uffff\1\26";
     static final String DFA12_specialS =
-        "\1\0\37\uffff\1\1\1\2\u00c0\uffff}>";
+        "\1\2\32\uffff\1\1\1\0\u0098\uffff}>";
     static final String[] DFA12_transitionS = {
-            "\11\44\2\43\2\44\1\43\22\44\1\43\1\44\1\40\4\44\1\41\1\13\1\14\5\44\1\42\2\37\1\7\1\10\6\37\3\44\1\16\3\44\1\12\13\36\1\11\15\36\1\32\1\44\1\33\1\35\1\36\1\44\1\22\1\6\1\21\1\2\1\25\1\5\2\36\1\30\2\36\1\3\1\27\1\36\1\31\1\26\1\36\1\4\1\24\1\34\1\1\1\36\1\23\1\15\1\17\1\20\uff85\44",
+            "\11\37\2\36\2\37\1\36\22\37\1\36\1\37\1\33\4\37\1\34\1\5\1\6\2\37\1\25\2\37\1\35\2\32\1\1\1\2\6\32\7\37\1\4\13\31\1\3\15\31\1\23\1\37\1\24\1\30\1\31\1\37\1\10\1\31\1\7\1\17\1\15\1\21\2\31\1\20\3\31\1\14\1\13\1\22\1\16\1\31\1\27\1\12\1\26\2\31\1\11\3\31\uff85\37",
+            "\1\40",
+            "\1\42",
+            "\1\43",
             "\1\45",
-            "\1\50\5\uffff\1\47\2\uffff\1\51",
-            "\1\52\3\uffff\1\53",
-            "\1\55\3\uffff\1\54",
-            "\1\56\2\uffff\1\57",
+            "",
+            "",
+            "\1\51\2\uffff\1\50",
+            "\1\53\15\uffff\1\52",
+            "\1\54",
+            "\1\55\6\uffff\1\56\3\uffff\1\57",
             "\1\60",
             "\1\61",
-            "\1\63",
-            "\1\64",
-            "\1\65",
+            "\1\62",
+            "\1\63\20\uffff\1\64",
+            "\1\65\10\uffff\1\66",
+            "\1\67",
+            "\1\70",
+            "\1\71",
             "",
             "",
-            "\12\46\3\uffff\1\70\3\uffff\32\46\4\uffff\1\46\1\uffff\32\46",
             "",
-            "\12\46\3\uffff\1\73\3\uffff\32\46\4\uffff\1\46\1\uffff\32\46",
-            "\12\46\3\uffff\1\75\3\uffff\32\46\4\uffff\1\46\1\uffff\32\46",
-            "\1\100\2\uffff\1\77",
-            "\1\102\15\uffff\1\101",
+            "\1\75",
+            "\1\76",
+            "\32\44\4\uffff\1\44\1\uffff\32\44",
+            "",
+            "",
+            "\0\77",
+            "\0\77",
+            "\1\100\4\uffff\1\101",
+            "",
+            "",
+            "",
+            "",
+            "",
             "\1\103",
-            "\1\107\3\uffff\1\104\6\uffff\1\105\3\uffff\1\106",
+            "",
+            "\1\104",
+            "",
+            "",
+            "\1\105",
+            "\1\106",
+            "\1\107",
             "\1\110",
             "\1\111",
-            "\1\113\15\uffff\1\112",
+            "\1\112",
+            "\1\113",
             "\1\114",
             "\1\115",
-            "",
-            "",
-            "\1\120",
-            "\32\46\4\uffff\1\46\1\uffff\32\46",
-            "",
-            "",
-            "\0\121",
-            "\0\121",
-            "\1\122\4\uffff\1\123",
-            "",
-            "",
-            "\12\46\7\uffff\32\46\4\uffff\1\46\1\uffff\32\46",
-            "",
+            "\1\117\2\uffff\1\116",
+            "\1\121\1\120",
+            "\1\122",
+            "\1\123",
+            "\1\124",
+            "\1\125",
             "\1\126",
             "\1\127",
             "\1\130",
-            "\1\131",
+            "",
+            "",
+            "",
+            "\12\44\7\uffff\32\44\4\uffff\1\44\1\uffff\32\44",
             "\1\132",
+            "",
+            "",
+            "",
+            "",
             "\1\133",
             "\1\134",
             "\1\135",
             "\1\136",
             "\1\137",
-            "",
-            "",
-            "",
-            "\1\140",
+            "\12\44\7\uffff\32\44\4\uffff\1\44\1\uffff\32\44",
             "\1\141",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
             "\1\142",
             "\1\143",
             "\1\144",
@@ -2120,159 +1699,103 @@ public class InternalDomainmodelLexer extends Lexer {
             "\1\150",
             "\1\151",
             "\1\152",
-            "\1\154\1\153",
+            "\1\153",
+            "\1\154",
             "\1\155",
             "\1\156",
             "\1\157",
             "\1\160",
+            "",
             "\1\161",
-            "",
-            "",
-            "\12\46\7\uffff\32\46\4\uffff\1\46\1\uffff\32\46",
-            "",
-            "",
-            "",
-            "",
-            "",
+            "\1\162",
             "\1\163",
             "\1\164",
             "\1\165",
             "\1\166",
+            "",
             "\1\167",
             "\1\170",
             "\1\171",
             "\1\172",
             "\1\173",
             "\1\174",
+            "",
             "\1\175",
+            "",
             "\1\176",
             "\1\177",
             "\1\u0080",
             "\1\u0081",
-            "\12\46\7\uffff\32\46\4\uffff\1\46\1\uffff\32\46",
-            "\1\u0083",
+            "\1\u0082",
+            "\12\44\7\uffff\32\44\4\uffff\1\44\1\uffff\32\44",
             "\1\u0084",
             "\1\u0085",
             "\1\u0086",
-            "\12\46\7\uffff\32\46\4\uffff\1\46\1\uffff\32\46",
+            "\1\u0087",
             "\1\u0088",
-            "\1\u0089\17\uffff\12\46\7\uffff\32\46\4\uffff\1\46\1\uffff\32\46",
+            "\1\u0089",
+            "",
+            "\1\u008a",
+            "",
             "\1\u008b",
             "\1\u008c",
+            "",
+            "",
             "\1\u008d",
             "\1\u008e",
             "\1\u008f",
-            "",
-            "\12\46\7\uffff\32\46\4\uffff\1\46\1\uffff\32\46",
+            "\1\u0090",
             "\1\u0091",
             "\1\u0092",
-            "\12\46\7\uffff\32\46\4\uffff\1\46\1\uffff\32\46",
+            "",
+            "\1\u0093",
             "\1\u0094",
-            "\1\u0095",
+            "\12\44\7\uffff\32\44\4\uffff\1\44\1\uffff\32\44",
             "\1\u0096",
             "\1\u0097",
-            "\12\46\7\uffff\32\46\4\uffff\1\46\1\uffff\32\46",
+            "\12\44\7\uffff\32\44\4\uffff\1\44\1\uffff\32\44",
             "\1\u0099",
+            "",
+            "",
             "\1\u009a",
             "\1\u009b",
+            "",
             "\1\u009c",
             "\1\u009d",
             "\1\u009e",
-            "",
             "\1\u009f",
-            "\1\u00a0",
+            "\12\44\7\uffff\32\44\4\uffff\1\44\1\uffff\32\44",
+            "",
             "\1\u00a1",
-            "\1\u00a2",
-            "",
-            "\1\u00a3",
+            "\1\u00a4\1\u00a6\7\uffff\1\u00a2\1\uffff\1\u00a5\1\u00a3",
             "",
             "",
-            "\1\u00a4",
-            "\12\46\7\uffff\32\46\4\uffff\1\46\1\uffff\32\46",
             "",
-            "\1\u00a6",
             "\1\u00a7",
-            "",
             "\1\u00a8",
+            "",
             "\1\u00a9",
+            "\1\u00aa",
             "",
-            "",
-            "\12\46\7\uffff\32\46\4\uffff\1\46\1\uffff\32\46",
             "\1\u00ab",
-            "\1\u00ac",
             "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "\1\u00ac",
             "\1\u00ad",
             "\1\u00ae",
-            "\1\u00af",
-            "\1\u00b0",
+            "\12\44\7\uffff\32\44\4\uffff\1\44\1\uffff\32\44",
+            "\12\44\7\uffff\32\44\4\uffff\1\44\1\uffff\32\44",
             "\1\u00b1",
-            "",
             "\1\u00b2",
             "",
+            "",
             "\1\u00b3",
-            "\1\u00b4\17\uffff\12\46\7\uffff\32\46\4\uffff\1\46\1\uffff\32\46",
-            "\1\u00b6",
-            "\1\u00b7",
             "",
-            "\1\u00b8",
-            "\1\u00b9",
-            "\1\u00ba",
-            "\1\u00bb",
-            "",
-            "\12\46\7\uffff\32\46\4\uffff\1\46\1\uffff\32\46",
-            "\1\u00bd",
-            "\1\u00be",
-            "\12\46\7\uffff\32\46\4\uffff\1\46\1\uffff\32\46",
-            "\1\u00c0",
-            "\1\u00c1",
-            "\12\46\7\uffff\32\46\4\uffff\1\46\1\uffff\32\46",
-            "\1\u00c3",
-            "",
-            "",
-            "",
-            "\1\u00c4",
-            "\1\u00c5",
-            "\1\u00c6",
-            "\1\u00c7",
-            "\1\u00c8",
-            "",
-            "",
-            "\12\46\7\uffff\32\46\4\uffff\1\46\1\uffff\32\46",
-            "\1\u00ca",
-            "",
-            "\1\u00cb",
-            "\1\u00ce\1\u00d0\7\uffff\1\u00cc\1\uffff\1\u00cf\1\u00cd",
-            "",
-            "",
-            "",
-            "\1\u00d1",
-            "\1\u00d2",
-            "\1\u00d3",
-            "\1\u00d4",
-            "",
-            "\12\46\7\uffff\32\46\4\uffff\1\46\1\uffff\32\46",
-            "\1\u00d6",
-            "\1\u00d7",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "\1\u00d8",
-            "\1\u00d9",
-            "\12\46\7\uffff\32\46\4\uffff\1\46\1\uffff\32\46",
-            "",
-            "\12\46\7\uffff\32\46\4\uffff\1\46\1\uffff\32\46",
-            "\1\u00dd\1\uffff\1\u00dc",
-            "\1\u00de",
-            "\1\u00df",
-            "",
-            "",
-            "",
-            "",
-            "\1\u00e0",
-            "",
-            "\12\46\7\uffff\32\46\4\uffff\1\46\1\uffff\32\46",
+            "\12\44\7\uffff\32\44\4\uffff\1\44\1\uffff\32\44",
             ""
     };
 
@@ -2306,107 +1829,97 @@ public class InternalDomainmodelLexer extends Lexer {
             this.transition = DFA12_transition;
         }
         public String getDescription() {
-            return "1:1: Tokens : ( T__11 | T__12 | T__13 | T__14 | T__15 | T__16 | T__17 | T__18 | T__19 | T__20 | T__21 | T__22 | T__23 | T__24 | T__25 | T__26 | T__27 | T__28 | T__29 | T__30 | T__31 | T__32 | T__33 | T__34 | T__35 | T__36 | T__37 | T__38 | T__39 | T__40 | T__41 | T__42 | T__43 | T__44 | T__45 | T__46 | T__47 | T__48 | T__49 | T__50 | T__51 | T__52 | T__53 | T__54 | T__55 | T__56 | T__57 | T__58 | T__59 | T__60 | RULE_ID | RULE_INT | RULE_STRING | RULE_ML_COMMENT | RULE_SL_COMMENT | RULE_WS | RULE_ANY_OTHER );";
+            return "1:1: Tokens : ( T__11 | T__12 | T__13 | T__14 | T__15 | T__16 | T__17 | T__18 | T__19 | T__20 | T__21 | T__22 | T__23 | T__24 | T__25 | T__26 | T__27 | T__28 | T__29 | T__30 | T__31 | T__32 | T__33 | T__34 | T__35 | T__36 | T__37 | T__38 | T__39 | T__40 | T__41 | T__42 | T__43 | T__44 | T__45 | RULE_ID | RULE_INT | RULE_STRING | RULE_ML_COMMENT | RULE_SL_COMMENT | RULE_WS | RULE_ANY_OTHER );";
         }
         public int specialStateTransition(int s, IntStream _input) throws NoViableAltException {
             IntStream input = _input;
         	int _s = s;
             switch ( s ) {
                     case 0 : 
-                        int LA12_0 = input.LA(1);
+                        int LA12_28 = input.LA(1);
 
                         s = -1;
-                        if ( (LA12_0=='u') ) {s = 1;}
+                        if ( ((LA12_28>='\u0000' && LA12_28<='\uFFFF')) ) {s = 63;}
 
-                        else if ( (LA12_0=='d') ) {s = 2;}
-
-                        else if ( (LA12_0=='l') ) {s = 3;}
-
-                        else if ( (LA12_0=='r') ) {s = 4;}
-
-                        else if ( (LA12_0=='f') ) {s = 5;}
-
-                        else if ( (LA12_0=='b') ) {s = 6;}
-
-                        else if ( (LA12_0=='2') ) {s = 7;}
-
-                        else if ( (LA12_0=='3') ) {s = 8;}
-
-                        else if ( (LA12_0=='M') ) {s = 9;}
-
-                        else if ( (LA12_0=='A') ) {s = 10;}
-
-                        else if ( (LA12_0=='(') ) {s = 11;}
-
-                        else if ( (LA12_0==')') ) {s = 12;}
-
-                        else if ( (LA12_0=='x') ) {s = 13;}
-
-                        else if ( (LA12_0=='=') ) {s = 14;}
-
-                        else if ( (LA12_0=='y') ) {s = 15;}
-
-                        else if ( (LA12_0=='z') ) {s = 16;}
-
-                        else if ( (LA12_0=='c') ) {s = 17;}
-
-                        else if ( (LA12_0=='a') ) {s = 18;}
-
-                        else if ( (LA12_0=='w') ) {s = 19;}
-
-                        else if ( (LA12_0=='s') ) {s = 20;}
-
-                        else if ( (LA12_0=='e') ) {s = 21;}
-
-                        else if ( (LA12_0=='p') ) {s = 22;}
-
-                        else if ( (LA12_0=='m') ) {s = 23;}
-
-                        else if ( (LA12_0=='i') ) {s = 24;}
-
-                        else if ( (LA12_0=='o') ) {s = 25;}
-
-                        else if ( (LA12_0=='[') ) {s = 26;}
-
-                        else if ( (LA12_0==']') ) {s = 27;}
-
-                        else if ( (LA12_0=='t') ) {s = 28;}
-
-                        else if ( (LA12_0=='^') ) {s = 29;}
-
-                        else if ( ((LA12_0>='B' && LA12_0<='L')||(LA12_0>='N' && LA12_0<='Z')||LA12_0=='_'||(LA12_0>='g' && LA12_0<='h')||(LA12_0>='j' && LA12_0<='k')||LA12_0=='n'||LA12_0=='q'||LA12_0=='v') ) {s = 30;}
-
-                        else if ( ((LA12_0>='0' && LA12_0<='1')||(LA12_0>='4' && LA12_0<='9')) ) {s = 31;}
-
-                        else if ( (LA12_0=='\"') ) {s = 32;}
-
-                        else if ( (LA12_0=='\'') ) {s = 33;}
-
-                        else if ( (LA12_0=='/') ) {s = 34;}
-
-                        else if ( ((LA12_0>='\t' && LA12_0<='\n')||LA12_0=='\r'||LA12_0==' ') ) {s = 35;}
-
-                        else if ( ((LA12_0>='\u0000' && LA12_0<='\b')||(LA12_0>='\u000B' && LA12_0<='\f')||(LA12_0>='\u000E' && LA12_0<='\u001F')||LA12_0=='!'||(LA12_0>='#' && LA12_0<='&')||(LA12_0>='*' && LA12_0<='.')||(LA12_0>=':' && LA12_0<='<')||(LA12_0>='>' && LA12_0<='@')||LA12_0=='\\'||LA12_0=='`'||(LA12_0>='{' && LA12_0<='\uFFFF')) ) {s = 36;}
+                        else s = 31;
 
                         if ( s>=0 ) return s;
                         break;
                     case 1 : 
-                        int LA12_32 = input.LA(1);
+                        int LA12_27 = input.LA(1);
 
                         s = -1;
-                        if ( ((LA12_32>='\u0000' && LA12_32<='\uFFFF')) ) {s = 81;}
+                        if ( ((LA12_27>='\u0000' && LA12_27<='\uFFFF')) ) {s = 63;}
 
-                        else s = 36;
+                        else s = 31;
 
                         if ( s>=0 ) return s;
                         break;
                     case 2 : 
-                        int LA12_33 = input.LA(1);
+                        int LA12_0 = input.LA(1);
 
                         s = -1;
-                        if ( ((LA12_33>='\u0000' && LA12_33<='\uFFFF')) ) {s = 81;}
+                        if ( (LA12_0=='2') ) {s = 1;}
 
-                        else s = 36;
+                        else if ( (LA12_0=='3') ) {s = 2;}
+
+                        else if ( (LA12_0=='M') ) {s = 3;}
+
+                        else if ( (LA12_0=='A') ) {s = 4;}
+
+                        else if ( (LA12_0=='(') ) {s = 5;}
+
+                        else if ( (LA12_0==')') ) {s = 6;}
+
+                        else if ( (LA12_0=='c') ) {s = 7;}
+
+                        else if ( (LA12_0=='a') ) {s = 8;}
+
+                        else if ( (LA12_0=='w') ) {s = 9;}
+
+                        else if ( (LA12_0=='s') ) {s = 10;}
+
+                        else if ( (LA12_0=='n') ) {s = 11;}
+
+                        else if ( (LA12_0=='m') ) {s = 12;}
+
+                        else if ( (LA12_0=='e') ) {s = 13;}
+
+                        else if ( (LA12_0=='p') ) {s = 14;}
+
+                        else if ( (LA12_0=='d') ) {s = 15;}
+
+                        else if ( (LA12_0=='i') ) {s = 16;}
+
+                        else if ( (LA12_0=='f') ) {s = 17;}
+
+                        else if ( (LA12_0=='o') ) {s = 18;}
+
+                        else if ( (LA12_0=='[') ) {s = 19;}
+
+                        else if ( (LA12_0==']') ) {s = 20;}
+
+                        else if ( (LA12_0==',') ) {s = 21;}
+
+                        else if ( (LA12_0=='t') ) {s = 22;}
+
+                        else if ( (LA12_0=='r') ) {s = 23;}
+
+                        else if ( (LA12_0=='^') ) {s = 24;}
+
+                        else if ( ((LA12_0>='B' && LA12_0<='L')||(LA12_0>='N' && LA12_0<='Z')||LA12_0=='_'||LA12_0=='b'||(LA12_0>='g' && LA12_0<='h')||(LA12_0>='j' && LA12_0<='l')||LA12_0=='q'||(LA12_0>='u' && LA12_0<='v')||(LA12_0>='x' && LA12_0<='z')) ) {s = 25;}
+
+                        else if ( ((LA12_0>='0' && LA12_0<='1')||(LA12_0>='4' && LA12_0<='9')) ) {s = 26;}
+
+                        else if ( (LA12_0=='\"') ) {s = 27;}
+
+                        else if ( (LA12_0=='\'') ) {s = 28;}
+
+                        else if ( (LA12_0=='/') ) {s = 29;}
+
+                        else if ( ((LA12_0>='\t' && LA12_0<='\n')||LA12_0=='\r'||LA12_0==' ') ) {s = 30;}
+
+                        else if ( ((LA12_0>='\u0000' && LA12_0<='\b')||(LA12_0>='\u000B' && LA12_0<='\f')||(LA12_0>='\u000E' && LA12_0<='\u001F')||LA12_0=='!'||(LA12_0>='#' && LA12_0<='&')||(LA12_0>='*' && LA12_0<='+')||(LA12_0>='-' && LA12_0<='.')||(LA12_0>=':' && LA12_0<='@')||LA12_0=='\\'||LA12_0=='`'||(LA12_0>='{' && LA12_0<='\uFFFF')) ) {s = 31;}
 
                         if ( s>=0 ) return s;
                         break;

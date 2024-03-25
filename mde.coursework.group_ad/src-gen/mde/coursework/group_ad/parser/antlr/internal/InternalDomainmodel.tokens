@@ -1,53 +1,38 @@
 '('=11
 ')'=12
-'2D'=36
-'3D'=37
-'='=14
-'Automatic'=39
-'Manual'=38
-'['=48
-']'=49
-'add'=51
-'area ='=18
-'backward'=35
-'config'=40
-'create drone'=22
-'create environment'=45
-'create maneuver'=60
-'create map'=17
-'create obstacle'=43
-'create payload'=19
-'dimension'=41
-'down'=31
-'drones ='=50
-'end ='=27
-'end'=59
-'energy ='=25
-'forward'=34
-'from'=44
-'interaction'=42
-'left'=32
-'lift ='=24
-'map ='=46
-'move'=29
-'obstacles ='=47
-'payload ='=28
-'remove'=53
-'right'=33
-'set'=54
-'size ='=21
-'speed ='=23
-'start ='=26
-'start'=55
-'to'=52
-'up'=30
-'weight ='=20
-'x'=13
-'x='=56
-'y'=15
-'y='=57
-'z'=16
-'z='=58
+','=39
+'2D'=26
+'3D'=27
+'Automatic'=29
+'Manual'=28
+'['=38
+']'=40
+'add'=42
+'area ='=14
+'config'=30
+'create drone'=18
+'create environment'=35
+'create map'=13
+'create obstacle'=33
+'create payload'=15
+'dimension'=31
+'drones ='=41
+'end ='=24
+'energy ='=22
+'from'=34
+'interaction'=32
+'map ='=36
+'mass ='=20
+'name ='=19
+'obstacles ='=37
+'payload ='=25
+'print drone stats'=45
+'remove'=44
+'size ='=17
+'speed ='=21
+'start ='=23
+'to'=43
+'weight ='=16
 RULE_ANY_OTHER=10
 RULE_ID=5
 RULE_INT=4
@@ -90,18 +75,3 @@ T__42=42
 T__43=43
 T__44=44
 T__45=45
-T__46=46
-T__47=47
-T__48=48
-T__49=49
-T__50=50
-T__51=51
-T__52=52
-T__53=53
-T__54=54
-T__55=55
-T__56=56
-T__57=57
-T__58=58
-T__59=59
-T__60=60
