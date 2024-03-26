@@ -21,8 +21,7 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
  * </p>
  * <ul>
  *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreatePayloadImpl#getName <em>Name</em>}</li>
- *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreatePayloadImpl#getWeight <em>Weight</em>}</li>
- *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreatePayloadImpl#getSize <em>Size</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreatePayloadImpl#getMass <em>Mass</em>}</li>
  * </ul>
  *
  * @generated
@@ -50,44 +49,24 @@ public class CreatePayloadImpl extends ElementImpl implements CreatePayload
   protected String name = NAME_EDEFAULT;
 
   /**
-   * The default value of the '{@link #getWeight() <em>Weight</em>}' attribute.
+   * The default value of the '{@link #getMass() <em>Mass</em>}' attribute.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #getWeight()
+   * @see #getMass()
    * @generated
    * @ordered
    */
-  protected static final int WEIGHT_EDEFAULT = 0;
+  protected static final float MASS_EDEFAULT = 0.0F;
 
   /**
-   * The cached value of the '{@link #getWeight() <em>Weight</em>}' attribute.
+   * The cached value of the '{@link #getMass() <em>Mass</em>}' attribute.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #getWeight()
+   * @see #getMass()
    * @generated
    * @ordered
    */
-  protected int weight = WEIGHT_EDEFAULT;
-
-  /**
-   * The default value of the '{@link #getSize() <em>Size</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getSize()
-   * @generated
-   * @ordered
-   */
-  protected static final int SIZE_EDEFAULT = 0;
-
-  /**
-   * The cached value of the '{@link #getSize() <em>Size</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getSize()
-   * @generated
-   * @ordered
-   */
-  protected int size = SIZE_EDEFAULT;
+  protected float mass = MASS_EDEFAULT;
 
   /**
    * <!-- begin-user-doc -->
@@ -141,9 +120,9 @@ public class CreatePayloadImpl extends ElementImpl implements CreatePayload
    * @generated
    */
   @Override
-  public int getWeight()
+  public float getMass()
   {
-    return weight;
+    return mass;
   }
 
   /**
@@ -152,37 +131,12 @@ public class CreatePayloadImpl extends ElementImpl implements CreatePayload
    * @generated
    */
   @Override
-  public void setWeight(int newWeight)
+  public void setMass(float newMass)
   {
-    int oldWeight = weight;
-    weight = newWeight;
+    float oldMass = mass;
+    mass = newMass;
     if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CREATE_PAYLOAD__WEIGHT, oldWeight, weight));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public int getSize()
-  {
-    return size;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setSize(int newSize)
-  {
-    int oldSize = size;
-    size = newSize;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CREATE_PAYLOAD__SIZE, oldSize, size));
+      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CREATE_PAYLOAD__MASS, oldMass, mass));
   }
 
   /**
@@ -197,10 +151,8 @@ public class CreatePayloadImpl extends ElementImpl implements CreatePayload
     {
       case DomainmodelPackage.CREATE_PAYLOAD__NAME:
         return getName();
-      case DomainmodelPackage.CREATE_PAYLOAD__WEIGHT:
-        return getWeight();
-      case DomainmodelPackage.CREATE_PAYLOAD__SIZE:
-        return getSize();
+      case DomainmodelPackage.CREATE_PAYLOAD__MASS:
+        return getMass();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -218,11 +170,8 @@ public class CreatePayloadImpl extends ElementImpl implements CreatePayload
       case DomainmodelPackage.CREATE_PAYLOAD__NAME:
         setName((String)newValue);
         return;
-      case DomainmodelPackage.CREATE_PAYLOAD__WEIGHT:
-        setWeight((Integer)newValue);
-        return;
-      case DomainmodelPackage.CREATE_PAYLOAD__SIZE:
-        setSize((Integer)newValue);
+      case DomainmodelPackage.CREATE_PAYLOAD__MASS:
+        setMass((Float)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -241,11 +190,8 @@ public class CreatePayloadImpl extends ElementImpl implements CreatePayload
       case DomainmodelPackage.CREATE_PAYLOAD__NAME:
         setName(NAME_EDEFAULT);
         return;
-      case DomainmodelPackage.CREATE_PAYLOAD__WEIGHT:
-        setWeight(WEIGHT_EDEFAULT);
-        return;
-      case DomainmodelPackage.CREATE_PAYLOAD__SIZE:
-        setSize(SIZE_EDEFAULT);
+      case DomainmodelPackage.CREATE_PAYLOAD__MASS:
+        setMass(MASS_EDEFAULT);
         return;
     }
     super.eUnset(featureID);
@@ -263,10 +209,8 @@ public class CreatePayloadImpl extends ElementImpl implements CreatePayload
     {
       case DomainmodelPackage.CREATE_PAYLOAD__NAME:
         return NAME_EDEFAULT == null ? name != null : !NAME_EDEFAULT.equals(name);
-      case DomainmodelPackage.CREATE_PAYLOAD__WEIGHT:
-        return weight != WEIGHT_EDEFAULT;
-      case DomainmodelPackage.CREATE_PAYLOAD__SIZE:
-        return size != SIZE_EDEFAULT;
+      case DomainmodelPackage.CREATE_PAYLOAD__MASS:
+        return mass != MASS_EDEFAULT;
     }
     return super.eIsSet(featureID);
   }
@@ -284,10 +228,8 @@ public class CreatePayloadImpl extends ElementImpl implements CreatePayload
     StringBuilder result = new StringBuilder(super.toString());
     result.append(" (name: ");
     result.append(name);
-    result.append(", weight: ");
-    result.append(weight);
-    result.append(", size: ");
-    result.append(size);
+    result.append(", mass: ");
+    result.append(mass);
     result.append(')');
     return result.toString();
   }

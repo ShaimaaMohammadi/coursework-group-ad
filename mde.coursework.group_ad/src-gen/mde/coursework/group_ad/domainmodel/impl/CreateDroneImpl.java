@@ -86,7 +86,7 @@ public class CreateDroneImpl extends ElementImpl implements CreateDrone
    * @generated
    * @ordered
    */
-  protected static final int MASS_EDEFAULT = 0;
+  protected static final float MASS_EDEFAULT = 0.0F;
 
   /**
    * The cached value of the '{@link #getMass() <em>Mass</em>}' attribute.
@@ -96,7 +96,7 @@ public class CreateDroneImpl extends ElementImpl implements CreateDrone
    * @generated
    * @ordered
    */
-  protected int mass = MASS_EDEFAULT;
+  protected float mass = MASS_EDEFAULT;
 
   /**
    * The default value of the '{@link #getSpeed() <em>Speed</em>}' attribute.
@@ -106,7 +106,7 @@ public class CreateDroneImpl extends ElementImpl implements CreateDrone
    * @generated
    * @ordered
    */
-  protected static final int SPEED_EDEFAULT = 0;
+  protected static final float SPEED_EDEFAULT = 0.0F;
 
   /**
    * The cached value of the '{@link #getSpeed() <em>Speed</em>}' attribute.
@@ -116,7 +116,7 @@ public class CreateDroneImpl extends ElementImpl implements CreateDrone
    * @generated
    * @ordered
    */
-  protected int speed = SPEED_EDEFAULT;
+  protected float speed = SPEED_EDEFAULT;
 
   /**
    * The default value of the '{@link #getEnergy() <em>Energy</em>}' attribute.
@@ -126,7 +126,7 @@ public class CreateDroneImpl extends ElementImpl implements CreateDrone
    * @generated
    * @ordered
    */
-  protected static final int ENERGY_EDEFAULT = 0;
+  protected static final float ENERGY_EDEFAULT = 0.0F;
 
   /**
    * The cached value of the '{@link #getEnergy() <em>Energy</em>}' attribute.
@@ -136,7 +136,7 @@ public class CreateDroneImpl extends ElementImpl implements CreateDrone
    * @generated
    * @ordered
    */
-  protected int energy = ENERGY_EDEFAULT;
+  protected float energy = ENERGY_EDEFAULT;
 
   /**
    * The cached value of the '{@link #getStart() <em>Start</em>}' containment reference.
@@ -245,7 +245,7 @@ public class CreateDroneImpl extends ElementImpl implements CreateDrone
    * @generated
    */
   @Override
-  public int getMass()
+  public float getMass()
   {
     return mass;
   }
@@ -256,12 +256,26 @@ public class CreateDroneImpl extends ElementImpl implements CreateDrone
    * @generated
    */
   @Override
-  public void setMass(int newMass)
+  public void setMass(float newMass)
   {
-    int oldMass = mass;
+    float oldMass = mass;
     mass = newMass;
     if (eNotificationRequired())
       eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CREATE_DRONE__MASS, oldMass, mass));
+  }
+  
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public float getTotalMass()
+  {
+    float totalMass = mass;
+    if (payload != null) {
+        totalMass += payload.getMass();
+    }
+    return totalMass;
   }
 
   /**
@@ -270,7 +284,7 @@ public class CreateDroneImpl extends ElementImpl implements CreateDrone
    * @generated
    */
   @Override
-  public int getSpeed()
+  public float getSpeed()
   {
     return speed;
   }
@@ -281,9 +295,9 @@ public class CreateDroneImpl extends ElementImpl implements CreateDrone
    * @generated
    */
   @Override
-  public void setSpeed(int newSpeed)
+  public void setSpeed(float newSpeed)
   {
-    int oldSpeed = speed;
+    float oldSpeed = speed;
     speed = newSpeed;
     if (eNotificationRequired())
       eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CREATE_DRONE__SPEED, oldSpeed, speed));
@@ -295,7 +309,7 @@ public class CreateDroneImpl extends ElementImpl implements CreateDrone
    * @generated
    */
   @Override
-  public int getEnergy()
+  public float getEnergy()
   {
     return energy;
   }
@@ -306,9 +320,9 @@ public class CreateDroneImpl extends ElementImpl implements CreateDrone
    * @generated
    */
   @Override
-  public void setEnergy(int newEnergy)
+  public void setEnergy(float newEnergy)
   {
-    int oldEnergy = energy;
+    float oldEnergy = energy;
     energy = newEnergy;
     if (eNotificationRequired())
       eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CREATE_DRONE__ENERGY, oldEnergy, energy));
@@ -525,13 +539,13 @@ public class CreateDroneImpl extends ElementImpl implements CreateDrone
         setDroneName((String)newValue);
         return;
       case DomainmodelPackage.CREATE_DRONE__MASS:
-        setMass((Integer)newValue);
+        setMass((Float)newValue);
         return;
       case DomainmodelPackage.CREATE_DRONE__SPEED:
-        setSpeed((Integer)newValue);
+        setSpeed((Float)newValue);
         return;
       case DomainmodelPackage.CREATE_DRONE__ENERGY:
-        setEnergy((Integer)newValue);
+        setEnergy((Float)newValue);
         return;
       case DomainmodelPackage.CREATE_DRONE__START:
         setStart((Coordinates)newValue);

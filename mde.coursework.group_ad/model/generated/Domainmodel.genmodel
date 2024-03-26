@@ -26,8 +26,7 @@
     </genClasses>
     <genClasses ecoreClass="Domainmodel.ecore#//CreatePayload">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//CreatePayload/name"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//CreatePayload/weight"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//CreatePayload/size"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//CreatePayload/mass"/>
     </genClasses>
     <genClasses ecoreClass="Domainmodel.ecore#//CreateDrone">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//CreateDrone/name"/>

@@ -227,25 +227,21 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 		private final Assignment cNameAssignment_1 = (Assignment)cGroup.eContents().get(1);
 		private final RuleCall cNameIDTerminalRuleCall_1_0 = (RuleCall)cNameAssignment_1.eContents().get(0);
 		private final Keyword cLeftParenthesisKeyword_2 = (Keyword)cGroup.eContents().get(2);
-		private final Keyword cWeightKeyword_3 = (Keyword)cGroup.eContents().get(3);
-		private final Assignment cWeightAssignment_4 = (Assignment)cGroup.eContents().get(4);
-		private final RuleCall cWeightINTTerminalRuleCall_4_0 = (RuleCall)cWeightAssignment_4.eContents().get(0);
-		private final Keyword cSizeKeyword_5 = (Keyword)cGroup.eContents().get(5);
-		private final Assignment cSizeAssignment_6 = (Assignment)cGroup.eContents().get(6);
-		private final RuleCall cSizeINTTerminalRuleCall_6_0 = (RuleCall)cSizeAssignment_6.eContents().get(0);
-		private final Keyword cRightParenthesisKeyword_7 = (Keyword)cGroup.eContents().get(7);
+		private final Group cGroup_3 = (Group)cGroup.eContents().get(3);
+		private final Keyword cMassKeyword_3_0 = (Keyword)cGroup_3.eContents().get(0);
+		private final Assignment cMassAssignment_3_1 = (Assignment)cGroup_3.eContents().get(1);
+		private final RuleCall cMassFLOATParserRuleCall_3_1_0 = (RuleCall)cMassAssignment_3_1.eContents().get(0);
+		private final Keyword cRightParenthesisKeyword_4 = (Keyword)cGroup.eContents().get(4);
 		
 		//CreatePayload:
 		//    'create payload' name=ID '('
-		//    'weight =' weight=INT
-		//    'size =' size=INT
+		//        ('mass =' mass=FLOAT)?
 		//    ')'
 		//;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'create payload' name=ID '('
-		//'weight =' weight=INT
-		//'size =' size=INT
+		//    ('mass =' mass=FLOAT)?
 		//')'
 		public Group getGroup() { return cGroup; }
 		
@@ -261,26 +257,20 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 		//'('
 		public Keyword getLeftParenthesisKeyword_2() { return cLeftParenthesisKeyword_2; }
 		
-		//'weight ='
-		public Keyword getWeightKeyword_3() { return cWeightKeyword_3; }
+		//('mass =' mass=FLOAT)?
+		public Group getGroup_3() { return cGroup_3; }
 		
-		//weight=INT
-		public Assignment getWeightAssignment_4() { return cWeightAssignment_4; }
+		//'mass ='
+		public Keyword getMassKeyword_3_0() { return cMassKeyword_3_0; }
 		
-		//INT
-		public RuleCall getWeightINTTerminalRuleCall_4_0() { return cWeightINTTerminalRuleCall_4_0; }
+		//mass=FLOAT
+		public Assignment getMassAssignment_3_1() { return cMassAssignment_3_1; }
 		
-		//'size ='
-		public Keyword getSizeKeyword_5() { return cSizeKeyword_5; }
-		
-		//size=INT
-		public Assignment getSizeAssignment_6() { return cSizeAssignment_6; }
-		
-		//INT
-		public RuleCall getSizeINTTerminalRuleCall_6_0() { return cSizeINTTerminalRuleCall_6_0; }
+		//FLOAT
+		public RuleCall getMassFLOATParserRuleCall_3_1_0() { return cMassFLOATParserRuleCall_3_1_0; }
 		
 		//')'
-		public Keyword getRightParenthesisKeyword_7() { return cRightParenthesisKeyword_7; }
+		public Keyword getRightParenthesisKeyword_4() { return cRightParenthesisKeyword_4; }
 	}
 	public class CreateDroneElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "mde.coursework.group_ad.Domainmodel.CreateDrone");
@@ -296,15 +286,15 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 		private final Group cGroup_4 = (Group)cGroup.eContents().get(4);
 		private final Keyword cMassKeyword_4_0 = (Keyword)cGroup_4.eContents().get(0);
 		private final Assignment cMassAssignment_4_1 = (Assignment)cGroup_4.eContents().get(1);
-		private final RuleCall cMassINTTerminalRuleCall_4_1_0 = (RuleCall)cMassAssignment_4_1.eContents().get(0);
+		private final RuleCall cMassFLOATParserRuleCall_4_1_0 = (RuleCall)cMassAssignment_4_1.eContents().get(0);
 		private final Group cGroup_5 = (Group)cGroup.eContents().get(5);
 		private final Keyword cSpeedKeyword_5_0 = (Keyword)cGroup_5.eContents().get(0);
 		private final Assignment cSpeedAssignment_5_1 = (Assignment)cGroup_5.eContents().get(1);
-		private final RuleCall cSpeedINTTerminalRuleCall_5_1_0 = (RuleCall)cSpeedAssignment_5_1.eContents().get(0);
+		private final RuleCall cSpeedFLOATParserRuleCall_5_1_0 = (RuleCall)cSpeedAssignment_5_1.eContents().get(0);
 		private final Group cGroup_6 = (Group)cGroup.eContents().get(6);
 		private final Keyword cEnergyKeyword_6_0 = (Keyword)cGroup_6.eContents().get(0);
 		private final Assignment cEnergyAssignment_6_1 = (Assignment)cGroup_6.eContents().get(1);
-		private final RuleCall cEnergyINTTerminalRuleCall_6_1_0 = (RuleCall)cEnergyAssignment_6_1.eContents().get(0);
+		private final RuleCall cEnergyFLOATParserRuleCall_6_1_0 = (RuleCall)cEnergyAssignment_6_1.eContents().get(0);
 		private final Group cGroup_7 = (Group)cGroup.eContents().get(7);
 		private final Keyword cStartKeyword_7_0 = (Keyword)cGroup_7.eContents().get(0);
 		private final Assignment cStartAssignment_7_1 = (Assignment)cGroup_7.eContents().get(1);
@@ -323,9 +313,9 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 		//CreateDrone:
 		//    'create drone' name=ID '('
 		//        ('name =' droneName=STRING)?
-		//        ('mass =' mass=INT)?
-		//        ('speed =' speed=INT)?
-		//        ('energy =' energy=INT)?
+		//        ('mass =' mass=FLOAT)?
+		//        ('speed =' speed=FLOAT)?
+		//        ('energy =' energy=FLOAT)?
 		//        ('start =' start=Coordinates)?
 		//        ('end =' end=Coordinates)?
 		//        ('payload =' payload=[CreatePayload])?
@@ -335,9 +325,9 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 		
 		//'create drone' name=ID '('
 		//    ('name =' droneName=STRING)?
-		//    ('mass =' mass=INT)?
-		//    ('speed =' speed=INT)?
-		//    ('energy =' energy=INT)?
+		//    ('mass =' mass=FLOAT)?
+		//    ('speed =' speed=FLOAT)?
+		//    ('energy =' energy=FLOAT)?
 		//    ('start =' start=Coordinates)?
 		//    ('end =' end=Coordinates)?
 		//    ('payload =' payload=[CreatePayload])?
@@ -368,41 +358,41 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 		//STRING
 		public RuleCall getDroneNameSTRINGTerminalRuleCall_3_1_0() { return cDroneNameSTRINGTerminalRuleCall_3_1_0; }
 		
-		//('mass =' mass=INT)?
+		//('mass =' mass=FLOAT)?
 		public Group getGroup_4() { return cGroup_4; }
 		
 		//'mass ='
 		public Keyword getMassKeyword_4_0() { return cMassKeyword_4_0; }
 		
-		//mass=INT
+		//mass=FLOAT
 		public Assignment getMassAssignment_4_1() { return cMassAssignment_4_1; }
 		
-		//INT
-		public RuleCall getMassINTTerminalRuleCall_4_1_0() { return cMassINTTerminalRuleCall_4_1_0; }
+		//FLOAT
+		public RuleCall getMassFLOATParserRuleCall_4_1_0() { return cMassFLOATParserRuleCall_4_1_0; }
 		
-		//('speed =' speed=INT)?
+		//('speed =' speed=FLOAT)?
 		public Group getGroup_5() { return cGroup_5; }
 		
 		//'speed ='
 		public Keyword getSpeedKeyword_5_0() { return cSpeedKeyword_5_0; }
 		
-		//speed=INT
+		//speed=FLOAT
 		public Assignment getSpeedAssignment_5_1() { return cSpeedAssignment_5_1; }
 		
-		//INT
-		public RuleCall getSpeedINTTerminalRuleCall_5_1_0() { return cSpeedINTTerminalRuleCall_5_1_0; }
+		//FLOAT
+		public RuleCall getSpeedFLOATParserRuleCall_5_1_0() { return cSpeedFLOATParserRuleCall_5_1_0; }
 		
-		//('energy =' energy=INT)?
+		//('energy =' energy=FLOAT)?
 		public Group getGroup_6() { return cGroup_6; }
 		
 		//'energy ='
 		public Keyword getEnergyKeyword_6_0() { return cEnergyKeyword_6_0; }
 		
-		//energy=INT
+		//energy=FLOAT
 		public Assignment getEnergyAssignment_6_1() { return cEnergyAssignment_6_1; }
 		
-		//INT
-		public RuleCall getEnergyINTTerminalRuleCall_6_1_0() { return cEnergyINTTerminalRuleCall_6_1_0; }
+		//FLOAT
+		public RuleCall getEnergyFLOATParserRuleCall_6_1_0() { return cEnergyFLOATParserRuleCall_6_1_0; }
 		
 		//('start =' start=Coordinates)?
 		public Group getGroup_7() { return cGroup_7; }
@@ -970,6 +960,54 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 		//']'
 		public Keyword getRightSquareBracketKeyword_4() { return cRightSquareBracketKeyword_4; }
 	}
+	public class FLOATElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "mde.coursework.group_ad.Domainmodel.FLOAT");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final RuleCall cINTTerminalRuleCall_0 = (RuleCall)cGroup.eContents().get(0);
+		private final Group cGroup_1 = (Group)cGroup.eContents().get(1);
+		private final Keyword cFullStopKeyword_1_0 = (Keyword)cGroup_1.eContents().get(0);
+		private final RuleCall cINTTerminalRuleCall_1_1 = (RuleCall)cGroup_1.eContents().get(1);
+		
+		//FLOAT returns ecore::EFloat:
+		//    INT ('.' INT?)?
+		//;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//INT ('.' INT?)?
+		public Group getGroup() { return cGroup; }
+		
+		//INT
+		public RuleCall getINTTerminalRuleCall_0() { return cINTTerminalRuleCall_0; }
+		
+		//('.' INT?)?
+		public Group getGroup_1() { return cGroup_1; }
+		
+		//'.'
+		public Keyword getFullStopKeyword_1_0() { return cFullStopKeyword_1_0; }
+		
+		//INT?
+		public RuleCall getINTTerminalRuleCall_1_1() { return cINTTerminalRuleCall_1_1; }
+	}
+	public class NumeralElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "mde.coursework.group_ad.Domainmodel.Numeral");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final RuleCall cINTTerminalRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
+		private final RuleCall cFLOATParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
+		
+		//Numeral:
+		//    INT | FLOAT
+		//;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//INT | FLOAT
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//INT
+		public RuleCall getINTTerminalRuleCall_0() { return cINTTerminalRuleCall_0; }
+		
+		//FLOAT
+		public RuleCall getFLOATParserRuleCall_1() { return cFLOATParserRuleCall_1; }
+	}
 	
 	
 	private final DroneProgramElements pDroneProgram;
@@ -990,6 +1028,8 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 	private final AddToEnvironmentElements pAddToEnvironment;
 	private final RemoveFromEnvironmentElements pRemoveFromEnvironment;
 	private final PrintDroneStatsElements pPrintDroneStats;
+	private final FLOATElements pFLOAT;
+	private final NumeralElements pNumeral;
 	
 	private final Grammar grammar;
 	
@@ -1018,6 +1058,8 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 		this.pAddToEnvironment = new AddToEnvironmentElements();
 		this.pRemoveFromEnvironment = new RemoveFromEnvironmentElements();
 		this.pPrintDroneStats = new PrintDroneStatsElements();
+		this.pFLOAT = new FLOATElements();
+		this.pNumeral = new NumeralElements();
 	}
 	
 	protected Grammar internalFindGrammar(GrammarProvider grammarProvider) {
@@ -1108,8 +1150,7 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 	
 	//CreatePayload:
 	//    'create payload' name=ID '('
-	//    'weight =' weight=INT
-	//    'size =' size=INT
+	//        ('mass =' mass=FLOAT)?
 	//    ')'
 	//;
 	public CreatePayloadElements getCreatePayloadAccess() {
@@ -1123,9 +1164,9 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 	//CreateDrone:
 	//    'create drone' name=ID '('
 	//        ('name =' droneName=STRING)?
-	//        ('mass =' mass=INT)?
-	//        ('speed =' speed=INT)?
-	//        ('energy =' energy=INT)?
+	//        ('mass =' mass=FLOAT)?
+	//        ('speed =' speed=FLOAT)?
+	//        ('energy =' energy=FLOAT)?
 	//        ('start =' start=Coordinates)?
 	//        ('end =' end=Coordinates)?
 	//        ('payload =' payload=[CreatePayload])?
@@ -1257,6 +1298,28 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 	
 	public ParserRule getPrintDroneStatsRule() {
 		return getPrintDroneStatsAccess().getRule();
+	}
+	
+	//FLOAT returns ecore::EFloat:
+	//    INT ('.' INT?)?
+	//;
+	public FLOATElements getFLOATAccess() {
+		return pFLOAT;
+	}
+	
+	public ParserRule getFLOATRule() {
+		return getFLOATAccess().getRule();
+	}
+	
+	//Numeral:
+	//    INT | FLOAT
+	//;
+	public NumeralElements getNumeralAccess() {
+		return pNumeral;
+	}
+	
+	public ParserRule getNumeralRule() {
+		return getNumeralAccess().getRule();
 	}
 	
 	//terminal ID: '^'?('a'..'z'|'A'..'Z'|'_') ('a'..'z'|'A'..'Z'|'_'|'0'..'9')*;

@@ -385,20 +385,9 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
-  public EAttribute getCreatePayload_Weight()
+  public EAttribute getCreatePayload_Mass()
   {
     return (EAttribute)createPayloadEClass.getEStructuralFeatures().get(1);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EAttribute getCreatePayload_Size()
-  {
-    return (EAttribute)createPayloadEClass.getEStructuralFeatures().get(2);
   }
 
   /**
@@ -816,8 +805,7 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
 
     createPayloadEClass = createEClass(CREATE_PAYLOAD);
     createEAttribute(createPayloadEClass, CREATE_PAYLOAD__NAME);
-    createEAttribute(createPayloadEClass, CREATE_PAYLOAD__WEIGHT);
-    createEAttribute(createPayloadEClass, CREATE_PAYLOAD__SIZE);
+    createEAttribute(createPayloadEClass, CREATE_PAYLOAD__MASS);
 
     createDroneEClass = createEClass(CREATE_DRONE);
     createEAttribute(createDroneEClass, CREATE_DRONE__NAME);
@@ -923,15 +911,14 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
 
     initEClass(createPayloadEClass, CreatePayload.class, "CreatePayload", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEAttribute(getCreatePayload_Name(), ecorePackage.getEString(), "name", null, 0, 1, CreatePayload.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEAttribute(getCreatePayload_Weight(), ecorePackage.getEInt(), "weight", null, 0, 1, CreatePayload.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEAttribute(getCreatePayload_Size(), ecorePackage.getEInt(), "size", null, 0, 1, CreatePayload.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEAttribute(getCreatePayload_Mass(), ecorePackage.getEFloat(), "mass", null, 0, 1, CreatePayload.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(createDroneEClass, CreateDrone.class, "CreateDrone", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEAttribute(getCreateDrone_Name(), ecorePackage.getEString(), "name", null, 0, 1, CreateDrone.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEAttribute(getCreateDrone_DroneName(), ecorePackage.getEString(), "droneName", null, 0, 1, CreateDrone.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEAttribute(getCreateDrone_Mass(), ecorePackage.getEInt(), "mass", null, 0, 1, CreateDrone.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEAttribute(getCreateDrone_Speed(), ecorePackage.getEInt(), "speed", null, 0, 1, CreateDrone.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEAttribute(getCreateDrone_Energy(), ecorePackage.getEInt(), "energy", null, 0, 1, CreateDrone.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEAttribute(getCreateDrone_Mass(), ecorePackage.getEFloat(), "mass", null, 0, 1, CreateDrone.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEAttribute(getCreateDrone_Speed(), ecorePackage.getEFloat(), "speed", null, 0, 1, CreateDrone.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEAttribute(getCreateDrone_Energy(), ecorePackage.getEFloat(), "energy", null, 0, 1, CreateDrone.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getCreateDrone_Start(), this.getCoordinates(), null, "start", null, 0, 1, CreateDrone.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getCreateDrone_End(), this.getCoordinates(), null, "end", null, 0, 1, CreateDrone.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getCreateDrone_Payload(), this.getCreatePayload(), null, "payload", null, 0, 1, CreateDrone.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);

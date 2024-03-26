@@ -169,9 +169,9 @@ public class DomainmodelSemanticSequencer extends AbstractDelegatingSemanticSequ
 	 *     (
 	 *         name=ID 
 	 *         droneName=STRING? 
-	 *         mass=INT? 
-	 *         speed=INT? 
-	 *         energy=INT? 
+	 *         mass=FLOAT? 
+	 *         speed=FLOAT? 
+	 *         energy=FLOAT? 
 	 *         start=Coordinates? 
 	 *         end=Coordinates? 
 	 *         payload=[CreatePayload|ID]?
@@ -249,23 +249,11 @@ public class DomainmodelSemanticSequencer extends AbstractDelegatingSemanticSequ
 	 *     CreatePayload returns CreatePayload
 	 *
 	 * Constraint:
-	 *     (name=ID weight=INT size=INT)
+	 *     (name=ID mass=FLOAT?)
 	 * </pre>
 	 */
 	protected void sequence_CreatePayload(ISerializationContext context, CreatePayload semanticObject) {
-		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.CREATE_PAYLOAD__NAME) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.CREATE_PAYLOAD__NAME));
-			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.CREATE_PAYLOAD__WEIGHT) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.CREATE_PAYLOAD__WEIGHT));
-			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.CREATE_PAYLOAD__SIZE) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.CREATE_PAYLOAD__SIZE));
-		}
-		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getCreatePayloadAccess().getNameIDTerminalRuleCall_1_0(), semanticObject.getName());
-		feeder.accept(grammarAccess.getCreatePayloadAccess().getWeightINTTerminalRuleCall_4_0(), semanticObject.getWeight());
-		feeder.accept(grammarAccess.getCreatePayloadAccess().getSizeINTTerminalRuleCall_6_0(), semanticObject.getSize());
-		feeder.finish();
+		genericSequencer.createSequence(context, semanticObject);
 	}
 	
 	

@@ -195,6 +195,17 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
         return c.getZ();
     }
     
+    @Check
+    public void checkDronePropertiesForPrintDroneStats(PrintDroneStats printDroneStats) {
+        for (CreateDrone drone : printDroneStats.getDrones()) {
+            if (drone.getDroneName() == null || drone.getMass() == 0 || drone.getSpeed() == 0 || drone.getEnergy() == 0) {
+                error("When printing drone " + drone.getName() + " stats, 'name', 'mass', 'speed', and 'energy' must be specified with value greater than 0.",
+                      DomainmodelPackage.Literals.PRINT_DRONE_STATS__DRONES);
+            }
+        }
+    }
+
+    
     
 //    @Check
 //    public void checkDronePathExists(CreateEnvironment environment) {

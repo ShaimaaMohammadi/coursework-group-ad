@@ -1,38 +1,37 @@
 '('=15
 ')'=16
-','=40
+','=38
+'.'=44
 '2D'=11
 '3D'=12
 'Automatic'=14
 'Manual'=13
-'['=38
-']'=39
-'add'=42
+'['=36
+']'=37
+'add'=40
 'area ='=18
-'config'=30
-'create drone'=22
-'create environment'=35
+'config'=28
+'create drone'=21
+'create environment'=33
 'create map'=17
-'create obstacle'=33
+'create obstacle'=31
 'create payload'=19
-'dimension'=31
-'drones ='=41
-'end ='=28
-'energy ='=26
-'from'=34
-'interaction'=32
-'map ='=36
-'mass ='=24
-'name ='=23
-'obstacles ='=37
-'payload ='=29
-'print drone stats'=45
-'remove'=44
-'size ='=21
-'speed ='=25
-'start ='=27
-'to'=43
-'weight ='=20
+'dimension'=29
+'drones ='=39
+'end ='=26
+'energy ='=24
+'from'=32
+'interaction'=30
+'map ='=34
+'mass ='=20
+'name ='=22
+'obstacles ='=35
+'payload ='=27
+'print drone stats'=43
+'remove'=42
+'speed ='=23
+'start ='=25
+'to'=41
 RULE_ANY_OTHER=10
 RULE_ID=5
 RULE_INT=4
@@ -74,4 +73,3 @@ T__41=41
 T__42=42
 T__43=43
 T__44=44
-T__45=45

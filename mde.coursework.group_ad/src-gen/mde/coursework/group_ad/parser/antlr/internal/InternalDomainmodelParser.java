@@ -21,7 +21,7 @@ import java.util.ArrayList;
 @SuppressWarnings("all")
 public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
     public static final String[] tokenNames = new String[] {
-        "<invalid>", "<EOR>", "<DOWN>", "<UP>", "RULE_INT", "RULE_ID", "RULE_STRING", "RULE_ML_COMMENT", "RULE_SL_COMMENT", "RULE_WS", "RULE_ANY_OTHER", "'('", "')'", "'create map'", "'area ='", "'create payload'", "'weight ='", "'size ='", "'create drone'", "'name ='", "'mass ='", "'speed ='", "'energy ='", "'start ='", "'end ='", "'payload ='", "'2D'", "'3D'", "'Manual'", "'Automatic'", "'config'", "'dimension'", "'interaction'", "'create obstacle'", "'from'", "'create environment'", "'map ='", "'obstacles ='", "'['", "','", "']'", "'drones ='", "'add'", "'to'", "'remove'", "'print drone stats'"
+        "<invalid>", "<EOR>", "<DOWN>", "<UP>", "RULE_INT", "RULE_ID", "RULE_STRING", "RULE_ML_COMMENT", "RULE_SL_COMMENT", "RULE_WS", "RULE_ANY_OTHER", "'('", "')'", "'create map'", "'area ='", "'create payload'", "'mass ='", "'create drone'", "'name ='", "'speed ='", "'energy ='", "'start ='", "'end ='", "'payload ='", "'2D'", "'3D'", "'Manual'", "'Automatic'", "'config'", "'dimension'", "'interaction'", "'create obstacle'", "'from'", "'create environment'", "'map ='", "'obstacles ='", "'['", "','", "']'", "'drones ='", "'add'", "'to'", "'remove'", "'print drone stats'", "'.'"
     };
     public static final int T__19=19;
     public static final int T__15=15;
@@ -61,7 +61,6 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
     public static final int RULE_WS=9;
     public static final int RULE_ANY_OTHER=10;
     public static final int T__44=44;
-    public static final int T__45=45;
     public static final int T__40=40;
     public static final int T__41=41;
     public static final int T__42=42;
@@ -163,7 +162,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
                 int alt1=2;
                 int LA1_0 = input.LA(1);
 
-                if ( (LA1_0==13||LA1_0==15||LA1_0==18||LA1_0==30||LA1_0==33||LA1_0==35||LA1_0==42||(LA1_0>=44 && LA1_0<=45)) ) {
+                if ( (LA1_0==13||LA1_0==15||LA1_0==17||LA1_0==28||LA1_0==31||LA1_0==33||LA1_0==40||(LA1_0>=42 && LA1_0<=43)) ) {
                     alt1=1;
                 }
 
@@ -300,27 +299,27 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
                 alt2=1;
                 }
                 break;
-            case 18:
+            case 17:
                 {
                 alt2=2;
                 }
                 break;
-            case 33:
+            case 31:
                 {
                 alt2=3;
                 }
                 break;
-            case 35:
+            case 33:
                 {
                 alt2=4;
                 }
                 break;
-            case 42:
+            case 40:
                 {
                 alt2=5;
                 }
                 break;
-            case 44:
+            case 42:
                 {
                 alt2=6;
                 }
@@ -330,12 +329,12 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
                 alt2=7;
                 }
                 break;
-            case 30:
+            case 28:
                 {
                 alt2=8;
                 }
                 break;
-            case 45:
+            case 43:
                 {
                 alt2=9;
                 }
@@ -899,7 +898,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleCreatePayload"
-    // InternalDomainmodel.g:359:1: ruleCreatePayload returns [EObject current=null] : (otherlv_0= 'create payload' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' otherlv_3= 'weight =' ( (lv_weight_4_0= RULE_INT ) ) otherlv_5= 'size =' ( (lv_size_6_0= RULE_INT ) ) otherlv_7= ')' ) ;
+    // InternalDomainmodel.g:359:1: ruleCreatePayload returns [EObject current=null] : (otherlv_0= 'create payload' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' (otherlv_3= 'mass =' ( (lv_mass_4_0= ruleFLOAT ) ) )? otherlv_5= ')' ) ;
     public final EObject ruleCreatePayload() throws RecognitionException {
         EObject current = null;
 
@@ -907,20 +906,19 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
         Token lv_name_1_0=null;
         Token otherlv_2=null;
         Token otherlv_3=null;
-        Token lv_weight_4_0=null;
         Token otherlv_5=null;
-        Token lv_size_6_0=null;
-        Token otherlv_7=null;
+        AntlrDatatypeRuleToken lv_mass_4_0 = null;
+
 
 
         	enterRule();
 
         try {
-            // InternalDomainmodel.g:365:2: ( (otherlv_0= 'create payload' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' otherlv_3= 'weight =' ( (lv_weight_4_0= RULE_INT ) ) otherlv_5= 'size =' ( (lv_size_6_0= RULE_INT ) ) otherlv_7= ')' ) )
-            // InternalDomainmodel.g:366:2: (otherlv_0= 'create payload' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' otherlv_3= 'weight =' ( (lv_weight_4_0= RULE_INT ) ) otherlv_5= 'size =' ( (lv_size_6_0= RULE_INT ) ) otherlv_7= ')' )
+            // InternalDomainmodel.g:365:2: ( (otherlv_0= 'create payload' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' (otherlv_3= 'mass =' ( (lv_mass_4_0= ruleFLOAT ) ) )? otherlv_5= ')' ) )
+            // InternalDomainmodel.g:366:2: (otherlv_0= 'create payload' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' (otherlv_3= 'mass =' ( (lv_mass_4_0= ruleFLOAT ) ) )? otherlv_5= ')' )
             {
-            // InternalDomainmodel.g:366:2: (otherlv_0= 'create payload' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' otherlv_3= 'weight =' ( (lv_weight_4_0= RULE_INT ) ) otherlv_5= 'size =' ( (lv_size_6_0= RULE_INT ) ) otherlv_7= ')' )
-            // InternalDomainmodel.g:367:3: otherlv_0= 'create payload' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' otherlv_3= 'weight =' ( (lv_weight_4_0= RULE_INT ) ) otherlv_5= 'size =' ( (lv_size_6_0= RULE_INT ) ) otherlv_7= ')'
+            // InternalDomainmodel.g:366:2: (otherlv_0= 'create payload' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' (otherlv_3= 'mass =' ( (lv_mass_4_0= ruleFLOAT ) ) )? otherlv_5= ')' )
+            // InternalDomainmodel.g:367:3: otherlv_0= 'create payload' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' (otherlv_3= 'mass =' ( (lv_mass_4_0= ruleFLOAT ) ) )? otherlv_5= ')'
             {
             otherlv_0=(Token)match(input,15,FOLLOW_7); 
 
@@ -956,69 +954,61 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
             			newLeafNode(otherlv_2, grammarAccess.getCreatePayloadAccess().getLeftParenthesisKeyword_2());
             		
-            otherlv_3=(Token)match(input,16,FOLLOW_4); 
+            // InternalDomainmodel.g:393:3: (otherlv_3= 'mass =' ( (lv_mass_4_0= ruleFLOAT ) ) )?
+            int alt4=2;
+            int LA4_0 = input.LA(1);
 
-            			newLeafNode(otherlv_3, grammarAccess.getCreatePayloadAccess().getWeightKeyword_3());
-            		
-            // InternalDomainmodel.g:397:3: ( (lv_weight_4_0= RULE_INT ) )
-            // InternalDomainmodel.g:398:4: (lv_weight_4_0= RULE_INT )
-            {
-            // InternalDomainmodel.g:398:4: (lv_weight_4_0= RULE_INT )
-            // InternalDomainmodel.g:399:5: lv_weight_4_0= RULE_INT
-            {
-            lv_weight_4_0=(Token)match(input,RULE_INT,FOLLOW_11); 
+            if ( (LA4_0==16) ) {
+                alt4=1;
+            }
+            switch (alt4) {
+                case 1 :
+                    // InternalDomainmodel.g:394:4: otherlv_3= 'mass =' ( (lv_mass_4_0= ruleFLOAT ) )
+                    {
+                    otherlv_3=(Token)match(input,16,FOLLOW_4); 
 
-            					newLeafNode(lv_weight_4_0, grammarAccess.getCreatePayloadAccess().getWeightINTTerminalRuleCall_4_0());
-            				
+                    				newLeafNode(otherlv_3, grammarAccess.getCreatePayloadAccess().getMassKeyword_3_0());
+                    			
+                    // InternalDomainmodel.g:398:4: ( (lv_mass_4_0= ruleFLOAT ) )
+                    // InternalDomainmodel.g:399:5: (lv_mass_4_0= ruleFLOAT )
+                    {
+                    // InternalDomainmodel.g:399:5: (lv_mass_4_0= ruleFLOAT )
+                    // InternalDomainmodel.g:400:6: lv_mass_4_0= ruleFLOAT
+                    {
 
-            					if (current==null) {
-            						current = createModelElement(grammarAccess.getCreatePayloadRule());
-            					}
-            					setWithLastConsumed(
-            						current,
-            						"weight",
-            						lv_weight_4_0,
-            						"org.eclipse.xtext.common.Terminals.INT");
-            				
+                    						newCompositeNode(grammarAccess.getCreatePayloadAccess().getMassFLOATParserRuleCall_3_1_0());
+                    					
+                    pushFollow(FOLLOW_6);
+                    lv_mass_4_0=ruleFLOAT();
+
+                    state._fsp--;
+
+
+                    						if (current==null) {
+                    							current = createModelElementForParent(grammarAccess.getCreatePayloadRule());
+                    						}
+                    						set(
+                    							current,
+                    							"mass",
+                    							lv_mass_4_0,
+                    							"mde.coursework.group_ad.Domainmodel.FLOAT");
+                    						afterParserOrEnumRuleCall();
+                    					
+
+                    }
+
+
+                    }
+
+
+                    }
+                    break;
 
             }
 
+            otherlv_5=(Token)match(input,12,FOLLOW_2); 
 
-            }
-
-            otherlv_5=(Token)match(input,17,FOLLOW_4); 
-
-            			newLeafNode(otherlv_5, grammarAccess.getCreatePayloadAccess().getSizeKeyword_5());
-            		
-            // InternalDomainmodel.g:419:3: ( (lv_size_6_0= RULE_INT ) )
-            // InternalDomainmodel.g:420:4: (lv_size_6_0= RULE_INT )
-            {
-            // InternalDomainmodel.g:420:4: (lv_size_6_0= RULE_INT )
-            // InternalDomainmodel.g:421:5: lv_size_6_0= RULE_INT
-            {
-            lv_size_6_0=(Token)match(input,RULE_INT,FOLLOW_6); 
-
-            					newLeafNode(lv_size_6_0, grammarAccess.getCreatePayloadAccess().getSizeINTTerminalRuleCall_6_0());
-            				
-
-            					if (current==null) {
-            						current = createModelElement(grammarAccess.getCreatePayloadRule());
-            					}
-            					setWithLastConsumed(
-            						current,
-            						"size",
-            						lv_size_6_0,
-            						"org.eclipse.xtext.common.Terminals.INT");
-            				
-
-            }
-
-
-            }
-
-            otherlv_7=(Token)match(input,12,FOLLOW_2); 
-
-            			newLeafNode(otherlv_7, grammarAccess.getCreatePayloadAccess().getRightParenthesisKeyword_7());
+            			newLeafNode(otherlv_5, grammarAccess.getCreatePayloadAccess().getRightParenthesisKeyword_4());
             		
 
             }
@@ -1043,7 +1033,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleCreateDrone"
-    // InternalDomainmodel.g:445:1: entryRuleCreateDrone returns [EObject current=null] : iv_ruleCreateDrone= ruleCreateDrone EOF ;
+    // InternalDomainmodel.g:426:1: entryRuleCreateDrone returns [EObject current=null] : iv_ruleCreateDrone= ruleCreateDrone EOF ;
     public final EObject entryRuleCreateDrone() throws RecognitionException {
         EObject current = null;
 
@@ -1051,8 +1041,8 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalDomainmodel.g:445:52: (iv_ruleCreateDrone= ruleCreateDrone EOF )
-            // InternalDomainmodel.g:446:2: iv_ruleCreateDrone= ruleCreateDrone EOF
+            // InternalDomainmodel.g:426:52: (iv_ruleCreateDrone= ruleCreateDrone EOF )
+            // InternalDomainmodel.g:427:2: iv_ruleCreateDrone= ruleCreateDrone EOF
             {
              newCompositeNode(grammarAccess.getCreateDroneRule()); 
             pushFollow(FOLLOW_1);
@@ -1079,7 +1069,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleCreateDrone"
-    // InternalDomainmodel.g:452:1: ruleCreateDrone returns [EObject current=null] : (otherlv_0= 'create drone' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' (otherlv_3= 'name =' ( (lv_droneName_4_0= RULE_STRING ) ) )? (otherlv_5= 'mass =' ( (lv_mass_6_0= RULE_INT ) ) )? (otherlv_7= 'speed =' ( (lv_speed_8_0= RULE_INT ) ) )? (otherlv_9= 'energy =' ( (lv_energy_10_0= RULE_INT ) ) )? (otherlv_11= 'start =' ( (lv_start_12_0= ruleCoordinates ) ) )? (otherlv_13= 'end =' ( (lv_end_14_0= ruleCoordinates ) ) )? (otherlv_15= 'payload =' ( (otherlv_16= RULE_ID ) ) )? otherlv_17= ')' ) ;
+    // InternalDomainmodel.g:433:1: ruleCreateDrone returns [EObject current=null] : (otherlv_0= 'create drone' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' (otherlv_3= 'name =' ( (lv_droneName_4_0= RULE_STRING ) ) )? (otherlv_5= 'mass =' ( (lv_mass_6_0= ruleFLOAT ) ) )? (otherlv_7= 'speed =' ( (lv_speed_8_0= ruleFLOAT ) ) )? (otherlv_9= 'energy =' ( (lv_energy_10_0= ruleFLOAT ) ) )? (otherlv_11= 'start =' ( (lv_start_12_0= ruleCoordinates ) ) )? (otherlv_13= 'end =' ( (lv_end_14_0= ruleCoordinates ) ) )? (otherlv_15= 'payload =' ( (otherlv_16= RULE_ID ) ) )? otherlv_17= ')' ) ;
     public final EObject ruleCreateDrone() throws RecognitionException {
         EObject current = null;
 
@@ -1089,16 +1079,19 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
         Token otherlv_3=null;
         Token lv_droneName_4_0=null;
         Token otherlv_5=null;
-        Token lv_mass_6_0=null;
         Token otherlv_7=null;
-        Token lv_speed_8_0=null;
         Token otherlv_9=null;
-        Token lv_energy_10_0=null;
         Token otherlv_11=null;
         Token otherlv_13=null;
         Token otherlv_15=null;
         Token otherlv_16=null;
         Token otherlv_17=null;
+        AntlrDatatypeRuleToken lv_mass_6_0 = null;
+
+        AntlrDatatypeRuleToken lv_speed_8_0 = null;
+
+        AntlrDatatypeRuleToken lv_energy_10_0 = null;
+
         EObject lv_start_12_0 = null;
 
         EObject lv_end_14_0 = null;
@@ -1108,21 +1101,21 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalDomainmodel.g:458:2: ( (otherlv_0= 'create drone' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' (otherlv_3= 'name =' ( (lv_droneName_4_0= RULE_STRING ) ) )? (otherlv_5= 'mass =' ( (lv_mass_6_0= RULE_INT ) ) )? (otherlv_7= 'speed =' ( (lv_speed_8_0= RULE_INT ) ) )? (otherlv_9= 'energy =' ( (lv_energy_10_0= RULE_INT ) ) )? (otherlv_11= 'start =' ( (lv_start_12_0= ruleCoordinates ) ) )? (otherlv_13= 'end =' ( (lv_end_14_0= ruleCoordinates ) ) )? (otherlv_15= 'payload =' ( (otherlv_16= RULE_ID ) ) )? otherlv_17= ')' ) )
-            // InternalDomainmodel.g:459:2: (otherlv_0= 'create drone' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' (otherlv_3= 'name =' ( (lv_droneName_4_0= RULE_STRING ) ) )? (otherlv_5= 'mass =' ( (lv_mass_6_0= RULE_INT ) ) )? (otherlv_7= 'speed =' ( (lv_speed_8_0= RULE_INT ) ) )? (otherlv_9= 'energy =' ( (lv_energy_10_0= RULE_INT ) ) )? (otherlv_11= 'start =' ( (lv_start_12_0= ruleCoordinates ) ) )? (otherlv_13= 'end =' ( (lv_end_14_0= ruleCoordinates ) ) )? (otherlv_15= 'payload =' ( (otherlv_16= RULE_ID ) ) )? otherlv_17= ')' )
+            // InternalDomainmodel.g:439:2: ( (otherlv_0= 'create drone' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' (otherlv_3= 'name =' ( (lv_droneName_4_0= RULE_STRING ) ) )? (otherlv_5= 'mass =' ( (lv_mass_6_0= ruleFLOAT ) ) )? (otherlv_7= 'speed =' ( (lv_speed_8_0= ruleFLOAT ) ) )? (otherlv_9= 'energy =' ( (lv_energy_10_0= ruleFLOAT ) ) )? (otherlv_11= 'start =' ( (lv_start_12_0= ruleCoordinates ) ) )? (otherlv_13= 'end =' ( (lv_end_14_0= ruleCoordinates ) ) )? (otherlv_15= 'payload =' ( (otherlv_16= RULE_ID ) ) )? otherlv_17= ')' ) )
+            // InternalDomainmodel.g:440:2: (otherlv_0= 'create drone' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' (otherlv_3= 'name =' ( (lv_droneName_4_0= RULE_STRING ) ) )? (otherlv_5= 'mass =' ( (lv_mass_6_0= ruleFLOAT ) ) )? (otherlv_7= 'speed =' ( (lv_speed_8_0= ruleFLOAT ) ) )? (otherlv_9= 'energy =' ( (lv_energy_10_0= ruleFLOAT ) ) )? (otherlv_11= 'start =' ( (lv_start_12_0= ruleCoordinates ) ) )? (otherlv_13= 'end =' ( (lv_end_14_0= ruleCoordinates ) ) )? (otherlv_15= 'payload =' ( (otherlv_16= RULE_ID ) ) )? otherlv_17= ')' )
             {
-            // InternalDomainmodel.g:459:2: (otherlv_0= 'create drone' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' (otherlv_3= 'name =' ( (lv_droneName_4_0= RULE_STRING ) ) )? (otherlv_5= 'mass =' ( (lv_mass_6_0= RULE_INT ) ) )? (otherlv_7= 'speed =' ( (lv_speed_8_0= RULE_INT ) ) )? (otherlv_9= 'energy =' ( (lv_energy_10_0= RULE_INT ) ) )? (otherlv_11= 'start =' ( (lv_start_12_0= ruleCoordinates ) ) )? (otherlv_13= 'end =' ( (lv_end_14_0= ruleCoordinates ) ) )? (otherlv_15= 'payload =' ( (otherlv_16= RULE_ID ) ) )? otherlv_17= ')' )
-            // InternalDomainmodel.g:460:3: otherlv_0= 'create drone' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' (otherlv_3= 'name =' ( (lv_droneName_4_0= RULE_STRING ) ) )? (otherlv_5= 'mass =' ( (lv_mass_6_0= RULE_INT ) ) )? (otherlv_7= 'speed =' ( (lv_speed_8_0= RULE_INT ) ) )? (otherlv_9= 'energy =' ( (lv_energy_10_0= RULE_INT ) ) )? (otherlv_11= 'start =' ( (lv_start_12_0= ruleCoordinates ) ) )? (otherlv_13= 'end =' ( (lv_end_14_0= ruleCoordinates ) ) )? (otherlv_15= 'payload =' ( (otherlv_16= RULE_ID ) ) )? otherlv_17= ')'
+            // InternalDomainmodel.g:440:2: (otherlv_0= 'create drone' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' (otherlv_3= 'name =' ( (lv_droneName_4_0= RULE_STRING ) ) )? (otherlv_5= 'mass =' ( (lv_mass_6_0= ruleFLOAT ) ) )? (otherlv_7= 'speed =' ( (lv_speed_8_0= ruleFLOAT ) ) )? (otherlv_9= 'energy =' ( (lv_energy_10_0= ruleFLOAT ) ) )? (otherlv_11= 'start =' ( (lv_start_12_0= ruleCoordinates ) ) )? (otherlv_13= 'end =' ( (lv_end_14_0= ruleCoordinates ) ) )? (otherlv_15= 'payload =' ( (otherlv_16= RULE_ID ) ) )? otherlv_17= ')' )
+            // InternalDomainmodel.g:441:3: otherlv_0= 'create drone' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' (otherlv_3= 'name =' ( (lv_droneName_4_0= RULE_STRING ) ) )? (otherlv_5= 'mass =' ( (lv_mass_6_0= ruleFLOAT ) ) )? (otherlv_7= 'speed =' ( (lv_speed_8_0= ruleFLOAT ) ) )? (otherlv_9= 'energy =' ( (lv_energy_10_0= ruleFLOAT ) ) )? (otherlv_11= 'start =' ( (lv_start_12_0= ruleCoordinates ) ) )? (otherlv_13= 'end =' ( (lv_end_14_0= ruleCoordinates ) ) )? (otherlv_15= 'payload =' ( (otherlv_16= RULE_ID ) ) )? otherlv_17= ')'
             {
-            otherlv_0=(Token)match(input,18,FOLLOW_7); 
+            otherlv_0=(Token)match(input,17,FOLLOW_7); 
 
             			newLeafNode(otherlv_0, grammarAccess.getCreateDroneAccess().getCreateDroneKeyword_0());
             		
-            // InternalDomainmodel.g:464:3: ( (lv_name_1_0= RULE_ID ) )
-            // InternalDomainmodel.g:465:4: (lv_name_1_0= RULE_ID )
+            // InternalDomainmodel.g:445:3: ( (lv_name_1_0= RULE_ID ) )
+            // InternalDomainmodel.g:446:4: (lv_name_1_0= RULE_ID )
             {
-            // InternalDomainmodel.g:465:4: (lv_name_1_0= RULE_ID )
-            // InternalDomainmodel.g:466:5: lv_name_1_0= RULE_ID
+            // InternalDomainmodel.g:446:4: (lv_name_1_0= RULE_ID )
+            // InternalDomainmodel.g:447:5: lv_name_1_0= RULE_ID
             {
             lv_name_1_0=(Token)match(input,RULE_ID,FOLLOW_8); 
 
@@ -1144,32 +1137,32 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
             }
 
-            otherlv_2=(Token)match(input,11,FOLLOW_12); 
+            otherlv_2=(Token)match(input,11,FOLLOW_11); 
 
             			newLeafNode(otherlv_2, grammarAccess.getCreateDroneAccess().getLeftParenthesisKeyword_2());
             		
-            // InternalDomainmodel.g:486:3: (otherlv_3= 'name =' ( (lv_droneName_4_0= RULE_STRING ) ) )?
-            int alt4=2;
-            int LA4_0 = input.LA(1);
+            // InternalDomainmodel.g:467:3: (otherlv_3= 'name =' ( (lv_droneName_4_0= RULE_STRING ) ) )?
+            int alt5=2;
+            int LA5_0 = input.LA(1);
 
-            if ( (LA4_0==19) ) {
-                alt4=1;
+            if ( (LA5_0==18) ) {
+                alt5=1;
             }
-            switch (alt4) {
+            switch (alt5) {
                 case 1 :
-                    // InternalDomainmodel.g:487:4: otherlv_3= 'name =' ( (lv_droneName_4_0= RULE_STRING ) )
+                    // InternalDomainmodel.g:468:4: otherlv_3= 'name =' ( (lv_droneName_4_0= RULE_STRING ) )
                     {
-                    otherlv_3=(Token)match(input,19,FOLLOW_13); 
+                    otherlv_3=(Token)match(input,18,FOLLOW_12); 
 
                     				newLeafNode(otherlv_3, grammarAccess.getCreateDroneAccess().getNameKeyword_3_0());
                     			
-                    // InternalDomainmodel.g:491:4: ( (lv_droneName_4_0= RULE_STRING ) )
-                    // InternalDomainmodel.g:492:5: (lv_droneName_4_0= RULE_STRING )
+                    // InternalDomainmodel.g:472:4: ( (lv_droneName_4_0= RULE_STRING ) )
+                    // InternalDomainmodel.g:473:5: (lv_droneName_4_0= RULE_STRING )
                     {
-                    // InternalDomainmodel.g:492:5: (lv_droneName_4_0= RULE_STRING )
-                    // InternalDomainmodel.g:493:6: lv_droneName_4_0= RULE_STRING
+                    // InternalDomainmodel.g:473:5: (lv_droneName_4_0= RULE_STRING )
+                    // InternalDomainmodel.g:474:6: lv_droneName_4_0= RULE_STRING
                     {
-                    lv_droneName_4_0=(Token)match(input,RULE_STRING,FOLLOW_14); 
+                    lv_droneName_4_0=(Token)match(input,RULE_STRING,FOLLOW_13); 
 
                     						newLeafNode(lv_droneName_4_0, grammarAccess.getCreateDroneAccess().getDroneNameSTRINGTerminalRuleCall_3_1_0());
                     					
@@ -1195,87 +1188,45 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalDomainmodel.g:510:3: (otherlv_5= 'mass =' ( (lv_mass_6_0= RULE_INT ) ) )?
-            int alt5=2;
-            int LA5_0 = input.LA(1);
-
-            if ( (LA5_0==20) ) {
-                alt5=1;
-            }
-            switch (alt5) {
-                case 1 :
-                    // InternalDomainmodel.g:511:4: otherlv_5= 'mass =' ( (lv_mass_6_0= RULE_INT ) )
-                    {
-                    otherlv_5=(Token)match(input,20,FOLLOW_4); 
-
-                    				newLeafNode(otherlv_5, grammarAccess.getCreateDroneAccess().getMassKeyword_4_0());
-                    			
-                    // InternalDomainmodel.g:515:4: ( (lv_mass_6_0= RULE_INT ) )
-                    // InternalDomainmodel.g:516:5: (lv_mass_6_0= RULE_INT )
-                    {
-                    // InternalDomainmodel.g:516:5: (lv_mass_6_0= RULE_INT )
-                    // InternalDomainmodel.g:517:6: lv_mass_6_0= RULE_INT
-                    {
-                    lv_mass_6_0=(Token)match(input,RULE_INT,FOLLOW_15); 
-
-                    						newLeafNode(lv_mass_6_0, grammarAccess.getCreateDroneAccess().getMassINTTerminalRuleCall_4_1_0());
-                    					
-
-                    						if (current==null) {
-                    							current = createModelElement(grammarAccess.getCreateDroneRule());
-                    						}
-                    						setWithLastConsumed(
-                    							current,
-                    							"mass",
-                    							lv_mass_6_0,
-                    							"org.eclipse.xtext.common.Terminals.INT");
-                    					
-
-                    }
-
-
-                    }
-
-
-                    }
-                    break;
-
-            }
-
-            // InternalDomainmodel.g:534:3: (otherlv_7= 'speed =' ( (lv_speed_8_0= RULE_INT ) ) )?
+            // InternalDomainmodel.g:491:3: (otherlv_5= 'mass =' ( (lv_mass_6_0= ruleFLOAT ) ) )?
             int alt6=2;
             int LA6_0 = input.LA(1);
 
-            if ( (LA6_0==21) ) {
+            if ( (LA6_0==16) ) {
                 alt6=1;
             }
             switch (alt6) {
                 case 1 :
-                    // InternalDomainmodel.g:535:4: otherlv_7= 'speed =' ( (lv_speed_8_0= RULE_INT ) )
+                    // InternalDomainmodel.g:492:4: otherlv_5= 'mass =' ( (lv_mass_6_0= ruleFLOAT ) )
                     {
-                    otherlv_7=(Token)match(input,21,FOLLOW_4); 
+                    otherlv_5=(Token)match(input,16,FOLLOW_4); 
 
-                    				newLeafNode(otherlv_7, grammarAccess.getCreateDroneAccess().getSpeedKeyword_5_0());
+                    				newLeafNode(otherlv_5, grammarAccess.getCreateDroneAccess().getMassKeyword_4_0());
                     			
-                    // InternalDomainmodel.g:539:4: ( (lv_speed_8_0= RULE_INT ) )
-                    // InternalDomainmodel.g:540:5: (lv_speed_8_0= RULE_INT )
+                    // InternalDomainmodel.g:496:4: ( (lv_mass_6_0= ruleFLOAT ) )
+                    // InternalDomainmodel.g:497:5: (lv_mass_6_0= ruleFLOAT )
                     {
-                    // InternalDomainmodel.g:540:5: (lv_speed_8_0= RULE_INT )
-                    // InternalDomainmodel.g:541:6: lv_speed_8_0= RULE_INT
+                    // InternalDomainmodel.g:497:5: (lv_mass_6_0= ruleFLOAT )
+                    // InternalDomainmodel.g:498:6: lv_mass_6_0= ruleFLOAT
                     {
-                    lv_speed_8_0=(Token)match(input,RULE_INT,FOLLOW_16); 
 
-                    						newLeafNode(lv_speed_8_0, grammarAccess.getCreateDroneAccess().getSpeedINTTerminalRuleCall_5_1_0());
+                    						newCompositeNode(grammarAccess.getCreateDroneAccess().getMassFLOATParserRuleCall_4_1_0());
                     					
+                    pushFollow(FOLLOW_14);
+                    lv_mass_6_0=ruleFLOAT();
+
+                    state._fsp--;
+
 
                     						if (current==null) {
-                    							current = createModelElement(grammarAccess.getCreateDroneRule());
+                    							current = createModelElementForParent(grammarAccess.getCreateDroneRule());
                     						}
-                    						setWithLastConsumed(
+                    						set(
                     							current,
-                    							"speed",
-                    							lv_speed_8_0,
-                    							"org.eclipse.xtext.common.Terminals.INT");
+                    							"mass",
+                    							lv_mass_6_0,
+                    							"mde.coursework.group_ad.Domainmodel.FLOAT");
+                    						afterParserOrEnumRuleCall();
                     					
 
                     }
@@ -1289,40 +1240,45 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalDomainmodel.g:558:3: (otherlv_9= 'energy =' ( (lv_energy_10_0= RULE_INT ) ) )?
+            // InternalDomainmodel.g:516:3: (otherlv_7= 'speed =' ( (lv_speed_8_0= ruleFLOAT ) ) )?
             int alt7=2;
             int LA7_0 = input.LA(1);
 
-            if ( (LA7_0==22) ) {
+            if ( (LA7_0==19) ) {
                 alt7=1;
             }
             switch (alt7) {
                 case 1 :
-                    // InternalDomainmodel.g:559:4: otherlv_9= 'energy =' ( (lv_energy_10_0= RULE_INT ) )
+                    // InternalDomainmodel.g:517:4: otherlv_7= 'speed =' ( (lv_speed_8_0= ruleFLOAT ) )
                     {
-                    otherlv_9=(Token)match(input,22,FOLLOW_4); 
+                    otherlv_7=(Token)match(input,19,FOLLOW_4); 
 
-                    				newLeafNode(otherlv_9, grammarAccess.getCreateDroneAccess().getEnergyKeyword_6_0());
+                    				newLeafNode(otherlv_7, grammarAccess.getCreateDroneAccess().getSpeedKeyword_5_0());
                     			
-                    // InternalDomainmodel.g:563:4: ( (lv_energy_10_0= RULE_INT ) )
-                    // InternalDomainmodel.g:564:5: (lv_energy_10_0= RULE_INT )
+                    // InternalDomainmodel.g:521:4: ( (lv_speed_8_0= ruleFLOAT ) )
+                    // InternalDomainmodel.g:522:5: (lv_speed_8_0= ruleFLOAT )
                     {
-                    // InternalDomainmodel.g:564:5: (lv_energy_10_0= RULE_INT )
-                    // InternalDomainmodel.g:565:6: lv_energy_10_0= RULE_INT
+                    // InternalDomainmodel.g:522:5: (lv_speed_8_0= ruleFLOAT )
+                    // InternalDomainmodel.g:523:6: lv_speed_8_0= ruleFLOAT
                     {
-                    lv_energy_10_0=(Token)match(input,RULE_INT,FOLLOW_17); 
 
-                    						newLeafNode(lv_energy_10_0, grammarAccess.getCreateDroneAccess().getEnergyINTTerminalRuleCall_6_1_0());
+                    						newCompositeNode(grammarAccess.getCreateDroneAccess().getSpeedFLOATParserRuleCall_5_1_0());
                     					
+                    pushFollow(FOLLOW_15);
+                    lv_speed_8_0=ruleFLOAT();
+
+                    state._fsp--;
+
 
                     						if (current==null) {
-                    							current = createModelElement(grammarAccess.getCreateDroneRule());
+                    							current = createModelElementForParent(grammarAccess.getCreateDroneRule());
                     						}
-                    						setWithLastConsumed(
+                    						set(
                     							current,
-                    							"energy",
-                    							lv_energy_10_0,
-                    							"org.eclipse.xtext.common.Terminals.INT");
+                    							"speed",
+                    							lv_speed_8_0,
+                    							"mde.coursework.group_ad.Domainmodel.FLOAT");
+                    						afterParserOrEnumRuleCall();
                     					
 
                     }
@@ -1336,31 +1292,83 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalDomainmodel.g:582:3: (otherlv_11= 'start =' ( (lv_start_12_0= ruleCoordinates ) ) )?
+            // InternalDomainmodel.g:541:3: (otherlv_9= 'energy =' ( (lv_energy_10_0= ruleFLOAT ) ) )?
             int alt8=2;
             int LA8_0 = input.LA(1);
 
-            if ( (LA8_0==23) ) {
+            if ( (LA8_0==20) ) {
                 alt8=1;
             }
             switch (alt8) {
                 case 1 :
-                    // InternalDomainmodel.g:583:4: otherlv_11= 'start =' ( (lv_start_12_0= ruleCoordinates ) )
+                    // InternalDomainmodel.g:542:4: otherlv_9= 'energy =' ( (lv_energy_10_0= ruleFLOAT ) )
                     {
-                    otherlv_11=(Token)match(input,23,FOLLOW_8); 
+                    otherlv_9=(Token)match(input,20,FOLLOW_4); 
+
+                    				newLeafNode(otherlv_9, grammarAccess.getCreateDroneAccess().getEnergyKeyword_6_0());
+                    			
+                    // InternalDomainmodel.g:546:4: ( (lv_energy_10_0= ruleFLOAT ) )
+                    // InternalDomainmodel.g:547:5: (lv_energy_10_0= ruleFLOAT )
+                    {
+                    // InternalDomainmodel.g:547:5: (lv_energy_10_0= ruleFLOAT )
+                    // InternalDomainmodel.g:548:6: lv_energy_10_0= ruleFLOAT
+                    {
+
+                    						newCompositeNode(grammarAccess.getCreateDroneAccess().getEnergyFLOATParserRuleCall_6_1_0());
+                    					
+                    pushFollow(FOLLOW_16);
+                    lv_energy_10_0=ruleFLOAT();
+
+                    state._fsp--;
+
+
+                    						if (current==null) {
+                    							current = createModelElementForParent(grammarAccess.getCreateDroneRule());
+                    						}
+                    						set(
+                    							current,
+                    							"energy",
+                    							lv_energy_10_0,
+                    							"mde.coursework.group_ad.Domainmodel.FLOAT");
+                    						afterParserOrEnumRuleCall();
+                    					
+
+                    }
+
+
+                    }
+
+
+                    }
+                    break;
+
+            }
+
+            // InternalDomainmodel.g:566:3: (otherlv_11= 'start =' ( (lv_start_12_0= ruleCoordinates ) ) )?
+            int alt9=2;
+            int LA9_0 = input.LA(1);
+
+            if ( (LA9_0==21) ) {
+                alt9=1;
+            }
+            switch (alt9) {
+                case 1 :
+                    // InternalDomainmodel.g:567:4: otherlv_11= 'start =' ( (lv_start_12_0= ruleCoordinates ) )
+                    {
+                    otherlv_11=(Token)match(input,21,FOLLOW_8); 
 
                     				newLeafNode(otherlv_11, grammarAccess.getCreateDroneAccess().getStartKeyword_7_0());
                     			
-                    // InternalDomainmodel.g:587:4: ( (lv_start_12_0= ruleCoordinates ) )
-                    // InternalDomainmodel.g:588:5: (lv_start_12_0= ruleCoordinates )
+                    // InternalDomainmodel.g:571:4: ( (lv_start_12_0= ruleCoordinates ) )
+                    // InternalDomainmodel.g:572:5: (lv_start_12_0= ruleCoordinates )
                     {
-                    // InternalDomainmodel.g:588:5: (lv_start_12_0= ruleCoordinates )
-                    // InternalDomainmodel.g:589:6: lv_start_12_0= ruleCoordinates
+                    // InternalDomainmodel.g:572:5: (lv_start_12_0= ruleCoordinates )
+                    // InternalDomainmodel.g:573:6: lv_start_12_0= ruleCoordinates
                     {
 
                     						newCompositeNode(grammarAccess.getCreateDroneAccess().getStartCoordinatesParserRuleCall_7_1_0());
                     					
-                    pushFollow(FOLLOW_18);
+                    pushFollow(FOLLOW_17);
                     lv_start_12_0=ruleCoordinates();
 
                     state._fsp--;
@@ -1388,31 +1396,31 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalDomainmodel.g:607:3: (otherlv_13= 'end =' ( (lv_end_14_0= ruleCoordinates ) ) )?
-            int alt9=2;
-            int LA9_0 = input.LA(1);
+            // InternalDomainmodel.g:591:3: (otherlv_13= 'end =' ( (lv_end_14_0= ruleCoordinates ) ) )?
+            int alt10=2;
+            int LA10_0 = input.LA(1);
 
-            if ( (LA9_0==24) ) {
-                alt9=1;
+            if ( (LA10_0==22) ) {
+                alt10=1;
             }
-            switch (alt9) {
+            switch (alt10) {
                 case 1 :
-                    // InternalDomainmodel.g:608:4: otherlv_13= 'end =' ( (lv_end_14_0= ruleCoordinates ) )
+                    // InternalDomainmodel.g:592:4: otherlv_13= 'end =' ( (lv_end_14_0= ruleCoordinates ) )
                     {
-                    otherlv_13=(Token)match(input,24,FOLLOW_8); 
+                    otherlv_13=(Token)match(input,22,FOLLOW_8); 
 
                     				newLeafNode(otherlv_13, grammarAccess.getCreateDroneAccess().getEndKeyword_8_0());
                     			
-                    // InternalDomainmodel.g:612:4: ( (lv_end_14_0= ruleCoordinates ) )
-                    // InternalDomainmodel.g:613:5: (lv_end_14_0= ruleCoordinates )
+                    // InternalDomainmodel.g:596:4: ( (lv_end_14_0= ruleCoordinates ) )
+                    // InternalDomainmodel.g:597:5: (lv_end_14_0= ruleCoordinates )
                     {
-                    // InternalDomainmodel.g:613:5: (lv_end_14_0= ruleCoordinates )
-                    // InternalDomainmodel.g:614:6: lv_end_14_0= ruleCoordinates
+                    // InternalDomainmodel.g:597:5: (lv_end_14_0= ruleCoordinates )
+                    // InternalDomainmodel.g:598:6: lv_end_14_0= ruleCoordinates
                     {
 
                     						newCompositeNode(grammarAccess.getCreateDroneAccess().getEndCoordinatesParserRuleCall_8_1_0());
                     					
-                    pushFollow(FOLLOW_19);
+                    pushFollow(FOLLOW_18);
                     lv_end_14_0=ruleCoordinates();
 
                     state._fsp--;
@@ -1440,26 +1448,26 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalDomainmodel.g:632:3: (otherlv_15= 'payload =' ( (otherlv_16= RULE_ID ) ) )?
-            int alt10=2;
-            int LA10_0 = input.LA(1);
+            // InternalDomainmodel.g:616:3: (otherlv_15= 'payload =' ( (otherlv_16= RULE_ID ) ) )?
+            int alt11=2;
+            int LA11_0 = input.LA(1);
 
-            if ( (LA10_0==25) ) {
-                alt10=1;
+            if ( (LA11_0==23) ) {
+                alt11=1;
             }
-            switch (alt10) {
+            switch (alt11) {
                 case 1 :
-                    // InternalDomainmodel.g:633:4: otherlv_15= 'payload =' ( (otherlv_16= RULE_ID ) )
+                    // InternalDomainmodel.g:617:4: otherlv_15= 'payload =' ( (otherlv_16= RULE_ID ) )
                     {
-                    otherlv_15=(Token)match(input,25,FOLLOW_7); 
+                    otherlv_15=(Token)match(input,23,FOLLOW_7); 
 
                     				newLeafNode(otherlv_15, grammarAccess.getCreateDroneAccess().getPayloadKeyword_9_0());
                     			
-                    // InternalDomainmodel.g:637:4: ( (otherlv_16= RULE_ID ) )
-                    // InternalDomainmodel.g:638:5: (otherlv_16= RULE_ID )
+                    // InternalDomainmodel.g:621:4: ( (otherlv_16= RULE_ID ) )
+                    // InternalDomainmodel.g:622:5: (otherlv_16= RULE_ID )
                     {
-                    // InternalDomainmodel.g:638:5: (otherlv_16= RULE_ID )
-                    // InternalDomainmodel.g:639:6: otherlv_16= RULE_ID
+                    // InternalDomainmodel.g:622:5: (otherlv_16= RULE_ID )
+                    // InternalDomainmodel.g:623:6: otherlv_16= RULE_ID
                     {
 
                     						if (current==null) {
@@ -1509,7 +1517,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleEnvironmentDimension"
-    // InternalDomainmodel.g:659:1: entryRuleEnvironmentDimension returns [String current=null] : iv_ruleEnvironmentDimension= ruleEnvironmentDimension EOF ;
+    // InternalDomainmodel.g:643:1: entryRuleEnvironmentDimension returns [String current=null] : iv_ruleEnvironmentDimension= ruleEnvironmentDimension EOF ;
     public final String entryRuleEnvironmentDimension() throws RecognitionException {
         String current = null;
 
@@ -1517,8 +1525,8 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalDomainmodel.g:659:60: (iv_ruleEnvironmentDimension= ruleEnvironmentDimension EOF )
-            // InternalDomainmodel.g:660:2: iv_ruleEnvironmentDimension= ruleEnvironmentDimension EOF
+            // InternalDomainmodel.g:643:60: (iv_ruleEnvironmentDimension= ruleEnvironmentDimension EOF )
+            // InternalDomainmodel.g:644:2: iv_ruleEnvironmentDimension= ruleEnvironmentDimension EOF
             {
              newCompositeNode(grammarAccess.getEnvironmentDimensionRule()); 
             pushFollow(FOLLOW_1);
@@ -1545,7 +1553,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleEnvironmentDimension"
-    // InternalDomainmodel.g:666:1: ruleEnvironmentDimension returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '2D' | kw= '3D' ) ;
+    // InternalDomainmodel.g:650:1: ruleEnvironmentDimension returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= '2D' | kw= '3D' ) ;
     public final AntlrDatatypeRuleToken ruleEnvironmentDimension() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -1555,30 +1563,30 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalDomainmodel.g:672:2: ( (kw= '2D' | kw= '3D' ) )
-            // InternalDomainmodel.g:673:2: (kw= '2D' | kw= '3D' )
+            // InternalDomainmodel.g:656:2: ( (kw= '2D' | kw= '3D' ) )
+            // InternalDomainmodel.g:657:2: (kw= '2D' | kw= '3D' )
             {
-            // InternalDomainmodel.g:673:2: (kw= '2D' | kw= '3D' )
-            int alt11=2;
-            int LA11_0 = input.LA(1);
+            // InternalDomainmodel.g:657:2: (kw= '2D' | kw= '3D' )
+            int alt12=2;
+            int LA12_0 = input.LA(1);
 
-            if ( (LA11_0==26) ) {
-                alt11=1;
+            if ( (LA12_0==24) ) {
+                alt12=1;
             }
-            else if ( (LA11_0==27) ) {
-                alt11=2;
+            else if ( (LA12_0==25) ) {
+                alt12=2;
             }
             else {
                 NoViableAltException nvae =
-                    new NoViableAltException("", 11, 0, input);
+                    new NoViableAltException("", 12, 0, input);
 
                 throw nvae;
             }
-            switch (alt11) {
+            switch (alt12) {
                 case 1 :
-                    // InternalDomainmodel.g:674:3: kw= '2D'
+                    // InternalDomainmodel.g:658:3: kw= '2D'
                     {
-                    kw=(Token)match(input,26,FOLLOW_2); 
+                    kw=(Token)match(input,24,FOLLOW_2); 
 
                     			current.merge(kw);
                     			newLeafNode(kw, grammarAccess.getEnvironmentDimensionAccess().getDKeyword_0());
@@ -1587,9 +1595,9 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalDomainmodel.g:680:3: kw= '3D'
+                    // InternalDomainmodel.g:664:3: kw= '3D'
                     {
-                    kw=(Token)match(input,27,FOLLOW_2); 
+                    kw=(Token)match(input,25,FOLLOW_2); 
 
                     			current.merge(kw);
                     			newLeafNode(kw, grammarAccess.getEnvironmentDimensionAccess().getDKeyword_1());
@@ -1620,7 +1628,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleEnvironmentInteraction"
-    // InternalDomainmodel.g:689:1: entryRuleEnvironmentInteraction returns [String current=null] : iv_ruleEnvironmentInteraction= ruleEnvironmentInteraction EOF ;
+    // InternalDomainmodel.g:673:1: entryRuleEnvironmentInteraction returns [String current=null] : iv_ruleEnvironmentInteraction= ruleEnvironmentInteraction EOF ;
     public final String entryRuleEnvironmentInteraction() throws RecognitionException {
         String current = null;
 
@@ -1628,8 +1636,8 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalDomainmodel.g:689:62: (iv_ruleEnvironmentInteraction= ruleEnvironmentInteraction EOF )
-            // InternalDomainmodel.g:690:2: iv_ruleEnvironmentInteraction= ruleEnvironmentInteraction EOF
+            // InternalDomainmodel.g:673:62: (iv_ruleEnvironmentInteraction= ruleEnvironmentInteraction EOF )
+            // InternalDomainmodel.g:674:2: iv_ruleEnvironmentInteraction= ruleEnvironmentInteraction EOF
             {
              newCompositeNode(grammarAccess.getEnvironmentInteractionRule()); 
             pushFollow(FOLLOW_1);
@@ -1656,7 +1664,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleEnvironmentInteraction"
-    // InternalDomainmodel.g:696:1: ruleEnvironmentInteraction returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= 'Manual' | kw= 'Automatic' ) ;
+    // InternalDomainmodel.g:680:1: ruleEnvironmentInteraction returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= 'Manual' | kw= 'Automatic' ) ;
     public final AntlrDatatypeRuleToken ruleEnvironmentInteraction() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -1666,30 +1674,30 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalDomainmodel.g:702:2: ( (kw= 'Manual' | kw= 'Automatic' ) )
-            // InternalDomainmodel.g:703:2: (kw= 'Manual' | kw= 'Automatic' )
+            // InternalDomainmodel.g:686:2: ( (kw= 'Manual' | kw= 'Automatic' ) )
+            // InternalDomainmodel.g:687:2: (kw= 'Manual' | kw= 'Automatic' )
             {
-            // InternalDomainmodel.g:703:2: (kw= 'Manual' | kw= 'Automatic' )
-            int alt12=2;
-            int LA12_0 = input.LA(1);
+            // InternalDomainmodel.g:687:2: (kw= 'Manual' | kw= 'Automatic' )
+            int alt13=2;
+            int LA13_0 = input.LA(1);
 
-            if ( (LA12_0==28) ) {
-                alt12=1;
+            if ( (LA13_0==26) ) {
+                alt13=1;
             }
-            else if ( (LA12_0==29) ) {
-                alt12=2;
+            else if ( (LA13_0==27) ) {
+                alt13=2;
             }
             else {
                 NoViableAltException nvae =
-                    new NoViableAltException("", 12, 0, input);
+                    new NoViableAltException("", 13, 0, input);
 
                 throw nvae;
             }
-            switch (alt12) {
+            switch (alt13) {
                 case 1 :
-                    // InternalDomainmodel.g:704:3: kw= 'Manual'
+                    // InternalDomainmodel.g:688:3: kw= 'Manual'
                     {
-                    kw=(Token)match(input,28,FOLLOW_2); 
+                    kw=(Token)match(input,26,FOLLOW_2); 
 
                     			current.merge(kw);
                     			newLeafNode(kw, grammarAccess.getEnvironmentInteractionAccess().getManualKeyword_0());
@@ -1698,9 +1706,9 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalDomainmodel.g:710:3: kw= 'Automatic'
+                    // InternalDomainmodel.g:694:3: kw= 'Automatic'
                     {
-                    kw=(Token)match(input,29,FOLLOW_2); 
+                    kw=(Token)match(input,27,FOLLOW_2); 
 
                     			current.merge(kw);
                     			newLeafNode(kw, grammarAccess.getEnvironmentInteractionAccess().getAutomaticKeyword_1());
@@ -1731,7 +1739,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleConfigCommand"
-    // InternalDomainmodel.g:719:1: entryRuleConfigCommand returns [EObject current=null] : iv_ruleConfigCommand= ruleConfigCommand EOF ;
+    // InternalDomainmodel.g:703:1: entryRuleConfigCommand returns [EObject current=null] : iv_ruleConfigCommand= ruleConfigCommand EOF ;
     public final EObject entryRuleConfigCommand() throws RecognitionException {
         EObject current = null;
 
@@ -1739,8 +1747,8 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalDomainmodel.g:719:54: (iv_ruleConfigCommand= ruleConfigCommand EOF )
-            // InternalDomainmodel.g:720:2: iv_ruleConfigCommand= ruleConfigCommand EOF
+            // InternalDomainmodel.g:703:54: (iv_ruleConfigCommand= ruleConfigCommand EOF )
+            // InternalDomainmodel.g:704:2: iv_ruleConfigCommand= ruleConfigCommand EOF
             {
              newCompositeNode(grammarAccess.getConfigCommandRule()); 
             pushFollow(FOLLOW_1);
@@ -1767,7 +1775,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleConfigCommand"
-    // InternalDomainmodel.g:726:1: ruleConfigCommand returns [EObject current=null] : (otherlv_0= 'config' ( ( (lv_dimensionCommand_1_0= ruleDimensionCommand ) ) | ( (lv_interactionCommand_2_0= ruleInteractionCommand ) ) ) ) ;
+    // InternalDomainmodel.g:710:1: ruleConfigCommand returns [EObject current=null] : (otherlv_0= 'config' ( ( (lv_dimensionCommand_1_0= ruleDimensionCommand ) ) | ( (lv_interactionCommand_2_0= ruleInteractionCommand ) ) ) ) ;
     public final EObject ruleConfigCommand() throws RecognitionException {
         EObject current = null;
 
@@ -1781,41 +1789,41 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalDomainmodel.g:732:2: ( (otherlv_0= 'config' ( ( (lv_dimensionCommand_1_0= ruleDimensionCommand ) ) | ( (lv_interactionCommand_2_0= ruleInteractionCommand ) ) ) ) )
-            // InternalDomainmodel.g:733:2: (otherlv_0= 'config' ( ( (lv_dimensionCommand_1_0= ruleDimensionCommand ) ) | ( (lv_interactionCommand_2_0= ruleInteractionCommand ) ) ) )
+            // InternalDomainmodel.g:716:2: ( (otherlv_0= 'config' ( ( (lv_dimensionCommand_1_0= ruleDimensionCommand ) ) | ( (lv_interactionCommand_2_0= ruleInteractionCommand ) ) ) ) )
+            // InternalDomainmodel.g:717:2: (otherlv_0= 'config' ( ( (lv_dimensionCommand_1_0= ruleDimensionCommand ) ) | ( (lv_interactionCommand_2_0= ruleInteractionCommand ) ) ) )
             {
-            // InternalDomainmodel.g:733:2: (otherlv_0= 'config' ( ( (lv_dimensionCommand_1_0= ruleDimensionCommand ) ) | ( (lv_interactionCommand_2_0= ruleInteractionCommand ) ) ) )
-            // InternalDomainmodel.g:734:3: otherlv_0= 'config' ( ( (lv_dimensionCommand_1_0= ruleDimensionCommand ) ) | ( (lv_interactionCommand_2_0= ruleInteractionCommand ) ) )
+            // InternalDomainmodel.g:717:2: (otherlv_0= 'config' ( ( (lv_dimensionCommand_1_0= ruleDimensionCommand ) ) | ( (lv_interactionCommand_2_0= ruleInteractionCommand ) ) ) )
+            // InternalDomainmodel.g:718:3: otherlv_0= 'config' ( ( (lv_dimensionCommand_1_0= ruleDimensionCommand ) ) | ( (lv_interactionCommand_2_0= ruleInteractionCommand ) ) )
             {
-            otherlv_0=(Token)match(input,30,FOLLOW_20); 
+            otherlv_0=(Token)match(input,28,FOLLOW_19); 
 
             			newLeafNode(otherlv_0, grammarAccess.getConfigCommandAccess().getConfigKeyword_0());
             		
-            // InternalDomainmodel.g:738:3: ( ( (lv_dimensionCommand_1_0= ruleDimensionCommand ) ) | ( (lv_interactionCommand_2_0= ruleInteractionCommand ) ) )
-            int alt13=2;
-            int LA13_0 = input.LA(1);
+            // InternalDomainmodel.g:722:3: ( ( (lv_dimensionCommand_1_0= ruleDimensionCommand ) ) | ( (lv_interactionCommand_2_0= ruleInteractionCommand ) ) )
+            int alt14=2;
+            int LA14_0 = input.LA(1);
 
-            if ( (LA13_0==31) ) {
-                alt13=1;
+            if ( (LA14_0==29) ) {
+                alt14=1;
             }
-            else if ( (LA13_0==32) ) {
-                alt13=2;
+            else if ( (LA14_0==30) ) {
+                alt14=2;
             }
             else {
                 NoViableAltException nvae =
-                    new NoViableAltException("", 13, 0, input);
+                    new NoViableAltException("", 14, 0, input);
 
                 throw nvae;
             }
-            switch (alt13) {
+            switch (alt14) {
                 case 1 :
-                    // InternalDomainmodel.g:739:4: ( (lv_dimensionCommand_1_0= ruleDimensionCommand ) )
+                    // InternalDomainmodel.g:723:4: ( (lv_dimensionCommand_1_0= ruleDimensionCommand ) )
                     {
-                    // InternalDomainmodel.g:739:4: ( (lv_dimensionCommand_1_0= ruleDimensionCommand ) )
-                    // InternalDomainmodel.g:740:5: (lv_dimensionCommand_1_0= ruleDimensionCommand )
+                    // InternalDomainmodel.g:723:4: ( (lv_dimensionCommand_1_0= ruleDimensionCommand ) )
+                    // InternalDomainmodel.g:724:5: (lv_dimensionCommand_1_0= ruleDimensionCommand )
                     {
-                    // InternalDomainmodel.g:740:5: (lv_dimensionCommand_1_0= ruleDimensionCommand )
-                    // InternalDomainmodel.g:741:6: lv_dimensionCommand_1_0= ruleDimensionCommand
+                    // InternalDomainmodel.g:724:5: (lv_dimensionCommand_1_0= ruleDimensionCommand )
+                    // InternalDomainmodel.g:725:6: lv_dimensionCommand_1_0= ruleDimensionCommand
                     {
 
                     						newCompositeNode(grammarAccess.getConfigCommandAccess().getDimensionCommandDimensionCommandParserRuleCall_1_0_0());
@@ -1846,13 +1854,13 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalDomainmodel.g:759:4: ( (lv_interactionCommand_2_0= ruleInteractionCommand ) )
+                    // InternalDomainmodel.g:743:4: ( (lv_interactionCommand_2_0= ruleInteractionCommand ) )
                     {
-                    // InternalDomainmodel.g:759:4: ( (lv_interactionCommand_2_0= ruleInteractionCommand ) )
-                    // InternalDomainmodel.g:760:5: (lv_interactionCommand_2_0= ruleInteractionCommand )
+                    // InternalDomainmodel.g:743:4: ( (lv_interactionCommand_2_0= ruleInteractionCommand ) )
+                    // InternalDomainmodel.g:744:5: (lv_interactionCommand_2_0= ruleInteractionCommand )
                     {
-                    // InternalDomainmodel.g:760:5: (lv_interactionCommand_2_0= ruleInteractionCommand )
-                    // InternalDomainmodel.g:761:6: lv_interactionCommand_2_0= ruleInteractionCommand
+                    // InternalDomainmodel.g:744:5: (lv_interactionCommand_2_0= ruleInteractionCommand )
+                    // InternalDomainmodel.g:745:6: lv_interactionCommand_2_0= ruleInteractionCommand
                     {
 
                     						newCompositeNode(grammarAccess.getConfigCommandAccess().getInteractionCommandInteractionCommandParserRuleCall_1_1_0());
@@ -1908,7 +1916,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleDimensionCommand"
-    // InternalDomainmodel.g:783:1: entryRuleDimensionCommand returns [EObject current=null] : iv_ruleDimensionCommand= ruleDimensionCommand EOF ;
+    // InternalDomainmodel.g:767:1: entryRuleDimensionCommand returns [EObject current=null] : iv_ruleDimensionCommand= ruleDimensionCommand EOF ;
     public final EObject entryRuleDimensionCommand() throws RecognitionException {
         EObject current = null;
 
@@ -1916,8 +1924,8 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalDomainmodel.g:783:57: (iv_ruleDimensionCommand= ruleDimensionCommand EOF )
-            // InternalDomainmodel.g:784:2: iv_ruleDimensionCommand= ruleDimensionCommand EOF
+            // InternalDomainmodel.g:767:57: (iv_ruleDimensionCommand= ruleDimensionCommand EOF )
+            // InternalDomainmodel.g:768:2: iv_ruleDimensionCommand= ruleDimensionCommand EOF
             {
              newCompositeNode(grammarAccess.getDimensionCommandRule()); 
             pushFollow(FOLLOW_1);
@@ -1944,7 +1952,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleDimensionCommand"
-    // InternalDomainmodel.g:790:1: ruleDimensionCommand returns [EObject current=null] : (otherlv_0= 'dimension' ( (lv_dimension_1_0= ruleEnvironmentDimension ) ) ) ;
+    // InternalDomainmodel.g:774:1: ruleDimensionCommand returns [EObject current=null] : (otherlv_0= 'dimension' ( (lv_dimension_1_0= ruleEnvironmentDimension ) ) ) ;
     public final EObject ruleDimensionCommand() throws RecognitionException {
         EObject current = null;
 
@@ -1956,21 +1964,21 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalDomainmodel.g:796:2: ( (otherlv_0= 'dimension' ( (lv_dimension_1_0= ruleEnvironmentDimension ) ) ) )
-            // InternalDomainmodel.g:797:2: (otherlv_0= 'dimension' ( (lv_dimension_1_0= ruleEnvironmentDimension ) ) )
+            // InternalDomainmodel.g:780:2: ( (otherlv_0= 'dimension' ( (lv_dimension_1_0= ruleEnvironmentDimension ) ) ) )
+            // InternalDomainmodel.g:781:2: (otherlv_0= 'dimension' ( (lv_dimension_1_0= ruleEnvironmentDimension ) ) )
             {
-            // InternalDomainmodel.g:797:2: (otherlv_0= 'dimension' ( (lv_dimension_1_0= ruleEnvironmentDimension ) ) )
-            // InternalDomainmodel.g:798:3: otherlv_0= 'dimension' ( (lv_dimension_1_0= ruleEnvironmentDimension ) )
+            // InternalDomainmodel.g:781:2: (otherlv_0= 'dimension' ( (lv_dimension_1_0= ruleEnvironmentDimension ) ) )
+            // InternalDomainmodel.g:782:3: otherlv_0= 'dimension' ( (lv_dimension_1_0= ruleEnvironmentDimension ) )
             {
-            otherlv_0=(Token)match(input,31,FOLLOW_21); 
+            otherlv_0=(Token)match(input,29,FOLLOW_20); 
 
             			newLeafNode(otherlv_0, grammarAccess.getDimensionCommandAccess().getDimensionKeyword_0());
             		
-            // InternalDomainmodel.g:802:3: ( (lv_dimension_1_0= ruleEnvironmentDimension ) )
-            // InternalDomainmodel.g:803:4: (lv_dimension_1_0= ruleEnvironmentDimension )
+            // InternalDomainmodel.g:786:3: ( (lv_dimension_1_0= ruleEnvironmentDimension ) )
+            // InternalDomainmodel.g:787:4: (lv_dimension_1_0= ruleEnvironmentDimension )
             {
-            // InternalDomainmodel.g:803:4: (lv_dimension_1_0= ruleEnvironmentDimension )
-            // InternalDomainmodel.g:804:5: lv_dimension_1_0= ruleEnvironmentDimension
+            // InternalDomainmodel.g:787:4: (lv_dimension_1_0= ruleEnvironmentDimension )
+            // InternalDomainmodel.g:788:5: lv_dimension_1_0= ruleEnvironmentDimension
             {
 
             					newCompositeNode(grammarAccess.getDimensionCommandAccess().getDimensionEnvironmentDimensionParserRuleCall_1_0());
@@ -2020,7 +2028,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleInteractionCommand"
-    // InternalDomainmodel.g:825:1: entryRuleInteractionCommand returns [EObject current=null] : iv_ruleInteractionCommand= ruleInteractionCommand EOF ;
+    // InternalDomainmodel.g:809:1: entryRuleInteractionCommand returns [EObject current=null] : iv_ruleInteractionCommand= ruleInteractionCommand EOF ;
     public final EObject entryRuleInteractionCommand() throws RecognitionException {
         EObject current = null;
 
@@ -2028,8 +2036,8 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalDomainmodel.g:825:59: (iv_ruleInteractionCommand= ruleInteractionCommand EOF )
-            // InternalDomainmodel.g:826:2: iv_ruleInteractionCommand= ruleInteractionCommand EOF
+            // InternalDomainmodel.g:809:59: (iv_ruleInteractionCommand= ruleInteractionCommand EOF )
+            // InternalDomainmodel.g:810:2: iv_ruleInteractionCommand= ruleInteractionCommand EOF
             {
              newCompositeNode(grammarAccess.getInteractionCommandRule()); 
             pushFollow(FOLLOW_1);
@@ -2056,7 +2064,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleInteractionCommand"
-    // InternalDomainmodel.g:832:1: ruleInteractionCommand returns [EObject current=null] : (otherlv_0= 'interaction' ( (lv_interaction_1_0= ruleEnvironmentInteraction ) ) ) ;
+    // InternalDomainmodel.g:816:1: ruleInteractionCommand returns [EObject current=null] : (otherlv_0= 'interaction' ( (lv_interaction_1_0= ruleEnvironmentInteraction ) ) ) ;
     public final EObject ruleInteractionCommand() throws RecognitionException {
         EObject current = null;
 
@@ -2068,21 +2076,21 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalDomainmodel.g:838:2: ( (otherlv_0= 'interaction' ( (lv_interaction_1_0= ruleEnvironmentInteraction ) ) ) )
-            // InternalDomainmodel.g:839:2: (otherlv_0= 'interaction' ( (lv_interaction_1_0= ruleEnvironmentInteraction ) ) )
+            // InternalDomainmodel.g:822:2: ( (otherlv_0= 'interaction' ( (lv_interaction_1_0= ruleEnvironmentInteraction ) ) ) )
+            // InternalDomainmodel.g:823:2: (otherlv_0= 'interaction' ( (lv_interaction_1_0= ruleEnvironmentInteraction ) ) )
             {
-            // InternalDomainmodel.g:839:2: (otherlv_0= 'interaction' ( (lv_interaction_1_0= ruleEnvironmentInteraction ) ) )
-            // InternalDomainmodel.g:840:3: otherlv_0= 'interaction' ( (lv_interaction_1_0= ruleEnvironmentInteraction ) )
+            // InternalDomainmodel.g:823:2: (otherlv_0= 'interaction' ( (lv_interaction_1_0= ruleEnvironmentInteraction ) ) )
+            // InternalDomainmodel.g:824:3: otherlv_0= 'interaction' ( (lv_interaction_1_0= ruleEnvironmentInteraction ) )
             {
-            otherlv_0=(Token)match(input,32,FOLLOW_22); 
+            otherlv_0=(Token)match(input,30,FOLLOW_21); 
 
             			newLeafNode(otherlv_0, grammarAccess.getInteractionCommandAccess().getInteractionKeyword_0());
             		
-            // InternalDomainmodel.g:844:3: ( (lv_interaction_1_0= ruleEnvironmentInteraction ) )
-            // InternalDomainmodel.g:845:4: (lv_interaction_1_0= ruleEnvironmentInteraction )
+            // InternalDomainmodel.g:828:3: ( (lv_interaction_1_0= ruleEnvironmentInteraction ) )
+            // InternalDomainmodel.g:829:4: (lv_interaction_1_0= ruleEnvironmentInteraction )
             {
-            // InternalDomainmodel.g:845:4: (lv_interaction_1_0= ruleEnvironmentInteraction )
-            // InternalDomainmodel.g:846:5: lv_interaction_1_0= ruleEnvironmentInteraction
+            // InternalDomainmodel.g:829:4: (lv_interaction_1_0= ruleEnvironmentInteraction )
+            // InternalDomainmodel.g:830:5: lv_interaction_1_0= ruleEnvironmentInteraction
             {
 
             					newCompositeNode(grammarAccess.getInteractionCommandAccess().getInteractionEnvironmentInteractionParserRuleCall_1_0());
@@ -2132,7 +2140,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleCreateObstacle"
-    // InternalDomainmodel.g:867:1: entryRuleCreateObstacle returns [EObject current=null] : iv_ruleCreateObstacle= ruleCreateObstacle EOF ;
+    // InternalDomainmodel.g:851:1: entryRuleCreateObstacle returns [EObject current=null] : iv_ruleCreateObstacle= ruleCreateObstacle EOF ;
     public final EObject entryRuleCreateObstacle() throws RecognitionException {
         EObject current = null;
 
@@ -2140,8 +2148,8 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalDomainmodel.g:867:55: (iv_ruleCreateObstacle= ruleCreateObstacle EOF )
-            // InternalDomainmodel.g:868:2: iv_ruleCreateObstacle= ruleCreateObstacle EOF
+            // InternalDomainmodel.g:851:55: (iv_ruleCreateObstacle= ruleCreateObstacle EOF )
+            // InternalDomainmodel.g:852:2: iv_ruleCreateObstacle= ruleCreateObstacle EOF
             {
              newCompositeNode(grammarAccess.getCreateObstacleRule()); 
             pushFollow(FOLLOW_1);
@@ -2168,7 +2176,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleCreateObstacle"
-    // InternalDomainmodel.g:874:1: ruleCreateObstacle returns [EObject current=null] : ( (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' ) | (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) ) ) ;
+    // InternalDomainmodel.g:858:1: ruleCreateObstacle returns [EObject current=null] : ( (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' ) | (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) ) ) ;
     public final EObject ruleCreateObstacle() throws RecognitionException {
         EObject current = null;
 
@@ -2187,61 +2195,61 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalDomainmodel.g:880:2: ( ( (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' ) | (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) ) ) )
-            // InternalDomainmodel.g:881:2: ( (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' ) | (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) ) )
+            // InternalDomainmodel.g:864:2: ( ( (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' ) | (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) ) ) )
+            // InternalDomainmodel.g:865:2: ( (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' ) | (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) ) )
             {
-            // InternalDomainmodel.g:881:2: ( (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' ) | (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) ) )
-            int alt15=2;
-            int LA15_0 = input.LA(1);
+            // InternalDomainmodel.g:865:2: ( (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' ) | (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) ) )
+            int alt16=2;
+            int LA16_0 = input.LA(1);
 
-            if ( (LA15_0==33) ) {
-                int LA15_1 = input.LA(2);
+            if ( (LA16_0==31) ) {
+                int LA16_1 = input.LA(2);
 
-                if ( (LA15_1==RULE_ID) ) {
-                    int LA15_2 = input.LA(3);
+                if ( (LA16_1==RULE_ID) ) {
+                    int LA16_2 = input.LA(3);
 
-                    if ( (LA15_2==11) ) {
-                        alt15=1;
+                    if ( (LA16_2==11) ) {
+                        alt16=1;
                     }
-                    else if ( (LA15_2==34) ) {
-                        alt15=2;
+                    else if ( (LA16_2==32) ) {
+                        alt16=2;
                     }
                     else {
                         NoViableAltException nvae =
-                            new NoViableAltException("", 15, 2, input);
+                            new NoViableAltException("", 16, 2, input);
 
                         throw nvae;
                     }
                 }
                 else {
                     NoViableAltException nvae =
-                        new NoViableAltException("", 15, 1, input);
+                        new NoViableAltException("", 16, 1, input);
 
                     throw nvae;
                 }
             }
             else {
                 NoViableAltException nvae =
-                    new NoViableAltException("", 15, 0, input);
+                    new NoViableAltException("", 16, 0, input);
 
                 throw nvae;
             }
-            switch (alt15) {
+            switch (alt16) {
                 case 1 :
-                    // InternalDomainmodel.g:882:3: (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' )
+                    // InternalDomainmodel.g:866:3: (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' )
                     {
-                    // InternalDomainmodel.g:882:3: (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' )
-                    // InternalDomainmodel.g:883:4: otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')'
+                    // InternalDomainmodel.g:866:3: (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' )
+                    // InternalDomainmodel.g:867:4: otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')'
                     {
-                    otherlv_0=(Token)match(input,33,FOLLOW_7); 
+                    otherlv_0=(Token)match(input,31,FOLLOW_7); 
 
                     				newLeafNode(otherlv_0, grammarAccess.getCreateObstacleAccess().getCreateObstacleKeyword_0_0());
                     			
-                    // InternalDomainmodel.g:887:4: ( (lv_name_1_0= RULE_ID ) )
-                    // InternalDomainmodel.g:888:5: (lv_name_1_0= RULE_ID )
+                    // InternalDomainmodel.g:871:4: ( (lv_name_1_0= RULE_ID ) )
+                    // InternalDomainmodel.g:872:5: (lv_name_1_0= RULE_ID )
                     {
-                    // InternalDomainmodel.g:888:5: (lv_name_1_0= RULE_ID )
-                    // InternalDomainmodel.g:889:6: lv_name_1_0= RULE_ID
+                    // InternalDomainmodel.g:872:5: (lv_name_1_0= RULE_ID )
+                    // InternalDomainmodel.g:873:6: lv_name_1_0= RULE_ID
                     {
                     lv_name_1_0=(Token)match(input,RULE_ID,FOLLOW_8); 
 
@@ -2267,29 +2275,29 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
                     				newLeafNode(otherlv_2, grammarAccess.getCreateObstacleAccess().getLeftParenthesisKeyword_0_2());
                     			
-                    // InternalDomainmodel.g:909:4: ( (lv_coordinates_3_0= ruleCoordinates ) )+
-                    int cnt14=0;
-                    loop14:
+                    // InternalDomainmodel.g:893:4: ( (lv_coordinates_3_0= ruleCoordinates ) )+
+                    int cnt15=0;
+                    loop15:
                     do {
-                        int alt14=2;
-                        int LA14_0 = input.LA(1);
+                        int alt15=2;
+                        int LA15_0 = input.LA(1);
 
-                        if ( (LA14_0==11) ) {
-                            alt14=1;
+                        if ( (LA15_0==11) ) {
+                            alt15=1;
                         }
 
 
-                        switch (alt14) {
+                        switch (alt15) {
                     	case 1 :
-                    	    // InternalDomainmodel.g:910:5: (lv_coordinates_3_0= ruleCoordinates )
+                    	    // InternalDomainmodel.g:894:5: (lv_coordinates_3_0= ruleCoordinates )
                     	    {
-                    	    // InternalDomainmodel.g:910:5: (lv_coordinates_3_0= ruleCoordinates )
-                    	    // InternalDomainmodel.g:911:6: lv_coordinates_3_0= ruleCoordinates
+                    	    // InternalDomainmodel.g:894:5: (lv_coordinates_3_0= ruleCoordinates )
+                    	    // InternalDomainmodel.g:895:6: lv_coordinates_3_0= ruleCoordinates
                     	    {
 
                     	    						newCompositeNode(grammarAccess.getCreateObstacleAccess().getCoordinatesCoordinatesParserRuleCall_0_3_0());
                     	    					
-                    	    pushFollow(FOLLOW_23);
+                    	    pushFollow(FOLLOW_22);
                     	    lv_coordinates_3_0=ruleCoordinates();
 
                     	    state._fsp--;
@@ -2313,12 +2321,12 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
                     	    break;
 
                     	default :
-                    	    if ( cnt14 >= 1 ) break loop14;
+                    	    if ( cnt15 >= 1 ) break loop15;
                                 EarlyExitException eee =
-                                    new EarlyExitException(14, input);
+                                    new EarlyExitException(15, input);
                                 throw eee;
                         }
-                        cnt14++;
+                        cnt15++;
                     } while (true);
 
                     otherlv_4=(Token)match(input,12,FOLLOW_2); 
@@ -2332,22 +2340,22 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalDomainmodel.g:934:3: (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) )
+                    // InternalDomainmodel.g:918:3: (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) )
                     {
-                    // InternalDomainmodel.g:934:3: (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) )
-                    // InternalDomainmodel.g:935:4: otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) )
+                    // InternalDomainmodel.g:918:3: (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) )
+                    // InternalDomainmodel.g:919:4: otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) )
                     {
-                    otherlv_5=(Token)match(input,33,FOLLOW_7); 
+                    otherlv_5=(Token)match(input,31,FOLLOW_7); 
 
                     				newLeafNode(otherlv_5, grammarAccess.getCreateObstacleAccess().getCreateObstacleKeyword_1_0());
                     			
-                    // InternalDomainmodel.g:939:4: ( (lv_name_6_0= RULE_ID ) )
-                    // InternalDomainmodel.g:940:5: (lv_name_6_0= RULE_ID )
+                    // InternalDomainmodel.g:923:4: ( (lv_name_6_0= RULE_ID ) )
+                    // InternalDomainmodel.g:924:5: (lv_name_6_0= RULE_ID )
                     {
-                    // InternalDomainmodel.g:940:5: (lv_name_6_0= RULE_ID )
-                    // InternalDomainmodel.g:941:6: lv_name_6_0= RULE_ID
+                    // InternalDomainmodel.g:924:5: (lv_name_6_0= RULE_ID )
+                    // InternalDomainmodel.g:925:6: lv_name_6_0= RULE_ID
                     {
-                    lv_name_6_0=(Token)match(input,RULE_ID,FOLLOW_24); 
+                    lv_name_6_0=(Token)match(input,RULE_ID,FOLLOW_23); 
 
                     						newLeafNode(lv_name_6_0, grammarAccess.getCreateObstacleAccess().getNameIDTerminalRuleCall_1_1_0());
                     					
@@ -2367,15 +2375,15 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    otherlv_7=(Token)match(input,34,FOLLOW_13); 
+                    otherlv_7=(Token)match(input,32,FOLLOW_12); 
 
                     				newLeafNode(otherlv_7, grammarAccess.getCreateObstacleAccess().getFromKeyword_1_2());
                     			
-                    // InternalDomainmodel.g:961:4: ( (lv_path_8_0= RULE_STRING ) )
-                    // InternalDomainmodel.g:962:5: (lv_path_8_0= RULE_STRING )
+                    // InternalDomainmodel.g:945:4: ( (lv_path_8_0= RULE_STRING ) )
+                    // InternalDomainmodel.g:946:5: (lv_path_8_0= RULE_STRING )
                     {
-                    // InternalDomainmodel.g:962:5: (lv_path_8_0= RULE_STRING )
-                    // InternalDomainmodel.g:963:6: lv_path_8_0= RULE_STRING
+                    // InternalDomainmodel.g:946:5: (lv_path_8_0= RULE_STRING )
+                    // InternalDomainmodel.g:947:6: lv_path_8_0= RULE_STRING
                     {
                     lv_path_8_0=(Token)match(input,RULE_STRING,FOLLOW_2); 
 
@@ -2426,7 +2434,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleCreateEnvironment"
-    // InternalDomainmodel.g:984:1: entryRuleCreateEnvironment returns [EObject current=null] : iv_ruleCreateEnvironment= ruleCreateEnvironment EOF ;
+    // InternalDomainmodel.g:968:1: entryRuleCreateEnvironment returns [EObject current=null] : iv_ruleCreateEnvironment= ruleCreateEnvironment EOF ;
     public final EObject entryRuleCreateEnvironment() throws RecognitionException {
         EObject current = null;
 
@@ -2434,8 +2442,8 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalDomainmodel.g:984:58: (iv_ruleCreateEnvironment= ruleCreateEnvironment EOF )
-            // InternalDomainmodel.g:985:2: iv_ruleCreateEnvironment= ruleCreateEnvironment EOF
+            // InternalDomainmodel.g:968:58: (iv_ruleCreateEnvironment= ruleCreateEnvironment EOF )
+            // InternalDomainmodel.g:969:2: iv_ruleCreateEnvironment= ruleCreateEnvironment EOF
             {
              newCompositeNode(grammarAccess.getCreateEnvironmentRule()); 
             pushFollow(FOLLOW_1);
@@ -2462,7 +2470,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleCreateEnvironment"
-    // InternalDomainmodel.g:991:1: ruleCreateEnvironment returns [EObject current=null] : (otherlv_0= 'create environment' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' otherlv_3= 'map =' ( (otherlv_4= RULE_ID ) ) (otherlv_5= 'obstacles =' otherlv_6= '[' ( (otherlv_7= RULE_ID ) ) (otherlv_8= ',' ( (otherlv_9= RULE_ID ) ) )* otherlv_10= ']' )? (otherlv_11= 'drones =' otherlv_12= '[' ( (otherlv_13= RULE_ID ) ) (otherlv_14= ',' ( (otherlv_15= RULE_ID ) ) )* otherlv_16= ']' )? otherlv_17= ')' ) ;
+    // InternalDomainmodel.g:975:1: ruleCreateEnvironment returns [EObject current=null] : (otherlv_0= 'create environment' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' otherlv_3= 'map =' ( (otherlv_4= RULE_ID ) ) (otherlv_5= 'obstacles =' otherlv_6= '[' ( (otherlv_7= RULE_ID ) ) (otherlv_8= ',' ( (otherlv_9= RULE_ID ) ) )* otherlv_10= ']' )? (otherlv_11= 'drones =' otherlv_12= '[' ( (otherlv_13= RULE_ID ) ) (otherlv_14= ',' ( (otherlv_15= RULE_ID ) ) )* otherlv_16= ']' )? otherlv_17= ')' ) ;
     public final EObject ruleCreateEnvironment() throws RecognitionException {
         EObject current = null;
 
@@ -2489,21 +2497,21 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalDomainmodel.g:997:2: ( (otherlv_0= 'create environment' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' otherlv_3= 'map =' ( (otherlv_4= RULE_ID ) ) (otherlv_5= 'obstacles =' otherlv_6= '[' ( (otherlv_7= RULE_ID ) ) (otherlv_8= ',' ( (otherlv_9= RULE_ID ) ) )* otherlv_10= ']' )? (otherlv_11= 'drones =' otherlv_12= '[' ( (otherlv_13= RULE_ID ) ) (otherlv_14= ',' ( (otherlv_15= RULE_ID ) ) )* otherlv_16= ']' )? otherlv_17= ')' ) )
-            // InternalDomainmodel.g:998:2: (otherlv_0= 'create environment' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' otherlv_3= 'map =' ( (otherlv_4= RULE_ID ) ) (otherlv_5= 'obstacles =' otherlv_6= '[' ( (otherlv_7= RULE_ID ) ) (otherlv_8= ',' ( (otherlv_9= RULE_ID ) ) )* otherlv_10= ']' )? (otherlv_11= 'drones =' otherlv_12= '[' ( (otherlv_13= RULE_ID ) ) (otherlv_14= ',' ( (otherlv_15= RULE_ID ) ) )* otherlv_16= ']' )? otherlv_17= ')' )
+            // InternalDomainmodel.g:981:2: ( (otherlv_0= 'create environment' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' otherlv_3= 'map =' ( (otherlv_4= RULE_ID ) ) (otherlv_5= 'obstacles =' otherlv_6= '[' ( (otherlv_7= RULE_ID ) ) (otherlv_8= ',' ( (otherlv_9= RULE_ID ) ) )* otherlv_10= ']' )? (otherlv_11= 'drones =' otherlv_12= '[' ( (otherlv_13= RULE_ID ) ) (otherlv_14= ',' ( (otherlv_15= RULE_ID ) ) )* otherlv_16= ']' )? otherlv_17= ')' ) )
+            // InternalDomainmodel.g:982:2: (otherlv_0= 'create environment' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' otherlv_3= 'map =' ( (otherlv_4= RULE_ID ) ) (otherlv_5= 'obstacles =' otherlv_6= '[' ( (otherlv_7= RULE_ID ) ) (otherlv_8= ',' ( (otherlv_9= RULE_ID ) ) )* otherlv_10= ']' )? (otherlv_11= 'drones =' otherlv_12= '[' ( (otherlv_13= RULE_ID ) ) (otherlv_14= ',' ( (otherlv_15= RULE_ID ) ) )* otherlv_16= ']' )? otherlv_17= ')' )
             {
-            // InternalDomainmodel.g:998:2: (otherlv_0= 'create environment' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' otherlv_3= 'map =' ( (otherlv_4= RULE_ID ) ) (otherlv_5= 'obstacles =' otherlv_6= '[' ( (otherlv_7= RULE_ID ) ) (otherlv_8= ',' ( (otherlv_9= RULE_ID ) ) )* otherlv_10= ']' )? (otherlv_11= 'drones =' otherlv_12= '[' ( (otherlv_13= RULE_ID ) ) (otherlv_14= ',' ( (otherlv_15= RULE_ID ) ) )* otherlv_16= ']' )? otherlv_17= ')' )
-            // InternalDomainmodel.g:999:3: otherlv_0= 'create environment' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' otherlv_3= 'map =' ( (otherlv_4= RULE_ID ) ) (otherlv_5= 'obstacles =' otherlv_6= '[' ( (otherlv_7= RULE_ID ) ) (otherlv_8= ',' ( (otherlv_9= RULE_ID ) ) )* otherlv_10= ']' )? (otherlv_11= 'drones =' otherlv_12= '[' ( (otherlv_13= RULE_ID ) ) (otherlv_14= ',' ( (otherlv_15= RULE_ID ) ) )* otherlv_16= ']' )? otherlv_17= ')'
+            // InternalDomainmodel.g:982:2: (otherlv_0= 'create environment' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' otherlv_3= 'map =' ( (otherlv_4= RULE_ID ) ) (otherlv_5= 'obstacles =' otherlv_6= '[' ( (otherlv_7= RULE_ID ) ) (otherlv_8= ',' ( (otherlv_9= RULE_ID ) ) )* otherlv_10= ']' )? (otherlv_11= 'drones =' otherlv_12= '[' ( (otherlv_13= RULE_ID ) ) (otherlv_14= ',' ( (otherlv_15= RULE_ID ) ) )* otherlv_16= ']' )? otherlv_17= ')' )
+            // InternalDomainmodel.g:983:3: otherlv_0= 'create environment' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' otherlv_3= 'map =' ( (otherlv_4= RULE_ID ) ) (otherlv_5= 'obstacles =' otherlv_6= '[' ( (otherlv_7= RULE_ID ) ) (otherlv_8= ',' ( (otherlv_9= RULE_ID ) ) )* otherlv_10= ']' )? (otherlv_11= 'drones =' otherlv_12= '[' ( (otherlv_13= RULE_ID ) ) (otherlv_14= ',' ( (otherlv_15= RULE_ID ) ) )* otherlv_16= ']' )? otherlv_17= ')'
             {
-            otherlv_0=(Token)match(input,35,FOLLOW_7); 
+            otherlv_0=(Token)match(input,33,FOLLOW_7); 
 
             			newLeafNode(otherlv_0, grammarAccess.getCreateEnvironmentAccess().getCreateEnvironmentKeyword_0());
             		
-            // InternalDomainmodel.g:1003:3: ( (lv_name_1_0= RULE_ID ) )
-            // InternalDomainmodel.g:1004:4: (lv_name_1_0= RULE_ID )
+            // InternalDomainmodel.g:987:3: ( (lv_name_1_0= RULE_ID ) )
+            // InternalDomainmodel.g:988:4: (lv_name_1_0= RULE_ID )
             {
-            // InternalDomainmodel.g:1004:4: (lv_name_1_0= RULE_ID )
-            // InternalDomainmodel.g:1005:5: lv_name_1_0= RULE_ID
+            // InternalDomainmodel.g:988:4: (lv_name_1_0= RULE_ID )
+            // InternalDomainmodel.g:989:5: lv_name_1_0= RULE_ID
             {
             lv_name_1_0=(Token)match(input,RULE_ID,FOLLOW_8); 
 
@@ -2525,26 +2533,26 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
             }
 
-            otherlv_2=(Token)match(input,11,FOLLOW_25); 
+            otherlv_2=(Token)match(input,11,FOLLOW_24); 
 
             			newLeafNode(otherlv_2, grammarAccess.getCreateEnvironmentAccess().getLeftParenthesisKeyword_2());
             		
-            otherlv_3=(Token)match(input,36,FOLLOW_7); 
+            otherlv_3=(Token)match(input,34,FOLLOW_7); 
 
             			newLeafNode(otherlv_3, grammarAccess.getCreateEnvironmentAccess().getMapKeyword_3());
             		
-            // InternalDomainmodel.g:1029:3: ( (otherlv_4= RULE_ID ) )
-            // InternalDomainmodel.g:1030:4: (otherlv_4= RULE_ID )
+            // InternalDomainmodel.g:1013:3: ( (otherlv_4= RULE_ID ) )
+            // InternalDomainmodel.g:1014:4: (otherlv_4= RULE_ID )
             {
-            // InternalDomainmodel.g:1030:4: (otherlv_4= RULE_ID )
-            // InternalDomainmodel.g:1031:5: otherlv_4= RULE_ID
+            // InternalDomainmodel.g:1014:4: (otherlv_4= RULE_ID )
+            // InternalDomainmodel.g:1015:5: otherlv_4= RULE_ID
             {
 
             					if (current==null) {
             						current = createModelElement(grammarAccess.getCreateEnvironmentRule());
             					}
             				
-            otherlv_4=(Token)match(input,RULE_ID,FOLLOW_26); 
+            otherlv_4=(Token)match(input,RULE_ID,FOLLOW_25); 
 
             					newLeafNode(otherlv_4, grammarAccess.getCreateEnvironmentAccess().getMapCreateMapCrossReference_4_0());
             				
@@ -2554,37 +2562,37 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalDomainmodel.g:1042:3: (otherlv_5= 'obstacles =' otherlv_6= '[' ( (otherlv_7= RULE_ID ) ) (otherlv_8= ',' ( (otherlv_9= RULE_ID ) ) )* otherlv_10= ']' )?
-            int alt17=2;
-            int LA17_0 = input.LA(1);
+            // InternalDomainmodel.g:1026:3: (otherlv_5= 'obstacles =' otherlv_6= '[' ( (otherlv_7= RULE_ID ) ) (otherlv_8= ',' ( (otherlv_9= RULE_ID ) ) )* otherlv_10= ']' )?
+            int alt18=2;
+            int LA18_0 = input.LA(1);
 
-            if ( (LA17_0==37) ) {
-                alt17=1;
+            if ( (LA18_0==35) ) {
+                alt18=1;
             }
-            switch (alt17) {
+            switch (alt18) {
                 case 1 :
-                    // InternalDomainmodel.g:1043:4: otherlv_5= 'obstacles =' otherlv_6= '[' ( (otherlv_7= RULE_ID ) ) (otherlv_8= ',' ( (otherlv_9= RULE_ID ) ) )* otherlv_10= ']'
+                    // InternalDomainmodel.g:1027:4: otherlv_5= 'obstacles =' otherlv_6= '[' ( (otherlv_7= RULE_ID ) ) (otherlv_8= ',' ( (otherlv_9= RULE_ID ) ) )* otherlv_10= ']'
                     {
-                    otherlv_5=(Token)match(input,37,FOLLOW_27); 
+                    otherlv_5=(Token)match(input,35,FOLLOW_26); 
 
                     				newLeafNode(otherlv_5, grammarAccess.getCreateEnvironmentAccess().getObstaclesKeyword_5_0());
                     			
-                    otherlv_6=(Token)match(input,38,FOLLOW_7); 
+                    otherlv_6=(Token)match(input,36,FOLLOW_7); 
 
                     				newLeafNode(otherlv_6, grammarAccess.getCreateEnvironmentAccess().getLeftSquareBracketKeyword_5_1());
                     			
-                    // InternalDomainmodel.g:1051:4: ( (otherlv_7= RULE_ID ) )
-                    // InternalDomainmodel.g:1052:5: (otherlv_7= RULE_ID )
+                    // InternalDomainmodel.g:1035:4: ( (otherlv_7= RULE_ID ) )
+                    // InternalDomainmodel.g:1036:5: (otherlv_7= RULE_ID )
                     {
-                    // InternalDomainmodel.g:1052:5: (otherlv_7= RULE_ID )
-                    // InternalDomainmodel.g:1053:6: otherlv_7= RULE_ID
+                    // InternalDomainmodel.g:1036:5: (otherlv_7= RULE_ID )
+                    // InternalDomainmodel.g:1037:6: otherlv_7= RULE_ID
                     {
 
                     						if (current==null) {
                     							current = createModelElement(grammarAccess.getCreateEnvironmentRule());
                     						}
                     					
-                    otherlv_7=(Token)match(input,RULE_ID,FOLLOW_28); 
+                    otherlv_7=(Token)match(input,RULE_ID,FOLLOW_27); 
 
                     						newLeafNode(otherlv_7, grammarAccess.getCreateEnvironmentAccess().getObstaclesCreateObstacleCrossReference_5_2_0());
                     					
@@ -2594,37 +2602,37 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    // InternalDomainmodel.g:1064:4: (otherlv_8= ',' ( (otherlv_9= RULE_ID ) ) )*
-                    loop16:
+                    // InternalDomainmodel.g:1048:4: (otherlv_8= ',' ( (otherlv_9= RULE_ID ) ) )*
+                    loop17:
                     do {
-                        int alt16=2;
-                        int LA16_0 = input.LA(1);
+                        int alt17=2;
+                        int LA17_0 = input.LA(1);
 
-                        if ( (LA16_0==39) ) {
-                            alt16=1;
+                        if ( (LA17_0==37) ) {
+                            alt17=1;
                         }
 
 
-                        switch (alt16) {
+                        switch (alt17) {
                     	case 1 :
-                    	    // InternalDomainmodel.g:1065:5: otherlv_8= ',' ( (otherlv_9= RULE_ID ) )
+                    	    // InternalDomainmodel.g:1049:5: otherlv_8= ',' ( (otherlv_9= RULE_ID ) )
                     	    {
-                    	    otherlv_8=(Token)match(input,39,FOLLOW_7); 
+                    	    otherlv_8=(Token)match(input,37,FOLLOW_7); 
 
                     	    					newLeafNode(otherlv_8, grammarAccess.getCreateEnvironmentAccess().getCommaKeyword_5_3_0());
                     	    				
-                    	    // InternalDomainmodel.g:1069:5: ( (otherlv_9= RULE_ID ) )
-                    	    // InternalDomainmodel.g:1070:6: (otherlv_9= RULE_ID )
+                    	    // InternalDomainmodel.g:1053:5: ( (otherlv_9= RULE_ID ) )
+                    	    // InternalDomainmodel.g:1054:6: (otherlv_9= RULE_ID )
                     	    {
-                    	    // InternalDomainmodel.g:1070:6: (otherlv_9= RULE_ID )
-                    	    // InternalDomainmodel.g:1071:7: otherlv_9= RULE_ID
+                    	    // InternalDomainmodel.g:1054:6: (otherlv_9= RULE_ID )
+                    	    // InternalDomainmodel.g:1055:7: otherlv_9= RULE_ID
                     	    {
 
                     	    							if (current==null) {
                     	    								current = createModelElement(grammarAccess.getCreateEnvironmentRule());
                     	    							}
                     	    						
-                    	    otherlv_9=(Token)match(input,RULE_ID,FOLLOW_28); 
+                    	    otherlv_9=(Token)match(input,RULE_ID,FOLLOW_27); 
 
                     	    							newLeafNode(otherlv_9, grammarAccess.getCreateEnvironmentAccess().getObstaclesCreateObstacleCrossReference_5_3_1_0());
                     	    						
@@ -2639,11 +2647,11 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
                     	    break;
 
                     	default :
-                    	    break loop16;
+                    	    break loop17;
                         }
                     } while (true);
 
-                    otherlv_10=(Token)match(input,40,FOLLOW_29); 
+                    otherlv_10=(Token)match(input,38,FOLLOW_28); 
 
                     				newLeafNode(otherlv_10, grammarAccess.getCreateEnvironmentAccess().getRightSquareBracketKeyword_5_4());
                     			
@@ -2653,37 +2661,37 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalDomainmodel.g:1088:3: (otherlv_11= 'drones =' otherlv_12= '[' ( (otherlv_13= RULE_ID ) ) (otherlv_14= ',' ( (otherlv_15= RULE_ID ) ) )* otherlv_16= ']' )?
-            int alt19=2;
-            int LA19_0 = input.LA(1);
+            // InternalDomainmodel.g:1072:3: (otherlv_11= 'drones =' otherlv_12= '[' ( (otherlv_13= RULE_ID ) ) (otherlv_14= ',' ( (otherlv_15= RULE_ID ) ) )* otherlv_16= ']' )?
+            int alt20=2;
+            int LA20_0 = input.LA(1);
 
-            if ( (LA19_0==41) ) {
-                alt19=1;
+            if ( (LA20_0==39) ) {
+                alt20=1;
             }
-            switch (alt19) {
+            switch (alt20) {
                 case 1 :
-                    // InternalDomainmodel.g:1089:4: otherlv_11= 'drones =' otherlv_12= '[' ( (otherlv_13= RULE_ID ) ) (otherlv_14= ',' ( (otherlv_15= RULE_ID ) ) )* otherlv_16= ']'
+                    // InternalDomainmodel.g:1073:4: otherlv_11= 'drones =' otherlv_12= '[' ( (otherlv_13= RULE_ID ) ) (otherlv_14= ',' ( (otherlv_15= RULE_ID ) ) )* otherlv_16= ']'
                     {
-                    otherlv_11=(Token)match(input,41,FOLLOW_27); 
+                    otherlv_11=(Token)match(input,39,FOLLOW_26); 
 
                     				newLeafNode(otherlv_11, grammarAccess.getCreateEnvironmentAccess().getDronesKeyword_6_0());
                     			
-                    otherlv_12=(Token)match(input,38,FOLLOW_7); 
+                    otherlv_12=(Token)match(input,36,FOLLOW_7); 
 
                     				newLeafNode(otherlv_12, grammarAccess.getCreateEnvironmentAccess().getLeftSquareBracketKeyword_6_1());
                     			
-                    // InternalDomainmodel.g:1097:4: ( (otherlv_13= RULE_ID ) )
-                    // InternalDomainmodel.g:1098:5: (otherlv_13= RULE_ID )
+                    // InternalDomainmodel.g:1081:4: ( (otherlv_13= RULE_ID ) )
+                    // InternalDomainmodel.g:1082:5: (otherlv_13= RULE_ID )
                     {
-                    // InternalDomainmodel.g:1098:5: (otherlv_13= RULE_ID )
-                    // InternalDomainmodel.g:1099:6: otherlv_13= RULE_ID
+                    // InternalDomainmodel.g:1082:5: (otherlv_13= RULE_ID )
+                    // InternalDomainmodel.g:1083:6: otherlv_13= RULE_ID
                     {
 
                     						if (current==null) {
                     							current = createModelElement(grammarAccess.getCreateEnvironmentRule());
                     						}
                     					
-                    otherlv_13=(Token)match(input,RULE_ID,FOLLOW_28); 
+                    otherlv_13=(Token)match(input,RULE_ID,FOLLOW_27); 
 
                     						newLeafNode(otherlv_13, grammarAccess.getCreateEnvironmentAccess().getDronesCreateDroneCrossReference_6_2_0());
                     					
@@ -2693,37 +2701,37 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    // InternalDomainmodel.g:1110:4: (otherlv_14= ',' ( (otherlv_15= RULE_ID ) ) )*
-                    loop18:
+                    // InternalDomainmodel.g:1094:4: (otherlv_14= ',' ( (otherlv_15= RULE_ID ) ) )*
+                    loop19:
                     do {
-                        int alt18=2;
-                        int LA18_0 = input.LA(1);
+                        int alt19=2;
+                        int LA19_0 = input.LA(1);
 
-                        if ( (LA18_0==39) ) {
-                            alt18=1;
+                        if ( (LA19_0==37) ) {
+                            alt19=1;
                         }
 
 
-                        switch (alt18) {
+                        switch (alt19) {
                     	case 1 :
-                    	    // InternalDomainmodel.g:1111:5: otherlv_14= ',' ( (otherlv_15= RULE_ID ) )
+                    	    // InternalDomainmodel.g:1095:5: otherlv_14= ',' ( (otherlv_15= RULE_ID ) )
                     	    {
-                    	    otherlv_14=(Token)match(input,39,FOLLOW_7); 
+                    	    otherlv_14=(Token)match(input,37,FOLLOW_7); 
 
                     	    					newLeafNode(otherlv_14, grammarAccess.getCreateEnvironmentAccess().getCommaKeyword_6_3_0());
                     	    				
-                    	    // InternalDomainmodel.g:1115:5: ( (otherlv_15= RULE_ID ) )
-                    	    // InternalDomainmodel.g:1116:6: (otherlv_15= RULE_ID )
+                    	    // InternalDomainmodel.g:1099:5: ( (otherlv_15= RULE_ID ) )
+                    	    // InternalDomainmodel.g:1100:6: (otherlv_15= RULE_ID )
                     	    {
-                    	    // InternalDomainmodel.g:1116:6: (otherlv_15= RULE_ID )
-                    	    // InternalDomainmodel.g:1117:7: otherlv_15= RULE_ID
+                    	    // InternalDomainmodel.g:1100:6: (otherlv_15= RULE_ID )
+                    	    // InternalDomainmodel.g:1101:7: otherlv_15= RULE_ID
                     	    {
 
                     	    							if (current==null) {
                     	    								current = createModelElement(grammarAccess.getCreateEnvironmentRule());
                     	    							}
                     	    						
-                    	    otherlv_15=(Token)match(input,RULE_ID,FOLLOW_28); 
+                    	    otherlv_15=(Token)match(input,RULE_ID,FOLLOW_27); 
 
                     	    							newLeafNode(otherlv_15, grammarAccess.getCreateEnvironmentAccess().getDronesCreateDroneCrossReference_6_3_1_0());
                     	    						
@@ -2738,11 +2746,11 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
                     	    break;
 
                     	default :
-                    	    break loop18;
+                    	    break loop19;
                         }
                     } while (true);
 
-                    otherlv_16=(Token)match(input,40,FOLLOW_6); 
+                    otherlv_16=(Token)match(input,38,FOLLOW_6); 
 
                     				newLeafNode(otherlv_16, grammarAccess.getCreateEnvironmentAccess().getRightSquareBracketKeyword_6_4());
                     			
@@ -2779,7 +2787,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleAddToEnvironment"
-    // InternalDomainmodel.g:1142:1: entryRuleAddToEnvironment returns [EObject current=null] : iv_ruleAddToEnvironment= ruleAddToEnvironment EOF ;
+    // InternalDomainmodel.g:1126:1: entryRuleAddToEnvironment returns [EObject current=null] : iv_ruleAddToEnvironment= ruleAddToEnvironment EOF ;
     public final EObject entryRuleAddToEnvironment() throws RecognitionException {
         EObject current = null;
 
@@ -2787,8 +2795,8 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalDomainmodel.g:1142:57: (iv_ruleAddToEnvironment= ruleAddToEnvironment EOF )
-            // InternalDomainmodel.g:1143:2: iv_ruleAddToEnvironment= ruleAddToEnvironment EOF
+            // InternalDomainmodel.g:1126:57: (iv_ruleAddToEnvironment= ruleAddToEnvironment EOF )
+            // InternalDomainmodel.g:1127:2: iv_ruleAddToEnvironment= ruleAddToEnvironment EOF
             {
              newCompositeNode(grammarAccess.getAddToEnvironmentRule()); 
             pushFollow(FOLLOW_1);
@@ -2815,7 +2823,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleAddToEnvironment"
-    // InternalDomainmodel.g:1149:1: ruleAddToEnvironment returns [EObject current=null] : (otherlv_0= 'add' ( (otherlv_1= RULE_ID ) ) otherlv_2= 'to' ( (otherlv_3= RULE_ID ) ) ) ;
+    // InternalDomainmodel.g:1133:1: ruleAddToEnvironment returns [EObject current=null] : (otherlv_0= 'add' ( (otherlv_1= RULE_ID ) ) otherlv_2= 'to' ( (otherlv_3= RULE_ID ) ) ) ;
     public final EObject ruleAddToEnvironment() throws RecognitionException {
         EObject current = null;
 
@@ -2828,28 +2836,28 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalDomainmodel.g:1155:2: ( (otherlv_0= 'add' ( (otherlv_1= RULE_ID ) ) otherlv_2= 'to' ( (otherlv_3= RULE_ID ) ) ) )
-            // InternalDomainmodel.g:1156:2: (otherlv_0= 'add' ( (otherlv_1= RULE_ID ) ) otherlv_2= 'to' ( (otherlv_3= RULE_ID ) ) )
+            // InternalDomainmodel.g:1139:2: ( (otherlv_0= 'add' ( (otherlv_1= RULE_ID ) ) otherlv_2= 'to' ( (otherlv_3= RULE_ID ) ) ) )
+            // InternalDomainmodel.g:1140:2: (otherlv_0= 'add' ( (otherlv_1= RULE_ID ) ) otherlv_2= 'to' ( (otherlv_3= RULE_ID ) ) )
             {
-            // InternalDomainmodel.g:1156:2: (otherlv_0= 'add' ( (otherlv_1= RULE_ID ) ) otherlv_2= 'to' ( (otherlv_3= RULE_ID ) ) )
-            // InternalDomainmodel.g:1157:3: otherlv_0= 'add' ( (otherlv_1= RULE_ID ) ) otherlv_2= 'to' ( (otherlv_3= RULE_ID ) )
+            // InternalDomainmodel.g:1140:2: (otherlv_0= 'add' ( (otherlv_1= RULE_ID ) ) otherlv_2= 'to' ( (otherlv_3= RULE_ID ) ) )
+            // InternalDomainmodel.g:1141:3: otherlv_0= 'add' ( (otherlv_1= RULE_ID ) ) otherlv_2= 'to' ( (otherlv_3= RULE_ID ) )
             {
-            otherlv_0=(Token)match(input,42,FOLLOW_7); 
+            otherlv_0=(Token)match(input,40,FOLLOW_7); 
 
             			newLeafNode(otherlv_0, grammarAccess.getAddToEnvironmentAccess().getAddKeyword_0());
             		
-            // InternalDomainmodel.g:1161:3: ( (otherlv_1= RULE_ID ) )
-            // InternalDomainmodel.g:1162:4: (otherlv_1= RULE_ID )
+            // InternalDomainmodel.g:1145:3: ( (otherlv_1= RULE_ID ) )
+            // InternalDomainmodel.g:1146:4: (otherlv_1= RULE_ID )
             {
-            // InternalDomainmodel.g:1162:4: (otherlv_1= RULE_ID )
-            // InternalDomainmodel.g:1163:5: otherlv_1= RULE_ID
+            // InternalDomainmodel.g:1146:4: (otherlv_1= RULE_ID )
+            // InternalDomainmodel.g:1147:5: otherlv_1= RULE_ID
             {
 
             					if (current==null) {
             						current = createModelElement(grammarAccess.getAddToEnvironmentRule());
             					}
             				
-            otherlv_1=(Token)match(input,RULE_ID,FOLLOW_30); 
+            otherlv_1=(Token)match(input,RULE_ID,FOLLOW_29); 
 
             					newLeafNode(otherlv_1, grammarAccess.getAddToEnvironmentAccess().getElementElementCrossReference_1_0());
             				
@@ -2859,15 +2867,15 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
             }
 
-            otherlv_2=(Token)match(input,43,FOLLOW_7); 
+            otherlv_2=(Token)match(input,41,FOLLOW_7); 
 
             			newLeafNode(otherlv_2, grammarAccess.getAddToEnvironmentAccess().getToKeyword_2());
             		
-            // InternalDomainmodel.g:1178:3: ( (otherlv_3= RULE_ID ) )
-            // InternalDomainmodel.g:1179:4: (otherlv_3= RULE_ID )
+            // InternalDomainmodel.g:1162:3: ( (otherlv_3= RULE_ID ) )
+            // InternalDomainmodel.g:1163:4: (otherlv_3= RULE_ID )
             {
-            // InternalDomainmodel.g:1179:4: (otherlv_3= RULE_ID )
-            // InternalDomainmodel.g:1180:5: otherlv_3= RULE_ID
+            // InternalDomainmodel.g:1163:4: (otherlv_3= RULE_ID )
+            // InternalDomainmodel.g:1164:5: otherlv_3= RULE_ID
             {
 
             					if (current==null) {
@@ -2907,7 +2915,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleRemoveFromEnvironment"
-    // InternalDomainmodel.g:1195:1: entryRuleRemoveFromEnvironment returns [EObject current=null] : iv_ruleRemoveFromEnvironment= ruleRemoveFromEnvironment EOF ;
+    // InternalDomainmodel.g:1179:1: entryRuleRemoveFromEnvironment returns [EObject current=null] : iv_ruleRemoveFromEnvironment= ruleRemoveFromEnvironment EOF ;
     public final EObject entryRuleRemoveFromEnvironment() throws RecognitionException {
         EObject current = null;
 
@@ -2915,8 +2923,8 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalDomainmodel.g:1195:62: (iv_ruleRemoveFromEnvironment= ruleRemoveFromEnvironment EOF )
-            // InternalDomainmodel.g:1196:2: iv_ruleRemoveFromEnvironment= ruleRemoveFromEnvironment EOF
+            // InternalDomainmodel.g:1179:62: (iv_ruleRemoveFromEnvironment= ruleRemoveFromEnvironment EOF )
+            // InternalDomainmodel.g:1180:2: iv_ruleRemoveFromEnvironment= ruleRemoveFromEnvironment EOF
             {
              newCompositeNode(grammarAccess.getRemoveFromEnvironmentRule()); 
             pushFollow(FOLLOW_1);
@@ -2943,7 +2951,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleRemoveFromEnvironment"
-    // InternalDomainmodel.g:1202:1: ruleRemoveFromEnvironment returns [EObject current=null] : (otherlv_0= 'remove' ( (otherlv_1= RULE_ID ) ) otherlv_2= 'from' ( (otherlv_3= RULE_ID ) ) ) ;
+    // InternalDomainmodel.g:1186:1: ruleRemoveFromEnvironment returns [EObject current=null] : (otherlv_0= 'remove' ( (otherlv_1= RULE_ID ) ) otherlv_2= 'from' ( (otherlv_3= RULE_ID ) ) ) ;
     public final EObject ruleRemoveFromEnvironment() throws RecognitionException {
         EObject current = null;
 
@@ -2956,28 +2964,28 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalDomainmodel.g:1208:2: ( (otherlv_0= 'remove' ( (otherlv_1= RULE_ID ) ) otherlv_2= 'from' ( (otherlv_3= RULE_ID ) ) ) )
-            // InternalDomainmodel.g:1209:2: (otherlv_0= 'remove' ( (otherlv_1= RULE_ID ) ) otherlv_2= 'from' ( (otherlv_3= RULE_ID ) ) )
+            // InternalDomainmodel.g:1192:2: ( (otherlv_0= 'remove' ( (otherlv_1= RULE_ID ) ) otherlv_2= 'from' ( (otherlv_3= RULE_ID ) ) ) )
+            // InternalDomainmodel.g:1193:2: (otherlv_0= 'remove' ( (otherlv_1= RULE_ID ) ) otherlv_2= 'from' ( (otherlv_3= RULE_ID ) ) )
             {
-            // InternalDomainmodel.g:1209:2: (otherlv_0= 'remove' ( (otherlv_1= RULE_ID ) ) otherlv_2= 'from' ( (otherlv_3= RULE_ID ) ) )
-            // InternalDomainmodel.g:1210:3: otherlv_0= 'remove' ( (otherlv_1= RULE_ID ) ) otherlv_2= 'from' ( (otherlv_3= RULE_ID ) )
+            // InternalDomainmodel.g:1193:2: (otherlv_0= 'remove' ( (otherlv_1= RULE_ID ) ) otherlv_2= 'from' ( (otherlv_3= RULE_ID ) ) )
+            // InternalDomainmodel.g:1194:3: otherlv_0= 'remove' ( (otherlv_1= RULE_ID ) ) otherlv_2= 'from' ( (otherlv_3= RULE_ID ) )
             {
-            otherlv_0=(Token)match(input,44,FOLLOW_7); 
+            otherlv_0=(Token)match(input,42,FOLLOW_7); 
 
             			newLeafNode(otherlv_0, grammarAccess.getRemoveFromEnvironmentAccess().getRemoveKeyword_0());
             		
-            // InternalDomainmodel.g:1214:3: ( (otherlv_1= RULE_ID ) )
-            // InternalDomainmodel.g:1215:4: (otherlv_1= RULE_ID )
+            // InternalDomainmodel.g:1198:3: ( (otherlv_1= RULE_ID ) )
+            // InternalDomainmodel.g:1199:4: (otherlv_1= RULE_ID )
             {
-            // InternalDomainmodel.g:1215:4: (otherlv_1= RULE_ID )
-            // InternalDomainmodel.g:1216:5: otherlv_1= RULE_ID
+            // InternalDomainmodel.g:1199:4: (otherlv_1= RULE_ID )
+            // InternalDomainmodel.g:1200:5: otherlv_1= RULE_ID
             {
 
             					if (current==null) {
             						current = createModelElement(grammarAccess.getRemoveFromEnvironmentRule());
             					}
             				
-            otherlv_1=(Token)match(input,RULE_ID,FOLLOW_24); 
+            otherlv_1=(Token)match(input,RULE_ID,FOLLOW_23); 
 
             					newLeafNode(otherlv_1, grammarAccess.getRemoveFromEnvironmentAccess().getElementElementCrossReference_1_0());
             				
@@ -2987,15 +2995,15 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
             }
 
-            otherlv_2=(Token)match(input,34,FOLLOW_7); 
+            otherlv_2=(Token)match(input,32,FOLLOW_7); 
 
             			newLeafNode(otherlv_2, grammarAccess.getRemoveFromEnvironmentAccess().getFromKeyword_2());
             		
-            // InternalDomainmodel.g:1231:3: ( (otherlv_3= RULE_ID ) )
-            // InternalDomainmodel.g:1232:4: (otherlv_3= RULE_ID )
+            // InternalDomainmodel.g:1215:3: ( (otherlv_3= RULE_ID ) )
+            // InternalDomainmodel.g:1216:4: (otherlv_3= RULE_ID )
             {
-            // InternalDomainmodel.g:1232:4: (otherlv_3= RULE_ID )
-            // InternalDomainmodel.g:1233:5: otherlv_3= RULE_ID
+            // InternalDomainmodel.g:1216:4: (otherlv_3= RULE_ID )
+            // InternalDomainmodel.g:1217:5: otherlv_3= RULE_ID
             {
 
             					if (current==null) {
@@ -3035,7 +3043,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRulePrintDroneStats"
-    // InternalDomainmodel.g:1248:1: entryRulePrintDroneStats returns [EObject current=null] : iv_rulePrintDroneStats= rulePrintDroneStats EOF ;
+    // InternalDomainmodel.g:1232:1: entryRulePrintDroneStats returns [EObject current=null] : iv_rulePrintDroneStats= rulePrintDroneStats EOF ;
     public final EObject entryRulePrintDroneStats() throws RecognitionException {
         EObject current = null;
 
@@ -3043,8 +3051,8 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalDomainmodel.g:1248:56: (iv_rulePrintDroneStats= rulePrintDroneStats EOF )
-            // InternalDomainmodel.g:1249:2: iv_rulePrintDroneStats= rulePrintDroneStats EOF
+            // InternalDomainmodel.g:1232:56: (iv_rulePrintDroneStats= rulePrintDroneStats EOF )
+            // InternalDomainmodel.g:1233:2: iv_rulePrintDroneStats= rulePrintDroneStats EOF
             {
              newCompositeNode(grammarAccess.getPrintDroneStatsRule()); 
             pushFollow(FOLLOW_1);
@@ -3071,7 +3079,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "rulePrintDroneStats"
-    // InternalDomainmodel.g:1255:1: rulePrintDroneStats returns [EObject current=null] : (otherlv_0= 'print drone stats' otherlv_1= '[' ( (otherlv_2= RULE_ID ) ) (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )* otherlv_5= ']' ) ;
+    // InternalDomainmodel.g:1239:1: rulePrintDroneStats returns [EObject current=null] : (otherlv_0= 'print drone stats' otherlv_1= '[' ( (otherlv_2= RULE_ID ) ) (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )* otherlv_5= ']' ) ;
     public final EObject rulePrintDroneStats() throws RecognitionException {
         EObject current = null;
 
@@ -3086,32 +3094,32 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalDomainmodel.g:1261:2: ( (otherlv_0= 'print drone stats' otherlv_1= '[' ( (otherlv_2= RULE_ID ) ) (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )* otherlv_5= ']' ) )
-            // InternalDomainmodel.g:1262:2: (otherlv_0= 'print drone stats' otherlv_1= '[' ( (otherlv_2= RULE_ID ) ) (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )* otherlv_5= ']' )
+            // InternalDomainmodel.g:1245:2: ( (otherlv_0= 'print drone stats' otherlv_1= '[' ( (otherlv_2= RULE_ID ) ) (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )* otherlv_5= ']' ) )
+            // InternalDomainmodel.g:1246:2: (otherlv_0= 'print drone stats' otherlv_1= '[' ( (otherlv_2= RULE_ID ) ) (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )* otherlv_5= ']' )
             {
-            // InternalDomainmodel.g:1262:2: (otherlv_0= 'print drone stats' otherlv_1= '[' ( (otherlv_2= RULE_ID ) ) (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )* otherlv_5= ']' )
-            // InternalDomainmodel.g:1263:3: otherlv_0= 'print drone stats' otherlv_1= '[' ( (otherlv_2= RULE_ID ) ) (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )* otherlv_5= ']'
+            // InternalDomainmodel.g:1246:2: (otherlv_0= 'print drone stats' otherlv_1= '[' ( (otherlv_2= RULE_ID ) ) (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )* otherlv_5= ']' )
+            // InternalDomainmodel.g:1247:3: otherlv_0= 'print drone stats' otherlv_1= '[' ( (otherlv_2= RULE_ID ) ) (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )* otherlv_5= ']'
             {
-            otherlv_0=(Token)match(input,45,FOLLOW_27); 
+            otherlv_0=(Token)match(input,43,FOLLOW_26); 
 
             			newLeafNode(otherlv_0, grammarAccess.getPrintDroneStatsAccess().getPrintDroneStatsKeyword_0());
             		
-            otherlv_1=(Token)match(input,38,FOLLOW_7); 
+            otherlv_1=(Token)match(input,36,FOLLOW_7); 
 
             			newLeafNode(otherlv_1, grammarAccess.getPrintDroneStatsAccess().getLeftSquareBracketKeyword_1());
             		
-            // InternalDomainmodel.g:1271:3: ( (otherlv_2= RULE_ID ) )
-            // InternalDomainmodel.g:1272:4: (otherlv_2= RULE_ID )
+            // InternalDomainmodel.g:1255:3: ( (otherlv_2= RULE_ID ) )
+            // InternalDomainmodel.g:1256:4: (otherlv_2= RULE_ID )
             {
-            // InternalDomainmodel.g:1272:4: (otherlv_2= RULE_ID )
-            // InternalDomainmodel.g:1273:5: otherlv_2= RULE_ID
+            // InternalDomainmodel.g:1256:4: (otherlv_2= RULE_ID )
+            // InternalDomainmodel.g:1257:5: otherlv_2= RULE_ID
             {
 
             					if (current==null) {
             						current = createModelElement(grammarAccess.getPrintDroneStatsRule());
             					}
             				
-            otherlv_2=(Token)match(input,RULE_ID,FOLLOW_28); 
+            otherlv_2=(Token)match(input,RULE_ID,FOLLOW_27); 
 
             					newLeafNode(otherlv_2, grammarAccess.getPrintDroneStatsAccess().getDronesCreateDroneCrossReference_2_0());
             				
@@ -3121,37 +3129,37 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalDomainmodel.g:1284:3: (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )*
-            loop20:
+            // InternalDomainmodel.g:1268:3: (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )*
+            loop21:
             do {
-                int alt20=2;
-                int LA20_0 = input.LA(1);
+                int alt21=2;
+                int LA21_0 = input.LA(1);
 
-                if ( (LA20_0==39) ) {
-                    alt20=1;
+                if ( (LA21_0==37) ) {
+                    alt21=1;
                 }
 
 
-                switch (alt20) {
+                switch (alt21) {
             	case 1 :
-            	    // InternalDomainmodel.g:1285:4: otherlv_3= ',' ( (otherlv_4= RULE_ID ) )
+            	    // InternalDomainmodel.g:1269:4: otherlv_3= ',' ( (otherlv_4= RULE_ID ) )
             	    {
-            	    otherlv_3=(Token)match(input,39,FOLLOW_7); 
+            	    otherlv_3=(Token)match(input,37,FOLLOW_7); 
 
             	    				newLeafNode(otherlv_3, grammarAccess.getPrintDroneStatsAccess().getCommaKeyword_3_0());
             	    			
-            	    // InternalDomainmodel.g:1289:4: ( (otherlv_4= RULE_ID ) )
-            	    // InternalDomainmodel.g:1290:5: (otherlv_4= RULE_ID )
+            	    // InternalDomainmodel.g:1273:4: ( (otherlv_4= RULE_ID ) )
+            	    // InternalDomainmodel.g:1274:5: (otherlv_4= RULE_ID )
             	    {
-            	    // InternalDomainmodel.g:1290:5: (otherlv_4= RULE_ID )
-            	    // InternalDomainmodel.g:1291:6: otherlv_4= RULE_ID
+            	    // InternalDomainmodel.g:1274:5: (otherlv_4= RULE_ID )
+            	    // InternalDomainmodel.g:1275:6: otherlv_4= RULE_ID
             	    {
 
             	    						if (current==null) {
             	    							current = createModelElement(grammarAccess.getPrintDroneStatsRule());
             	    						}
             	    					
-            	    otherlv_4=(Token)match(input,RULE_ID,FOLLOW_28); 
+            	    otherlv_4=(Token)match(input,RULE_ID,FOLLOW_27); 
 
             	    						newLeafNode(otherlv_4, grammarAccess.getPrintDroneStatsAccess().getDronesCreateDroneCrossReference_3_1_0());
             	    					
@@ -3166,11 +3174,11 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
             	    break;
 
             	default :
-            	    break loop20;
+            	    break loop21;
                 }
             } while (true);
 
-            otherlv_5=(Token)match(input,40,FOLLOW_2); 
+            otherlv_5=(Token)match(input,38,FOLLOW_2); 
 
             			newLeafNode(otherlv_5, grammarAccess.getPrintDroneStatsAccess().getRightSquareBracketKeyword_4());
             		
@@ -3195,6 +3203,136 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
     }
     // $ANTLR end "rulePrintDroneStats"
 
+
+    // $ANTLR start "entryRuleFLOAT"
+    // InternalDomainmodel.g:1295:1: entryRuleFLOAT returns [String current=null] : iv_ruleFLOAT= ruleFLOAT EOF ;
+    public final String entryRuleFLOAT() throws RecognitionException {
+        String current = null;
+
+        AntlrDatatypeRuleToken iv_ruleFLOAT = null;
+
+
+        try {
+            // InternalDomainmodel.g:1295:45: (iv_ruleFLOAT= ruleFLOAT EOF )
+            // InternalDomainmodel.g:1296:2: iv_ruleFLOAT= ruleFLOAT EOF
+            {
+             newCompositeNode(grammarAccess.getFLOATRule()); 
+            pushFollow(FOLLOW_1);
+            iv_ruleFLOAT=ruleFLOAT();
+
+            state._fsp--;
+
+             current =iv_ruleFLOAT.getText(); 
+            match(input,EOF,FOLLOW_2); 
+
+            }
+
+        }
+
+            catch (RecognitionException re) {
+                recover(input,re);
+                appendSkippedTokens();
+            }
+        finally {
+        }
+        return current;
+    }
+    // $ANTLR end "entryRuleFLOAT"
+
+
+    // $ANTLR start "ruleFLOAT"
+    // InternalDomainmodel.g:1302:1: ruleFLOAT returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_INT_0= RULE_INT (kw= '.' (this_INT_2= RULE_INT )? )? ) ;
+    public final AntlrDatatypeRuleToken ruleFLOAT() throws RecognitionException {
+        AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
+
+        Token this_INT_0=null;
+        Token kw=null;
+        Token this_INT_2=null;
+
+
+        	enterRule();
+
+        try {
+            // InternalDomainmodel.g:1308:2: ( (this_INT_0= RULE_INT (kw= '.' (this_INT_2= RULE_INT )? )? ) )
+            // InternalDomainmodel.g:1309:2: (this_INT_0= RULE_INT (kw= '.' (this_INT_2= RULE_INT )? )? )
+            {
+            // InternalDomainmodel.g:1309:2: (this_INT_0= RULE_INT (kw= '.' (this_INT_2= RULE_INT )? )? )
+            // InternalDomainmodel.g:1310:3: this_INT_0= RULE_INT (kw= '.' (this_INT_2= RULE_INT )? )?
+            {
+            this_INT_0=(Token)match(input,RULE_INT,FOLLOW_30); 
+
+            			current.merge(this_INT_0);
+            		
+
+            			newLeafNode(this_INT_0, grammarAccess.getFLOATAccess().getINTTerminalRuleCall_0());
+            		
+            // InternalDomainmodel.g:1317:3: (kw= '.' (this_INT_2= RULE_INT )? )?
+            int alt23=2;
+            int LA23_0 = input.LA(1);
+
+            if ( (LA23_0==44) ) {
+                alt23=1;
+            }
+            switch (alt23) {
+                case 1 :
+                    // InternalDomainmodel.g:1318:4: kw= '.' (this_INT_2= RULE_INT )?
+                    {
+                    kw=(Token)match(input,44,FOLLOW_31); 
+
+                    				current.merge(kw);
+                    				newLeafNode(kw, grammarAccess.getFLOATAccess().getFullStopKeyword_1_0());
+                    			
+                    // InternalDomainmodel.g:1323:4: (this_INT_2= RULE_INT )?
+                    int alt22=2;
+                    int LA22_0 = input.LA(1);
+
+                    if ( (LA22_0==RULE_INT) ) {
+                        alt22=1;
+                    }
+                    switch (alt22) {
+                        case 1 :
+                            // InternalDomainmodel.g:1324:5: this_INT_2= RULE_INT
+                            {
+                            this_INT_2=(Token)match(input,RULE_INT,FOLLOW_2); 
+
+                            					current.merge(this_INT_2);
+                            				
+
+                            					newLeafNode(this_INT_2, grammarAccess.getFLOATAccess().getINTTerminalRuleCall_1_1());
+                            				
+
+                            }
+                            break;
+
+                    }
+
+
+                    }
+                    break;
+
+            }
+
+
+            }
+
+
+            }
+
+
+            	leaveRule();
+
+        }
+
+            catch (RecognitionException re) {
+                recover(input,re);
+                appendSkippedTokens();
+            }
+        finally {
+        }
+        return current;
+    }
+    // $ANTLR end "ruleFLOAT"
+
     // Delegated rules
 
 
@@ -3202,33 +3340,34 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
     public static final BitSet FOLLOW_1 = new BitSet(new long[]{0x0000000000000000L});
     public static final BitSet FOLLOW_2 = new BitSet(new long[]{0x0000000000000002L});
-    public static final BitSet FOLLOW_3 = new BitSet(new long[]{0x0000340A4004A002L});
+    public static final BitSet FOLLOW_3 = new BitSet(new long[]{0x00000D029002A002L});
     public static final BitSet FOLLOW_4 = new BitSet(new long[]{0x0000000000000010L});
     public static final BitSet FOLLOW_5 = new BitSet(new long[]{0x0000000000001010L});
     public static final BitSet FOLLOW_6 = new BitSet(new long[]{0x0000000000001000L});
     public static final BitSet FOLLOW_7 = new BitSet(new long[]{0x0000000000000020L});
     public static final BitSet FOLLOW_8 = new BitSet(new long[]{0x0000000000000800L});
     public static final BitSet FOLLOW_9 = new BitSet(new long[]{0x0000000000004000L});
-    public static final BitSet FOLLOW_10 = new BitSet(new long[]{0x0000000000010000L});
-    public static final BitSet FOLLOW_11 = new BitSet(new long[]{0x0000000000020000L});
-    public static final BitSet FOLLOW_12 = new BitSet(new long[]{0x0000000003F81000L});
-    public static final BitSet FOLLOW_13 = new BitSet(new long[]{0x0000000000000040L});
-    public static final BitSet FOLLOW_14 = new BitSet(new long[]{0x0000000003F01000L});
-    public static final BitSet FOLLOW_15 = new BitSet(new long[]{0x0000000003E01000L});
-    public static final BitSet FOLLOW_16 = new BitSet(new long[]{0x0000000003C01000L});
-    public static final BitSet FOLLOW_17 = new BitSet(new long[]{0x0000000003801000L});
-    public static final BitSet FOLLOW_18 = new BitSet(new long[]{0x0000000003001000L});
-    public static final BitSet FOLLOW_19 = new BitSet(new long[]{0x0000000002001000L});
-    public static final BitSet FOLLOW_20 = new BitSet(new long[]{0x0000000180000000L});
+    public static final BitSet FOLLOW_10 = new BitSet(new long[]{0x0000000000011000L});
+    public static final BitSet FOLLOW_11 = new BitSet(new long[]{0x0000000000FD1000L});
+    public static final BitSet FOLLOW_12 = new BitSet(new long[]{0x0000000000000040L});
+    public static final BitSet FOLLOW_13 = new BitSet(new long[]{0x0000000000F91000L});
+    public static final BitSet FOLLOW_14 = new BitSet(new long[]{0x0000000000F81000L});
+    public static final BitSet FOLLOW_15 = new BitSet(new long[]{0x0000000000F01000L});
+    public static final BitSet FOLLOW_16 = new BitSet(new long[]{0x0000000000E01000L});
+    public static final BitSet FOLLOW_17 = new BitSet(new long[]{0x0000000000C01000L});
+    public static final BitSet FOLLOW_18 = new BitSet(new long[]{0x0000000000801000L});
+    public static final BitSet FOLLOW_19 = new BitSet(new long[]{0x0000000060000000L});
+    public static final BitSet FOLLOW_20 = new BitSet(new long[]{0x0000000003000000L});
     public static final BitSet FOLLOW_21 = new BitSet(new long[]{0x000000000C000000L});
-    public static final BitSet FOLLOW_22 = new BitSet(new long[]{0x0000000030000000L});
-    public static final BitSet FOLLOW_23 = new BitSet(new long[]{0x0000000000001800L});
+    public static final BitSet FOLLOW_22 = new BitSet(new long[]{0x0000000000001800L});
+    public static final BitSet FOLLOW_23 = new BitSet(new long[]{0x0000000100000000L});
     public static final BitSet FOLLOW_24 = new BitSet(new long[]{0x0000000400000000L});
-    public static final BitSet FOLLOW_25 = new BitSet(new long[]{0x0000001000000000L});
-    public static final BitSet FOLLOW_26 = new BitSet(new long[]{0x0000022000001000L});
-    public static final BitSet FOLLOW_27 = new BitSet(new long[]{0x0000004000000000L});
-    public static final BitSet FOLLOW_28 = new BitSet(new long[]{0x0000018000000000L});
-    public static final BitSet FOLLOW_29 = new BitSet(new long[]{0x0000020000001000L});
-    public static final BitSet FOLLOW_30 = new BitSet(new long[]{0x0000080000000000L});
+    public static final BitSet FOLLOW_25 = new BitSet(new long[]{0x0000008800001000L});
+    public static final BitSet FOLLOW_26 = new BitSet(new long[]{0x0000001000000000L});
+    public static final BitSet FOLLOW_27 = new BitSet(new long[]{0x0000006000000000L});
+    public static final BitSet FOLLOW_28 = new BitSet(new long[]{0x0000008000001000L});
+    public static final BitSet FOLLOW_29 = new BitSet(new long[]{0x0000020000000000L});
+    public static final BitSet FOLLOW_30 = new BitSet(new long[]{0x0000100000000002L});
+    public static final BitSet FOLLOW_31 = new BitSet(new long[]{0x0000000000000012L});
 
 }

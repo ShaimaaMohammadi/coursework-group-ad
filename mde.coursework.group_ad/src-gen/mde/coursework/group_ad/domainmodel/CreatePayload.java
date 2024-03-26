@@ -14,8 +14,7 @@ package mde.coursework.group_ad.domainmodel;
  * </p>
  * <ul>
  *   <li>{@link mde.coursework.group_ad.domainmodel.CreatePayload#getName <em>Name</em>}</li>
- *   <li>{@link mde.coursework.group_ad.domainmodel.CreatePayload#getWeight <em>Weight</em>}</li>
- *   <li>{@link mde.coursework.group_ad.domainmodel.CreatePayload#getSize <em>Size</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.CreatePayload#getMass <em>Mass</em>}</li>
  * </ul>
  *
  * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getCreatePayload()
@@ -47,47 +46,25 @@ public interface CreatePayload extends Element
   void setName(String value);
 
   /**
-   * Returns the value of the '<em><b>Weight</b></em>' attribute.
+   * Returns the value of the '<em><b>Mass</b></em>' attribute.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the value of the '<em>Weight</em>' attribute.
-   * @see #setWeight(int)
-   * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getCreatePayload_Weight()
+   * @return the value of the '<em>Mass</em>' attribute.
+   * @see #setMass(float)
+   * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getCreatePayload_Mass()
    * @model
    * @generated
    */
-  int getWeight();
+  float getMass();
 
   /**
-   * Sets the value of the '{@link mde.coursework.group_ad.domainmodel.CreatePayload#getWeight <em>Weight</em>}' attribute.
+   * Sets the value of the '{@link mde.coursework.group_ad.domainmodel.CreatePayload#getMass <em>Mass</em>}' attribute.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Weight</em>' attribute.
-   * @see #getWeight()
+   * @param value the new value of the '<em>Mass</em>' attribute.
+   * @see #getMass()
    * @generated
    */
-  void setWeight(int value);
-
-  /**
-   * Returns the value of the '<em><b>Size</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Size</em>' attribute.
-   * @see #setSize(int)
-   * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getCreatePayload_Size()
-   * @model
-   * @generated
-   */
-  int getSize();
-
-  /**
-   * Sets the value of the '{@link mde.coursework.group_ad.domainmodel.CreatePayload#getSize <em>Size</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Size</em>' attribute.
-   * @see #getSize()
-   * @generated
-   */
-  void setSize(int value);
+  void setMass(float value);
 
 } // CreatePayload

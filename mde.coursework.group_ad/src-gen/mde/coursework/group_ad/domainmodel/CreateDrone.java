@@ -78,12 +78,12 @@ public interface CreateDrone extends Element
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @return the value of the '<em>Mass</em>' attribute.
-   * @see #setMass(int)
+   * @see #setMass(float)
    * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getCreateDrone_Mass()
    * @model
    * @generated
    */
-  int getMass();
+  float getMass();
 
   /**
    * Sets the value of the '{@link mde.coursework.group_ad.domainmodel.CreateDrone#getMass <em>Mass</em>}' attribute.
@@ -93,19 +93,22 @@ public interface CreateDrone extends Element
    * @see #getMass()
    * @generated
    */
-  void setMass(int value);
+  void setMass(float value);
+  
+  float getTotalMass();
+
 
   /**
    * Returns the value of the '<em><b>Speed</b></em>' attribute.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @return the value of the '<em>Speed</em>' attribute.
-   * @see #setSpeed(int)
+   * @see #setSpeed(float)
    * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getCreateDrone_Speed()
    * @model
    * @generated
    */
-  int getSpeed();
+  float getSpeed();
 
   /**
    * Sets the value of the '{@link mde.coursework.group_ad.domainmodel.CreateDrone#getSpeed <em>Speed</em>}' attribute.
@@ -115,19 +118,19 @@ public interface CreateDrone extends Element
    * @see #getSpeed()
    * @generated
    */
-  void setSpeed(int value);
+  void setSpeed(float value);
 
   /**
    * Returns the value of the '<em><b>Energy</b></em>' attribute.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @return the value of the '<em>Energy</em>' attribute.
-   * @see #setEnergy(int)
+   * @see #setEnergy(float)
    * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getCreateDrone_Energy()
    * @model
    * @generated
    */
-  int getEnergy();
+  float getEnergy();
 
   /**
    * Sets the value of the '{@link mde.coursework.group_ad.domainmodel.CreateDrone#getEnergy <em>Energy</em>}' attribute.
@@ -137,7 +140,7 @@ public interface CreateDrone extends Element
    * @see #getEnergy()
    * @generated
    */
-  void setEnergy(int value);
+  void setEnergy(float value);
 
   /**
    * Returns the value of the '<em><b>Start</b></em>' containment reference.

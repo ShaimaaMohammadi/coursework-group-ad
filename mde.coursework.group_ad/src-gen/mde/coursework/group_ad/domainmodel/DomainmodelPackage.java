@@ -253,22 +253,13 @@ public interface DomainmodelPackage extends EPackage
   int CREATE_PAYLOAD__NAME = ELEMENT_FEATURE_COUNT + 0;
 
   /**
-   * The feature id for the '<em><b>Weight</b></em>' attribute.
+   * The feature id for the '<em><b>Mass</b></em>' attribute.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int CREATE_PAYLOAD__WEIGHT = ELEMENT_FEATURE_COUNT + 1;
-
-  /**
-   * The feature id for the '<em><b>Size</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CREATE_PAYLOAD__SIZE = ELEMENT_FEATURE_COUNT + 2;
+  int CREATE_PAYLOAD__MASS = ELEMENT_FEATURE_COUNT + 1;
 
   /**
    * The number of structural features of the '<em>Create Payload</em>' class.
@@ -277,7 +268,7 @@ public interface DomainmodelPackage extends EPackage
    * @generated
    * @ordered
    */
-  int CREATE_PAYLOAD_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 3;
+  int CREATE_PAYLOAD_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 2;
 
   /**
    * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.impl.CreateDroneImpl <em>Create Drone</em>}' class.
@@ -838,26 +829,15 @@ public interface DomainmodelPackage extends EPackage
   EAttribute getCreatePayload_Name();
 
   /**
-   * Returns the meta object for the attribute '{@link mde.coursework.group_ad.domainmodel.CreatePayload#getWeight <em>Weight</em>}'.
+   * Returns the meta object for the attribute '{@link mde.coursework.group_ad.domainmodel.CreatePayload#getMass <em>Mass</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Weight</em>'.
-   * @see mde.coursework.group_ad.domainmodel.CreatePayload#getWeight()
+   * @return the meta object for the attribute '<em>Mass</em>'.
+   * @see mde.coursework.group_ad.domainmodel.CreatePayload#getMass()
    * @see #getCreatePayload()
    * @generated
    */
-  EAttribute getCreatePayload_Weight();
-
-  /**
-   * Returns the meta object for the attribute '{@link mde.coursework.group_ad.domainmodel.CreatePayload#getSize <em>Size</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Size</em>'.
-   * @see mde.coursework.group_ad.domainmodel.CreatePayload#getSize()
-   * @see #getCreatePayload()
-   * @generated
-   */
-  EAttribute getCreatePayload_Size();
+  EAttribute getCreatePayload_Mass();
 
   /**
    * Returns the meta object for class '{@link mde.coursework.group_ad.domainmodel.CreateDrone <em>Create Drone</em>}'.
@@ -1377,20 +1357,12 @@ public interface DomainmodelPackage extends EPackage
     EAttribute CREATE_PAYLOAD__NAME = eINSTANCE.getCreatePayload_Name();
 
     /**
-     * The meta object literal for the '<em><b>Weight</b></em>' attribute feature.
+     * The meta object literal for the '<em><b>Mass</b></em>' attribute feature.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
      * @generated
      */
-    EAttribute CREATE_PAYLOAD__WEIGHT = eINSTANCE.getCreatePayload_Weight();
-
-    /**
-     * The meta object literal for the '<em><b>Size</b></em>' attribute feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EAttribute CREATE_PAYLOAD__SIZE = eINSTANCE.getCreatePayload_Size();
+    EAttribute CREATE_PAYLOAD__MASS = eINSTANCE.getCreatePayload_Mass();
 
     /**
      * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.impl.CreateDroneImpl <em>Create Drone</em>}' class.

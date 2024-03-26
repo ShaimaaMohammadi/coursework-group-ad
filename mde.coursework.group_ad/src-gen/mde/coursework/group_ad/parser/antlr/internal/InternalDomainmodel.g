@@ -390,53 +390,34 @@ ruleCreatePayload returns [EObject current=null]
 		{
 			newLeafNode(otherlv_2, grammarAccess.getCreatePayloadAccess().getLeftParenthesisKeyword_2());
 		}
-		otherlv_3='weight ='
-		{
-			newLeafNode(otherlv_3, grammarAccess.getCreatePayloadAccess().getWeightKeyword_3());
-		}
 		(
+			otherlv_3='mass ='
+			{
+				newLeafNode(otherlv_3, grammarAccess.getCreatePayloadAccess().getMassKeyword_3_0());
+			}
 			(
-				lv_weight_4_0=RULE_INT
-				{
-					newLeafNode(lv_weight_4_0, grammarAccess.getCreatePayloadAccess().getWeightINTTerminalRuleCall_4_0());
-				}
-				{
-					if ($current==null) {
-						$current = createModelElement(grammarAccess.getCreatePayloadRule());
+				(
+					{
+						newCompositeNode(grammarAccess.getCreatePayloadAccess().getMassFLOATParserRuleCall_3_1_0());
 					}
-					setWithLastConsumed(
-						$current,
-						"weight",
-						lv_weight_4_0,
-						"org.eclipse.xtext.common.Terminals.INT");
-				}
-			)
-		)
-		otherlv_5='size ='
-		{
-			newLeafNode(otherlv_5, grammarAccess.getCreatePayloadAccess().getSizeKeyword_5());
-		}
-		(
-			(
-				lv_size_6_0=RULE_INT
-				{
-					newLeafNode(lv_size_6_0, grammarAccess.getCreatePayloadAccess().getSizeINTTerminalRuleCall_6_0());
-				}
-				{
-					if ($current==null) {
-						$current = createModelElement(grammarAccess.getCreatePayloadRule());
+					lv_mass_4_0=ruleFLOAT
+					{
+						if ($current==null) {
+							$current = createModelElementForParent(grammarAccess.getCreatePayloadRule());
+						}
+						set(
+							$current,
+							"mass",
+							lv_mass_4_0,
+							"mde.coursework.group_ad.Domainmodel.FLOAT");
+						afterParserOrEnumRuleCall();
 					}
-					setWithLastConsumed(
-						$current,
-						"size",
-						lv_size_6_0,
-						"org.eclipse.xtext.common.Terminals.INT");
-				}
+				)
 			)
-		)
-		otherlv_7=')'
+		)?
+		otherlv_5=')'
 		{
-			newLeafNode(otherlv_7, grammarAccess.getCreatePayloadAccess().getRightParenthesisKeyword_7());
+			newLeafNode(otherlv_5, grammarAccess.getCreatePayloadAccess().getRightParenthesisKeyword_4());
 		}
 	)
 ;
@@ -514,19 +495,20 @@ ruleCreateDrone returns [EObject current=null]
 			}
 			(
 				(
-					lv_mass_6_0=RULE_INT
 					{
-						newLeafNode(lv_mass_6_0, grammarAccess.getCreateDroneAccess().getMassINTTerminalRuleCall_4_1_0());
+						newCompositeNode(grammarAccess.getCreateDroneAccess().getMassFLOATParserRuleCall_4_1_0());
 					}
+					lv_mass_6_0=ruleFLOAT
 					{
 						if ($current==null) {
-							$current = createModelElement(grammarAccess.getCreateDroneRule());
+							$current = createModelElementForParent(grammarAccess.getCreateDroneRule());
 						}
-						setWithLastConsumed(
+						set(
 							$current,
 							"mass",
 							lv_mass_6_0,
-							"org.eclipse.xtext.common.Terminals.INT");
+							"mde.coursework.group_ad.Domainmodel.FLOAT");
+						afterParserOrEnumRuleCall();
 					}
 				)
 			)
@@ -538,19 +520,20 @@ ruleCreateDrone returns [EObject current=null]
 			}
 			(
 				(
-					lv_speed_8_0=RULE_INT
 					{
-						newLeafNode(lv_speed_8_0, grammarAccess.getCreateDroneAccess().getSpeedINTTerminalRuleCall_5_1_0());
+						newCompositeNode(grammarAccess.getCreateDroneAccess().getSpeedFLOATParserRuleCall_5_1_0());
 					}
+					lv_speed_8_0=ruleFLOAT
 					{
 						if ($current==null) {
-							$current = createModelElement(grammarAccess.getCreateDroneRule());
+							$current = createModelElementForParent(grammarAccess.getCreateDroneRule());
 						}
-						setWithLastConsumed(
+						set(
 							$current,
 							"speed",
 							lv_speed_8_0,
-							"org.eclipse.xtext.common.Terminals.INT");
+							"mde.coursework.group_ad.Domainmodel.FLOAT");
+						afterParserOrEnumRuleCall();
 					}
 				)
 			)
@@ -562,19 +545,20 @@ ruleCreateDrone returns [EObject current=null]
 			}
 			(
 				(
-					lv_energy_10_0=RULE_INT
 					{
-						newLeafNode(lv_energy_10_0, grammarAccess.getCreateDroneAccess().getEnergyINTTerminalRuleCall_6_1_0());
+						newCompositeNode(grammarAccess.getCreateDroneAccess().getEnergyFLOATParserRuleCall_6_1_0());
 					}
+					lv_energy_10_0=ruleFLOAT
 					{
 						if ($current==null) {
-							$current = createModelElement(grammarAccess.getCreateDroneRule());
+							$current = createModelElementForParent(grammarAccess.getCreateDroneRule());
 						}
-						setWithLastConsumed(
+						set(
 							$current,
 							"energy",
 							lv_energy_10_0,
-							"org.eclipse.xtext.common.Terminals.INT");
+							"mde.coursework.group_ad.Domainmodel.FLOAT");
+						afterParserOrEnumRuleCall();
 					}
 				)
 			)
@@ -1304,6 +1288,48 @@ rulePrintDroneStats returns [EObject current=null]
 		{
 			newLeafNode(otherlv_5, grammarAccess.getPrintDroneStatsAccess().getRightSquareBracketKeyword_4());
 		}
+	)
+;
+
+// Entry rule entryRuleFLOAT
+entryRuleFLOAT returns [String current=null]:
+	{ newCompositeNode(grammarAccess.getFLOATRule()); }
+	iv_ruleFLOAT=ruleFLOAT
+	{ $current=$iv_ruleFLOAT.current.getText(); }
+	EOF;
+
+// Rule FLOAT
+ruleFLOAT returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		this_INT_0=RULE_INT
+		{
+			$current.merge(this_INT_0);
+		}
+		{
+			newLeafNode(this_INT_0, grammarAccess.getFLOATAccess().getINTTerminalRuleCall_0());
+		}
+		(
+			kw='.'
+			{
+				$current.merge(kw);
+				newLeafNode(kw, grammarAccess.getFLOATAccess().getFullStopKeyword_1_0());
+			}
+			(
+				this_INT_2=RULE_INT
+				{
+					$current.merge(this_INT_2);
+				}
+				{
+					newLeafNode(this_INT_2, grammarAccess.getFLOATAccess().getINTTerminalRuleCall_1_1());
+				}
+			)?
+		)?
 	)
 ;
 

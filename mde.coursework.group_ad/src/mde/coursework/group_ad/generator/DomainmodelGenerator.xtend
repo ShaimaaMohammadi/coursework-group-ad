@@ -34,24 +34,17 @@ class DomainmodelGenerator extends AbstractGenerator {
 	override void doGenerate(Resource resource, IFileSystemAccess2 fsa, IGeneratorContext context) {
 		val model = resource.contents.head as DroneProgram
         val stringBuilder = new StringBuilder()
-        var configDimension = "2D"
+        var List<String> imports = newArrayList
                
-        
-        createImports(model, stringBuilder)
-		
-
-
-
-        
         
         for (element : resource.allContents.toIterable.filter(Element)) {
             switch (element) {
 
                 PrintDroneStats: {
-					createStat(element, stringBuilder)
+					createStat(element, stringBuilder, imports)
                 }
                 CreateEnvironment: {
-        	        createEnvironmentCommand(model, element, configDimension, stringBuilder, fsa)
+        	        createEnvironmentCommand(model, element, stringBuilder, fsa, imports)
                 	
                 }
                 
@@ -59,6 +52,7 @@ class DomainmodelGenerator extends AbstractGenerator {
         }
         
 		createVisualisation(model, stringBuilder)
+        createImports(model, stringBuilder, imports)        
 
 
         fsa.generateFile('GeneratedCode.py', stringBuilder.toString)
@@ -66,55 +60,40 @@ class DomainmodelGenerator extends AbstractGenerator {
         
 	}
 	
-	private def createImports(DroneProgram program, StringBuilder stringBuilder) {
-		val configDimension = getConfigDimension(program)
+	private def createImports(DroneProgram program, StringBuilder stringBuilder, List<String> imports) {			
+		val source = stringBuilder.toString()		
+		if (source.contains('set_environment'))
+			imports += 'from grid_utilities import set_environment'
+		if (source.contains('calculate_many_paths'))
+			imports += 'from astar import calculate_many_paths'
+		if (source.contains('visualize_multiple'))
+			imports += 'from visualization import visualize_multiple'
+		if (source.contains('visualization'))
+			imports += 'import visualization as vis'
+		if (source.contains('a_star'))
+			imports += 'from astar import a_star'
 		
-		if(hasMultipleDrones(program)) {
-			stringBuilder.append('''
-				from grid_utilities import set_environment
-				from astar import calculate_many_paths
-				from visualization import visualize_multiple
-			''')
-		} 
-		else if (hasDrones(program)) {
-	        stringBuilder.append('''
-				from grid_utilities import set_environment
-				from astar import a_star
-				import visualization as vis
-			''')			
-		}
-		else {
-	        stringBuilder.append('''
-				from grid_utilities import set_environment
-				import visualization as vis
-			''')	
-		}
-		stringBuilder.append('\n')
+		if (imports.size() > 1)
+			imports += ''
+			
+			
+		stringBuilder.insert(0, imports.join('\n'))
 	}
 	
 
-	private def createEnvironmentCommand(DroneProgram program, CreateEnvironment environment, String configDimension, StringBuilder stringBuilder, IFileSystemAccess2 fsa) {
-		
-		//Get env from local env
-		
-		createMapCommand(program, environment.map, configDimension, stringBuilder)       
-    	createDroneCommand2(program, environment.drones, configDimension, stringBuilder)
-    	createObstacle(program, environment.obstacles, configDimension, stringBuilder, fsa)
-		
-		
+	private def createEnvironmentCommand(DroneProgram program, CreateEnvironment environment, StringBuilder stringBuilder, IFileSystemAccess2 fsa, List<String> imports) {	
+		createMapCommand(program, environment.map, stringBuilder)       
+    	createDroneCommand(program, environment.drones, stringBuilder)
+    	createObstacle(program, environment.obstacles, stringBuilder, fsa)
         stringBuilder.append('''
         					
 			env = set_environment(grid_sizes, obstacles)
-		''')
-		
-		createPath(program, stringBuilder)
-		
+		''')		
+		createPath(program, stringBuilder)		
 	}
 	
-	private def createPath(DroneProgram program, StringBuilder stringBuilder) {	
-		
-		var pathOutput = ''''''
-		
+	private def createPath(DroneProgram program, StringBuilder stringBuilder) {		
+		var pathOutput = ''''''		
 		if (!hasDrones(program)) {
 			// return empty
 		}			
@@ -131,28 +110,27 @@ class DomainmodelGenerator extends AbstractGenerator {
 	}
 	
 		
-	private def createStat(PrintDroneStats droneStats, StringBuilder stringBuilder) {			
-		
+	private def createStat(PrintDroneStats droneStats, StringBuilder stringBuilder, List<String> imports) {			
 		if (droneStats.drones.size() == 0) {
 			return
 		}
 		
-		
-	
+		imports += '''import statistics as stat'''
+			
 		val List<String> droneStatements = newArrayList		
+		val List<String> droneNames= newArrayList		
 		for (CreateDrone drone : droneStats.drones) {
-			droneStatements += '''(«drone.droneName», «drone.mass», «drone.speed», «drone.energy»)'''
-		}
-		
-		
-	
-		
+			droneStatements += '''("«drone.droneName»", «drone.totalMass», «drone.speed», «drone.energy»)'''
+			droneNames += '''"«drone.droneName»"'''
+		}		
 		stringBuilder
 			.append('\n')
 			.append('''
 				drones = [
-				    "«droneStatements.join(',\n')»"
+				    «droneStatements.join(',\n')»
 				]
+				print_stat = [ «droneNames.join(',')»]
+								
 				stat.print_some_drones_statistics_by_name(drones, paths, print_stat)		
 			''')	
 	}
@@ -175,46 +153,47 @@ class DomainmodelGenerator extends AbstractGenerator {
 			.append(visualisationOutput)		
 	}	
 	
-	private def createObstacle(DroneProgram program, EList<CreateObstacle> obstacles, String configDimension, StringBuilder stringBuilder, IFileSystemAccess2 fsa) {
+	private def createObstacle(DroneProgram program, EList<CreateObstacle> obstacles, StringBuilder stringBuilder, IFileSystemAccess2 fsa) {
 	    var sb = new StringBuilder();	    
-		var List<String> obstacleCoordinates = newArrayList	
-		
-		
+		var List<String> obstacleCoordinates = newArrayList			
 		for (CreateObstacle obstacle : obstacles ) {
 			if (obstacle.path !== null) {
-	            val coordinates = readCoordinatesFromCsv(obstacle.path, obstacle.getName(), configDimension)
-	            stringBuilder.append(coordinates)		                
+	            readCoordinatesFromCsv(program, obstacle, obstacleCoordinates)
+	            //stringBuilder.append(coordinates)		                
 			} else {
 	            processCoordinatesBasedObstacle(program, obstacle, obstacleCoordinates);          
 			}               
 			
-		}
-		
+		}		
 		stringBuilder		
 			.append('\n')
 			.append('''obstacles = [«obstacleCoordinates.join(',')»]''')
 	}
 	
-    private def readCoordinatesFromCsv(String path, String obstacleName, String configDimension) {
-	    var sb = new StringBuilder();	    
-	    try {
-	        val lines = Files.readAllLines(Paths.get(String.format("%s.csv", path)), StandardCharsets.UTF_8)
-	        for (line : lines) {
-				var List<String> parts = line.split(",").toList
-            	if (configDimension == "2D") {
-            		sb.append("[%s, %s ]".format(parts.get(0), parts.get(1)))
-            	} else if (configDimension == "3D") {
-            		sb.append("[%s, %s, %s]".format(parts.get(0), parts.get(1), parts.get(2)))
-            	}   
-				
-	        }
-	    } catch (IOException e) {
-	        e.printStackTrace()
-	    }
-	    return '''	    
-	    obstacles  = [ «sb» ]'''
-	}	
-	
+		private def void readCoordinatesFromCsv(DroneProgram program, CreateObstacle obstacle, List<String> obstacleCoordinates) {
+		    var DomainmodelFactory factory = DomainmodelFactory.eINSTANCE;
+			
+			// Use the factory to create a new instance of CreateDrone
+			var Coordinates c = factory.createCoordinates
+		    
+		    try {
+		        val lines = Files.readAllLines(Paths.get(String.format("%s.csv", obstacle.path)), StandardCharsets.UTF_8);
+		        for (line : lines) {
+		            var parts = line.split(",").toList();
+		            
+		            c.setX(Integer.parseInt(parts.get(0))); // Assuming setX, setY, setZ methods exist and parse to the correct type
+		            c.setY(Integer.parseInt(parts.get(1)));
+		            
+		            if (parts.size() > 2) { // Check if a Z coordinate exists
+		                c.setZ(Integer.parseInt(parts.get(2)));
+		            }
+		
+		            obstacleCoordinates.add(getCoordinate(c, getConfigDimension(program)));
+		        }
+		    } catch (IOException e) {
+		        e.printStackTrace();
+		    }
+		}
 	
     private def processCoordinatesBasedObstacle(DroneProgram program, CreateObstacle obstacle, List<String> obstacleCoordinates) {
     	for (Coordinates coord : obstacle.getCoordinates()) {
@@ -223,45 +202,32 @@ class DomainmodelGenerator extends AbstractGenerator {
     }
 	
 		
-	private def createMapCommand(DroneProgram program, CreateMap map, String configDimension, StringBuilder stringBuilder) { 	
-    	
-    	val String mapArea = getCoordinate(map.getArea(), getConfigDimension(program))
-    	
+	private def createMapCommand(DroneProgram program, CreateMap map, StringBuilder stringBuilder) {    	
+    	val String mapArea = getCoordinate(map.getArea(), getConfigDimension(program))    	
         stringBuilder
 	    	.append('\n')
 	    	.append('''grid_sizes = «mapArea»''')
-	    	//.append('\n')      	
 	}
 	
-	private def createDroneCommand2(DroneProgram program, EList<CreateDrone> drones, String configDimension, StringBuilder stringBuilder) {
-	
+	private def createDroneCommand(DroneProgram program, EList<CreateDrone> drones, StringBuilder stringBuilder) {	
 		// no drones are being simulated
 		if (drones.size() == 0) {
 			return ''''''
-		}
-		
-	
+		}	
 		var List<String> droneStartCoordinates = newArrayList
-		var List<String> droneEndCoordinates = newArrayList
-		
+		var List<String> droneEndCoordinates = newArrayList		
 		for (CreateDrone drone : drones) {
 			droneStartCoordinates += getCoordinate(drone.getStart(), getConfigDimension(program))
 			droneEndCoordinates += getCoordinate(drone.getEnd(), getConfigDimension(program))
-		}
-		
+		}		
 		val startCStr = droneStartCoordinates.join(',')
-		val endCStr = droneEndCoordinates.join(',')
-		
+		val endCStr = droneEndCoordinates.join(',')		
 	    stringBuilder
 	    	.append('\n')
 		    .append('''« if (drones.size() > 1) '''starts = [''' else '''start = ''' »«startCStr»« if (drones.size() > 1) ''']''' » ''' )
 		    .append("\n")
 		    .append('''« if (drones.size() > 1) '''goals = [''' else '''goal = ''' »«endCStr»« if (drones.size() > 1) ''']''' » ''' )
 	}
-	
-
-	
-
     
     private def getCoordinate(Coordinates c, String configDimension) {    	
     	val x = c.getX();
@@ -274,16 +240,14 @@ class DomainmodelGenerator extends AbstractGenerator {
 	    } else if (configDimension == "3D") {
 	        return '''(«x»,«y»,«z»)'''
 	    }
-    }
-    
+    }    
     
     private def getEnvironmentDrones(DroneProgram program) {
     	val envs = EcoreUtil2.getAllContentsOfType(program, CreateEnvironment)
 	    if (envs.empty) return null
     	var env = envs.get(0)  
     	return env.drones
-    }
-    
+    }    
     
     private def hasMultipleDrones(DroneProgram program) {
     	return getEnvironmentDrones(program).size > 1
@@ -304,12 +268,22 @@ class DomainmodelGenerator extends AbstractGenerator {
     	
     	if (configDimension != null) {
     		return configDimension.getDimensionCommand().getDimension()
-    	}
-                                
-                
+    	}                
     	
-    }
+    }    
     
-    
-    	
+    /**
+	 * Returns the total mass of the drone, including the mass of its payload if it has any.
+	 * 
+	 * @param drone The drone for which to calculate the total mass.
+	 * @return The total mass of the drone and its payload.
+	 */
+	private def getDroneMass(CreateDrone drone) {
+	    var totalMass = drone.mass
+	    if (drone.payload !== null) {
+	        totalMass += drone.payload.mass
+	    }
+	    return totalMass
+	}
+	    
 }

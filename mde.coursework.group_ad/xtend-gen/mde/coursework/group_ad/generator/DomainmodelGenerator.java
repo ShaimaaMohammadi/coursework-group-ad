@@ -16,7 +16,9 @@ import mde.coursework.group_ad.domainmodel.CreateDrone;
 import mde.coursework.group_ad.domainmodel.CreateEnvironment;
 import mde.coursework.group_ad.domainmodel.CreateMap;
 import mde.coursework.group_ad.domainmodel.CreateObstacle;
+import mde.coursework.group_ad.domainmodel.CreatePayload;
 import mde.coursework.group_ad.domainmodel.DimensionCommand;
+import mde.coursework.group_ad.domainmodel.DomainmodelFactory;
 import mde.coursework.group_ad.domainmodel.DroneProgram;
 import mde.coursework.group_ad.domainmodel.Element;
 import mde.coursework.group_ad.domainmodel.PrintDroneStats;
@@ -46,71 +48,66 @@ public class DomainmodelGenerator extends AbstractGenerator {
     EObject _head = IterableExtensions.<EObject>head(resource.getContents());
     final DroneProgram model = ((DroneProgram) _head);
     final StringBuilder stringBuilder = new StringBuilder();
-    String configDimension = "2D";
-    this.createImports(model, stringBuilder);
+    List<String> imports = CollectionLiterals.<String>newArrayList();
     Iterable<Element> _filter = Iterables.<Element>filter(IteratorExtensions.<EObject>toIterable(resource.getAllContents()), Element.class);
     for (final Element element : _filter) {
       boolean _matched = false;
       if (element instanceof PrintDroneStats) {
         _matched=true;
-        this.createStat(((PrintDroneStats)element), stringBuilder);
+        this.createStat(((PrintDroneStats)element), stringBuilder, imports);
       }
       if (!_matched) {
         if (element instanceof CreateEnvironment) {
           _matched=true;
-          this.createEnvironmentCommand(model, ((CreateEnvironment)element), configDimension, stringBuilder, fsa);
+          this.createEnvironmentCommand(model, ((CreateEnvironment)element), stringBuilder, fsa, imports);
         }
       }
     }
     this.createVisualisation(model, stringBuilder);
+    this.createImports(model, stringBuilder, imports);
     fsa.generateFile("GeneratedCode.py", stringBuilder.toString());
   }
 
-  private StringBuilder createImports(final DroneProgram program, final StringBuilder stringBuilder) {
+  private StringBuilder createImports(final DroneProgram program, final StringBuilder stringBuilder, final List<String> imports) {
     StringBuilder _xblockexpression = null;
     {
-      final String configDimension = this.getConfigDimension(program);
-      boolean _hasMultipleDrones = this.hasMultipleDrones(program);
-      if (_hasMultipleDrones) {
-        StringConcatenation _builder = new StringConcatenation();
-        _builder.append("from grid_utilities import set_environment");
-        _builder.newLine();
-        _builder.append("from astar import calculate_many_paths");
-        _builder.newLine();
-        _builder.append("from visualization import visualize_multiple");
-        _builder.newLine();
-        stringBuilder.append(_builder);
-      } else {
-        boolean _hasDrones = this.hasDrones(program);
-        if (_hasDrones) {
-          StringConcatenation _builder_1 = new StringConcatenation();
-          _builder_1.append("from grid_utilities import set_environment");
-          _builder_1.newLine();
-          _builder_1.append("from astar import a_star");
-          _builder_1.newLine();
-          _builder_1.append("import visualization as vis");
-          _builder_1.newLine();
-          stringBuilder.append(_builder_1);
-        } else {
-          StringConcatenation _builder_2 = new StringConcatenation();
-          _builder_2.append("from grid_utilities import set_environment");
-          _builder_2.newLine();
-          _builder_2.append("import visualization as vis");
-          _builder_2.newLine();
-          stringBuilder.append(_builder_2);
-        }
+      final String source = stringBuilder.toString();
+      boolean _contains = source.contains("set_environment");
+      if (_contains) {
+        imports.add("from grid_utilities import set_environment");
       }
-      _xblockexpression = stringBuilder.append("\n");
+      boolean _contains_1 = source.contains("calculate_many_paths");
+      if (_contains_1) {
+        imports.add("from astar import calculate_many_paths");
+      }
+      boolean _contains_2 = source.contains("visualize_multiple");
+      if (_contains_2) {
+        imports.add("from visualization import visualize_multiple");
+      }
+      boolean _contains_3 = source.contains("visualization");
+      if (_contains_3) {
+        imports.add("import visualization as vis");
+      }
+      boolean _contains_4 = source.contains("a_star");
+      if (_contains_4) {
+        imports.add("from astar import a_star");
+      }
+      int _size = imports.size();
+      boolean _greaterThan = (_size > 1);
+      if (_greaterThan) {
+        imports.add("");
+      }
+      _xblockexpression = stringBuilder.insert(0, IterableExtensions.join(imports, "\n"));
     }
     return _xblockexpression;
   }
 
-  private StringBuilder createEnvironmentCommand(final DroneProgram program, final CreateEnvironment environment, final String configDimension, final StringBuilder stringBuilder, final IFileSystemAccess2 fsa) {
+  private StringBuilder createEnvironmentCommand(final DroneProgram program, final CreateEnvironment environment, final StringBuilder stringBuilder, final IFileSystemAccess2 fsa, final List<String> imports) {
     StringBuilder _xblockexpression = null;
     {
-      this.createMapCommand(program, environment.getMap(), configDimension, stringBuilder);
-      this.createDroneCommand2(program, environment.getDrones(), configDimension, stringBuilder);
-      this.createObstacle(program, environment.getObstacles(), configDimension, stringBuilder, fsa);
+      this.createMapCommand(program, environment.getMap(), stringBuilder);
+      this.createDroneCommand(program, environment.getDrones(), stringBuilder);
+      this.createObstacle(program, environment.getObstacles(), stringBuilder, fsa);
       StringConcatenation _builder = new StringConcatenation();
       _builder.append("        \t\t\t\t\t");
       _builder.newLine();
@@ -147,42 +144,59 @@ public class DomainmodelGenerator extends AbstractGenerator {
     return _xblockexpression;
   }
 
-  private void createStat(final PrintDroneStats droneStats, final StringBuilder stringBuilder) {
+  private void createStat(final PrintDroneStats droneStats, final StringBuilder stringBuilder, final List<String> imports) {
     int _size = droneStats.getDrones().size();
     boolean _equals = (_size == 0);
     if (_equals) {
       return;
     }
+    StringConcatenation _builder = new StringConcatenation();
+    _builder.append("import statistics as stat");
+    imports.add(_builder.toString());
     final List<String> droneStatements = CollectionLiterals.<String>newArrayList();
+    final List<String> droneNames = CollectionLiterals.<String>newArrayList();
     EList<CreateDrone> _drones = droneStats.getDrones();
     for (final CreateDrone drone : _drones) {
-      StringConcatenation _builder = new StringConcatenation();
-      _builder.append("(");
-      String _droneName = drone.getDroneName();
-      _builder.append(_droneName);
-      _builder.append(", ");
-      int _mass = drone.getMass();
-      _builder.append(_mass);
-      _builder.append(", ");
-      int _speed = drone.getSpeed();
-      _builder.append(_speed);
-      _builder.append(", ");
-      int _energy = drone.getEnergy();
-      _builder.append(_energy);
-      _builder.append(")");
-      droneStatements.add(_builder.toString());
+      {
+        StringConcatenation _builder_1 = new StringConcatenation();
+        _builder_1.append("(\"");
+        String _droneName = drone.getDroneName();
+        _builder_1.append(_droneName);
+        _builder_1.append("\", ");
+        float _totalMass = drone.getTotalMass();
+        _builder_1.append(_totalMass);
+        _builder_1.append(", ");
+        float _speed = drone.getSpeed();
+        _builder_1.append(_speed);
+        _builder_1.append(", ");
+        float _energy = drone.getEnergy();
+        _builder_1.append(_energy);
+        _builder_1.append(")");
+        droneStatements.add(_builder_1.toString());
+        StringConcatenation _builder_2 = new StringConcatenation();
+        _builder_2.append("\"");
+        String _droneName_1 = drone.getDroneName();
+        _builder_2.append(_droneName_1);
+        _builder_2.append("\"");
+        droneNames.add(_builder_2.toString());
+      }
     }
     StringBuilder _append = stringBuilder.append("\n");
     StringConcatenation _builder_1 = new StringConcatenation();
     _builder_1.append("drones = [");
     _builder_1.newLine();
     _builder_1.append("    ");
-    _builder_1.append("\"");
     String _join = IterableExtensions.join(droneStatements, ",\n");
     _builder_1.append(_join, "    ");
-    _builder_1.append("\"");
     _builder_1.newLineIfNotEmpty();
     _builder_1.append("]");
+    _builder_1.newLine();
+    _builder_1.append("print_stat = [ ");
+    String _join_1 = IterableExtensions.join(droneNames, ",");
+    _builder_1.append(_join_1);
+    _builder_1.append("]");
+    _builder_1.newLineIfNotEmpty();
+    _builder_1.append("\t\t\t\t");
     _builder_1.newLine();
     _builder_1.append("stat.print_some_drones_statistics_by_name(drones, paths, print_stat)\t\t");
     _builder_1.newLine();
@@ -217,7 +231,7 @@ public class DomainmodelGenerator extends AbstractGenerator {
     return _xblockexpression;
   }
 
-  private StringBuilder createObstacle(final DroneProgram program, final EList<CreateObstacle> obstacles, final String configDimension, final StringBuilder stringBuilder, final IFileSystemAccess2 fsa) {
+  private StringBuilder createObstacle(final DroneProgram program, final EList<CreateObstacle> obstacles, final StringBuilder stringBuilder, final IFileSystemAccess2 fsa) {
     StringBuilder _xblockexpression = null;
     {
       StringBuilder sb = new StringBuilder();
@@ -226,8 +240,7 @@ public class DomainmodelGenerator extends AbstractGenerator {
         String _path = obstacle.getPath();
         boolean _tripleNotEquals = (_path != null);
         if (_tripleNotEquals) {
-          final String coordinates = this.readCoordinatesFromCsv(obstacle.getPath(), obstacle.getName(), configDimension);
-          stringBuilder.append(coordinates);
+          this.readCoordinatesFromCsv(program, obstacle, obstacleCoordinates);
         } else {
           this.processCoordinatesBasedObstacle(program, obstacle, obstacleCoordinates);
         }
@@ -243,22 +256,22 @@ public class DomainmodelGenerator extends AbstractGenerator {
     return _xblockexpression;
   }
 
-  private String readCoordinatesFromCsv(final String path, final String obstacleName, final String configDimension) {
-    StringBuilder sb = new StringBuilder();
+  private void readCoordinatesFromCsv(final DroneProgram program, final CreateObstacle obstacle, final List<String> obstacleCoordinates) {
+    DomainmodelFactory factory = DomainmodelFactory.eINSTANCE;
+    Coordinates c = factory.createCoordinates();
     try {
-      final List<String> lines = Files.readAllLines(Paths.get(String.format("%s.csv", path)), StandardCharsets.UTF_8);
+      final List<String> lines = Files.readAllLines(Paths.get(String.format("%s.csv", obstacle.getPath())), StandardCharsets.UTF_8);
       for (final String line : lines) {
         {
           List<String> parts = IterableExtensions.<String>toList(((Iterable<String>)Conversions.doWrapArray(line.split(","))));
-          boolean _equals = Objects.equal(configDimension, "2D");
-          if (_equals) {
-            sb.append(String.format("[%s, %s ]", parts.get(0), parts.get(1)));
-          } else {
-            boolean _equals_1 = Objects.equal(configDimension, "3D");
-            if (_equals_1) {
-              sb.append(String.format("[%s, %s, %s]", parts.get(0), parts.get(1), parts.get(2)));
-            }
+          c.setX(Integer.parseInt(parts.get(0)));
+          c.setY(Integer.parseInt(parts.get(1)));
+          int _size = parts.size();
+          boolean _greaterThan = (_size > 2);
+          if (_greaterThan) {
+            c.setZ(Integer.parseInt(parts.get(2)));
           }
+          obstacleCoordinates.add(this.getCoordinate(c, this.getConfigDimension(program)));
         }
       }
     } catch (final Throwable _t) {
@@ -269,11 +282,6 @@ public class DomainmodelGenerator extends AbstractGenerator {
         throw Exceptions.sneakyThrow(_t);
       }
     }
-    StringConcatenation _builder = new StringConcatenation();
-    _builder.append("obstacles  = [ ");
-    _builder.append(sb);
-    _builder.append(" ]");
-    return _builder.toString();
   }
 
   private void processCoordinatesBasedObstacle(final DroneProgram program, final CreateObstacle obstacle, final List<String> obstacleCoordinates) {
@@ -284,7 +292,7 @@ public class DomainmodelGenerator extends AbstractGenerator {
     }
   }
 
-  private StringBuilder createMapCommand(final DroneProgram program, final CreateMap map, final String configDimension, final StringBuilder stringBuilder) {
+  private StringBuilder createMapCommand(final DroneProgram program, final CreateMap map, final StringBuilder stringBuilder) {
     StringBuilder _xblockexpression = null;
     {
       final String mapArea = this.getCoordinate(map.getArea(), this.getConfigDimension(program));
@@ -297,7 +305,7 @@ public class DomainmodelGenerator extends AbstractGenerator {
     return _xblockexpression;
   }
 
-  private Object createDroneCommand2(final DroneProgram program, final EList<CreateDrone> drones, final String configDimension, final StringBuilder stringBuilder) {
+  private Object createDroneCommand(final DroneProgram program, final EList<CreateDrone> drones, final StringBuilder stringBuilder) {
     StringBuilder _xblockexpression = null;
     {
       int _size = drones.size();
@@ -440,5 +448,23 @@ public class DomainmodelGenerator extends AbstractGenerator {
       return configDimension.getDimensionCommand().getDimension();
     }
     return null;
+  }
+
+  /**
+   * Returns the total mass of the drone, including the mass of its payload if it has any.
+   * 
+   * @param drone The drone for which to calculate the total mass.
+   * @return The total mass of the drone and its payload.
+   */
+  private float getDroneMass(final CreateDrone drone) {
+    float totalMass = drone.getMass();
+    CreatePayload _payload = drone.getPayload();
+    boolean _tripleNotEquals = (_payload != null);
+    if (_tripleNotEquals) {
+      float _talMass = totalMass;
+      float _mass = drone.getPayload().getMass();
+      totalMass = (_talMass + _mass);
+    }
+    return totalMass;
   }
 }
