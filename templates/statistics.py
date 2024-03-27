@@ -9,25 +9,26 @@ def calculate_used_energy(distance, speed, full_energy, mass):
 
 
 def print_distance(name, distance):
-    print("The flight path of the drone " + name + " was " + str(distance) + " meters.")
+    print(f"The flight path of the drone {name} was {str(distance)} meters.")
 
 
 def print_time(name, distance, speed):
-    print("The drone " + name + " completed a flight lasting " + str(round(distance/speed, 2)) + " seconds.")
+    print(f"The drone {name} completed a flight lasting {str(round(distance/speed, 2))} seconds.")
 
 
 def print_used_energy(name, distance, speed, energy, mass):
     used_energy = calculate_used_energy(distance, speed, energy, mass)
 
-    print("During the flight, the drone " + name + " consumed " + str(round(used_energy, 2)) + "% of its battery charge.")
+    print(f"During the flight, the drone {name} consumed {str(round(used_energy, 2))}% of its battery charge.")
 
 
 def print_drone_statistic(drone, path):
+    name = drone[0]
+
     if path is None or not path:
-        print("No possible path found, no statistics available.")
+        print(f"No possible path found for drone {name}, no statistics available.")
         return
 
-    name = drone[0]
     mass = drone[1]
     speed = drone[2]
     energy = drone[3]
