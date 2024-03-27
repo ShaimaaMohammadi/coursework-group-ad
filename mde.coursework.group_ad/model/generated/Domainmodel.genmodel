@@ -13,12 +13,10 @@
     <genClasses ecoreClass="Domainmodel.ecore#//Coordinates">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//Coordinates/x"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//Coordinates/y"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//Coordinates/z"/>
     </genClasses>
-    <genClasses ecoreClass="Domainmodel.ecore#//Coor2d">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//Coor2d/x"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//Coor2d/y"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//Coor2d/z"/>
+    <genClasses ecoreClass="Domainmodel.ecore#//Coordinates2D"/>
+    <genClasses ecoreClass="Domainmodel.ecore#//Coordinates3D">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//Coordinates3D/z"/>
     </genClasses>
     <genClasses ecoreClass="Domainmodel.ecore#//CreateMap">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//CreateMap/name"/>
@@ -40,35 +38,20 @@
     </genClasses>
     <genClasses ecoreClass="Domainmodel.ecore#//ConfigCommand">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//ConfigCommand/dimensionCommand"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//ConfigCommand/interactionCommand"/>
     </genClasses>
     <genClasses ecoreClass="Domainmodel.ecore#//DimensionCommand">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//DimensionCommand/dimension"/>
-    </genClasses>
-    <genClasses ecoreClass="Domainmodel.ecore#//InteractionCommand">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//InteractionCommand/interaction"/>
     </genClasses>
     <genClasses ecoreClass="Domainmodel.ecore#//CreateObstacle">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//CreateObstacle/name"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//CreateObstacle/coordinates"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//CreateObstacle/path"/>
     </genClasses>
-    <genClasses ecoreClass="Domainmodel.ecore#//CreateEnvironment">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//CreateEnvironment/name"/>
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//CreateEnvironment/map"/>
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//CreateEnvironment/obstacles"/>
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//CreateEnvironment/drones"/>
-    </genClasses>
-    <genClasses ecoreClass="Domainmodel.ecore#//AddToEnvironment">
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//AddToEnvironment/element"/>
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//AddToEnvironment/environment"/>
-    </genClasses>
-    <genClasses ecoreClass="Domainmodel.ecore#//RemoveFromEnvironment">
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//RemoveFromEnvironment/element"/>
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//RemoveFromEnvironment/environment"/>
-    </genClasses>
-    <genClasses ecoreClass="Domainmodel.ecore#//PrintDroneStats">
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//PrintDroneStats/drones"/>
+    <genClasses ecoreClass="Domainmodel.ecore#//BuildEnvironment">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//BuildEnvironment/map"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//BuildEnvironment/obstacles"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//BuildEnvironment/drones"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//BuildEnvironment/stats"/>
     </genClasses>
   </genPackages>
 </genmodel:GenModel>

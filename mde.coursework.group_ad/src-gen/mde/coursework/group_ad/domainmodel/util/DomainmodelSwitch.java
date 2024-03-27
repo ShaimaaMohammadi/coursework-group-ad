@@ -94,10 +94,19 @@ public class DomainmodelSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case DomainmodelPackage.COOR2D:
+      case DomainmodelPackage.COORDINATES2_D:
       {
-        Coor2d coor2d = (Coor2d)theEObject;
-        T result = caseCoor2d(coor2d);
+        Coordinates2D coordinates2D = (Coordinates2D)theEObject;
+        T result = caseCoordinates2D(coordinates2D);
+        if (result == null) result = caseCoordinates(coordinates2D);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DomainmodelPackage.COORDINATES3_D:
+      {
+        Coordinates3D coordinates3D = (Coordinates3D)theEObject;
+        T result = caseCoordinates3D(coordinates3D);
+        if (result == null) result = caseCoordinates(coordinates3D);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -140,13 +149,6 @@ public class DomainmodelSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case DomainmodelPackage.INTERACTION_COMMAND:
-      {
-        InteractionCommand interactionCommand = (InteractionCommand)theEObject;
-        T result = caseInteractionCommand(interactionCommand);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
       case DomainmodelPackage.CREATE_OBSTACLE:
       {
         CreateObstacle createObstacle = (CreateObstacle)theEObject;
@@ -155,35 +157,11 @@ public class DomainmodelSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case DomainmodelPackage.CREATE_ENVIRONMENT:
+      case DomainmodelPackage.BUILD_ENVIRONMENT:
       {
-        CreateEnvironment createEnvironment = (CreateEnvironment)theEObject;
-        T result = caseCreateEnvironment(createEnvironment);
-        if (result == null) result = caseElement(createEnvironment);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DomainmodelPackage.ADD_TO_ENVIRONMENT:
-      {
-        AddToEnvironment addToEnvironment = (AddToEnvironment)theEObject;
-        T result = caseAddToEnvironment(addToEnvironment);
-        if (result == null) result = caseElement(addToEnvironment);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DomainmodelPackage.REMOVE_FROM_ENVIRONMENT:
-      {
-        RemoveFromEnvironment removeFromEnvironment = (RemoveFromEnvironment)theEObject;
-        T result = caseRemoveFromEnvironment(removeFromEnvironment);
-        if (result == null) result = caseElement(removeFromEnvironment);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DomainmodelPackage.PRINT_DRONE_STATS:
-      {
-        PrintDroneStats printDroneStats = (PrintDroneStats)theEObject;
-        T result = casePrintDroneStats(printDroneStats);
-        if (result == null) result = caseElement(printDroneStats);
+        BuildEnvironment buildEnvironment = (BuildEnvironment)theEObject;
+        T result = caseBuildEnvironment(buildEnvironment);
+        if (result == null) result = caseElement(buildEnvironment);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -240,17 +218,33 @@ public class DomainmodelSwitch<T> extends Switch<T>
   }
 
   /**
-   * Returns the result of interpreting the object as an instance of '<em>Coor2d</em>'.
+   * Returns the result of interpreting the object as an instance of '<em>Coordinates2 D</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
    * returning a non-null result will terminate the switch.
    * <!-- end-user-doc -->
    * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Coor2d</em>'.
+   * @return the result of interpreting the object as an instance of '<em>Coordinates2 D</em>'.
    * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
    * @generated
    */
-  public T caseCoor2d(Coor2d object)
+  public T caseCoordinates2D(Coordinates2D object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Coordinates3 D</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Coordinates3 D</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseCoordinates3D(Coordinates3D object)
   {
     return null;
   }
@@ -336,22 +330,6 @@ public class DomainmodelSwitch<T> extends Switch<T>
   }
 
   /**
-   * Returns the result of interpreting the object as an instance of '<em>Interaction Command</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Interaction Command</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseInteractionCommand(InteractionCommand object)
-  {
-    return null;
-  }
-
-  /**
    * Returns the result of interpreting the object as an instance of '<em>Create Obstacle</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
@@ -368,65 +346,17 @@ public class DomainmodelSwitch<T> extends Switch<T>
   }
 
   /**
-   * Returns the result of interpreting the object as an instance of '<em>Create Environment</em>'.
+   * Returns the result of interpreting the object as an instance of '<em>Build Environment</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
    * returning a non-null result will terminate the switch.
    * <!-- end-user-doc -->
    * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Create Environment</em>'.
+   * @return the result of interpreting the object as an instance of '<em>Build Environment</em>'.
    * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
    * @generated
    */
-  public T caseCreateEnvironment(CreateEnvironment object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Add To Environment</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Add To Environment</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseAddToEnvironment(AddToEnvironment object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Remove From Environment</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Remove From Environment</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseRemoveFromEnvironment(RemoveFromEnvironment object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Print Drone Stats</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Print Drone Stats</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T casePrintDroneStats(PrintDroneStats object)
+  public T caseBuildEnvironment(BuildEnvironment object)
   {
     return null;
   }

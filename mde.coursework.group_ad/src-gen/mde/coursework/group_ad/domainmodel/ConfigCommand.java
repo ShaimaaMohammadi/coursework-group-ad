@@ -14,7 +14,6 @@ package mde.coursework.group_ad.domainmodel;
  * </p>
  * <ul>
  *   <li>{@link mde.coursework.group_ad.domainmodel.ConfigCommand#getDimensionCommand <em>Dimension Command</em>}</li>
- *   <li>{@link mde.coursework.group_ad.domainmodel.ConfigCommand#getInteractionCommand <em>Interaction Command</em>}</li>
  * </ul>
  *
  * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getConfigCommand()
@@ -44,27 +43,5 @@ public interface ConfigCommand extends Element
    * @generated
    */
   void setDimensionCommand(DimensionCommand value);
-
-  /**
-   * Returns the value of the '<em><b>Interaction Command</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Interaction Command</em>' containment reference.
-   * @see #setInteractionCommand(InteractionCommand)
-   * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getConfigCommand_InteractionCommand()
-   * @model containment="true"
-   * @generated
-   */
-  InteractionCommand getInteractionCommand();
-
-  /**
-   * Sets the value of the '{@link mde.coursework.group_ad.domainmodel.ConfigCommand#getInteractionCommand <em>Interaction Command</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Interaction Command</em>' containment reference.
-   * @see #getInteractionCommand()
-   * @generated
-   */
-  void setInteractionCommand(InteractionCommand value);
 
 } // ConfigCommand

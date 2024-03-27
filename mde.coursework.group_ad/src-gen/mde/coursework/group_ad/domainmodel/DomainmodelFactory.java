@@ -51,13 +51,22 @@ public interface DomainmodelFactory extends EFactory
   Coordinates createCoordinates();
 
   /**
-   * Returns a new object of class '<em>Coor2d</em>'.
+   * Returns a new object of class '<em>Coordinates2 D</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return a new object of class '<em>Coor2d</em>'.
+   * @return a new object of class '<em>Coordinates2 D</em>'.
    * @generated
    */
-  Coor2d createCoor2d();
+  Coordinates2D createCoordinates2D();
+
+  /**
+   * Returns a new object of class '<em>Coordinates3 D</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Coordinates3 D</em>'.
+   * @generated
+   */
+  Coordinates3D createCoordinates3D();
 
   /**
    * Returns a new object of class '<em>Create Map</em>'.
@@ -105,15 +114,6 @@ public interface DomainmodelFactory extends EFactory
   DimensionCommand createDimensionCommand();
 
   /**
-   * Returns a new object of class '<em>Interaction Command</em>'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return a new object of class '<em>Interaction Command</em>'.
-   * @generated
-   */
-  InteractionCommand createInteractionCommand();
-
-  /**
    * Returns a new object of class '<em>Create Obstacle</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -123,40 +123,13 @@ public interface DomainmodelFactory extends EFactory
   CreateObstacle createCreateObstacle();
 
   /**
-   * Returns a new object of class '<em>Create Environment</em>'.
+   * Returns a new object of class '<em>Build Environment</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return a new object of class '<em>Create Environment</em>'.
+   * @return a new object of class '<em>Build Environment</em>'.
    * @generated
    */
-  CreateEnvironment createCreateEnvironment();
-
-  /**
-   * Returns a new object of class '<em>Add To Environment</em>'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return a new object of class '<em>Add To Environment</em>'.
-   * @generated
-   */
-  AddToEnvironment createAddToEnvironment();
-
-  /**
-   * Returns a new object of class '<em>Remove From Environment</em>'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return a new object of class '<em>Remove From Environment</em>'.
-   * @generated
-   */
-  RemoveFromEnvironment createRemoveFromEnvironment();
-
-  /**
-   * Returns a new object of class '<em>Print Drone Stats</em>'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return a new object of class '<em>Print Drone Stats</em>'.
-   * @generated
-   */
-  PrintDroneStats createPrintDroneStats();
+  BuildEnvironment createBuildEnvironment();
 
   /**
    * Returns the package supported by this factory.

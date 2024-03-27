@@ -91,9 +91,14 @@ public class DomainmodelAdapterFactory extends AdapterFactoryImpl
         return createCoordinatesAdapter();
       }
       @Override
-      public Adapter caseCoor2d(Coor2d object)
+      public Adapter caseCoordinates2D(Coordinates2D object)
       {
-        return createCoor2dAdapter();
+        return createCoordinates2DAdapter();
+      }
+      @Override
+      public Adapter caseCoordinates3D(Coordinates3D object)
+      {
+        return createCoordinates3DAdapter();
       }
       @Override
       public Adapter caseCreateMap(CreateMap object)
@@ -121,34 +126,14 @@ public class DomainmodelAdapterFactory extends AdapterFactoryImpl
         return createDimensionCommandAdapter();
       }
       @Override
-      public Adapter caseInteractionCommand(InteractionCommand object)
-      {
-        return createInteractionCommandAdapter();
-      }
-      @Override
       public Adapter caseCreateObstacle(CreateObstacle object)
       {
         return createCreateObstacleAdapter();
       }
       @Override
-      public Adapter caseCreateEnvironment(CreateEnvironment object)
+      public Adapter caseBuildEnvironment(BuildEnvironment object)
       {
-        return createCreateEnvironmentAdapter();
-      }
-      @Override
-      public Adapter caseAddToEnvironment(AddToEnvironment object)
-      {
-        return createAddToEnvironmentAdapter();
-      }
-      @Override
-      public Adapter caseRemoveFromEnvironment(RemoveFromEnvironment object)
-      {
-        return createRemoveFromEnvironmentAdapter();
-      }
-      @Override
-      public Adapter casePrintDroneStats(PrintDroneStats object)
-      {
-        return createPrintDroneStatsAdapter();
+        return createBuildEnvironmentAdapter();
       }
       @Override
       public Adapter defaultCase(EObject object)
@@ -218,16 +203,31 @@ public class DomainmodelAdapterFactory extends AdapterFactoryImpl
   }
 
   /**
-   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.Coor2d <em>Coor2d</em>}'.
+   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.Coordinates2D <em>Coordinates2 D</em>}'.
    * <!-- begin-user-doc -->
    * This default implementation returns null so that we can easily ignore cases;
    * it's useful to ignore a case when inheritance will catch all the cases anyway.
    * <!-- end-user-doc -->
    * @return the new adapter.
-   * @see mde.coursework.group_ad.domainmodel.Coor2d
+   * @see mde.coursework.group_ad.domainmodel.Coordinates2D
    * @generated
    */
-  public Adapter createCoor2dAdapter()
+  public Adapter createCoordinates2DAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.Coordinates3D <em>Coordinates3 D</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see mde.coursework.group_ad.domainmodel.Coordinates3D
+   * @generated
+   */
+  public Adapter createCoordinates3DAdapter()
   {
     return null;
   }
@@ -308,21 +308,6 @@ public class DomainmodelAdapterFactory extends AdapterFactoryImpl
   }
 
   /**
-   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.InteractionCommand <em>Interaction Command</em>}'.
-   * <!-- begin-user-doc -->
-   * This default implementation returns null so that we can easily ignore cases;
-   * it's useful to ignore a case when inheritance will catch all the cases anyway.
-   * <!-- end-user-doc -->
-   * @return the new adapter.
-   * @see mde.coursework.group_ad.domainmodel.InteractionCommand
-   * @generated
-   */
-  public Adapter createInteractionCommandAdapter()
-  {
-    return null;
-  }
-
-  /**
    * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.CreateObstacle <em>Create Obstacle</em>}'.
    * <!-- begin-user-doc -->
    * This default implementation returns null so that we can easily ignore cases;
@@ -338,61 +323,16 @@ public class DomainmodelAdapterFactory extends AdapterFactoryImpl
   }
 
   /**
-   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.CreateEnvironment <em>Create Environment</em>}'.
+   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.BuildEnvironment <em>Build Environment</em>}'.
    * <!-- begin-user-doc -->
    * This default implementation returns null so that we can easily ignore cases;
    * it's useful to ignore a case when inheritance will catch all the cases anyway.
    * <!-- end-user-doc -->
    * @return the new adapter.
-   * @see mde.coursework.group_ad.domainmodel.CreateEnvironment
+   * @see mde.coursework.group_ad.domainmodel.BuildEnvironment
    * @generated
    */
-  public Adapter createCreateEnvironmentAdapter()
-  {
-    return null;
-  }
-
-  /**
-   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.AddToEnvironment <em>Add To Environment</em>}'.
-   * <!-- begin-user-doc -->
-   * This default implementation returns null so that we can easily ignore cases;
-   * it's useful to ignore a case when inheritance will catch all the cases anyway.
-   * <!-- end-user-doc -->
-   * @return the new adapter.
-   * @see mde.coursework.group_ad.domainmodel.AddToEnvironment
-   * @generated
-   */
-  public Adapter createAddToEnvironmentAdapter()
-  {
-    return null;
-  }
-
-  /**
-   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.RemoveFromEnvironment <em>Remove From Environment</em>}'.
-   * <!-- begin-user-doc -->
-   * This default implementation returns null so that we can easily ignore cases;
-   * it's useful to ignore a case when inheritance will catch all the cases anyway.
-   * <!-- end-user-doc -->
-   * @return the new adapter.
-   * @see mde.coursework.group_ad.domainmodel.RemoveFromEnvironment
-   * @generated
-   */
-  public Adapter createRemoveFromEnvironmentAdapter()
-  {
-    return null;
-  }
-
-  /**
-   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.PrintDroneStats <em>Print Drone Stats</em>}'.
-   * <!-- begin-user-doc -->
-   * This default implementation returns null so that we can easily ignore cases;
-   * it's useful to ignore a case when inheritance will catch all the cases anyway.
-   * <!-- end-user-doc -->
-   * @return the new adapter.
-   * @see mde.coursework.group_ad.domainmodel.PrintDroneStats
-   * @generated
-   */
-  public Adapter createPrintDroneStatsAdapter()
+  public Adapter createBuildEnvironmentAdapter()
   {
     return null;
   }

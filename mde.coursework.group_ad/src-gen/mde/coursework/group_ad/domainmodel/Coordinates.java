@@ -16,7 +16,6 @@ import org.eclipse.emf.ecore.EObject;
  * <ul>
  *   <li>{@link mde.coursework.group_ad.domainmodel.Coordinates#getX <em>X</em>}</li>
  *   <li>{@link mde.coursework.group_ad.domainmodel.Coordinates#getY <em>Y</em>}</li>
- *   <li>{@link mde.coursework.group_ad.domainmodel.Coordinates#getZ <em>Z</em>}</li>
  * </ul>
  *
  * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getCoordinates()
@@ -68,27 +67,5 @@ public interface Coordinates extends EObject
    * @generated
    */
   void setY(int value);
-
-  /**
-   * Returns the value of the '<em><b>Z</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Z</em>' attribute.
-   * @see #setZ(int)
-   * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getCoordinates_Z()
-   * @model
-   * @generated
-   */
-  int getZ();
-
-  /**
-   * Sets the value of the '{@link mde.coursework.group_ad.domainmodel.Coordinates#getZ <em>Z</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Z</em>' attribute.
-   * @see #getZ()
-   * @generated
-   */
-  void setZ(int value);
 
 } // Coordinates

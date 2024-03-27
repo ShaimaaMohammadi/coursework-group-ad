@@ -6,7 +6,6 @@ package mde.coursework.group_ad.domainmodel.impl;
 import mde.coursework.group_ad.domainmodel.ConfigCommand;
 import mde.coursework.group_ad.domainmodel.DimensionCommand;
 import mde.coursework.group_ad.domainmodel.DomainmodelPackage;
-import mde.coursework.group_ad.domainmodel.InteractionCommand;
 
 import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.common.notify.NotificationChain;
@@ -25,7 +24,6 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
  * </p>
  * <ul>
  *   <li>{@link mde.coursework.group_ad.domainmodel.impl.ConfigCommandImpl#getDimensionCommand <em>Dimension Command</em>}</li>
- *   <li>{@link mde.coursework.group_ad.domainmodel.impl.ConfigCommandImpl#getInteractionCommand <em>Interaction Command</em>}</li>
  * </ul>
  *
  * @generated
@@ -41,16 +39,6 @@ public class ConfigCommandImpl extends ElementImpl implements ConfigCommand
    * @ordered
    */
   protected DimensionCommand dimensionCommand;
-
-  /**
-   * The cached value of the '{@link #getInteractionCommand() <em>Interaction Command</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getInteractionCommand()
-   * @generated
-   * @ordered
-   */
-  protected InteractionCommand interactionCommand;
 
   /**
    * <!-- begin-user-doc -->
@@ -129,64 +117,12 @@ public class ConfigCommandImpl extends ElementImpl implements ConfigCommand
    * @generated
    */
   @Override
-  public InteractionCommand getInteractionCommand()
-  {
-    return interactionCommand;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public NotificationChain basicSetInteractionCommand(InteractionCommand newInteractionCommand, NotificationChain msgs)
-  {
-    InteractionCommand oldInteractionCommand = interactionCommand;
-    interactionCommand = newInteractionCommand;
-    if (eNotificationRequired())
-    {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CONFIG_COMMAND__INTERACTION_COMMAND, oldInteractionCommand, newInteractionCommand);
-      if (msgs == null) msgs = notification; else msgs.add(notification);
-    }
-    return msgs;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setInteractionCommand(InteractionCommand newInteractionCommand)
-  {
-    if (newInteractionCommand != interactionCommand)
-    {
-      NotificationChain msgs = null;
-      if (interactionCommand != null)
-        msgs = ((InternalEObject)interactionCommand).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DomainmodelPackage.CONFIG_COMMAND__INTERACTION_COMMAND, null, msgs);
-      if (newInteractionCommand != null)
-        msgs = ((InternalEObject)newInteractionCommand).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DomainmodelPackage.CONFIG_COMMAND__INTERACTION_COMMAND, null, msgs);
-      msgs = basicSetInteractionCommand(newInteractionCommand, msgs);
-      if (msgs != null) msgs.dispatch();
-    }
-    else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CONFIG_COMMAND__INTERACTION_COMMAND, newInteractionCommand, newInteractionCommand));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs)
   {
     switch (featureID)
     {
       case DomainmodelPackage.CONFIG_COMMAND__DIMENSION_COMMAND:
         return basicSetDimensionCommand(null, msgs);
-      case DomainmodelPackage.CONFIG_COMMAND__INTERACTION_COMMAND:
-        return basicSetInteractionCommand(null, msgs);
     }
     return super.eInverseRemove(otherEnd, featureID, msgs);
   }
@@ -203,8 +139,6 @@ public class ConfigCommandImpl extends ElementImpl implements ConfigCommand
     {
       case DomainmodelPackage.CONFIG_COMMAND__DIMENSION_COMMAND:
         return getDimensionCommand();
-      case DomainmodelPackage.CONFIG_COMMAND__INTERACTION_COMMAND:
-        return getInteractionCommand();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -221,9 +155,6 @@ public class ConfigCommandImpl extends ElementImpl implements ConfigCommand
     {
       case DomainmodelPackage.CONFIG_COMMAND__DIMENSION_COMMAND:
         setDimensionCommand((DimensionCommand)newValue);
-        return;
-      case DomainmodelPackage.CONFIG_COMMAND__INTERACTION_COMMAND:
-        setInteractionCommand((InteractionCommand)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -242,9 +173,6 @@ public class ConfigCommandImpl extends ElementImpl implements ConfigCommand
       case DomainmodelPackage.CONFIG_COMMAND__DIMENSION_COMMAND:
         setDimensionCommand((DimensionCommand)null);
         return;
-      case DomainmodelPackage.CONFIG_COMMAND__INTERACTION_COMMAND:
-        setInteractionCommand((InteractionCommand)null);
-        return;
     }
     super.eUnset(featureID);
   }
@@ -261,8 +189,6 @@ public class ConfigCommandImpl extends ElementImpl implements ConfigCommand
     {
       case DomainmodelPackage.CONFIG_COMMAND__DIMENSION_COMMAND:
         return dimensionCommand != null;
-      case DomainmodelPackage.CONFIG_COMMAND__INTERACTION_COMMAND:
-        return interactionCommand != null;
     }
     return super.eIsSet(featureID);
   }

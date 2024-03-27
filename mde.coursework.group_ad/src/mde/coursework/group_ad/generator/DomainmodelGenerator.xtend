@@ -31,135 +31,228 @@ import mde.coursework.group_ad.domainmodel.CreateObstacle
  */
 class DomainmodelGenerator extends AbstractGenerator {
 
-	override void doGenerate(Resource resource, IFileSystemAccess2 fsa, IGeneratorContext context) {
-		val model = resource.contents.head as DroneProgram
+    /**
+     * The main entry point for code generation. This method is called automatically
+     * when the model is saved, and it orchestrates the generation process.
+     *
+     * @param resource The resource containing the DSL model.
+     * @param fsa The file system access to write generated files.
+     * @param context The generation context.
+     */
+    override void doGenerate(Resource resource, IFileSystemAccess2 fsa, IGeneratorContext context) {
+        val model = resource.contents.head as DroneProgram
         val stringBuilder = new StringBuilder()
-        var List<String> imports = newArrayList
-               
-        
+        var List<String> imports = newArrayList        
         for (element : resource.allContents.toIterable.filter(Element)) {
-            switch (element) {
-
-                PrintDroneStats: {
-					createStat(element, stringBuilder, imports)
-                }
-                CreateEnvironment: {
-        	        createEnvironmentCommand(model, element, stringBuilder, fsa, imports)
-                	
-                }
-                
-            }
+            if (element instanceof BuildEnvironment) {
+                handleElement(element, model, stringBuilder, imports)
+            }            
         }
         
-		createVisualisation(model, stringBuilder)
-        createImports(model, stringBuilder, imports)        
-
-
-        fsa.generateFile('GeneratedCode.py', stringBuilder.toString)
+        // Generate visualization and import statements.
+        createVisualisation(model, stringBuilder)
+        createImports(model, stringBuilder, imports)
         
-        
-	}
-	
-	private def createImports(DroneProgram program, StringBuilder stringBuilder, List<String> imports) {			
-		val source = stringBuilder.toString()		
-		if (source.contains('set_environment'))
-			imports += 'from grid_utilities import set_environment'
-		if (source.contains('calculate_many_paths'))
-			imports += 'from astar import calculate_many_paths'
-		if (source.contains('visualize_multiple'))
-			imports += 'from visualization import visualize_multiple'
-		if (source.contains('visualization'))
-			imports += 'import visualization as vis'
-		if (source.contains('a_star'))
-			imports += 'from astar import a_star'
-		
-		if (imports.size() > 1)
-			imports += ''
-			
-			
-		stringBuilder.insert(0, imports.join('\n'))
-	}
-	
+        // Write the generated code to a Python file.
+        fsa.generateFile('GeneratedCode.py', stringBuilder.toString())        
+    }
 
-	private def createEnvironmentCommand(DroneProgram program, CreateEnvironment environment, StringBuilder stringBuilder, IFileSystemAccess2 fsa, List<String> imports) {	
-		createMapCommand(program, environment.map, stringBuilder)       
-    	createDroneCommand(program, environment.drones, stringBuilder)
-    	createObstacle(program, environment.obstacles, stringBuilder, fsa)
+    /**
+     * Dispatch method for handling different elements within the DroneProgram.
+     * Currently, it's focused on processing BuildEnvironment elements.
+     *
+     * @param element The current element being processed.
+     * @param program The entire DroneProgram model for context.
+     * @param stringBuilder The StringBuilder for accumulating the generated code.
+     * @param imports A list of import statements required by the generated code.
+     */
+    def dispatch void handleElement(BuildEnvironment element, DroneProgram program, StringBuilder stringBuilder, List<String> imports) {
+        BuildEnvironmentCommand(program, element, stringBuilder, imports)
+    }
+    
+    /**
+     * Prepares import statements based on features used within the generated code.
+     * This method checks the content of the stringBuilder to decide which imports are necessary.
+     *
+     * @param program The DroneProgram model.
+     * @param stringBuilder The StringBuilder containing the generated code.
+     * @param imports The list of import statements to be updated.
+     */
+    private def createImports(DroneProgram program, StringBuilder stringBuilder, List<String> imports) {            
+        val source = stringBuilder.toString()        
+        // Add import statements based on detected features in the code.
+        if (source.contains('set_environment'))
+            imports += 'from grid_utilities import set_environment'
+        if (source.contains('calculate_many_paths'))
+            imports += 'from astar import calculate_many_paths'
+        if (source.contains('visualize_multiple'))
+            imports += 'from visualization import visualize_multiple'
+        if (source.contains('a_star'))
+            imports += 'from astar import a_star'
+        if (source.contains('visualise_env'))
+            imports += 'from visualization import visualise_env'
+        if (source.contains('visualise_route'))
+            imports += 'from visualization import visualise_route'
+        
+        // Ensure there's an empty line after the imports for readability.
+        if (imports.size() > 1)
+            imports += ''            
+        
+        // Insert imports at the beginning of the generated code.
+        stringBuilder.insert(0, imports.join('\n'))
+    }
+
+    /**
+     * Generates commands related to the BuildEnvironment, including map setup,
+     * drone and obstacle configuration, and optional statistics gathering.
+     *
+     * @param program The DroneProgram model.
+     * @param environment The specific BuildEnvironment being processed.
+     * @param stringBuilder The StringBuilder for accumulating the generated code.
+     * @param imports The list of import statements potentially needed based on the code generation.
+     */
+    private def BuildEnvironmentCommand(DroneProgram program, BuildEnvironment environment, StringBuilder stringBuilder, List<String> imports) {    
+        // Generate commands for map, drones, and obstacles.
+        createMapCommand(program, environment.map, stringBuilder)       
+        createDroneCommand(program, environment.drones, stringBuilder)
+        createObstacle(program, environment.obstacles, stringBuilder)
+                
+        // Set up the environment after configuring drones and obstacles.
         stringBuilder.append('''
-        					
-			env = set_environment(grid_sizes, obstacles)
-		''')		
-		createPath(program, stringBuilder)		
+                            
+            env = set_environment(grid_sizes, obstacles)
+        ''')        
+        // Generate path finding and visualization code.
+        createPath(program, stringBuilder)
+        
+        // If statistics are enabled, generate the corresponding code.
+        if (environment.stats) {
+            createStat2(program, environment.drones, stringBuilder, imports)            
+        }                
+    }
+	
+	private def createPath(DroneProgram program, StringBuilder stringBuilder) {
+	    if (!hasDrones(program)) return
+	
+	    val pathOutput = hasMultipleDrones(program) ?
+	        '''paths = calculate_many_paths(starts, goals, env, grid_sizes)''' :
+	        '''path = a_star(start, goal, env, grid_sizes)'''
+	
+	    stringBuilder.append('\n').append(pathOutput)
+	}
+		
+//	private def createStat(DroneProgram program, PrintDroneStats droneStats, StringBuilder stringBuilder, List<String> imports) {			
+//		if (!hasMultipleDrones(program) && droneStats.drones.size() == 0) {
+//			return
+//		}
+//		
+//		imports += '''import statistics as stat'''
+//			
+//		val List<String> droneStatements = newArrayList		
+//		val List<String> droneNames= newArrayList		
+//		for (CreateDrone drone : droneStats.drones) {
+//			droneStatements += '''("«drone.droneName»", «getDroneMass(drone)», «drone.speed», «drone.energy»)'''
+//			droneNames += '''"«drone.droneName»"'''
+//		}		
+//		stringBuilder
+//			.append('\n')
+//			.append('''
+//				drones = [
+//				    «droneStatements.join(',\n')»
+//				]
+//				print_stat = [ «droneNames.join(',')»]
+//								
+//				stat.print_some_drones_statistics_by_name(drones, paths, print_stat)		
+//			''')	
+//	}
+	/**
+	 * Generates statistical analysis commands for drones, based on their attributes.
+	 * This function is designed to handle situations where drone statistics need to be calculated and presented.
+	 * It conditionally adds an import statement for the statistics module if it hasn't been added already.
+	 * Then, it compiles lists of formatted drone attribute statements and drone names for statistical analysis.
+	 * These lists are used to build a Python code block that calls a statistics function with the compiled data.
+	 *
+	 * @param program The DroneProgram instance containing all the drone information.
+	 * @param drones The list of CreateDrone instances for which statistics will be generated.
+	 * @param stringBuilder The StringBuilder instance used to accumulate the generated Python code.
+	 * @param imports A list of import statements accumulated so far. This function may add to it if necessary.
+	 */
+		
+	private def createStat2(DroneProgram program, EList<CreateDrone> drones, StringBuilder stringBuilder, List<String> imports) {
+	    // Early return if the program does not have multiple drones and the drones list is empty
+	    if (!hasMultipleDrones(program) && drones.empty) {
+	        return
+	    }
+	    
+	    // Add the required import statement if not already added
+	    if (!imports.contains('''import statistics as stat''')) {
+	        imports += '''import statistics as stat'''
+	    }
+	    
+	    // Initialize lists for drone statements and names
+	    val ArrayList<String> droneStatements = newArrayList		
+		val ArrayList<String> droneNames = newArrayList	
+	    
+	    // Populate the lists with strings formatted with drone attributes
+	    for (drone : drones) {
+	        val droneStatement = '''("«drone.droneName»", «getDroneMass(drone)», «drone.speed», «drone.energy»)'''
+	        droneStatements += droneStatement
+	        droneNames += '''"«drone.droneName»"'''
+    	}
+    
+	    // Build the final string to append
+	    val dronesCodeBlock = '''
+	        drones = [
+	            «droneStatements.join(',\n')»
+	        ]
+	        print_stat = [«droneNames.join(',')»]
+	                        
+	        stat.print_some_drones_statistics_by_name(drones, print_stat)     
+	    '''    
+	    // Append the generated code block to the StringBuilder
+	    stringBuilder.append('\n').append(dronesCodeBlock)
 	}
 	
-	private def createPath(DroneProgram program, StringBuilder stringBuilder) {		
-		var pathOutput = ''''''		
-		if (!hasDrones(program)) {
-			// return empty
-		}			
-		else if (hasMultipleDrones(program)) {
-			pathOutput = '''paths = calculate_many_paths(starts, goals, env, grid_sizes)'''
-		}
-		else {
-			pathOutput = '''path = a_star(start, goal, env, grid_sizes)'''			
-		}
-		
-		stringBuilder
-			.append('\n')
-			.append(pathOutput)
-	}
 	
-		
-	private def createStat(PrintDroneStats droneStats, StringBuilder stringBuilder, List<String> imports) {			
-		if (droneStats.drones.size() == 0) {
-			return
-		}
-		
-		imports += '''import statistics as stat'''
-			
-		val List<String> droneStatements = newArrayList		
-		val List<String> droneNames= newArrayList		
-		for (CreateDrone drone : droneStats.drones) {
-			droneStatements += '''("«drone.droneName»", «drone.totalMass», «drone.speed», «drone.energy»)'''
-			droneNames += '''"«drone.droneName»"'''
-		}		
-		stringBuilder
-			.append('\n')
-			.append('''
-				drones = [
-				    «droneStatements.join(',\n')»
-				]
-				print_stat = [ «droneNames.join(',')»]
-								
-				stat.print_some_drones_statistics_by_name(drones, paths, print_stat)		
-			''')	
-	}
 	
+    /**
+     * Generates the visualization command based on the drone presence and count.
+     * 
+     * If no drones are present, it visualizes the environment only.
+     * With multiple drones, it visualizes multiple routes and obstacles.
+     * With a single drone, it visualizes the route for that drone.
+     * 
+     * @param program The entire drone program being processed.
+     * @param stringBuilder The StringBuilder to append the visualization command.
+     */
 	private def createVisualisation(DroneProgram program, StringBuilder stringBuilder) {
-		var visualisationOutput = ''''''
-				
-		if (!hasDrones(program)) {
-			visualisationOutput = '''vis.visualise_env(env)'''
-		} 
-		else if (hasMultipleDrones(program)) {
-			visualisationOutput = '''visualize_multiple(grid_sizes, obstacles, starts, goals, paths)'''
-		}
-		else {
-			visualisationOutput = '''vis.visualise_route(env, start, goal, path)'''			
-		}
-		
-		stringBuilder
-			.append('\n')
-			.append(visualisationOutput)		
-	}	
+	    val visualisationOutput = 
+		    if (!hasDrones(program)) {
+		        '''visualise_env(env)'''
+		    } else if (hasMultipleDrones(program)) {
+		        '''visualize_multiple(grid_sizes, obstacles, starts, goals, paths)'''
+		    } else {
+		        '''visualise_route(env, start, goal, path)'''
+		    }
+	    
+	    stringBuilder.append('\n').append(visualisationOutput)
+	}
 	
-	private def createObstacle(DroneProgram program, EList<CreateObstacle> obstacles, StringBuilder stringBuilder, IFileSystemAccess2 fsa) {
+    /**
+     * Generates the obstacle setup commands for the simulation environment.
+     * 
+     * Handles obstacles with predefined paths or specified coordinates.
+     * 
+     * @param program The drone program being processed.
+     * @param obstacles The list of obstacle definitions to process.
+     * @param stringBuilder The StringBuilder to append the obstacle setup commands.
+     */
+	private def createObstacle(DroneProgram program, EList<CreateObstacle> obstacles, StringBuilder stringBuilder) {
 	    var sb = new StringBuilder();	    
 		var List<String> obstacleCoordinates = newArrayList			
 		for (CreateObstacle obstacle : obstacles ) {
 			if (obstacle.path !== null) {
-	            readCoordinatesFromCsv(program, obstacle, obstacleCoordinates)
-	            //stringBuilder.append(coordinates)		                
+	            // Process obstacles defined by paths from files (commented out).
 			} else {
 	            processCoordinatesBasedObstacle(program, obstacle, obstacleCoordinates);          
 			}               
@@ -170,80 +263,108 @@ class DomainmodelGenerator extends AbstractGenerator {
 			.append('''obstacles = [«obstacleCoordinates.join(',')»]''')
 	}
 	
-		private def void readCoordinatesFromCsv(DroneProgram program, CreateObstacle obstacle, List<String> obstacleCoordinates) {
-		    var DomainmodelFactory factory = DomainmodelFactory.eINSTANCE;
-			
-			// Use the factory to create a new instance of CreateDrone
-			var Coordinates c = factory.createCoordinates
-		    
-		    try {
-		        val lines = Files.readAllLines(Paths.get(String.format("%s.csv", obstacle.path)), StandardCharsets.UTF_8);
-		        for (line : lines) {
-		            var parts = line.split(",").toList();
-		            
-		            c.setX(Integer.parseInt(parts.get(0))); // Assuming setX, setY, setZ methods exist and parse to the correct type
-		            c.setY(Integer.parseInt(parts.get(1)));
-		            
-		            if (parts.size() > 2) { // Check if a Z coordinate exists
-		                c.setZ(Integer.parseInt(parts.get(2)));
-		            }
-		
-		            obstacleCoordinates.add(getCoordinate(c, getConfigDimension(program)));
-		        }
-		    } catch (IOException e) {
-		        e.printStackTrace();
-		    }
-		}
+//		private def void getCoordinatesFromFile(DroneProgram program, CreateObstacle obstacle, List<String> obstacleCoordinates) {
+//		    var DomainmodelFactory factory = DomainmodelFactory.eINSTANCE;
+//		    
+//		    try {
+//		        // Read all lines from the CSV file
+//		        val lines = Files.readAllLines(Paths.get(obstacle.path), StandardCharsets.UTF_8);
+//		        for (line : lines) {
+//		            try {
+//		                var parts = line.split(",").toList();
+//		                
+//		                // Determine if the coordinates are 2D or 3D based on the number of parts
+//		                if (parts.size() == 2) {
+//		                    // Create a 2D Coordinate instance
+//		                    var Coordinates2D c = factory.;
+//		                    c.setX(Integer.parseInt(parts.get(0)));
+//		                    c.setY(Integer.parseInt(parts.get(1)));
+//		                    obstacleCoordinates.add(getCoordinate(c));
+//		                } else if (parts.size() > 2) {
+//		                    // Create a 3D Coordinate instance
+//		                    var c = factory.createCoordinates();
+//		                    c.setX(Integer.parseInt(parts.get(0)));
+//		                    c.setY(Integer.parseInt(parts.get(1)));
+//		                    c.setZ(Integer.parseInt(parts.get(2))); // Set Z for 3D
+//		                    obstacleCoordinates.add(getCoordinate(c));
+//		                }
+//		            } catch(NumberFormatException e) {
+//		                // Handle parsing errors, e.g., logging or skipping the malformed line
+//		                System.err.println("Skipping malformed line: " + line);
+//		            }
+//		        }
+//		    } catch(IOException e) {
+//		        // Handle potential IOExceptions, e.g., file not found
+//		        e.printStackTrace();
+//		    }
+//
+//		}
 	
     private def processCoordinatesBasedObstacle(DroneProgram program, CreateObstacle obstacle, List<String> obstacleCoordinates) {
     	for (Coordinates coord : obstacle.getCoordinates()) {
-		    obstacleCoordinates += getCoordinate(coord, getConfigDimension(program))
+		    obstacleCoordinates += getCoordinate(coord)
 	    }	
     }
 	
 		
+    /**
+     * Generates commands to set up the simulation map using specified grid sizes.
+     * 
+     * @param program The drone program being processed.
+     * @param map The CreateMap instance defining the map.
+     * @param stringBuilder The StringBuilder to append the map setup commands.
+     */
 	private def createMapCommand(DroneProgram program, CreateMap map, StringBuilder stringBuilder) {    	
-    	val String mapArea = getCoordinate(map.getArea(), getConfigDimension(program))    	
+    	val String mapArea = getCoordinate(map.getArea())    	
         stringBuilder
 	    	.append('\n')
 	    	.append('''grid_sizes = «mapArea»''')
 	}
 	
+    /**
+     * Generates commands for initializing drone start and goal positions.
+     * 
+     * Adjusts the command based on the number of drones (singular vs. plural labels).
+     * 
+     * @param program The drone program being processed.
+     * @param drones The list of drones for which to generate commands.
+     * @param stringBuilder The StringBuilder to append the drone initialization commands.
+     */
 	private def createDroneCommand(DroneProgram program, EList<CreateDrone> drones, StringBuilder stringBuilder) {	
-		// no drones are being simulated
-		if (drones.size() == 0) {
-			return ''''''
-		}	
-		var List<String> droneStartCoordinates = newArrayList
-		var List<String> droneEndCoordinates = newArrayList		
-		for (CreateDrone drone : drones) {
-			droneStartCoordinates += getCoordinate(drone.getStart(), getConfigDimension(program))
-			droneEndCoordinates += getCoordinate(drone.getEnd(), getConfigDimension(program))
-		}		
-		val startCStr = droneStartCoordinates.join(',')
-		val endCStr = droneEndCoordinates.join(',')		
-	    stringBuilder
-	    	.append('\n')
-		    .append('''« if (drones.size() > 1) '''starts = [''' else '''start = ''' »«startCStr»« if (drones.size() > 1) ''']''' » ''' )
-		    .append("\n")
-		    .append('''« if (drones.size() > 1) '''goals = [''' else '''goal = ''' »«endCStr»« if (drones.size() > 1) ''']''' » ''' )
+	    // Early return if no drones are being simulated
+	    if (drones.empty) return
+	    
+	    val droneStartCoordinates = drones.map[getCoordinate(start)].join(',')
+	    val droneEndCoordinates = drones.map[getCoordinate(end)].join(',')
+	    
+	    val isMultipleDrones = drones.size > 1
+	    val startsLabel = if (isMultipleDrones) "starts" else "start"
+	    val goalsLabel = if (isMultipleDrones) "goals" else "goal"
+	    
+	    stringBuilder.append('\n')
+	                 .append('''«startsLabel» = [«droneStartCoordinates»]''')
+	                 .append('\n')
+	                 .append('''«goalsLabel» = [«droneEndCoordinates»]''')
 	}
-    
-    private def getCoordinate(Coordinates c, String configDimension) {    	
-    	val x = c.getX();
-    	var y = c.getY();	
-    	var z = c.getZ();
-    	
-    	
-	    if (configDimension == "2D") {
-	        return '''(«x»,«y»)'''
-	    } else if (configDimension == "3D") {
-	        return '''(«x»,«y»,«z»)'''
-	    }
-    }    
-    
+	
+    /**
+     * Utility method to generate a string representation of coordinates.
+     * 
+     * Handles both 2D and 3D coordinates by checking the instance type.
+     * 
+     * @param c The coordinates to process.
+     * @return A string representation of the coordinates.
+     */
+	private def getCoordinate(Coordinates c) {   
+    	if (c instanceof Coordinates3D) 
+    		return '''(«c.x»,«c.y»,«c.z»)'''
+    	if (c instanceof Coordinates2D) 
+    		return '''(«c.x»,«c.y»)'''
+	}
+	
+		
     private def getEnvironmentDrones(DroneProgram program) {
-    	val envs = EcoreUtil2.getAllContentsOfType(program, CreateEnvironment)
+    	val envs = EcoreUtil2.getAllContentsOfType(program, BuildEnvironment)
 	    if (envs.empty) return null
     	var env = envs.get(0)  
     	return env.drones
@@ -256,21 +377,6 @@ class DomainmodelGenerator extends AbstractGenerator {
     private def hasDrones(DroneProgram program) {
     	return getEnvironmentDrones(program).size > 0
     }
-    
-    private def getConfigDimension(DroneProgram program) {
-    	val configs = EcoreUtil2.getAllContentsOfType(program, ConfigCommand)
-    	var ConfigCommand configDimension = null;
-    	for (ConfigCommand config : configs) {
-    		if (config.getDimensionCommand() != null) {
-    			configDimension = config;
-    		}
-    	}
-    	
-    	if (configDimension != null) {
-    		return configDimension.getDimensionCommand().getDimension()
-    	}                
-    	
-    }    
     
     /**
 	 * Returns the total mass of the drone, including the mass of its payload if it has any.

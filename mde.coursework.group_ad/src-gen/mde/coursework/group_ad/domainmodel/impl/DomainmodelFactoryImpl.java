@@ -68,18 +68,15 @@ public class DomainmodelFactoryImpl extends EFactoryImpl implements DomainmodelF
       case DomainmodelPackage.DRONE_PROGRAM: return createDroneProgram();
       case DomainmodelPackage.ELEMENT: return createElement();
       case DomainmodelPackage.COORDINATES: return createCoordinates();
-      case DomainmodelPackage.COOR2D: return createCoor2d();
+      case DomainmodelPackage.COORDINATES2_D: return createCoordinates2D();
+      case DomainmodelPackage.COORDINATES3_D: return createCoordinates3D();
       case DomainmodelPackage.CREATE_MAP: return createCreateMap();
       case DomainmodelPackage.CREATE_PAYLOAD: return createCreatePayload();
       case DomainmodelPackage.CREATE_DRONE: return createCreateDrone();
       case DomainmodelPackage.CONFIG_COMMAND: return createConfigCommand();
       case DomainmodelPackage.DIMENSION_COMMAND: return createDimensionCommand();
-      case DomainmodelPackage.INTERACTION_COMMAND: return createInteractionCommand();
       case DomainmodelPackage.CREATE_OBSTACLE: return createCreateObstacle();
-      case DomainmodelPackage.CREATE_ENVIRONMENT: return createCreateEnvironment();
-      case DomainmodelPackage.ADD_TO_ENVIRONMENT: return createAddToEnvironment();
-      case DomainmodelPackage.REMOVE_FROM_ENVIRONMENT: return createRemoveFromEnvironment();
-      case DomainmodelPackage.PRINT_DRONE_STATS: return createPrintDroneStats();
+      case DomainmodelPackage.BUILD_ENVIRONMENT: return createBuildEnvironment();
       default:
         throw new IllegalArgumentException("The class '" + eClass.getName() + "' is not a valid classifier");
     }
@@ -127,10 +124,22 @@ public class DomainmodelFactoryImpl extends EFactoryImpl implements DomainmodelF
    * @generated
    */
   @Override
-  public Coor2d createCoor2d()
+  public Coordinates2D createCoordinates2D()
   {
-    Coor2dImpl coor2d = new Coor2dImpl();
-    return coor2d;
+    Coordinates2DImpl coordinates2D = new Coordinates2DImpl();
+    return coordinates2D;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public Coordinates3D createCoordinates3D()
+  {
+    Coordinates3DImpl coordinates3D = new Coordinates3DImpl();
+    return coordinates3D;
   }
 
   /**
@@ -199,18 +208,6 @@ public class DomainmodelFactoryImpl extends EFactoryImpl implements DomainmodelF
    * @generated
    */
   @Override
-  public InteractionCommand createInteractionCommand()
-  {
-    InteractionCommandImpl interactionCommand = new InteractionCommandImpl();
-    return interactionCommand;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public CreateObstacle createCreateObstacle()
   {
     CreateObstacleImpl createObstacle = new CreateObstacleImpl();
@@ -223,46 +220,10 @@ public class DomainmodelFactoryImpl extends EFactoryImpl implements DomainmodelF
    * @generated
    */
   @Override
-  public CreateEnvironment createCreateEnvironment()
+  public BuildEnvironment createBuildEnvironment()
   {
-    CreateEnvironmentImpl createEnvironment = new CreateEnvironmentImpl();
-    return createEnvironment;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public AddToEnvironment createAddToEnvironment()
-  {
-    AddToEnvironmentImpl addToEnvironment = new AddToEnvironmentImpl();
-    return addToEnvironment;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public RemoveFromEnvironment createRemoveFromEnvironment()
-  {
-    RemoveFromEnvironmentImpl removeFromEnvironment = new RemoveFromEnvironmentImpl();
-    return removeFromEnvironment;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public PrintDroneStats createPrintDroneStats()
-  {
-    PrintDroneStatsImpl printDroneStats = new PrintDroneStatsImpl();
-    return printDroneStats;
+    BuildEnvironmentImpl buildEnvironment = new BuildEnvironmentImpl();
+    return buildEnvironment;
   }
 
   /**

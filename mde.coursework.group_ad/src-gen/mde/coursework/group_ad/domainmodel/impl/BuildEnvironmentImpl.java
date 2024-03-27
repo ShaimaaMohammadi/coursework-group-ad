@@ -5,8 +5,8 @@ package mde.coursework.group_ad.domainmodel.impl;
 
 import java.util.Collection;
 
+import mde.coursework.group_ad.domainmodel.BuildEnvironment;
 import mde.coursework.group_ad.domainmodel.CreateDrone;
-import mde.coursework.group_ad.domainmodel.CreateEnvironment;
 import mde.coursework.group_ad.domainmodel.CreateMap;
 import mde.coursework.group_ad.domainmodel.CreateObstacle;
 import mde.coursework.group_ad.domainmodel.DomainmodelPackage;
@@ -24,42 +24,22 @@ import org.eclipse.emf.ecore.util.EObjectResolvingEList;
 
 /**
  * <!-- begin-user-doc -->
- * An implementation of the model object '<em><b>Create Environment</b></em>'.
+ * An implementation of the model object '<em><b>Build Environment</b></em>'.
  * <!-- end-user-doc -->
  * <p>
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreateEnvironmentImpl#getName <em>Name</em>}</li>
- *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreateEnvironmentImpl#getMap <em>Map</em>}</li>
- *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreateEnvironmentImpl#getObstacles <em>Obstacles</em>}</li>
- *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CreateEnvironmentImpl#getDrones <em>Drones</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.impl.BuildEnvironmentImpl#getMap <em>Map</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.impl.BuildEnvironmentImpl#getObstacles <em>Obstacles</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.impl.BuildEnvironmentImpl#getDrones <em>Drones</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.impl.BuildEnvironmentImpl#isStats <em>Stats</em>}</li>
  * </ul>
  *
  * @generated
  */
-public class CreateEnvironmentImpl extends ElementImpl implements CreateEnvironment
+public class BuildEnvironmentImpl extends ElementImpl implements BuildEnvironment
 {
-  /**
-   * The default value of the '{@link #getName() <em>Name</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getName()
-   * @generated
-   * @ordered
-   */
-  protected static final String NAME_EDEFAULT = null;
-
-  /**
-   * The cached value of the '{@link #getName() <em>Name</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getName()
-   * @generated
-   * @ordered
-   */
-  protected String name = NAME_EDEFAULT;
-
   /**
    * The cached value of the '{@link #getMap() <em>Map</em>}' reference.
    * <!-- begin-user-doc -->
@@ -91,11 +71,31 @@ public class CreateEnvironmentImpl extends ElementImpl implements CreateEnvironm
   protected EList<CreateDrone> drones;
 
   /**
+   * The default value of the '{@link #isStats() <em>Stats</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isStats()
+   * @generated
+   * @ordered
+   */
+  protected static final boolean STATS_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isStats() <em>Stats</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isStats()
+   * @generated
+   * @ordered
+   */
+  protected boolean stats = STATS_EDEFAULT;
+
+  /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    */
-  protected CreateEnvironmentImpl()
+  protected BuildEnvironmentImpl()
   {
     super();
   }
@@ -108,32 +108,7 @@ public class CreateEnvironmentImpl extends ElementImpl implements CreateEnvironm
   @Override
   protected EClass eStaticClass()
   {
-    return DomainmodelPackage.Literals.CREATE_ENVIRONMENT;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public String getName()
-  {
-    return name;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setName(String newName)
-  {
-    String oldName = name;
-    name = newName;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CREATE_ENVIRONMENT__NAME, oldName, name));
+    return DomainmodelPackage.Literals.BUILD_ENVIRONMENT;
   }
 
   /**
@@ -151,7 +126,7 @@ public class CreateEnvironmentImpl extends ElementImpl implements CreateEnvironm
       if (map != oldMap)
       {
         if (eNotificationRequired())
-          eNotify(new ENotificationImpl(this, Notification.RESOLVE, DomainmodelPackage.CREATE_ENVIRONMENT__MAP, oldMap, map));
+          eNotify(new ENotificationImpl(this, Notification.RESOLVE, DomainmodelPackage.BUILD_ENVIRONMENT__MAP, oldMap, map));
       }
     }
     return map;
@@ -178,7 +153,7 @@ public class CreateEnvironmentImpl extends ElementImpl implements CreateEnvironm
     CreateMap oldMap = map;
     map = newMap;
     if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CREATE_ENVIRONMENT__MAP, oldMap, map));
+      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.BUILD_ENVIRONMENT__MAP, oldMap, map));
   }
 
   /**
@@ -191,7 +166,7 @@ public class CreateEnvironmentImpl extends ElementImpl implements CreateEnvironm
   {
     if (obstacles == null)
     {
-      obstacles = new EObjectResolvingEList<CreateObstacle>(CreateObstacle.class, this, DomainmodelPackage.CREATE_ENVIRONMENT__OBSTACLES);
+      obstacles = new EObjectResolvingEList<CreateObstacle>(CreateObstacle.class, this, DomainmodelPackage.BUILD_ENVIRONMENT__OBSTACLES);
     }
     return obstacles;
   }
@@ -206,9 +181,34 @@ public class CreateEnvironmentImpl extends ElementImpl implements CreateEnvironm
   {
     if (drones == null)
     {
-      drones = new EObjectResolvingEList<CreateDrone>(CreateDrone.class, this, DomainmodelPackage.CREATE_ENVIRONMENT__DRONES);
+      drones = new EObjectResolvingEList<CreateDrone>(CreateDrone.class, this, DomainmodelPackage.BUILD_ENVIRONMENT__DRONES);
     }
     return drones;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public boolean isStats()
+  {
+    return stats;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setStats(boolean newStats)
+  {
+    boolean oldStats = stats;
+    stats = newStats;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.BUILD_ENVIRONMENT__STATS, oldStats, stats));
   }
 
   /**
@@ -221,15 +221,15 @@ public class CreateEnvironmentImpl extends ElementImpl implements CreateEnvironm
   {
     switch (featureID)
     {
-      case DomainmodelPackage.CREATE_ENVIRONMENT__NAME:
-        return getName();
-      case DomainmodelPackage.CREATE_ENVIRONMENT__MAP:
+      case DomainmodelPackage.BUILD_ENVIRONMENT__MAP:
         if (resolve) return getMap();
         return basicGetMap();
-      case DomainmodelPackage.CREATE_ENVIRONMENT__OBSTACLES:
+      case DomainmodelPackage.BUILD_ENVIRONMENT__OBSTACLES:
         return getObstacles();
-      case DomainmodelPackage.CREATE_ENVIRONMENT__DRONES:
+      case DomainmodelPackage.BUILD_ENVIRONMENT__DRONES:
         return getDrones();
+      case DomainmodelPackage.BUILD_ENVIRONMENT__STATS:
+        return isStats();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -245,19 +245,19 @@ public class CreateEnvironmentImpl extends ElementImpl implements CreateEnvironm
   {
     switch (featureID)
     {
-      case DomainmodelPackage.CREATE_ENVIRONMENT__NAME:
-        setName((String)newValue);
-        return;
-      case DomainmodelPackage.CREATE_ENVIRONMENT__MAP:
+      case DomainmodelPackage.BUILD_ENVIRONMENT__MAP:
         setMap((CreateMap)newValue);
         return;
-      case DomainmodelPackage.CREATE_ENVIRONMENT__OBSTACLES:
+      case DomainmodelPackage.BUILD_ENVIRONMENT__OBSTACLES:
         getObstacles().clear();
         getObstacles().addAll((Collection<? extends CreateObstacle>)newValue);
         return;
-      case DomainmodelPackage.CREATE_ENVIRONMENT__DRONES:
+      case DomainmodelPackage.BUILD_ENVIRONMENT__DRONES:
         getDrones().clear();
         getDrones().addAll((Collection<? extends CreateDrone>)newValue);
+        return;
+      case DomainmodelPackage.BUILD_ENVIRONMENT__STATS:
+        setStats((Boolean)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -273,17 +273,17 @@ public class CreateEnvironmentImpl extends ElementImpl implements CreateEnvironm
   {
     switch (featureID)
     {
-      case DomainmodelPackage.CREATE_ENVIRONMENT__NAME:
-        setName(NAME_EDEFAULT);
-        return;
-      case DomainmodelPackage.CREATE_ENVIRONMENT__MAP:
+      case DomainmodelPackage.BUILD_ENVIRONMENT__MAP:
         setMap((CreateMap)null);
         return;
-      case DomainmodelPackage.CREATE_ENVIRONMENT__OBSTACLES:
+      case DomainmodelPackage.BUILD_ENVIRONMENT__OBSTACLES:
         getObstacles().clear();
         return;
-      case DomainmodelPackage.CREATE_ENVIRONMENT__DRONES:
+      case DomainmodelPackage.BUILD_ENVIRONMENT__DRONES:
         getDrones().clear();
+        return;
+      case DomainmodelPackage.BUILD_ENVIRONMENT__STATS:
+        setStats(STATS_EDEFAULT);
         return;
     }
     super.eUnset(featureID);
@@ -299,14 +299,14 @@ public class CreateEnvironmentImpl extends ElementImpl implements CreateEnvironm
   {
     switch (featureID)
     {
-      case DomainmodelPackage.CREATE_ENVIRONMENT__NAME:
-        return NAME_EDEFAULT == null ? name != null : !NAME_EDEFAULT.equals(name);
-      case DomainmodelPackage.CREATE_ENVIRONMENT__MAP:
+      case DomainmodelPackage.BUILD_ENVIRONMENT__MAP:
         return map != null;
-      case DomainmodelPackage.CREATE_ENVIRONMENT__OBSTACLES:
+      case DomainmodelPackage.BUILD_ENVIRONMENT__OBSTACLES:
         return obstacles != null && !obstacles.isEmpty();
-      case DomainmodelPackage.CREATE_ENVIRONMENT__DRONES:
+      case DomainmodelPackage.BUILD_ENVIRONMENT__DRONES:
         return drones != null && !drones.isEmpty();
+      case DomainmodelPackage.BUILD_ENVIRONMENT__STATS:
+        return stats != STATS_EDEFAULT;
     }
     return super.eIsSet(featureID);
   }
@@ -322,10 +322,10 @@ public class CreateEnvironmentImpl extends ElementImpl implements CreateEnvironm
     if (eIsProxy()) return super.toString();
 
     StringBuilder result = new StringBuilder(super.toString());
-    result.append(" (name: ");
-    result.append(name);
+    result.append(" (stats: ");
+    result.append(stats);
     result.append(')');
     return result.toString();
   }
 
-} //CreateEnvironmentImpl
+} //BuildEnvironmentImpl

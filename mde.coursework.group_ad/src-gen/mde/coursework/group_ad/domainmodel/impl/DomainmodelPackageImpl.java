@@ -3,12 +3,12 @@
  */
 package mde.coursework.group_ad.domainmodel.impl;
 
-import mde.coursework.group_ad.domainmodel.AddToEnvironment;
+import mde.coursework.group_ad.domainmodel.BuildEnvironment;
 import mde.coursework.group_ad.domainmodel.ConfigCommand;
-import mde.coursework.group_ad.domainmodel.Coor2d;
 import mde.coursework.group_ad.domainmodel.Coordinates;
+import mde.coursework.group_ad.domainmodel.Coordinates2D;
+import mde.coursework.group_ad.domainmodel.Coordinates3D;
 import mde.coursework.group_ad.domainmodel.CreateDrone;
-import mde.coursework.group_ad.domainmodel.CreateEnvironment;
 import mde.coursework.group_ad.domainmodel.CreateMap;
 import mde.coursework.group_ad.domainmodel.CreateObstacle;
 import mde.coursework.group_ad.domainmodel.CreatePayload;
@@ -17,9 +17,6 @@ import mde.coursework.group_ad.domainmodel.DomainmodelFactory;
 import mde.coursework.group_ad.domainmodel.DomainmodelPackage;
 import mde.coursework.group_ad.domainmodel.DroneProgram;
 import mde.coursework.group_ad.domainmodel.Element;
-import mde.coursework.group_ad.domainmodel.InteractionCommand;
-import mde.coursework.group_ad.domainmodel.PrintDroneStats;
-import mde.coursework.group_ad.domainmodel.RemoveFromEnvironment;
 
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
@@ -62,7 +59,14 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * <!-- end-user-doc -->
    * @generated
    */
-  private EClass coor2dEClass = null;
+  private EClass coordinates2DEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  private EClass coordinates3DEClass = null;
 
   /**
    * <!-- begin-user-doc -->
@@ -104,13 +108,6 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * <!-- end-user-doc -->
    * @generated
    */
-  private EClass interactionCommandEClass = null;
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
   private EClass createObstacleEClass = null;
 
   /**
@@ -118,28 +115,7 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * <!-- end-user-doc -->
    * @generated
    */
-  private EClass createEnvironmentEClass = null;
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  private EClass addToEnvironmentEClass = null;
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  private EClass removeFromEnvironmentEClass = null;
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  private EClass printDroneStatsEClass = null;
+  private EClass buildEnvironmentEClass = null;
 
   /**
    * Creates an instance of the model <b>Package</b>, registered with
@@ -275,9 +251,9 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
-  public EAttribute getCoordinates_Z()
+  public EClass getCoordinates2D()
   {
-    return (EAttribute)coordinatesEClass.getEStructuralFeatures().get(2);
+    return coordinates2DEClass;
   }
 
   /**
@@ -286,9 +262,9 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
-  public EClass getCoor2d()
+  public EClass getCoordinates3D()
   {
-    return coor2dEClass;
+    return coordinates3DEClass;
   }
 
   /**
@@ -297,31 +273,9 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
-  public EAttribute getCoor2d_X()
+  public EAttribute getCoordinates3D_Z()
   {
-    return (EAttribute)coor2dEClass.getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EAttribute getCoor2d_Y()
-  {
-    return (EAttribute)coor2dEClass.getEStructuralFeatures().get(1);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EAttribute getCoor2d_Z()
-  {
-    return (EAttribute)coor2dEClass.getEStructuralFeatures().get(2);
+    return (EAttribute)coordinates3DEClass.getEStructuralFeatures().get(0);
   }
 
   /**
@@ -517,17 +471,6 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
-  public EReference getConfigCommand_InteractionCommand()
-  {
-    return (EReference)configCommandEClass.getEStructuralFeatures().get(1);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EClass getDimensionCommand()
   {
     return dimensionCommandEClass;
@@ -542,28 +485,6 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
   public EAttribute getDimensionCommand_Dimension()
   {
     return (EAttribute)dimensionCommandEClass.getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EClass getInteractionCommand()
-  {
-    return interactionCommandEClass;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EAttribute getInteractionCommand_Interaction()
-  {
-    return (EAttribute)interactionCommandEClass.getEStructuralFeatures().get(0);
   }
 
   /**
@@ -616,9 +537,9 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
-  public EClass getCreateEnvironment()
+  public EClass getBuildEnvironment()
   {
-    return createEnvironmentEClass;
+    return buildEnvironmentEClass;
   }
 
   /**
@@ -627,9 +548,9 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
-  public EAttribute getCreateEnvironment_Name()
+  public EReference getBuildEnvironment_Map()
   {
-    return (EAttribute)createEnvironmentEClass.getEStructuralFeatures().get(0);
+    return (EReference)buildEnvironmentEClass.getEStructuralFeatures().get(0);
   }
 
   /**
@@ -638,9 +559,9 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
-  public EReference getCreateEnvironment_Map()
+  public EReference getBuildEnvironment_Obstacles()
   {
-    return (EReference)createEnvironmentEClass.getEStructuralFeatures().get(1);
+    return (EReference)buildEnvironmentEClass.getEStructuralFeatures().get(1);
   }
 
   /**
@@ -649,9 +570,9 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
-  public EReference getCreateEnvironment_Obstacles()
+  public EReference getBuildEnvironment_Drones()
   {
-    return (EReference)createEnvironmentEClass.getEStructuralFeatures().get(2);
+    return (EReference)buildEnvironmentEClass.getEStructuralFeatures().get(2);
   }
 
   /**
@@ -660,97 +581,9 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
-  public EReference getCreateEnvironment_Drones()
+  public EAttribute getBuildEnvironment_Stats()
   {
-    return (EReference)createEnvironmentEClass.getEStructuralFeatures().get(3);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EClass getAddToEnvironment()
-  {
-    return addToEnvironmentEClass;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EReference getAddToEnvironment_Element()
-  {
-    return (EReference)addToEnvironmentEClass.getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EReference getAddToEnvironment_Environment()
-  {
-    return (EReference)addToEnvironmentEClass.getEStructuralFeatures().get(1);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EClass getRemoveFromEnvironment()
-  {
-    return removeFromEnvironmentEClass;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EReference getRemoveFromEnvironment_Element()
-  {
-    return (EReference)removeFromEnvironmentEClass.getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EReference getRemoveFromEnvironment_Environment()
-  {
-    return (EReference)removeFromEnvironmentEClass.getEStructuralFeatures().get(1);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EClass getPrintDroneStats()
-  {
-    return printDroneStatsEClass;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EReference getPrintDroneStats_Drones()
-  {
-    return (EReference)printDroneStatsEClass.getEStructuralFeatures().get(0);
+    return (EAttribute)buildEnvironmentEClass.getEStructuralFeatures().get(3);
   }
 
   /**
@@ -792,12 +625,11 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
     coordinatesEClass = createEClass(COORDINATES);
     createEAttribute(coordinatesEClass, COORDINATES__X);
     createEAttribute(coordinatesEClass, COORDINATES__Y);
-    createEAttribute(coordinatesEClass, COORDINATES__Z);
 
-    coor2dEClass = createEClass(COOR2D);
-    createEAttribute(coor2dEClass, COOR2D__X);
-    createEAttribute(coor2dEClass, COOR2D__Y);
-    createEAttribute(coor2dEClass, COOR2D__Z);
+    coordinates2DEClass = createEClass(COORDINATES2_D);
+
+    coordinates3DEClass = createEClass(COORDINATES3_D);
+    createEAttribute(coordinates3DEClass, COORDINATES3_D__Z);
 
     createMapEClass = createEClass(CREATE_MAP);
     createEAttribute(createMapEClass, CREATE_MAP__NAME);
@@ -819,35 +651,20 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
 
     configCommandEClass = createEClass(CONFIG_COMMAND);
     createEReference(configCommandEClass, CONFIG_COMMAND__DIMENSION_COMMAND);
-    createEReference(configCommandEClass, CONFIG_COMMAND__INTERACTION_COMMAND);
 
     dimensionCommandEClass = createEClass(DIMENSION_COMMAND);
     createEAttribute(dimensionCommandEClass, DIMENSION_COMMAND__DIMENSION);
-
-    interactionCommandEClass = createEClass(INTERACTION_COMMAND);
-    createEAttribute(interactionCommandEClass, INTERACTION_COMMAND__INTERACTION);
 
     createObstacleEClass = createEClass(CREATE_OBSTACLE);
     createEAttribute(createObstacleEClass, CREATE_OBSTACLE__NAME);
     createEReference(createObstacleEClass, CREATE_OBSTACLE__COORDINATES);
     createEAttribute(createObstacleEClass, CREATE_OBSTACLE__PATH);
 
-    createEnvironmentEClass = createEClass(CREATE_ENVIRONMENT);
-    createEAttribute(createEnvironmentEClass, CREATE_ENVIRONMENT__NAME);
-    createEReference(createEnvironmentEClass, CREATE_ENVIRONMENT__MAP);
-    createEReference(createEnvironmentEClass, CREATE_ENVIRONMENT__OBSTACLES);
-    createEReference(createEnvironmentEClass, CREATE_ENVIRONMENT__DRONES);
-
-    addToEnvironmentEClass = createEClass(ADD_TO_ENVIRONMENT);
-    createEReference(addToEnvironmentEClass, ADD_TO_ENVIRONMENT__ELEMENT);
-    createEReference(addToEnvironmentEClass, ADD_TO_ENVIRONMENT__ENVIRONMENT);
-
-    removeFromEnvironmentEClass = createEClass(REMOVE_FROM_ENVIRONMENT);
-    createEReference(removeFromEnvironmentEClass, REMOVE_FROM_ENVIRONMENT__ELEMENT);
-    createEReference(removeFromEnvironmentEClass, REMOVE_FROM_ENVIRONMENT__ENVIRONMENT);
-
-    printDroneStatsEClass = createEClass(PRINT_DRONE_STATS);
-    createEReference(printDroneStatsEClass, PRINT_DRONE_STATS__DRONES);
+    buildEnvironmentEClass = createEClass(BUILD_ENVIRONMENT);
+    createEReference(buildEnvironmentEClass, BUILD_ENVIRONMENT__MAP);
+    createEReference(buildEnvironmentEClass, BUILD_ENVIRONMENT__OBSTACLES);
+    createEReference(buildEnvironmentEClass, BUILD_ENVIRONMENT__DRONES);
+    createEAttribute(buildEnvironmentEClass, BUILD_ENVIRONMENT__STATS);
   }
 
   /**
@@ -879,15 +696,14 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
     // Set bounds for type parameters
 
     // Add supertypes to classes
+    coordinates2DEClass.getESuperTypes().add(this.getCoordinates());
+    coordinates3DEClass.getESuperTypes().add(this.getCoordinates());
     createMapEClass.getESuperTypes().add(this.getElement());
     createPayloadEClass.getESuperTypes().add(this.getElement());
     createDroneEClass.getESuperTypes().add(this.getElement());
     configCommandEClass.getESuperTypes().add(this.getElement());
     createObstacleEClass.getESuperTypes().add(this.getElement());
-    createEnvironmentEClass.getESuperTypes().add(this.getElement());
-    addToEnvironmentEClass.getESuperTypes().add(this.getElement());
-    removeFromEnvironmentEClass.getESuperTypes().add(this.getElement());
-    printDroneStatsEClass.getESuperTypes().add(this.getElement());
+    buildEnvironmentEClass.getESuperTypes().add(this.getElement());
 
     // Initialize classes and features; add operations and parameters
     initEClass(droneProgramEClass, DroneProgram.class, "DroneProgram", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
@@ -898,12 +714,11 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
     initEClass(coordinatesEClass, Coordinates.class, "Coordinates", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEAttribute(getCoordinates_X(), ecorePackage.getEInt(), "x", null, 0, 1, Coordinates.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEAttribute(getCoordinates_Y(), ecorePackage.getEInt(), "y", null, 0, 1, Coordinates.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEAttribute(getCoordinates_Z(), ecorePackage.getEInt(), "z", null, 0, 1, Coordinates.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
-    initEClass(coor2dEClass, Coor2d.class, "Coor2d", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEAttribute(getCoor2d_X(), ecorePackage.getEInt(), "x", null, 0, 1, Coor2d.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEAttribute(getCoor2d_Y(), ecorePackage.getEInt(), "y", null, 0, 1, Coor2d.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEAttribute(getCoor2d_Z(), ecorePackage.getEInt(), "z", null, 0, 1, Coor2d.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEClass(coordinates2DEClass, Coordinates2D.class, "Coordinates2D", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+
+    initEClass(coordinates3DEClass, Coordinates3D.class, "Coordinates3D", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+    initEAttribute(getCoordinates3D_Z(), ecorePackage.getEInt(), "z", null, 0, 1, Coordinates3D.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(createMapEClass, CreateMap.class, "CreateMap", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEAttribute(getCreateMap_Name(), ecorePackage.getEString(), "name", null, 0, 1, CreateMap.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
@@ -925,35 +740,20 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
 
     initEClass(configCommandEClass, ConfigCommand.class, "ConfigCommand", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEReference(getConfigCommand_DimensionCommand(), this.getDimensionCommand(), null, "dimensionCommand", null, 0, 1, ConfigCommand.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEReference(getConfigCommand_InteractionCommand(), this.getInteractionCommand(), null, "interactionCommand", null, 0, 1, ConfigCommand.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(dimensionCommandEClass, DimensionCommand.class, "DimensionCommand", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEAttribute(getDimensionCommand_Dimension(), ecorePackage.getEString(), "dimension", null, 0, 1, DimensionCommand.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-
-    initEClass(interactionCommandEClass, InteractionCommand.class, "InteractionCommand", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEAttribute(getInteractionCommand_Interaction(), ecorePackage.getEString(), "interaction", null, 0, 1, InteractionCommand.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(createObstacleEClass, CreateObstacle.class, "CreateObstacle", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEAttribute(getCreateObstacle_Name(), ecorePackage.getEString(), "name", null, 0, 1, CreateObstacle.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getCreateObstacle_Coordinates(), this.getCoordinates(), null, "coordinates", null, 0, -1, CreateObstacle.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEAttribute(getCreateObstacle_Path(), ecorePackage.getEString(), "path", null, 0, 1, CreateObstacle.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
-    initEClass(createEnvironmentEClass, CreateEnvironment.class, "CreateEnvironment", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEAttribute(getCreateEnvironment_Name(), ecorePackage.getEString(), "name", null, 0, 1, CreateEnvironment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEReference(getCreateEnvironment_Map(), this.getCreateMap(), null, "map", null, 0, 1, CreateEnvironment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEReference(getCreateEnvironment_Obstacles(), this.getCreateObstacle(), null, "obstacles", null, 0, -1, CreateEnvironment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEReference(getCreateEnvironment_Drones(), this.getCreateDrone(), null, "drones", null, 0, -1, CreateEnvironment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-
-    initEClass(addToEnvironmentEClass, AddToEnvironment.class, "AddToEnvironment", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEReference(getAddToEnvironment_Element(), this.getElement(), null, "element", null, 0, 1, AddToEnvironment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEReference(getAddToEnvironment_Environment(), this.getCreateEnvironment(), null, "environment", null, 0, 1, AddToEnvironment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-
-    initEClass(removeFromEnvironmentEClass, RemoveFromEnvironment.class, "RemoveFromEnvironment", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEReference(getRemoveFromEnvironment_Element(), this.getElement(), null, "element", null, 0, 1, RemoveFromEnvironment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEReference(getRemoveFromEnvironment_Environment(), this.getCreateEnvironment(), null, "environment", null, 0, 1, RemoveFromEnvironment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-
-    initEClass(printDroneStatsEClass, PrintDroneStats.class, "PrintDroneStats", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEReference(getPrintDroneStats_Drones(), this.getCreateDrone(), null, "drones", null, 0, -1, PrintDroneStats.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEClass(buildEnvironmentEClass, BuildEnvironment.class, "BuildEnvironment", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+    initEReference(getBuildEnvironment_Map(), this.getCreateMap(), null, "map", null, 0, 1, BuildEnvironment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEReference(getBuildEnvironment_Obstacles(), this.getCreateObstacle(), null, "obstacles", null, 0, -1, BuildEnvironment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEReference(getBuildEnvironment_Drones(), this.getCreateDrone(), null, "drones", null, 0, -1, BuildEnvironment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEAttribute(getBuildEnvironment_Stats(), ecorePackage.getEBoolean(), "stats", null, 0, 1, BuildEnvironment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     // Create resource
     createResource(eNS_URI);

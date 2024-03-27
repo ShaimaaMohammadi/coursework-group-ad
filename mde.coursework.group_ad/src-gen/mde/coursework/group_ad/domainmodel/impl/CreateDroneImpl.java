@@ -263,20 +263,6 @@ public class CreateDroneImpl extends ElementImpl implements CreateDrone
     if (eNotificationRequired())
       eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CREATE_DRONE__MASS, oldMass, mass));
   }
-  
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public float getTotalMass()
-  {
-    float totalMass = mass;
-    if (payload != null) {
-        totalMass += payload.getMass();
-    }
-    return totalMass;
-  }
 
   /**
    * <!-- begin-user-doc -->

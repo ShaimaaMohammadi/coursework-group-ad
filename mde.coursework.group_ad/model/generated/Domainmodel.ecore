@@ -10,11 +10,9 @@
   <eClassifiers xsi:type="ecore:EClass" name="Coordinates">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="x" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="y" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="z" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Coor2d">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="x" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="y" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Coordinates2D" eSuperTypes="#//Coordinates"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Coordinates3D" eSuperTypes="#//Coordinates">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="z" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="CreateMap" eSuperTypes="#//Element">
@@ -41,14 +39,9 @@
   <eClassifiers xsi:type="ecore:EClass" name="ConfigCommand" eSuperTypes="#//Element">
     <eStructuralFeatures xsi:type="ecore:EReference" name="dimensionCommand" eType="#//DimensionCommand"
         containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="interactionCommand" eType="#//InteractionCommand"
-        containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="DimensionCommand">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="dimension" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="InteractionCommand">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="interaction" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="CreateObstacle" eSuperTypes="#//Element">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -56,24 +49,12 @@
         eType="#//Coordinates" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="path" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="CreateEnvironment" eSuperTypes="#//Element">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  <eClassifiers xsi:type="ecore:EClass" name="BuildEnvironment" eSuperTypes="#//Element">
     <eStructuralFeatures xsi:type="ecore:EReference" name="map" eType="#//CreateMap"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="obstacles" unique="false"
         upperBound="-1" eType="#//CreateObstacle"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="drones" unique="false"
         upperBound="-1" eType="#//CreateDrone"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="AddToEnvironment" eSuperTypes="#//Element">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="element" eType="#//Element"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="environment" eType="#//CreateEnvironment"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="RemoveFromEnvironment" eSuperTypes="#//Element">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="element" eType="#//Element"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="environment" eType="#//CreateEnvironment"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="PrintDroneStats" eSuperTypes="#//Element">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="drones" unique="false"
-        upperBound="-1" eType="#//CreateDrone"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="stats" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
   </eClassifiers>
 </ecore:EPackage>

@@ -133,32 +133,23 @@ public interface DomainmodelPackage extends EPackage
   int COORDINATES__Y = 1;
 
   /**
-   * The feature id for the '<em><b>Z</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int COORDINATES__Z = 2;
-
-  /**
    * The number of structural features of the '<em>Coordinates</em>' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int COORDINATES_FEATURE_COUNT = 3;
+  int COORDINATES_FEATURE_COUNT = 2;
 
   /**
-   * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.impl.Coor2dImpl <em>Coor2d</em>}' class.
+   * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.impl.Coordinates2DImpl <em>Coordinates2 D</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see mde.coursework.group_ad.domainmodel.impl.Coor2dImpl
-   * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getCoor2d()
+   * @see mde.coursework.group_ad.domainmodel.impl.Coordinates2DImpl
+   * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getCoordinates2D()
    * @generated
    */
-  int COOR2D = 3;
+  int COORDINATES2_D = 3;
 
   /**
    * The feature id for the '<em><b>X</b></em>' attribute.
@@ -167,7 +158,7 @@ public interface DomainmodelPackage extends EPackage
    * @generated
    * @ordered
    */
-  int COOR2D__X = 0;
+  int COORDINATES2_D__X = COORDINATES__X;
 
   /**
    * The feature id for the '<em><b>Y</b></em>' attribute.
@@ -176,7 +167,44 @@ public interface DomainmodelPackage extends EPackage
    * @generated
    * @ordered
    */
-  int COOR2D__Y = 1;
+  int COORDINATES2_D__Y = COORDINATES__Y;
+
+  /**
+   * The number of structural features of the '<em>Coordinates2 D</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int COORDINATES2_D_FEATURE_COUNT = COORDINATES_FEATURE_COUNT + 0;
+
+  /**
+   * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.impl.Coordinates3DImpl <em>Coordinates3 D</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see mde.coursework.group_ad.domainmodel.impl.Coordinates3DImpl
+   * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getCoordinates3D()
+   * @generated
+   */
+  int COORDINATES3_D = 4;
+
+  /**
+   * The feature id for the '<em><b>X</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int COORDINATES3_D__X = COORDINATES__X;
+
+  /**
+   * The feature id for the '<em><b>Y</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int COORDINATES3_D__Y = COORDINATES__Y;
 
   /**
    * The feature id for the '<em><b>Z</b></em>' attribute.
@@ -185,16 +213,16 @@ public interface DomainmodelPackage extends EPackage
    * @generated
    * @ordered
    */
-  int COOR2D__Z = 2;
+  int COORDINATES3_D__Z = COORDINATES_FEATURE_COUNT + 0;
 
   /**
-   * The number of structural features of the '<em>Coor2d</em>' class.
+   * The number of structural features of the '<em>Coordinates3 D</em>' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int COOR2D_FEATURE_COUNT = 3;
+  int COORDINATES3_D_FEATURE_COUNT = COORDINATES_FEATURE_COUNT + 1;
 
   /**
    * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.impl.CreateMapImpl <em>Create Map</em>}' class.
@@ -204,7 +232,7 @@ public interface DomainmodelPackage extends EPackage
    * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getCreateMap()
    * @generated
    */
-  int CREATE_MAP = 4;
+  int CREATE_MAP = 5;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -241,7 +269,7 @@ public interface DomainmodelPackage extends EPackage
    * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getCreatePayload()
    * @generated
    */
-  int CREATE_PAYLOAD = 5;
+  int CREATE_PAYLOAD = 6;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -278,7 +306,7 @@ public interface DomainmodelPackage extends EPackage
    * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getCreateDrone()
    * @generated
    */
-  int CREATE_DRONE = 6;
+  int CREATE_DRONE = 7;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -369,7 +397,7 @@ public interface DomainmodelPackage extends EPackage
    * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getConfigCommand()
    * @generated
    */
-  int CONFIG_COMMAND = 7;
+  int CONFIG_COMMAND = 8;
 
   /**
    * The feature id for the '<em><b>Dimension Command</b></em>' containment reference.
@@ -381,22 +409,13 @@ public interface DomainmodelPackage extends EPackage
   int CONFIG_COMMAND__DIMENSION_COMMAND = ELEMENT_FEATURE_COUNT + 0;
 
   /**
-   * The feature id for the '<em><b>Interaction Command</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CONFIG_COMMAND__INTERACTION_COMMAND = ELEMENT_FEATURE_COUNT + 1;
-
-  /**
    * The number of structural features of the '<em>Config Command</em>' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int CONFIG_COMMAND_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 2;
+  int CONFIG_COMMAND_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 1;
 
   /**
    * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.impl.DimensionCommandImpl <em>Dimension Command</em>}' class.
@@ -406,7 +425,7 @@ public interface DomainmodelPackage extends EPackage
    * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getDimensionCommand()
    * @generated
    */
-  int DIMENSION_COMMAND = 8;
+  int DIMENSION_COMMAND = 9;
 
   /**
    * The feature id for the '<em><b>Dimension</b></em>' attribute.
@@ -425,34 +444,6 @@ public interface DomainmodelPackage extends EPackage
    * @ordered
    */
   int DIMENSION_COMMAND_FEATURE_COUNT = 1;
-
-  /**
-   * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.impl.InteractionCommandImpl <em>Interaction Command</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see mde.coursework.group_ad.domainmodel.impl.InteractionCommandImpl
-   * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getInteractionCommand()
-   * @generated
-   */
-  int INTERACTION_COMMAND = 9;
-
-  /**
-   * The feature id for the '<em><b>Interaction</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int INTERACTION_COMMAND__INTERACTION = 0;
-
-  /**
-   * The number of structural features of the '<em>Interaction Command</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int INTERACTION_COMMAND_FEATURE_COUNT = 1;
 
   /**
    * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.impl.CreateObstacleImpl <em>Create Obstacle</em>}' class.
@@ -501,23 +492,14 @@ public interface DomainmodelPackage extends EPackage
   int CREATE_OBSTACLE_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 3;
 
   /**
-   * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.impl.CreateEnvironmentImpl <em>Create Environment</em>}' class.
+   * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.impl.BuildEnvironmentImpl <em>Build Environment</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see mde.coursework.group_ad.domainmodel.impl.CreateEnvironmentImpl
-   * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getCreateEnvironment()
+   * @see mde.coursework.group_ad.domainmodel.impl.BuildEnvironmentImpl
+   * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getBuildEnvironment()
    * @generated
    */
-  int CREATE_ENVIRONMENT = 11;
-
-  /**
-   * The feature id for the '<em><b>Name</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CREATE_ENVIRONMENT__NAME = ELEMENT_FEATURE_COUNT + 0;
+  int BUILD_ENVIRONMENT = 11;
 
   /**
    * The feature id for the '<em><b>Map</b></em>' reference.
@@ -526,7 +508,7 @@ public interface DomainmodelPackage extends EPackage
    * @generated
    * @ordered
    */
-  int CREATE_ENVIRONMENT__MAP = ELEMENT_FEATURE_COUNT + 1;
+  int BUILD_ENVIRONMENT__MAP = ELEMENT_FEATURE_COUNT + 0;
 
   /**
    * The feature id for the '<em><b>Obstacles</b></em>' reference list.
@@ -535,7 +517,7 @@ public interface DomainmodelPackage extends EPackage
    * @generated
    * @ordered
    */
-  int CREATE_ENVIRONMENT__OBSTACLES = ELEMENT_FEATURE_COUNT + 2;
+  int BUILD_ENVIRONMENT__OBSTACLES = ELEMENT_FEATURE_COUNT + 1;
 
   /**
    * The feature id for the '<em><b>Drones</b></em>' reference list.
@@ -544,118 +526,25 @@ public interface DomainmodelPackage extends EPackage
    * @generated
    * @ordered
    */
-  int CREATE_ENVIRONMENT__DRONES = ELEMENT_FEATURE_COUNT + 3;
+  int BUILD_ENVIRONMENT__DRONES = ELEMENT_FEATURE_COUNT + 2;
 
   /**
-   * The number of structural features of the '<em>Create Environment</em>' class.
+   * The feature id for the '<em><b>Stats</b></em>' attribute.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int CREATE_ENVIRONMENT_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 4;
+  int BUILD_ENVIRONMENT__STATS = ELEMENT_FEATURE_COUNT + 3;
 
   /**
-   * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.impl.AddToEnvironmentImpl <em>Add To Environment</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see mde.coursework.group_ad.domainmodel.impl.AddToEnvironmentImpl
-   * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getAddToEnvironment()
-   * @generated
-   */
-  int ADD_TO_ENVIRONMENT = 12;
-
-  /**
-   * The feature id for the '<em><b>Element</b></em>' reference.
+   * The number of structural features of the '<em>Build Environment</em>' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int ADD_TO_ENVIRONMENT__ELEMENT = ELEMENT_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Environment</b></em>' reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int ADD_TO_ENVIRONMENT__ENVIRONMENT = ELEMENT_FEATURE_COUNT + 1;
-
-  /**
-   * The number of structural features of the '<em>Add To Environment</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int ADD_TO_ENVIRONMENT_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 2;
-
-  /**
-   * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.impl.RemoveFromEnvironmentImpl <em>Remove From Environment</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see mde.coursework.group_ad.domainmodel.impl.RemoveFromEnvironmentImpl
-   * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getRemoveFromEnvironment()
-   * @generated
-   */
-  int REMOVE_FROM_ENVIRONMENT = 13;
-
-  /**
-   * The feature id for the '<em><b>Element</b></em>' reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int REMOVE_FROM_ENVIRONMENT__ELEMENT = ELEMENT_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Environment</b></em>' reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int REMOVE_FROM_ENVIRONMENT__ENVIRONMENT = ELEMENT_FEATURE_COUNT + 1;
-
-  /**
-   * The number of structural features of the '<em>Remove From Environment</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int REMOVE_FROM_ENVIRONMENT_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 2;
-
-  /**
-   * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.impl.PrintDroneStatsImpl <em>Print Drone Stats</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see mde.coursework.group_ad.domainmodel.impl.PrintDroneStatsImpl
-   * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getPrintDroneStats()
-   * @generated
-   */
-  int PRINT_DRONE_STATS = 14;
-
-  /**
-   * The feature id for the '<em><b>Drones</b></em>' reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int PRINT_DRONE_STATS__DRONES = ELEMENT_FEATURE_COUNT + 0;
-
-  /**
-   * The number of structural features of the '<em>Print Drone Stats</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int PRINT_DRONE_STATS_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 1;
+  int BUILD_ENVIRONMENT_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 4;
 
 
   /**
@@ -722,58 +611,35 @@ public interface DomainmodelPackage extends EPackage
   EAttribute getCoordinates_Y();
 
   /**
-   * Returns the meta object for the attribute '{@link mde.coursework.group_ad.domainmodel.Coordinates#getZ <em>Z</em>}'.
+   * Returns the meta object for class '{@link mde.coursework.group_ad.domainmodel.Coordinates2D <em>Coordinates2 D</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Coordinates2 D</em>'.
+   * @see mde.coursework.group_ad.domainmodel.Coordinates2D
+   * @generated
+   */
+  EClass getCoordinates2D();
+
+  /**
+   * Returns the meta object for class '{@link mde.coursework.group_ad.domainmodel.Coordinates3D <em>Coordinates3 D</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Coordinates3 D</em>'.
+   * @see mde.coursework.group_ad.domainmodel.Coordinates3D
+   * @generated
+   */
+  EClass getCoordinates3D();
+
+  /**
+   * Returns the meta object for the attribute '{@link mde.coursework.group_ad.domainmodel.Coordinates3D#getZ <em>Z</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @return the meta object for the attribute '<em>Z</em>'.
-   * @see mde.coursework.group_ad.domainmodel.Coordinates#getZ()
-   * @see #getCoordinates()
+   * @see mde.coursework.group_ad.domainmodel.Coordinates3D#getZ()
+   * @see #getCoordinates3D()
    * @generated
    */
-  EAttribute getCoordinates_Z();
-
-  /**
-   * Returns the meta object for class '{@link mde.coursework.group_ad.domainmodel.Coor2d <em>Coor2d</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Coor2d</em>'.
-   * @see mde.coursework.group_ad.domainmodel.Coor2d
-   * @generated
-   */
-  EClass getCoor2d();
-
-  /**
-   * Returns the meta object for the attribute '{@link mde.coursework.group_ad.domainmodel.Coor2d#getX <em>X</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>X</em>'.
-   * @see mde.coursework.group_ad.domainmodel.Coor2d#getX()
-   * @see #getCoor2d()
-   * @generated
-   */
-  EAttribute getCoor2d_X();
-
-  /**
-   * Returns the meta object for the attribute '{@link mde.coursework.group_ad.domainmodel.Coor2d#getY <em>Y</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Y</em>'.
-   * @see mde.coursework.group_ad.domainmodel.Coor2d#getY()
-   * @see #getCoor2d()
-   * @generated
-   */
-  EAttribute getCoor2d_Y();
-
-  /**
-   * Returns the meta object for the attribute '{@link mde.coursework.group_ad.domainmodel.Coor2d#getZ <em>Z</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Z</em>'.
-   * @see mde.coursework.group_ad.domainmodel.Coor2d#getZ()
-   * @see #getCoor2d()
-   * @generated
-   */
-  EAttribute getCoor2d_Z();
+  EAttribute getCoordinates3D_Z();
 
   /**
    * Returns the meta object for class '{@link mde.coursework.group_ad.domainmodel.CreateMap <em>Create Map</em>}'.
@@ -959,17 +825,6 @@ public interface DomainmodelPackage extends EPackage
   EReference getConfigCommand_DimensionCommand();
 
   /**
-   * Returns the meta object for the containment reference '{@link mde.coursework.group_ad.domainmodel.ConfigCommand#getInteractionCommand <em>Interaction Command</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Interaction Command</em>'.
-   * @see mde.coursework.group_ad.domainmodel.ConfigCommand#getInteractionCommand()
-   * @see #getConfigCommand()
-   * @generated
-   */
-  EReference getConfigCommand_InteractionCommand();
-
-  /**
    * Returns the meta object for class '{@link mde.coursework.group_ad.domainmodel.DimensionCommand <em>Dimension Command</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -989,27 +844,6 @@ public interface DomainmodelPackage extends EPackage
    * @generated
    */
   EAttribute getDimensionCommand_Dimension();
-
-  /**
-   * Returns the meta object for class '{@link mde.coursework.group_ad.domainmodel.InteractionCommand <em>Interaction Command</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Interaction Command</em>'.
-   * @see mde.coursework.group_ad.domainmodel.InteractionCommand
-   * @generated
-   */
-  EClass getInteractionCommand();
-
-  /**
-   * Returns the meta object for the attribute '{@link mde.coursework.group_ad.domainmodel.InteractionCommand#getInteraction <em>Interaction</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Interaction</em>'.
-   * @see mde.coursework.group_ad.domainmodel.InteractionCommand#getInteraction()
-   * @see #getInteractionCommand()
-   * @generated
-   */
-  EAttribute getInteractionCommand_Interaction();
 
   /**
    * Returns the meta object for class '{@link mde.coursework.group_ad.domainmodel.CreateObstacle <em>Create Obstacle</em>}'.
@@ -1055,143 +889,58 @@ public interface DomainmodelPackage extends EPackage
   EAttribute getCreateObstacle_Path();
 
   /**
-   * Returns the meta object for class '{@link mde.coursework.group_ad.domainmodel.CreateEnvironment <em>Create Environment</em>}'.
+   * Returns the meta object for class '{@link mde.coursework.group_ad.domainmodel.BuildEnvironment <em>Build Environment</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Create Environment</em>'.
-   * @see mde.coursework.group_ad.domainmodel.CreateEnvironment
+   * @return the meta object for class '<em>Build Environment</em>'.
+   * @see mde.coursework.group_ad.domainmodel.BuildEnvironment
    * @generated
    */
-  EClass getCreateEnvironment();
+  EClass getBuildEnvironment();
 
   /**
-   * Returns the meta object for the attribute '{@link mde.coursework.group_ad.domainmodel.CreateEnvironment#getName <em>Name</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Name</em>'.
-   * @see mde.coursework.group_ad.domainmodel.CreateEnvironment#getName()
-   * @see #getCreateEnvironment()
-   * @generated
-   */
-  EAttribute getCreateEnvironment_Name();
-
-  /**
-   * Returns the meta object for the reference '{@link mde.coursework.group_ad.domainmodel.CreateEnvironment#getMap <em>Map</em>}'.
+   * Returns the meta object for the reference '{@link mde.coursework.group_ad.domainmodel.BuildEnvironment#getMap <em>Map</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @return the meta object for the reference '<em>Map</em>'.
-   * @see mde.coursework.group_ad.domainmodel.CreateEnvironment#getMap()
-   * @see #getCreateEnvironment()
+   * @see mde.coursework.group_ad.domainmodel.BuildEnvironment#getMap()
+   * @see #getBuildEnvironment()
    * @generated
    */
-  EReference getCreateEnvironment_Map();
+  EReference getBuildEnvironment_Map();
 
   /**
-   * Returns the meta object for the reference list '{@link mde.coursework.group_ad.domainmodel.CreateEnvironment#getObstacles <em>Obstacles</em>}'.
+   * Returns the meta object for the reference list '{@link mde.coursework.group_ad.domainmodel.BuildEnvironment#getObstacles <em>Obstacles</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @return the meta object for the reference list '<em>Obstacles</em>'.
-   * @see mde.coursework.group_ad.domainmodel.CreateEnvironment#getObstacles()
-   * @see #getCreateEnvironment()
+   * @see mde.coursework.group_ad.domainmodel.BuildEnvironment#getObstacles()
+   * @see #getBuildEnvironment()
    * @generated
    */
-  EReference getCreateEnvironment_Obstacles();
+  EReference getBuildEnvironment_Obstacles();
 
   /**
-   * Returns the meta object for the reference list '{@link mde.coursework.group_ad.domainmodel.CreateEnvironment#getDrones <em>Drones</em>}'.
+   * Returns the meta object for the reference list '{@link mde.coursework.group_ad.domainmodel.BuildEnvironment#getDrones <em>Drones</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @return the meta object for the reference list '<em>Drones</em>'.
-   * @see mde.coursework.group_ad.domainmodel.CreateEnvironment#getDrones()
-   * @see #getCreateEnvironment()
+   * @see mde.coursework.group_ad.domainmodel.BuildEnvironment#getDrones()
+   * @see #getBuildEnvironment()
    * @generated
    */
-  EReference getCreateEnvironment_Drones();
+  EReference getBuildEnvironment_Drones();
 
   /**
-   * Returns the meta object for class '{@link mde.coursework.group_ad.domainmodel.AddToEnvironment <em>Add To Environment</em>}'.
+   * Returns the meta object for the attribute '{@link mde.coursework.group_ad.domainmodel.BuildEnvironment#isStats <em>Stats</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Add To Environment</em>'.
-   * @see mde.coursework.group_ad.domainmodel.AddToEnvironment
+   * @return the meta object for the attribute '<em>Stats</em>'.
+   * @see mde.coursework.group_ad.domainmodel.BuildEnvironment#isStats()
+   * @see #getBuildEnvironment()
    * @generated
    */
-  EClass getAddToEnvironment();
-
-  /**
-   * Returns the meta object for the reference '{@link mde.coursework.group_ad.domainmodel.AddToEnvironment#getElement <em>Element</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the reference '<em>Element</em>'.
-   * @see mde.coursework.group_ad.domainmodel.AddToEnvironment#getElement()
-   * @see #getAddToEnvironment()
-   * @generated
-   */
-  EReference getAddToEnvironment_Element();
-
-  /**
-   * Returns the meta object for the reference '{@link mde.coursework.group_ad.domainmodel.AddToEnvironment#getEnvironment <em>Environment</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the reference '<em>Environment</em>'.
-   * @see mde.coursework.group_ad.domainmodel.AddToEnvironment#getEnvironment()
-   * @see #getAddToEnvironment()
-   * @generated
-   */
-  EReference getAddToEnvironment_Environment();
-
-  /**
-   * Returns the meta object for class '{@link mde.coursework.group_ad.domainmodel.RemoveFromEnvironment <em>Remove From Environment</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Remove From Environment</em>'.
-   * @see mde.coursework.group_ad.domainmodel.RemoveFromEnvironment
-   * @generated
-   */
-  EClass getRemoveFromEnvironment();
-
-  /**
-   * Returns the meta object for the reference '{@link mde.coursework.group_ad.domainmodel.RemoveFromEnvironment#getElement <em>Element</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the reference '<em>Element</em>'.
-   * @see mde.coursework.group_ad.domainmodel.RemoveFromEnvironment#getElement()
-   * @see #getRemoveFromEnvironment()
-   * @generated
-   */
-  EReference getRemoveFromEnvironment_Element();
-
-  /**
-   * Returns the meta object for the reference '{@link mde.coursework.group_ad.domainmodel.RemoveFromEnvironment#getEnvironment <em>Environment</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the reference '<em>Environment</em>'.
-   * @see mde.coursework.group_ad.domainmodel.RemoveFromEnvironment#getEnvironment()
-   * @see #getRemoveFromEnvironment()
-   * @generated
-   */
-  EReference getRemoveFromEnvironment_Environment();
-
-  /**
-   * Returns the meta object for class '{@link mde.coursework.group_ad.domainmodel.PrintDroneStats <em>Print Drone Stats</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Print Drone Stats</em>'.
-   * @see mde.coursework.group_ad.domainmodel.PrintDroneStats
-   * @generated
-   */
-  EClass getPrintDroneStats();
-
-  /**
-   * Returns the meta object for the reference list '{@link mde.coursework.group_ad.domainmodel.PrintDroneStats#getDrones <em>Drones</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the reference list '<em>Drones</em>'.
-   * @see mde.coursework.group_ad.domainmodel.PrintDroneStats#getDrones()
-   * @see #getPrintDroneStats()
-   * @generated
-   */
-  EReference getPrintDroneStats_Drones();
+  EAttribute getBuildEnvironment_Stats();
 
   /**
    * Returns the factory that creates the instances of the model.
@@ -1271,38 +1020,24 @@ public interface DomainmodelPackage extends EPackage
     EAttribute COORDINATES__Y = eINSTANCE.getCoordinates_Y();
 
     /**
-     * The meta object literal for the '<em><b>Z</b></em>' attribute feature.
+     * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.impl.Coordinates2DImpl <em>Coordinates2 D</em>}' class.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
+     * @see mde.coursework.group_ad.domainmodel.impl.Coordinates2DImpl
+     * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getCoordinates2D()
      * @generated
      */
-    EAttribute COORDINATES__Z = eINSTANCE.getCoordinates_Z();
+    EClass COORDINATES2_D = eINSTANCE.getCoordinates2D();
 
     /**
-     * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.impl.Coor2dImpl <em>Coor2d</em>}' class.
+     * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.impl.Coordinates3DImpl <em>Coordinates3 D</em>}' class.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
-     * @see mde.coursework.group_ad.domainmodel.impl.Coor2dImpl
-     * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getCoor2d()
+     * @see mde.coursework.group_ad.domainmodel.impl.Coordinates3DImpl
+     * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getCoordinates3D()
      * @generated
      */
-    EClass COOR2D = eINSTANCE.getCoor2d();
-
-    /**
-     * The meta object literal for the '<em><b>X</b></em>' attribute feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EAttribute COOR2D__X = eINSTANCE.getCoor2d_X();
-
-    /**
-     * The meta object literal for the '<em><b>Y</b></em>' attribute feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EAttribute COOR2D__Y = eINSTANCE.getCoor2d_Y();
+    EClass COORDINATES3_D = eINSTANCE.getCoordinates3D();
 
     /**
      * The meta object literal for the '<em><b>Z</b></em>' attribute feature.
@@ -1310,7 +1045,7 @@ public interface DomainmodelPackage extends EPackage
      * <!-- end-user-doc -->
      * @generated
      */
-    EAttribute COOR2D__Z = eINSTANCE.getCoor2d_Z();
+    EAttribute COORDINATES3_D__Z = eINSTANCE.getCoordinates3D_Z();
 
     /**
      * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.impl.CreateMapImpl <em>Create Map</em>}' class.
@@ -1457,14 +1192,6 @@ public interface DomainmodelPackage extends EPackage
     EReference CONFIG_COMMAND__DIMENSION_COMMAND = eINSTANCE.getConfigCommand_DimensionCommand();
 
     /**
-     * The meta object literal for the '<em><b>Interaction Command</b></em>' containment reference feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EReference CONFIG_COMMAND__INTERACTION_COMMAND = eINSTANCE.getConfigCommand_InteractionCommand();
-
-    /**
      * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.impl.DimensionCommandImpl <em>Dimension Command</em>}' class.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
@@ -1481,24 +1208,6 @@ public interface DomainmodelPackage extends EPackage
      * @generated
      */
     EAttribute DIMENSION_COMMAND__DIMENSION = eINSTANCE.getDimensionCommand_Dimension();
-
-    /**
-     * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.impl.InteractionCommandImpl <em>Interaction Command</em>}' class.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @see mde.coursework.group_ad.domainmodel.impl.InteractionCommandImpl
-     * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getInteractionCommand()
-     * @generated
-     */
-    EClass INTERACTION_COMMAND = eINSTANCE.getInteractionCommand();
-
-    /**
-     * The meta object literal for the '<em><b>Interaction</b></em>' attribute feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EAttribute INTERACTION_COMMAND__INTERACTION = eINSTANCE.getInteractionCommand_Interaction();
 
     /**
      * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.impl.CreateObstacleImpl <em>Create Obstacle</em>}' class.
@@ -1535,22 +1244,14 @@ public interface DomainmodelPackage extends EPackage
     EAttribute CREATE_OBSTACLE__PATH = eINSTANCE.getCreateObstacle_Path();
 
     /**
-     * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.impl.CreateEnvironmentImpl <em>Create Environment</em>}' class.
+     * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.impl.BuildEnvironmentImpl <em>Build Environment</em>}' class.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
-     * @see mde.coursework.group_ad.domainmodel.impl.CreateEnvironmentImpl
-     * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getCreateEnvironment()
+     * @see mde.coursework.group_ad.domainmodel.impl.BuildEnvironmentImpl
+     * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getBuildEnvironment()
      * @generated
      */
-    EClass CREATE_ENVIRONMENT = eINSTANCE.getCreateEnvironment();
-
-    /**
-     * The meta object literal for the '<em><b>Name</b></em>' attribute feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EAttribute CREATE_ENVIRONMENT__NAME = eINSTANCE.getCreateEnvironment_Name();
+    EClass BUILD_ENVIRONMENT = eINSTANCE.getBuildEnvironment();
 
     /**
      * The meta object literal for the '<em><b>Map</b></em>' reference feature.
@@ -1558,7 +1259,7 @@ public interface DomainmodelPackage extends EPackage
      * <!-- end-user-doc -->
      * @generated
      */
-    EReference CREATE_ENVIRONMENT__MAP = eINSTANCE.getCreateEnvironment_Map();
+    EReference BUILD_ENVIRONMENT__MAP = eINSTANCE.getBuildEnvironment_Map();
 
     /**
      * The meta object literal for the '<em><b>Obstacles</b></em>' reference list feature.
@@ -1566,7 +1267,7 @@ public interface DomainmodelPackage extends EPackage
      * <!-- end-user-doc -->
      * @generated
      */
-    EReference CREATE_ENVIRONMENT__OBSTACLES = eINSTANCE.getCreateEnvironment_Obstacles();
+    EReference BUILD_ENVIRONMENT__OBSTACLES = eINSTANCE.getBuildEnvironment_Obstacles();
 
     /**
      * The meta object literal for the '<em><b>Drones</b></em>' reference list feature.
@@ -1574,77 +1275,15 @@ public interface DomainmodelPackage extends EPackage
      * <!-- end-user-doc -->
      * @generated
      */
-    EReference CREATE_ENVIRONMENT__DRONES = eINSTANCE.getCreateEnvironment_Drones();
+    EReference BUILD_ENVIRONMENT__DRONES = eINSTANCE.getBuildEnvironment_Drones();
 
     /**
-     * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.impl.AddToEnvironmentImpl <em>Add To Environment</em>}' class.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @see mde.coursework.group_ad.domainmodel.impl.AddToEnvironmentImpl
-     * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getAddToEnvironment()
-     * @generated
-     */
-    EClass ADD_TO_ENVIRONMENT = eINSTANCE.getAddToEnvironment();
-
-    /**
-     * The meta object literal for the '<em><b>Element</b></em>' reference feature.
+     * The meta object literal for the '<em><b>Stats</b></em>' attribute feature.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
      * @generated
      */
-    EReference ADD_TO_ENVIRONMENT__ELEMENT = eINSTANCE.getAddToEnvironment_Element();
-
-    /**
-     * The meta object literal for the '<em><b>Environment</b></em>' reference feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EReference ADD_TO_ENVIRONMENT__ENVIRONMENT = eINSTANCE.getAddToEnvironment_Environment();
-
-    /**
-     * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.impl.RemoveFromEnvironmentImpl <em>Remove From Environment</em>}' class.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @see mde.coursework.group_ad.domainmodel.impl.RemoveFromEnvironmentImpl
-     * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getRemoveFromEnvironment()
-     * @generated
-     */
-    EClass REMOVE_FROM_ENVIRONMENT = eINSTANCE.getRemoveFromEnvironment();
-
-    /**
-     * The meta object literal for the '<em><b>Element</b></em>' reference feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EReference REMOVE_FROM_ENVIRONMENT__ELEMENT = eINSTANCE.getRemoveFromEnvironment_Element();
-
-    /**
-     * The meta object literal for the '<em><b>Environment</b></em>' reference feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EReference REMOVE_FROM_ENVIRONMENT__ENVIRONMENT = eINSTANCE.getRemoveFromEnvironment_Environment();
-
-    /**
-     * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.impl.PrintDroneStatsImpl <em>Print Drone Stats</em>}' class.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @see mde.coursework.group_ad.domainmodel.impl.PrintDroneStatsImpl
-     * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getPrintDroneStats()
-     * @generated
-     */
-    EClass PRINT_DRONE_STATS = eINSTANCE.getPrintDroneStats();
-
-    /**
-     * The meta object literal for the '<em><b>Drones</b></em>' reference list feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EReference PRINT_DRONE_STATS__DRONES = eINSTANCE.getPrintDroneStats_Drones();
+    EAttribute BUILD_ENVIRONMENT__STATS = eINSTANCE.getBuildEnvironment_Stats();
 
   }
 

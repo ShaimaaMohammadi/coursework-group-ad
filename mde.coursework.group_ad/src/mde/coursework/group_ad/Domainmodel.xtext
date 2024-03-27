@@ -9,19 +9,24 @@ DroneProgram:
 ;
 
 Element:
-    CreateMap | CreateDrone | CreateObstacle | CreateEnvironment | AddToEnvironment | RemoveFromEnvironment |
+    CreateMap | 
+    CreateDrone |
+    CreateObstacle |
+    BuildEnvironment |
     CreatePayload |
-    ConfigCommand |
-    PrintDroneStats
+    ConfigCommand
 ;
 
 Coordinates:
-    '(' x=INT y=INT (z=INT)? ')';
-    
-Coor2d:
-	x=INT y=INT (z=INT)?
-;
+    Coordinates2D | Coordinates3D;
 
+
+Coordinates2D:
+    '(' x=INT y=INT ')';
+
+Coordinates3D:
+    '(' x=INT y=INT z=INT ')';
+    
 CreateMap:
     'create map' name=ID '('
     	'area =' area=Coordinates  
@@ -29,9 +34,9 @@ CreateMap:
 ;
 
 CreatePayload:
-    'create payload' name=ID '('	
+	'create payload' name=ID '('	
 	    ('mass =' mass=FLOAT)?
-    ')'
+	')'
 ;
 
 CreateDrone:
@@ -46,58 +51,34 @@ CreateDrone:
     ')'
 ;
 
-Direction: 'up' | 'down' | 'left' | 'right' | 'forward' | 'backward' ;
-
-
 EnvironmentDimension: '2D' | '3D';
 
-EnvironmentInteraction: 'Manual' | 'Automatic';
-
 ConfigCommand:
-    'config' (dimensionCommand=DimensionCommand | interactionCommand=InteractionCommand)
+    'config' (dimensionCommand=DimensionCommand )
 ;
 
 DimensionCommand: 
     'dimension' dimension=EnvironmentDimension
 ;
 
-InteractionCommand: 
-    'interaction' interaction=EnvironmentInteraction
-;
-
-
-
 CreateObstacle:
     'create obstacle' name=ID '(' coordinates+=Coordinates+ ')' |
     'create obstacle' name=ID 'from' path=STRING
 ;
 
-CreateEnvironment:
-    'create environment' name=ID '('
-	    'map =' map=[CreateMap]
-        ('obstacles =' '[' obstacles+=[CreateObstacle] (',' obstacles+=[CreateObstacle])* ']')?
-        ('drones =' '[' drones+=[CreateDrone] (',' drones+=[CreateDrone])* ']')?     
-    ')'
-;
+BuildEnvironment:
+    'run environment' '(' 
+	    ( 'map' '=' map=[CreateMap]
+	    & ('obstacles' '=' '[' obstacles+=[CreateObstacle] (',' obstacles+=[CreateObstacle])* ']')?
+	    & ('drones' '=' '[' drones+=[CreateDrone] (',' drones+=[CreateDrone])* ']')?
+    	& ('stats' '=' stats=BOOL)?
+	    ) 
+    ')';
 
-AddToEnvironment:
-    'add' element=[Element] 'to' environment=[CreateEnvironment]
-;
-
-RemoveFromEnvironment:
-    'remove' element=[Element] 'from' environment=[CreateEnvironment]
-;
-
-
-PrintDroneStats:
-    'print drone stats' '[' drones+=[CreateDrone] (',' drones+=[CreateDrone])* ']'
-
+BOOL returns ecore::EBoolean:
+    'true' | 'false'
 ;
 
 FLOAT returns ecore::EFloat:
     INT ('.' INT?)?
-;
-
-Numeral:
-    INT | FLOAT
 ;

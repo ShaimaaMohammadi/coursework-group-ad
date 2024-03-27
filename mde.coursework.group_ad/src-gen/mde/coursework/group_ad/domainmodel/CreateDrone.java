@@ -94,9 +94,6 @@ public interface CreateDrone extends Element
    * @generated
    */
   void setMass(float value);
-  
-  float getTotalMass();
-
 
   /**
    * Returns the value of the '<em><b>Speed</b></em>' attribute.

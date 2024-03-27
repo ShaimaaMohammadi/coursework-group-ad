@@ -23,7 +23,6 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
  * <ul>
  *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CoordinatesImpl#getX <em>X</em>}</li>
  *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CoordinatesImpl#getY <em>Y</em>}</li>
- *   <li>{@link mde.coursework.group_ad.domainmodel.impl.CoordinatesImpl#getZ <em>Z</em>}</li>
  * </ul>
  *
  * @generated
@@ -69,26 +68,6 @@ public class CoordinatesImpl extends MinimalEObjectImpl.Container implements Coo
    * @ordered
    */
   protected int y = Y_EDEFAULT;
-
-  /**
-   * The default value of the '{@link #getZ() <em>Z</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getZ()
-   * @generated
-   * @ordered
-   */
-  protected static final int Z_EDEFAULT = 0;
-
-  /**
-   * The cached value of the '{@link #getZ() <em>Z</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getZ()
-   * @generated
-   * @ordered
-   */
-  protected int z = Z_EDEFAULT;
 
   /**
    * <!-- begin-user-doc -->
@@ -167,31 +146,6 @@ public class CoordinatesImpl extends MinimalEObjectImpl.Container implements Coo
    * @generated
    */
   @Override
-  public int getZ()
-  {
-    return z;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setZ(int newZ)
-  {
-    int oldZ = z;
-    z = newZ;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.COORDINATES__Z, oldZ, z));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public Object eGet(int featureID, boolean resolve, boolean coreType)
   {
     switch (featureID)
@@ -200,8 +154,6 @@ public class CoordinatesImpl extends MinimalEObjectImpl.Container implements Coo
         return getX();
       case DomainmodelPackage.COORDINATES__Y:
         return getY();
-      case DomainmodelPackage.COORDINATES__Z:
-        return getZ();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -221,9 +173,6 @@ public class CoordinatesImpl extends MinimalEObjectImpl.Container implements Coo
         return;
       case DomainmodelPackage.COORDINATES__Y:
         setY((Integer)newValue);
-        return;
-      case DomainmodelPackage.COORDINATES__Z:
-        setZ((Integer)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -245,9 +194,6 @@ public class CoordinatesImpl extends MinimalEObjectImpl.Container implements Coo
       case DomainmodelPackage.COORDINATES__Y:
         setY(Y_EDEFAULT);
         return;
-      case DomainmodelPackage.COORDINATES__Z:
-        setZ(Z_EDEFAULT);
-        return;
     }
     super.eUnset(featureID);
   }
@@ -266,8 +212,6 @@ public class CoordinatesImpl extends MinimalEObjectImpl.Container implements Coo
         return x != X_EDEFAULT;
       case DomainmodelPackage.COORDINATES__Y:
         return y != Y_EDEFAULT;
-      case DomainmodelPackage.COORDINATES__Z:
-        return z != Z_EDEFAULT;
     }
     return super.eIsSet(featureID);
   }
@@ -287,8 +231,6 @@ public class CoordinatesImpl extends MinimalEObjectImpl.Container implements Coo
     result.append(x);
     result.append(", y: ");
     result.append(y);
-    result.append(", z: ");
-    result.append(z);
     result.append(')');
     return result.toString();
   }

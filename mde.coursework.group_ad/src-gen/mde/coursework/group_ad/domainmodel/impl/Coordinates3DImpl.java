@@ -3,57 +3,56 @@
  */
 package mde.coursework.group_ad.domainmodel.impl;
 
+import mde.coursework.group_ad.domainmodel.Coordinates3D;
 import mde.coursework.group_ad.domainmodel.DomainmodelPackage;
-import mde.coursework.group_ad.domainmodel.InteractionCommand;
 
 import org.eclipse.emf.common.notify.Notification;
 
 import org.eclipse.emf.ecore.EClass;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
 
 /**
  * <!-- begin-user-doc -->
- * An implementation of the model object '<em><b>Interaction Command</b></em>'.
+ * An implementation of the model object '<em><b>Coordinates3 D</b></em>'.
  * <!-- end-user-doc -->
  * <p>
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link mde.coursework.group_ad.domainmodel.impl.InteractionCommandImpl#getInteraction <em>Interaction</em>}</li>
+ *   <li>{@link mde.coursework.group_ad.domainmodel.impl.Coordinates3DImpl#getZ <em>Z</em>}</li>
  * </ul>
  *
  * @generated
  */
-public class InteractionCommandImpl extends MinimalEObjectImpl.Container implements InteractionCommand
+public class Coordinates3DImpl extends CoordinatesImpl implements Coordinates3D
 {
   /**
-   * The default value of the '{@link #getInteraction() <em>Interaction</em>}' attribute.
+   * The default value of the '{@link #getZ() <em>Z</em>}' attribute.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #getInteraction()
+   * @see #getZ()
    * @generated
    * @ordered
    */
-  protected static final String INTERACTION_EDEFAULT = null;
+  protected static final int Z_EDEFAULT = 0;
 
   /**
-   * The cached value of the '{@link #getInteraction() <em>Interaction</em>}' attribute.
+   * The cached value of the '{@link #getZ() <em>Z</em>}' attribute.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #getInteraction()
+   * @see #getZ()
    * @generated
    * @ordered
    */
-  protected String interaction = INTERACTION_EDEFAULT;
+  protected int z = Z_EDEFAULT;
 
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    */
-  protected InteractionCommandImpl()
+  protected Coordinates3DImpl()
   {
     super();
   }
@@ -66,7 +65,7 @@ public class InteractionCommandImpl extends MinimalEObjectImpl.Container impleme
   @Override
   protected EClass eStaticClass()
   {
-    return DomainmodelPackage.Literals.INTERACTION_COMMAND;
+    return DomainmodelPackage.Literals.COORDINATES3_D;
   }
 
   /**
@@ -75,9 +74,9 @@ public class InteractionCommandImpl extends MinimalEObjectImpl.Container impleme
    * @generated
    */
   @Override
-  public String getInteraction()
+  public int getZ()
   {
-    return interaction;
+    return z;
   }
 
   /**
@@ -86,12 +85,12 @@ public class InteractionCommandImpl extends MinimalEObjectImpl.Container impleme
    * @generated
    */
   @Override
-  public void setInteraction(String newInteraction)
+  public void setZ(int newZ)
   {
-    String oldInteraction = interaction;
-    interaction = newInteraction;
+    int oldZ = z;
+    z = newZ;
     if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.INTERACTION_COMMAND__INTERACTION, oldInteraction, interaction));
+      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.COORDINATES3_D__Z, oldZ, z));
   }
 
   /**
@@ -104,8 +103,8 @@ public class InteractionCommandImpl extends MinimalEObjectImpl.Container impleme
   {
     switch (featureID)
     {
-      case DomainmodelPackage.INTERACTION_COMMAND__INTERACTION:
-        return getInteraction();
+      case DomainmodelPackage.COORDINATES3_D__Z:
+        return getZ();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -120,8 +119,8 @@ public class InteractionCommandImpl extends MinimalEObjectImpl.Container impleme
   {
     switch (featureID)
     {
-      case DomainmodelPackage.INTERACTION_COMMAND__INTERACTION:
-        setInteraction((String)newValue);
+      case DomainmodelPackage.COORDINATES3_D__Z:
+        setZ((Integer)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -137,8 +136,8 @@ public class InteractionCommandImpl extends MinimalEObjectImpl.Container impleme
   {
     switch (featureID)
     {
-      case DomainmodelPackage.INTERACTION_COMMAND__INTERACTION:
-        setInteraction(INTERACTION_EDEFAULT);
+      case DomainmodelPackage.COORDINATES3_D__Z:
+        setZ(Z_EDEFAULT);
         return;
     }
     super.eUnset(featureID);
@@ -154,8 +153,8 @@ public class InteractionCommandImpl extends MinimalEObjectImpl.Container impleme
   {
     switch (featureID)
     {
-      case DomainmodelPackage.INTERACTION_COMMAND__INTERACTION:
-        return INTERACTION_EDEFAULT == null ? interaction != null : !INTERACTION_EDEFAULT.equals(interaction);
+      case DomainmodelPackage.COORDINATES3_D__Z:
+        return z != Z_EDEFAULT;
     }
     return super.eIsSet(featureID);
   }
@@ -171,10 +170,10 @@ public class InteractionCommandImpl extends MinimalEObjectImpl.Container impleme
     if (eIsProxy()) return super.toString();
 
     StringBuilder result = new StringBuilder(super.toString());
-    result.append(" (interaction: ");
-    result.append(interaction);
+    result.append(" (z: ");
+    result.append(z);
     result.append(')');
     return result.toString();
   }
 
-} //InteractionCommandImpl
+} //Coordinates3DImpl

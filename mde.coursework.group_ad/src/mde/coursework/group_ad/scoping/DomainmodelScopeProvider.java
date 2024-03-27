@@ -3,6 +3,23 @@
  */
 package mde.coursework.group_ad.scoping;
 
+import org.eclipse.xtext.scoping.IScope;
+import org.eclipse.xtext.scoping.Scopes;
+import org.eclipse.xtext.scoping.impl.AbstractDeclarativeScopeProvider;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.ecore.EReference;
+
+import mde.coursework.group_ad.domainmodel.CreateDrone;
+import mde.coursework.group_ad.domainmodel.DomainmodelPackage;
+import mde.coursework.group_ad.domainmodel.DroneProgram;
+import mde.coursework.group_ad.domainmodel.CreatePayload;
+
+
 
 /**
  * This class contains custom scoping description.
@@ -11,5 +28,26 @@ package mde.coursework.group_ad.scoping;
  * on how and when to use it.
  */
 public class DomainmodelScopeProvider extends AbstractDomainmodelScopeProvider {
+	
+	public IScope scope_CreateDrone_payload(CreateDrone context, EReference reference) {
+	    DroneProgram program = (DroneProgram) context.eContainer();
+	    // A flag to start adding payloads to the scope once the current drone is found
+	    boolean foundDrone = false;
+	    List<EObject> validPayloads = new ArrayList<>();
+
+	    for (EObject element : program.getElements()) {
+	        // Once the current drone is found, stop adding payloads
+	        if (element == context) {
+	            foundDrone = true;
+	        }
+
+	        // If the element is a CreatePayload and the current drone has not been found yet, add it to the scope
+	        if (element instanceof CreatePayload && !foundDrone) {
+	            validPayloads.add(element);
+	        }
+	    }
+
+	    return Scopes.scopeFor(validPayloads);
+	}
 
 }
