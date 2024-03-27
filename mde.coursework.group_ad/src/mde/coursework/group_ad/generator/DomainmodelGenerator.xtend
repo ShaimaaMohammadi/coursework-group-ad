@@ -23,6 +23,8 @@ import org.eclipse.xtext.EcoreUtil2
 import org.eclipse.emf.common.util.EList
 import mde.coursework.group_ad.domainmodel.CreateDrone
 import mde.coursework.group_ad.domainmodel.CreateObstacle
+import java.nio.file.Path
+import java.nio.file.StandardCopyOption
 
 /**
  * Generates code from your model files on save.
@@ -30,6 +32,21 @@ import mde.coursework.group_ad.domainmodel.CreateObstacle
  * See https://www.eclipse.org/Xtext/documentation/303_runtime_concepts.html#code-generation
  */
 class DomainmodelGenerator extends AbstractGenerator {
+	
+	private static final String VAR_GRID = "grid_size"
+	private static final String VAR_START = "start"
+	private static final String VAR_GOAL = "goal"
+	private static final String VAR_ENV = "env"
+	private static final String VAR_PATH = "paths"
+	private static final String VAR_OBSTACLE = "obstacles"
+	
+	private static final String FN_SET_ENVIRONMENT = "set_environment";
+	private static final String FN_CALCULATE_MANY_PATHS = "calculate_many_paths";
+	private static final String FN_VISUALIZE_MULTIPLE = "visualize_multiple";
+	private static final String FN_A_STAR = "a_star";
+	private static final String FN_VISUALISE_ENVIRONMENT = "visualise_env";
+	private static final String FN_VISUALISE_ROUTE = "visualise_route";
+	
 
     /**
      * The main entry point for code generation. This method is called automatically
@@ -49,13 +66,21 @@ class DomainmodelGenerator extends AbstractGenerator {
             }            
         }
         
-        // Generate visualization and import statements.
+        // Generate visualisation and import statements.
         createVisualisation(model, stringBuilder)
         createImports(model, stringBuilder, imports)
+                
         
         // Write the generated code to a Python file.
-        fsa.generateFile('GeneratedCode.py', stringBuilder.toString())        
-    }
+        fsa.generateFile('GeneratedCode.py', stringBuilder.toString()) 
+        
+          
+        fsa.generateFile('grid_utilities.py', RunPythonScript.grid_utilities)          
+        fsa.generateFile('astar.py', RunPythonScript.astar)   
+        fsa.generateFile('statistics.py', RunPythonScript.statistics)   
+        fsa.generateFile('visualization.py', RunPythonScript.visualization)   
+	}     
+    
 
     /**
      * Dispatch method for handling different elements within the DroneProgram.
@@ -81,18 +106,18 @@ class DomainmodelGenerator extends AbstractGenerator {
     private def createImports(DroneProgram program, StringBuilder stringBuilder, List<String> imports) {            
         val source = stringBuilder.toString()        
         // Add import statements based on detected features in the code.
-        if (source.contains('set_environment'))
-            imports += 'from grid_utilities import set_environment'
-        if (source.contains('calculate_many_paths'))
-            imports += 'from astar import calculate_many_paths'
-        if (source.contains('visualize_multiple'))
-            imports += 'from visualization import visualize_multiple'
-        if (source.contains('a_star'))
-            imports += 'from astar import a_star'
-        if (source.contains('visualise_env'))
-            imports += 'from visualization import visualise_env'
-        if (source.contains('visualise_route'))
-            imports += 'from visualization import visualise_route'
+        if (source.contains('''«FN_SET_ENVIRONMENT»'''))
+            imports += '''from grid_utilities import «FN_SET_ENVIRONMENT»'''
+        if (source.contains('''«FN_CALCULATE_MANY_PATHS»'''))
+            imports += '''from astar import «FN_CALCULATE_MANY_PATHS»'''
+        if (source.contains('''«FN_VISUALIZE_MULTIPLE»'''))
+            imports += '''from visualization import «FN_VISUALIZE_MULTIPLE»'''
+        if (source.contains('''«FN_A_STAR»'''))
+            imports += '''from astar import «FN_A_STAR»'''
+        if (source.contains('''«FN_VISUALISE_ENVIRONMENT»'''))
+            imports += '''from visualization import «FN_VISUALISE_ENVIRONMENT»'''
+        if (source.contains('''«FN_VISUALISE_ROUTE»'''))
+            imports += '''from visualization import «FN_VISUALISE_ROUTE»'''
         
         // Ensure there's an empty line after the imports for readability.
         if (imports.size() > 1)
@@ -117,28 +142,40 @@ class DomainmodelGenerator extends AbstractGenerator {
         createDroneCommand(program, environment.drones, stringBuilder)
         createObstacle(program, environment.obstacles, stringBuilder)
                 
-        // Set up the environment after configuring drones and obstacles.
-        stringBuilder.append('''
-                            
-            env = set_environment(grid_sizes, obstacles)
-        ''')        
-        // Generate path finding and visualization code.
+        createEnvironment(stringBuilder);
+              
+        // Generate path finding and visualisation code.
         createPath(program, stringBuilder)
         
         // If statistics are enabled, generate the corresponding code.
         if (environment.stats) {
-            createStat2(program, environment.drones, stringBuilder, imports)            
+            createStat(program, environment.drones, stringBuilder, imports)            
         }                
     }
+    
+    private def createEnvironment(StringBuilder stringBuilder) {
+    	val String HINT_ENVIRONMENT = "set environment size and add obstacles"
+    	
+        stringBuilder
+	        .append('\n\n')
+	        .append(getComment(HINT_ENVIRONMENT))
+	        .append('''«VAR_ENV» = set_environment(«VAR_GRID», «VAR_OBSTACLE»)''')      
+    }
+    
 	
 	private def createPath(DroneProgram program, StringBuilder stringBuilder) {
+    	val String HINT_PATH = "generate drone simulation path"
+		
 	    if (!hasDrones(program)) return
 	
 	    val pathOutput = hasMultipleDrones(program) ?
-	        '''paths = calculate_many_paths(starts, goals, env, grid_sizes)''' :
-	        '''path = a_star(start, goal, env, grid_sizes)'''
+	        '''«VAR_PATH» = «FN_CALCULATE_MANY_PATHS»(«VAR_START», «VAR_GOAL», «VAR_ENV», «VAR_GRID»)''' :
+	        '''«VAR_PATH» = «FN_A_STAR»(«VAR_START», «VAR_GOAL», «VAR_ENV», «VAR_GRID»)'''
 	
-	    stringBuilder.append('\n').append(pathOutput)
+	    stringBuilder
+	    	.append("\n")
+	    	.append(getComment(HINT_PATH))
+	    	.append(pathOutput)
 	}
 		
 //	private def createStat(DroneProgram program, PrintDroneStats droneStats, StringBuilder stringBuilder, List<String> imports) {			
@@ -167,10 +204,6 @@ class DomainmodelGenerator extends AbstractGenerator {
 //	}
 	/**
 	 * Generates statistical analysis commands for drones, based on their attributes.
-	 * This function is designed to handle situations where drone statistics need to be calculated and presented.
-	 * It conditionally adds an import statement for the statistics module if it hasn't been added already.
-	 * Then, it compiles lists of formatted drone attribute statements and drone names for statistical analysis.
-	 * These lists are used to build a Python code block that calls a statistics function with the compiled data.
 	 *
 	 * @param program The DroneProgram instance containing all the drone information.
 	 * @param drones The list of CreateDrone instances for which statistics will be generated.
@@ -178,7 +211,7 @@ class DomainmodelGenerator extends AbstractGenerator {
 	 * @param imports A list of import statements accumulated so far. This function may add to it if necessary.
 	 */
 		
-	private def createStat2(DroneProgram program, EList<CreateDrone> drones, StringBuilder stringBuilder, List<String> imports) {
+	private def createStat(DroneProgram program, EList<CreateDrone> drones, StringBuilder stringBuilder, List<String> imports) {
 	    // Early return if the program does not have multiple drones and the drones list is empty
 	    if (!hasMultipleDrones(program) && drones.empty) {
 	        return
@@ -216,26 +249,31 @@ class DomainmodelGenerator extends AbstractGenerator {
 	
 	
     /**
-     * Generates the visualization command based on the drone presence and count.
+     * Generates the visualisation command based on the drone presence and count.
      * 
-     * If no drones are present, it visualizes the environment only.
-     * With multiple drones, it visualizes multiple routes and obstacles.
-     * With a single drone, it visualizes the route for that drone.
+     * If no drones are present, it visualises the environment only.
+     * With multiple drones, it visualises multiple routes and obstacles.
+     * With a single drone, it visualises the route for that drone.
      * 
      * @param program The entire drone program being processed.
-     * @param stringBuilder The StringBuilder to append the visualization command.
+     * @param stringBuilder The StringBuilder to append the visualisation command.
      */
 	private def createVisualisation(DroneProgram program, StringBuilder stringBuilder) {
+		val String HINT_VISUALISATION = "visualise environment"
+		
 	    val visualisationOutput = 
 		    if (!hasDrones(program)) {
-		        '''visualise_env(env)'''
+		        '''«FN_VISUALISE_ENVIRONMENT»(«VAR_ENV»)'''
 		    } else if (hasMultipleDrones(program)) {
-		        '''visualize_multiple(grid_sizes, obstacles, starts, goals, paths)'''
+		        '''«FN_VISUALIZE_MULTIPLE»(«VAR_GRID», «VAR_OBSTACLE», «VAR_START», «VAR_GOAL», «VAR_PATH»)'''
 		    } else {
-		        '''visualise_route(env, start, goal, path)'''
+		        '''«FN_VISUALISE_ROUTE»(«VAR_ENV», «VAR_START», «VAR_GOAL», «VAR_PATH»)'''
 		    }
 	    
-	    stringBuilder.append('\n').append(visualisationOutput)
+	    stringBuilder
+	    	.append('\n')
+	    	.append(getComment(HINT_VISUALISATION))
+	    	.append(visualisationOutput)
 	}
 	
     /**
@@ -248,7 +286,8 @@ class DomainmodelGenerator extends AbstractGenerator {
      * @param stringBuilder The StringBuilder to append the obstacle setup commands.
      */
 	private def createObstacle(DroneProgram program, EList<CreateObstacle> obstacles, StringBuilder stringBuilder) {
-	    var sb = new StringBuilder();	    
+		val String HINT_OBSTACLE = "define obstacle coordinates"
+		
 		var List<String> obstacleCoordinates = newArrayList			
 		for (CreateObstacle obstacle : obstacles ) {
 			if (obstacle.path !== null) {
@@ -260,7 +299,8 @@ class DomainmodelGenerator extends AbstractGenerator {
 		}		
 		stringBuilder		
 			.append('\n')
-			.append('''obstacles = [«obstacleCoordinates.join(',')»]''')
+			.append(getComment(HINT_OBSTACLE))
+			.append('''«VAR_OBSTACLE» = [«obstacleCoordinates.join(',')»]''')
 	}
 	
 //		private def void getCoordinatesFromFile(DroneProgram program, CreateObstacle obstacle, List<String> obstacleCoordinates) {
@@ -315,10 +355,13 @@ class DomainmodelGenerator extends AbstractGenerator {
      * @param stringBuilder The StringBuilder to append the map setup commands.
      */
 	private def createMapCommand(DroneProgram program, CreateMap map, StringBuilder stringBuilder) {    	
+    	val String HINT_MAP = "define grid size"
+    	
     	val String mapArea = getCoordinate(map.getArea())    	
         stringBuilder
 	    	.append('\n')
-	    	.append('''grid_sizes = «mapArea»''')
+	    	.append(getComment(HINT_MAP))
+	    	.append('''«VAR_GRID» = «mapArea»''')
 	}
 	
     /**
@@ -334,17 +377,23 @@ class DomainmodelGenerator extends AbstractGenerator {
 	    // Early return if no drones are being simulated
 	    if (drones.empty) return
 	    
+	    val String HINT_START= "define drone start coordinates"
+	    val String HINT_GOAL = "define drone goal coordinates"
+	    
 	    val droneStartCoordinates = drones.map[getCoordinate(start)].join(',')
 	    val droneEndCoordinates = drones.map[getCoordinate(end)].join(',')
 	    
-	    val isMultipleDrones = drones.size > 1
-	    val startsLabel = if (isMultipleDrones) "starts" else "start"
-	    val goalsLabel = if (isMultipleDrones) "goals" else "goal"
+	    val isMultipleDrones = drones.size > 1	    
+	    val startCoordsFormatted = if (isMultipleDrones) '''[«droneStartCoordinates»]''' else droneStartCoordinates
+	    val endCoordsFormatted = if (isMultipleDrones) '''[«droneEndCoordinates»]''' else droneEndCoordinates
 	    
-	    stringBuilder.append('\n')
-	                 .append('''«startsLabel» = [«droneStartCoordinates»]''')
-	                 .append('\n')
-	                 .append('''«goalsLabel» = [«droneEndCoordinates»]''')
+	    stringBuilder
+	    	.append('\n')
+			.append(getComment(HINT_START))
+			.append('''«VAR_START» = «startCoordsFormatted»''')
+	    	.append('\n')			
+			.append(getComment(HINT_GOAL))
+			.append('''«VAR_GOAL» = «endCoordsFormatted»''')
 	}
 	
     /**
@@ -378,6 +427,10 @@ class DomainmodelGenerator extends AbstractGenerator {
     	return getEnvironmentDrones(program).size > 0
     }
     
+    private def getComment(String message) {
+    	return String.format("\n# %s\n", message)
+    }
+    
     /**
 	 * Returns the total mass of the drone, including the mass of its payload if it has any.
 	 * 
@@ -391,5 +444,26 @@ class DomainmodelGenerator extends AbstractGenerator {
 	    }
 	    return totalMass
 	}
+	
+    public static def copyAdditionalFiles() {
+    	val destinationDirectory = ""
+        val List<String> sourceFilePaths = List.of(
+            "/templates/astar.py",
+            "/templates/grid_utilities.py",
+            "/templates/statistics.py",
+            "/templates/visualization.py"
+            // Add other file paths here if needed
+        );
+        for (String sourceFilePath : sourceFilePaths) {
+            val Path sourcePath = Paths.get(sourceFilePath);
+            val Path destinationPath = Paths.get(destinationDirectory, sourcePath.getFileName().toString());
+            try {
+                Files.copy(sourcePath, destinationPath, StandardCopyOption.REPLACE_EXISTING);
+            } catch (IOException e) {
+                e.printStackTrace();
+                // Handle the exception as needed, maybe log an error or notify the user
+            }
+        }
+    }
 	    
 }

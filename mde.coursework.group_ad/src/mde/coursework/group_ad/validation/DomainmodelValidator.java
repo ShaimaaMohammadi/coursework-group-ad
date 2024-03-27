@@ -40,7 +40,6 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
     @Check
     public void checkDroneStartEndNotSame(CreateDrone drone) {
         if (drone.getStart() != null && drone.getEnd() != null) {
-            // Use helper methods to extract coordinates
             Integer startX = extractX(drone.getStart());
             Integer startY = extractY(drone.getStart());
             Integer startZ = extractZ(drone.getStart());
@@ -49,7 +48,6 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
             Integer endY = extractY(drone.getEnd());
             Integer endZ = extractZ(drone.getEnd());
 
-            // Check if start and end coordinates are the same
             boolean sameCoordinates = startX.equals(endX) && startY.equals(endY) && (startZ == null ? endZ == null : startZ.equals(endZ));
 
             if (sameCoordinates) {
@@ -177,15 +175,12 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
     @Check
     public void checkUnusedObstacles(CreateObstacle obstacle) {
         boolean isUsed = false;
-        // Again, assuming 'getContainingModel' helps you reach the root of your model from an obstacle.
     	DroneProgram model = (DroneProgram) obstacle.eContainer();
         
         if (model != null) {
-            // Loop through all environments to check if the obstacle is used
             for (Element element : model.getElements()) {
                 if (element instanceof BuildEnvironment) {
                     BuildEnvironment env = (BuildEnvironment) element;
-                    // Check if the obstacle is in the list of obstacles for this environment
                     if (env.getObstacles().contains(obstacle)) {
                         isUsed = true;
                         break;
@@ -209,7 +204,6 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
         if (buildEnvironmentCount > 1) {
             error("Only one BuildEnvironment can be defined.",
                   program,
-                  // Assuming you have a feature in DroneProgram that holds elements. Adjust as necessary.
                   DomainmodelPackage.Literals.DRONE_PROGRAM__ELEMENTS, 
                   MULTIPLE_BUILD_ENVIRONMENTS);
         }
@@ -224,7 +218,6 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
         if (!foundBuildEnvironment) {
             warning("No BuildEnvironment defined.",
                     program,
-                    // Assuming DroneProgram has a suitable feature to attach this warning to. Adjust as necessary.
                     DomainmodelPackage.Literals.DRONE_PROGRAM__ELEMENTS,
                     NO_BUILD_ENVIRONMENT);
         }
@@ -241,7 +234,6 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
                 String name = drone.getName();
                 if (!names.add(name)) {
                     error("Duplicate drone name: " + name, 
-                          // Assuming CreateDrone has a feature 'name', adjust if necessary
                           element, DomainmodelPackage.Literals.CREATE_DRONE__NAME, 
                           "duplicateDroneName");
                 }
@@ -260,7 +252,6 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
                 String name = drone.getName();
                 if (!names.add(name)) {
                     error("Duplicate obstacle name: " + name, 
-                          // Assuming CreateDrone has a feature 'name', adjust if necessary
                           element, DomainmodelPackage.Literals.CREATE_OBSTACLE__NAME, 
                           "duplicateObstacle");
                 }
@@ -279,7 +270,6 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
                 String name = drone.getName();
                 if (!names.add(name)) {
                     error("Duplicate payload name: " + name, 
-                          // Assuming CreateDrone has a feature 'name', adjust if necessary
                           element, DomainmodelPackage.Literals.CREATE_PAYLOAD__NAME, 
                           "duplicatePayload");
                 }
@@ -310,10 +300,10 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
         // Check for duplicate drones
         Set<String> droneIds = new HashSet<>();
         for (CreateDrone drone : environment.getDrones()) {
-            if (!droneIds.add(drone.getName())) { // Assuming each drone has a unique name or ID
+            if (!droneIds.add(drone.getName())) {
                 error("Duplicate drone found: " + drone.getName(), 
                       environment, // The EObject that has the issue
-                      DomainmodelPackage.Literals.BUILD_ENVIRONMENT__DRONES, // Feature of that EObject, adjust as necessary
+                      DomainmodelPackage.Literals.BUILD_ENVIRONMENT__DRONES,
                       DUPLICATE_DRONE_ID);
             }
         }
@@ -321,10 +311,10 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
         // Check for duplicate obstacles
         Set<String> obstacleIds = new HashSet<>();
         for (CreateObstacle obstacle : environment.getObstacles()) {
-            if (!obstacleIds.add(obstacle.getName())) { // Assuming each obstacle has a unique name or ID
+            if (!obstacleIds.add(obstacle.getName())) { 
                 error("Duplicate obstacle found: " + obstacle.getName(), 
                       environment, // The EObject that has the issue
-                      DomainmodelPackage.Literals.BUILD_ENVIRONMENT__OBSTACLES, // Feature of that EObject, adjust as necessary
+                      DomainmodelPackage.Literals.BUILD_ENVIRONMENT__OBSTACLES,
                       DUPLICATE_OBSTACLE_ID);
             }
         }
@@ -409,119 +399,27 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
         // Return null or a default value for 2D coordinates
         return null;
     }
-
-}    
-//    @Check
-//    public void checkDronePropertiesForPrintDroneStats(PrintDroneStats printDroneStats) {
-//        for (CreateDrone drone : printDroneStats.getDrones()) {
-//            if (drone.getDroneName() == null || drone.getMass() == 0 || drone.getSpeed() == 0 || drone.getEnergy() == 0) {
-//                error("When printing drone " + drone.getName() + " stats, 'name', 'mass', 'speed', and 'energy' must be specified with value greater than 0.",
-//                      DomainmodelPackage.Literals.PRINT_DRONE_STATS__DRONES);
-//            }
-//        }
-//    }
-
-    
     
 //    @Check
-//    public void checkDronePathExists(BuildEnvironment environment) {
-//        for (CreateDrone drone : environment.getDrones()) {
-//            if (!pathExists(drone, environment)) {
-//                warning("No path found for drone from start to end considering obstacles",
-//                		DomainmodelPackage.Literals.CREATE_DRONE__NAME);
-//            }
-//        }
-//    }
+//    public void checkDronesHaveEssentialPropertiesWhenStatsTrue(BuildEnvironment environment) {
+//        if (environment.isStats()) { // Check if stats is true
+//            for (CreateDrone drone : environment.getDrones()) {
+//                // Validate that each drone has a non-null and non-empty name, and non-null mass, speed, and energy.
+//                boolean hasName = drone.getDroneName() != null && !drone.getDroneName().isEmpty();
+//                boolean hasMass = drone.getMass() != null;
+//                boolean hasSpeed = drone.getSpeed() != null;
+//                boolean hasEnergy = drone.getEnergy() != null;
 //
-//    private boolean pathExists(CreateDrone drone, BuildEnvironment environment) {
-//        var start = drone.getStart().getSimple();
-//        var end = drone.getEnd().getSimple();
-//
-//        var startNode = new Node3(start.getX(), start.getY(), start.getZ());
-//        var endNode = new Node3(end.getX(), end.getY(), end.getZ());
-//
-//        // Assuming getArea returns an object with getSimple that in turn provides getX, getY, and getZ
-//        var areaDimensions = environment.getMap().getArea().getSimple();
-//        // This creates an array with the dimensions of the area
-//        int[] area = {areaDimensions.getX(), areaDimensions.getY(), areaDimensions.getZ()};
-//        
-//        var obstacles = mapObstaclesMapper(environment);
-//        
-//        // Set the environment and cast it to the correct type based on dimensions
-//        Object env = EnvironmentManager.setEnvironment(area, obstacles);
-//        
-//        List<Node3> nodes = Collections.emptyList(); // Initialize nodes as empty
-//        
-//        // Check if the environment is 3D and cast to int[][][] before passing to aStar
-//        if (area.length == 3 && env instanceof int[][][]) {
-//            nodes = AStarPathfinding3D.aStar(startNode, endNode, (int[][][]) env);
-//        }
-//        // Add additional checks and handling here for other dimensions if necessary
-//        
-//        return nodes.size() > 0;
-//    }
-//
-//    
-//    
-//    private int[][] mapObstaclesMapper(BuildEnvironment environment) {
-//        // Assuming each obstacle can have multiple coordinates, but we use the first one for this example
-//        int[][] obstacles = new int[environment.getObstacles().size()][3];
-//        for (int i = 0; i < environment.getObstacles().size(); i++) {
-//            var obstacle = environment.getObstacles().get(i);
-//            // Assuming obstacle has a method to get its coordinates and we're only interested in the first coordinate
-//            var coordinate = obstacle.getCoordinates().get(0);
-//            obstacles[i][0] = coordinate.getSimple().getX();
-//            obstacles[i][1] = coordinate.getSimple().getY();
-//            obstacles[i][2] = coordinate.getSimple().getZ();
-//        }
-//        return obstacles;
-//    }
-    
-//    @Check
-//    public void checkCoordinateConsistency(BuildEnvironment environment) {
-//        CreateMap map = environment.getMap();
-//        if (map == null) return; // Ensures there is a map to compare against.
-//        boolean isMap3D = isMap3D(map);
-//        // Check drones for coordinate consistency
-//        for (CreateDrone drone : environment.getDrones()) {
-//            if (isCoordinateDimensionInconsistent(drone.getStart(), isMap3D)) {
-//                error("Drone start coordinates dimensionality does not match map's",
-//                      DomainmodelPackage.Literals.CREATE_DRONE__START,
-//                      ValidationMessageAcceptor.INSIGNIFICANT_INDEX,
-//                      "drone-start-coordinate-consistency-error");
-//            }
-//            if (isCoordinateDimensionInconsistent(drone.getEnd(), isMap3D)) {
-//                error("Drone end coordinates dimensionality does not match map's",
-//                      DomainmodelPackage.Literals.CREATE_DRONE__END,
-//                      ValidationMessageAcceptor.INSIGNIFICANT_INDEX,
-//                      "drone-end-coordinate-consistency-error");
-//            }
-//        }
-//        
-//        // Check obstacles for coordinate consistency
-//        for (CreateObstacle obstacle : environment.getObstacles()) {
-//            for (Coordinates coords : obstacle.getCoordinates()) {
-//                if (isCoordinateDimensionInconsistent(coords, isMap3D)) {
-//                    error("Obstacle coordinates dimensionality does not match map's",
-//                          DomainmodelPackage.Literals.CREATE_OBSTACLE__COORDINATES,
-//                          ValidationMessageAcceptor.INSIGNIFICANT_INDEX,
-//                          "obstacle-coordinate-consistency-error");
-//                    break; // Report once per obstacle
+//                if (!hasName || !hasMass || !hasSpeed || !hasEnergy) {
+//                    error("When stats is true, all drones must have name, mass, speed, and energy properties",
+//                          DomainmodelPackage.Literals.BUILD_ENVIRONMENT__DRONES,
+//                          drone.hashCode()); // Unique identifier for the drone object
 //                }
 //            }
 //        }
 //    }
-//    
-//    private boolean isMap3D(CreateMap map) {
-//            Integer mapZ = extractZ(map.getArea());
-//            return mapZ != null;
-//        }
-//     
-//        private boolean isCoordinateDimensionInconsistent(Coordinates coordinates, boolean isMap3D) {
-//            Integer z = extractZ(coordinates);
-//            // If the map is 3D, then Z should not be null. If the map is 2D, then Z should be null.
-//            return (isMap3D && z == null) || (!isMap3D && z != null);
-//        }
-//    
+
+}    
+
 	
 	
