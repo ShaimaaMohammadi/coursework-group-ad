@@ -127,7 +127,7 @@ def visualize_2d_route(grid, start, goal, path):
 
 def visualise_route(grid, start, goal, path):
     if path is None or not path:
-        print("No possible path found")
+        print("No possible path found for the drone")
         return
 
     mode = grid.ndim
@@ -307,15 +307,36 @@ def visualize_multiple_3d(grid_sizes, obstacles, starts, goals, paths):
     plt.show()  # Display the animation
 
 
-def visualize_multiple(grid_sizes, obstacles, starts, goals, paths):
-    if paths is None or not paths or all(path is None for path in paths):
-        print("No possible path found")
-        return
+def filter_drones_with_paths(starts, goals, paths):
+    valid_starts, valid_goals, valid_paths = [], [], []
+    for idx, path in enumerate(paths):
+        if path is None:
+            print(f"No possible path found for drone with start {starts[idx]} and goal {goals[idx]}.")
+        else:
+            valid_starts.append(starts[idx])
+            valid_goals.append(goals[idx])
+            valid_paths.append(path)
 
+    return valid_starts, valid_goals, valid_paths
+
+
+def select_visualization_mode(grid_sizes, obstacles, starts, goals, paths):
     mode = len(grid_sizes)
-
     if mode == 2:
         visualize_multiple_2d(grid_sizes, obstacles, starts, goals, paths)
     elif mode == 3:
         visualize_multiple_3d(grid_sizes, obstacles, starts, goals, paths)
 
+
+def visualize_multiple(grid_sizes, obstacles, starts, goals, paths):
+    if paths is None or not paths:
+        print("No possible path found for any drone")
+        return
+
+    valid_starts, valid_goals, valid_paths = filter_drones_with_paths(starts, goals, paths)
+
+    if not valid_paths:
+        print("No drones have valid paths after filtering")
+        return
+
+    select_visualization_mode(grid_sizes, obstacles, valid_starts, valid_goals, valid_paths)
