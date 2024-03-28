@@ -11,6 +11,10 @@ import org.eclipse.xtext.IGrammarAccess;
 import org.eclipse.xtext.RuleCall;
 import org.eclipse.xtext.nodemodel.INode;
 import org.eclipse.xtext.serializer.analysis.GrammarAlias.AbstractElementAlias;
+import org.eclipse.xtext.serializer.analysis.GrammarAlias.AlternativeAlias;
+import org.eclipse.xtext.serializer.analysis.GrammarAlias.GroupAlias;
+import org.eclipse.xtext.serializer.analysis.GrammarAlias.TokenAlias;
+import org.eclipse.xtext.serializer.analysis.ISyntacticSequencerPDAProvider.ISynNavigable;
 import org.eclipse.xtext.serializer.analysis.ISyntacticSequencerPDAProvider.ISynTransition;
 import org.eclipse.xtext.serializer.sequencer.AbstractSyntacticSequencer;
 
@@ -18,10 +22,44 @@ import org.eclipse.xtext.serializer.sequencer.AbstractSyntacticSequencer;
 public class DomainmodelSyntacticSequencer extends AbstractSyntacticSequencer {
 
 	protected DomainmodelGrammarAccess grammarAccess;
+	protected AbstractElementAlias match_BuildEnvironment___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4___RightParenthesisKeyword_3_1___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a__p___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a__a;
+	protected AbstractElementAlias match_BuildEnvironment___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q__p__a;
+	protected AbstractElementAlias match_BuildEnvironment___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a;
+	protected AbstractElementAlias match_BuildEnvironment___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4___RightParenthesisKeyword_3_1___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a__p___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a__a;
+	protected AbstractElementAlias match_BuildEnvironment___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4___RightParenthesisKeyword_3_1_q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p__a;
+	protected AbstractElementAlias match_BuildEnvironment___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a;
+	protected AbstractElementAlias match_BuildEnvironment___RightParenthesisKeyword_3_1___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a__p;
+	protected AbstractElementAlias match_BuildEnvironment___RightParenthesisKeyword_3_1___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a__p;
+	protected AbstractElementAlias match_BuildEnvironment___RightParenthesisKeyword_3_1___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a__p;
+	protected AbstractElementAlias match_BuildEnvironment___RightParenthesisKeyword_3_1_or___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4___or___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4____p;
+	protected AbstractElementAlias match_BuildEnvironment___RightParenthesisKeyword_3_1_q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p;
+	protected AbstractElementAlias match_BuildEnvironment___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p;
+	protected AbstractElementAlias match_BuildEnvironment___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q__p;
+	protected AbstractElementAlias match_BuildEnvironment___RightSquareBracketKeyword_1_4___RightParenthesisKeyword_3_1_q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p_ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2__a;
+	protected AbstractElementAlias match_BuildEnvironment___RightSquareBracketKeyword_1_4___RightParenthesisKeyword_3_1_q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p_ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2__p;
+	protected AbstractElementAlias match_BuildEnvironment___RightSquareBracketKeyword_2_4___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q__p_DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2__a;
+	protected AbstractElementAlias match_BuildEnvironment___RightSquareBracketKeyword_2_4___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q__p_DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2__p;
 	
 	@Inject
 	protected void init(IGrammarAccess access) {
 		grammarAccess = (DomainmodelGrammarAccess) access;
+		match_BuildEnvironment___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4___RightParenthesisKeyword_3_1___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a__p___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a__a = new GroupAlias(true, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getDronesKeyword_2_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_4()), new GroupAlias(true, false, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightParenthesisKeyword_3_1()), new GroupAlias(true, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getObstaclesKeyword_1_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_1_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_1_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_1_4()))), new GroupAlias(true, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getDronesKeyword_2_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_4())));
+		match_BuildEnvironment___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q__p__a = new GroupAlias(true, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getDronesKeyword_2_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_4()), new GroupAlias(true, false, new TokenAlias(false, true, grammarAccess.getBuildEnvironmentAccess().getRightParenthesisKeyword_3_1()), new GroupAlias(false, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getObstaclesKeyword_1_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_1_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_1_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_1_4()))));
+		match_BuildEnvironment___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a = new GroupAlias(true, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getDronesKeyword_2_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_4()));
+		match_BuildEnvironment___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4___RightParenthesisKeyword_3_1___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a__p___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a__a = new GroupAlias(true, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getObstaclesKeyword_1_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_1_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_1_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_1_4()), new GroupAlias(true, false, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightParenthesisKeyword_3_1()), new GroupAlias(true, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getDronesKeyword_2_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_4()))), new GroupAlias(true, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getObstaclesKeyword_1_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_1_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_1_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_1_4())));
+		match_BuildEnvironment___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4___RightParenthesisKeyword_3_1_q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p__a = new GroupAlias(true, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getObstaclesKeyword_1_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_1_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_1_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_1_4()), new GroupAlias(true, false, new TokenAlias(false, true, grammarAccess.getBuildEnvironmentAccess().getRightParenthesisKeyword_3_1()), new GroupAlias(false, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getDronesKeyword_2_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_4()))));
+		match_BuildEnvironment___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a = new GroupAlias(true, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getObstaclesKeyword_1_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_1_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_1_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_1_4()));
+		match_BuildEnvironment___RightParenthesisKeyword_3_1___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a__p = new GroupAlias(true, false, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightParenthesisKeyword_3_1()), new GroupAlias(true, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getDronesKeyword_2_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_4())));
+		match_BuildEnvironment___RightParenthesisKeyword_3_1___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a__p = new GroupAlias(true, false, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightParenthesisKeyword_3_1()), new GroupAlias(true, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getObstaclesKeyword_1_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_1_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_1_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_1_4())), new GroupAlias(true, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getDronesKeyword_2_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_4())));
+		match_BuildEnvironment___RightParenthesisKeyword_3_1___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a__p = new GroupAlias(true, false, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightParenthesisKeyword_3_1()), new GroupAlias(true, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getObstaclesKeyword_1_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_1_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_1_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_1_4())));
+		match_BuildEnvironment___RightParenthesisKeyword_3_1_or___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4___or___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4____p = new AlternativeAlias(true, false, new GroupAlias(false, false, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getDronesKeyword_2_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_4())), new GroupAlias(false, false, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getObstaclesKeyword_1_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_1_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_1_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_1_4())), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightParenthesisKeyword_3_1()));
+		match_BuildEnvironment___RightParenthesisKeyword_3_1_q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p = new GroupAlias(true, false, new TokenAlias(false, true, grammarAccess.getBuildEnvironmentAccess().getRightParenthesisKeyword_3_1()), new GroupAlias(false, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getDronesKeyword_2_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_4())));
+		match_BuildEnvironment___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p = new GroupAlias(true, false, new TokenAlias(false, true, grammarAccess.getBuildEnvironmentAccess().getRightParenthesisKeyword_3_1()), new GroupAlias(false, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getObstaclesKeyword_1_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_1_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_1_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_1_4())), new GroupAlias(false, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getDronesKeyword_2_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_4())));
+		match_BuildEnvironment___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q__p = new GroupAlias(true, false, new TokenAlias(false, true, grammarAccess.getBuildEnvironmentAccess().getRightParenthesisKeyword_3_1()), new GroupAlias(false, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getObstaclesKeyword_1_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_1_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_1_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_1_4())));
+		match_BuildEnvironment___RightSquareBracketKeyword_1_4___RightParenthesisKeyword_3_1_q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p_ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2__a = new GroupAlias(true, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_1_4()), new GroupAlias(true, false, new TokenAlias(false, true, grammarAccess.getBuildEnvironmentAccess().getRightParenthesisKeyword_3_1()), new GroupAlias(false, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getDronesKeyword_2_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_4()))), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getObstaclesKeyword_1_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_1_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_1_2()));
+		match_BuildEnvironment___RightSquareBracketKeyword_1_4___RightParenthesisKeyword_3_1_q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p_ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2__p = new GroupAlias(true, false, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_1_4()), new GroupAlias(true, false, new TokenAlias(false, true, grammarAccess.getBuildEnvironmentAccess().getRightParenthesisKeyword_3_1()), new GroupAlias(false, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getDronesKeyword_2_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_4()))), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getObstaclesKeyword_1_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_1_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_1_2()));
+		match_BuildEnvironment___RightSquareBracketKeyword_2_4___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q__p_DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2__a = new GroupAlias(true, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_4()), new GroupAlias(true, false, new TokenAlias(false, true, grammarAccess.getBuildEnvironmentAccess().getRightParenthesisKeyword_3_1()), new GroupAlias(false, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getObstaclesKeyword_1_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_1_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_1_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_1_4()))), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getDronesKeyword_2_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_2()));
+		match_BuildEnvironment___RightSquareBracketKeyword_2_4___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q__p_DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2__p = new GroupAlias(true, false, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_4()), new GroupAlias(true, false, new TokenAlias(false, true, grammarAccess.getBuildEnvironmentAccess().getRightParenthesisKeyword_3_1()), new GroupAlias(false, true, new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getObstaclesKeyword_1_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_1_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_1_2()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_1_4()))), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getDronesKeyword_2_0()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_1()), new TokenAlias(false, false, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_2()));
 	}
 	
 	@Override
@@ -36,8 +74,319 @@ public class DomainmodelSyntacticSequencer extends AbstractSyntacticSequencer {
 		List<INode> transitionNodes = collectNodes(fromNode, toNode);
 		for (AbstractElementAlias syntax : transition.getAmbiguousSyntaxes()) {
 			List<INode> syntaxNodes = getNodesFor(transitionNodes, syntax);
-			acceptNodes(getLastNavigableState(), syntaxNodes);
+			if (match_BuildEnvironment___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4___RightParenthesisKeyword_3_1___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a__p___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a__a.equals(syntax))
+				emit_BuildEnvironment___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4___RightParenthesisKeyword_3_1___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a__p___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a__a(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_BuildEnvironment___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q__p__a.equals(syntax))
+				emit_BuildEnvironment___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q__p__a(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_BuildEnvironment___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a.equals(syntax))
+				emit_BuildEnvironment___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_BuildEnvironment___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4___RightParenthesisKeyword_3_1___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a__p___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a__a.equals(syntax))
+				emit_BuildEnvironment___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4___RightParenthesisKeyword_3_1___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a__p___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a__a(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_BuildEnvironment___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4___RightParenthesisKeyword_3_1_q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p__a.equals(syntax))
+				emit_BuildEnvironment___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4___RightParenthesisKeyword_3_1_q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p__a(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_BuildEnvironment___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a.equals(syntax))
+				emit_BuildEnvironment___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_BuildEnvironment___RightParenthesisKeyword_3_1___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a__p.equals(syntax))
+				emit_BuildEnvironment___RightParenthesisKeyword_3_1___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a__p(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_BuildEnvironment___RightParenthesisKeyword_3_1___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a__p.equals(syntax))
+				emit_BuildEnvironment___RightParenthesisKeyword_3_1___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a__p(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_BuildEnvironment___RightParenthesisKeyword_3_1___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a__p.equals(syntax))
+				emit_BuildEnvironment___RightParenthesisKeyword_3_1___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a__p(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_BuildEnvironment___RightParenthesisKeyword_3_1_or___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4___or___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4____p.equals(syntax))
+				emit_BuildEnvironment___RightParenthesisKeyword_3_1_or___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4___or___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4____p(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_BuildEnvironment___RightParenthesisKeyword_3_1_q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p.equals(syntax))
+				emit_BuildEnvironment___RightParenthesisKeyword_3_1_q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_BuildEnvironment___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p.equals(syntax))
+				emit_BuildEnvironment___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_BuildEnvironment___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q__p.equals(syntax))
+				emit_BuildEnvironment___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q__p(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_BuildEnvironment___RightSquareBracketKeyword_1_4___RightParenthesisKeyword_3_1_q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p_ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2__a.equals(syntax))
+				emit_BuildEnvironment___RightSquareBracketKeyword_1_4___RightParenthesisKeyword_3_1_q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p_ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2__a(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_BuildEnvironment___RightSquareBracketKeyword_1_4___RightParenthesisKeyword_3_1_q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p_ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2__p.equals(syntax))
+				emit_BuildEnvironment___RightSquareBracketKeyword_1_4___RightParenthesisKeyword_3_1_q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p_ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2__p(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_BuildEnvironment___RightSquareBracketKeyword_2_4___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q__p_DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2__a.equals(syntax))
+				emit_BuildEnvironment___RightSquareBracketKeyword_2_4___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q__p_DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2__a(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_BuildEnvironment___RightSquareBracketKeyword_2_4___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q__p_DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2__p.equals(syntax))
+				emit_BuildEnvironment___RightSquareBracketKeyword_2_4___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q__p_DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2__p(semanticObject, getLastNavigableState(), syntaxNodes);
+			else acceptNodes(getLastNavigableState(), syntaxNodes);
 		}
 	}
 
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     (
+	  *         'drones' 
+	  *         '=' 
+	  *         '[' 
+	  *         ']' 
+	  *         (')' ('obstacles' '=' '[' ']')*)+ 
+	  *         ('drones' '=' '[' ']')*
+	  *     )*
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     stats=BOOL (')' ('obstacles' '=' '[' ']')*)+ ('drones' '=' '[' ']')* (ambiguity) 'drones' '=' '[' drones+=[CreateDrone|ID]
+	 
+	 * </pre>
+	 */
+	protected void emit_BuildEnvironment___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4___RightParenthesisKeyword_3_1___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a__p___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a__a(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     ('drones' '=' '[' ']' (')'? ('obstacles' '=' '[' ']')?)+)*
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     drones+=[CreateDrone|ID] ']' (')'? ('obstacles' '=' '[' ']')?)+ (ambiguity) 'run environment' '(' 'map' '=' map=[CreateMap|ID]
+	 *     drones+=[CreateDrone|ID] ']' (')'? ('obstacles' '=' '[' ']')?)+ (ambiguity) 'stats' '=' stats=BOOL
+	 *     drones+=[CreateDrone|ID] ']' (')'? ('obstacles' '=' '[' ']')?)+ (ambiguity) (rule end)
+	 
+	 * </pre>
+	 */
+	protected void emit_BuildEnvironment___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q__p__a(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     ('drones' '=' '[' ']')*
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     stats=BOOL (')' ('obstacles' '=' '[' ']')*)+ (ambiguity) ('drones' '=' '[' ']' (')' ('obstacles' '=' '[' ']')*)+ (ambiguity))* 'drones' '=' '[' drones+=[CreateDrone|ID]
+	 
+	 * </pre>
+	 */
+	protected void emit_BuildEnvironment___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     (
+	  *         'obstacles' 
+	  *         '=' 
+	  *         '[' 
+	  *         ']' 
+	  *         (')' ('drones' '=' '[' ']')*)+ 
+	  *         ('obstacles' '=' '[' ']')*
+	  *     )*
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     stats=BOOL (')' ('drones' '=' '[' ']')*)+ ('obstacles' '=' '[' ']')* (ambiguity) 'obstacles' '=' '[' obstacles+=[CreateObstacle|ID]
+	 
+	 * </pre>
+	 */
+	protected void emit_BuildEnvironment___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4___RightParenthesisKeyword_3_1___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a__p___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a__a(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     ('obstacles' '=' '[' ']' (')'? ('drones' '=' '[' ']')?)+)*
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     obstacles+=[CreateObstacle|ID] ']' (')'? ('drones' '=' '[' ']')?)+ (ambiguity) 'run environment' '(' 'map' '=' map=[CreateMap|ID]
+	 *     obstacles+=[CreateObstacle|ID] ']' (')'? ('drones' '=' '[' ']')?)+ (ambiguity) 'stats' '=' stats=BOOL
+	 *     obstacles+=[CreateObstacle|ID] ']' (')'? ('drones' '=' '[' ']')?)+ (ambiguity) (rule end)
+	 
+	 * </pre>
+	 */
+	protected void emit_BuildEnvironment___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4___RightParenthesisKeyword_3_1_q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p__a(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     ('obstacles' '=' '[' ']')*
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     stats=BOOL (')' ('drones' '=' '[' ']')*)+ (ambiguity) ('obstacles' '=' '[' ']' (')' ('drones' '=' '[' ']')*)+ (ambiguity))* 'obstacles' '=' '[' obstacles+=[CreateObstacle|ID]
+	 
+	 * </pre>
+	 */
+	protected void emit_BuildEnvironment___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     (')' ('drones' '=' '[' ']')*)+
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     stats=BOOL (ambiguity) ('obstacles' '=' '[' ']')* ('obstacles' '=' '[' ']' (ambiguity) ('obstacles' '=' '[' ']')*)* 'obstacles' '=' '[' obstacles+=[CreateObstacle|ID]
+	 
+	 * </pre>
+	 */
+	protected void emit_BuildEnvironment___RightParenthesisKeyword_3_1___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a__p(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     (')' ('obstacles' '=' '[' ']')* ('drones' '=' '[' ']')*)+
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     stats=BOOL (ambiguity) 'run environment' '(' 'map' '=' map=[CreateMap|ID]
+	 *     stats=BOOL (ambiguity) 'stats' '=' stats=BOOL
+	 *     stats=BOOL (ambiguity) (rule end)
+	 
+	 * </pre>
+	 */
+	protected void emit_BuildEnvironment___RightParenthesisKeyword_3_1___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__a__p(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     (')' ('obstacles' '=' '[' ']')*)+
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     stats=BOOL (ambiguity) ('drones' '=' '[' ']')* ('drones' '=' '[' ']' (ambiguity) ('drones' '=' '[' ']')*)* 'drones' '=' '[' drones+=[CreateDrone|ID]
+	 
+	 * </pre>
+	 */
+	protected void emit_BuildEnvironment___RightParenthesisKeyword_3_1___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__a__p(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     (('obstacles' '=' '[' ']') | ('drones' '=' '[' ']') | ')')+
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     (rule start) (ambiguity) (rule start)
+	 
+	 * </pre>
+	 */
+	protected void emit_BuildEnvironment___RightParenthesisKeyword_3_1_or___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4___or___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4____p(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     (')'? ('drones' '=' '[' ']')?)+
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     (rule start) (ambiguity) 'obstacles' '=' '[' (']' (ambiguity) 'obstacles' '=' '[')* obstacles+=[CreateObstacle|ID]
+	 *     drones+=[CreateDrone|ID] ']' (ambiguity) 'obstacles' '=' '[' (']' (ambiguity) 'obstacles' '=' '[')* obstacles+=[CreateObstacle|ID]
+	 *     map=[CreateMap|ID] (ambiguity) 'obstacles' '=' '[' (']' (ambiguity) 'obstacles' '=' '[')* obstacles+=[CreateObstacle|ID]
+	 *     obstacles+=[CreateObstacle|ID] ']' (ambiguity) ('obstacles' '=' '[' ']' (ambiguity))* 'run environment' '(' 'map' '=' map=[CreateMap|ID]
+	 *     obstacles+=[CreateObstacle|ID] ']' (ambiguity) ('obstacles' '=' '[' ']' (ambiguity))* 'stats' '=' stats=BOOL
+	 *     obstacles+=[CreateObstacle|ID] ']' (ambiguity) ('obstacles' '=' '[' ']' (ambiguity))* (rule end)
+	 
+	 * </pre>
+	 */
+	protected void emit_BuildEnvironment___RightParenthesisKeyword_3_1_q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     (')'? ('obstacles' '=' '[' ']')? ('drones' '=' '[' ']')?)+
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     (rule start) (ambiguity) 'run environment' '(' 'map' '=' map=[CreateMap|ID]
+	 *     (rule start) (ambiguity) 'stats' '=' stats=BOOL
+	 *     (rule start) (ambiguity) (rule start)
+	 *     map=[CreateMap|ID] (ambiguity) 'run environment' '(' 'map' '=' map=[CreateMap|ID]
+	 *     map=[CreateMap|ID] (ambiguity) 'stats' '=' stats=BOOL
+	 *     map=[CreateMap|ID] (ambiguity) (rule end)
+	 
+	 * </pre>
+	 */
+	protected void emit_BuildEnvironment___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     (')'? ('obstacles' '=' '[' ']')?)+
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     (rule start) (ambiguity) 'drones' '=' '[' (']' (ambiguity) 'drones' '=' '[')* drones+=[CreateDrone|ID]
+	 *     drones+=[CreateDrone|ID] ']' (ambiguity) ('drones' '=' '[' ']' (ambiguity))* 'run environment' '(' 'map' '=' map=[CreateMap|ID]
+	 *     drones+=[CreateDrone|ID] ']' (ambiguity) ('drones' '=' '[' ']' (ambiguity))* 'stats' '=' stats=BOOL
+	 *     drones+=[CreateDrone|ID] ']' (ambiguity) ('drones' '=' '[' ']' (ambiguity))* (rule end)
+	 *     map=[CreateMap|ID] (ambiguity) 'drones' '=' '[' (']' (ambiguity) 'drones' '=' '[')* drones+=[CreateDrone|ID]
+	 *     obstacles+=[CreateObstacle|ID] ']' (ambiguity) 'drones' '=' '[' (']' (ambiguity) 'drones' '=' '[')* drones+=[CreateDrone|ID]
+	 
+	 * </pre>
+	 */
+	protected void emit_BuildEnvironment___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q__p(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     (']' (')'? ('drones' '=' '[' ']')?)+ 'obstacles' '=' '[')*
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     (rule start) (')'? ('drones' '=' '[' ']')?)+ 'obstacles' '=' '[' (ambiguity) obstacles+=[CreateObstacle|ID]
+	 *     drones+=[CreateDrone|ID] ']' (')'? ('drones' '=' '[' ']')?)+ 'obstacles' '=' '[' (ambiguity) obstacles+=[CreateObstacle|ID]
+	 *     map=[CreateMap|ID] (')'? ('drones' '=' '[' ']')?)+ 'obstacles' '=' '[' (ambiguity) obstacles+=[CreateObstacle|ID]
+	 
+	 * </pre>
+	 */
+	protected void emit_BuildEnvironment___RightSquareBracketKeyword_1_4___RightParenthesisKeyword_3_1_q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p_ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2__a(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     (']' (')'? ('drones' '=' '[' ']')?)+ 'obstacles' '=' '[')+
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     obstacles+=[CreateObstacle|ID] (ambiguity) obstacles+=[CreateObstacle|ID]
+	 
+	 * </pre>
+	 */
+	protected void emit_BuildEnvironment___RightSquareBracketKeyword_1_4___RightParenthesisKeyword_3_1_q___DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2_RightSquareBracketKeyword_2_4__q__p_ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2__p(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     (']' (')'? ('obstacles' '=' '[' ']')?)+ 'drones' '=' '[')*
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     (rule start) (')'? ('obstacles' '=' '[' ']')?)+ 'drones' '=' '[' (ambiguity) drones+=[CreateDrone|ID]
+	 *     map=[CreateMap|ID] (')'? ('obstacles' '=' '[' ']')?)+ 'drones' '=' '[' (ambiguity) drones+=[CreateDrone|ID]
+	 *     obstacles+=[CreateObstacle|ID] ']' (')'? ('obstacles' '=' '[' ']')?)+ 'drones' '=' '[' (ambiguity) drones+=[CreateDrone|ID]
+	 
+	 * </pre>
+	 */
+	protected void emit_BuildEnvironment___RightSquareBracketKeyword_2_4___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q__p_DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2__a(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     (']' (')'? ('obstacles' '=' '[' ']')?)+ 'drones' '=' '[')+
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     drones+=[CreateDrone|ID] (ambiguity) drones+=[CreateDrone|ID]
+	 
+	 * </pre>
+	 */
+	protected void emit_BuildEnvironment___RightSquareBracketKeyword_2_4___RightParenthesisKeyword_3_1_q___ObstaclesKeyword_1_0_EqualsSignKeyword_1_1_LeftSquareBracketKeyword_1_2_RightSquareBracketKeyword_1_4__q__p_DronesKeyword_2_0_EqualsSignKeyword_2_1_LeftSquareBracketKeyword_2_2__p(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
 }

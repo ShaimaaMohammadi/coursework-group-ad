@@ -921,70 +921,70 @@ ruleBuildEnvironment returns [EObject current=null]
 	leaveRule();
 }:
 	(
-		otherlv_0='run environment'
-		{
-			newLeafNode(otherlv_0, grammarAccess.getBuildEnvironmentAccess().getRunEnvironmentKeyword_0());
-		}
-		otherlv_1='('
-		{
-			newLeafNode(otherlv_1, grammarAccess.getBuildEnvironmentAccess().getLeftParenthesisKeyword_1());
-		}
 		(
+			{ 
+			  getUnorderedGroupHelper().enter(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup());
+			}
 			(
-				{ 
-				  getUnorderedGroupHelper().enter(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2());
-				}
 				(
-					(
-			(
-				{getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 0)}?=>(
-					{
-						getUnorderedGroupHelper().select(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 0);
-					}
-								({true}?=>(otherlv_3='map'
-								{
-									newLeafNode(otherlv_3, grammarAccess.getBuildEnvironmentAccess().getMapKeyword_2_0_0());
-								}
-								otherlv_4='='
-								{
-									newLeafNode(otherlv_4, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_0_1());
-								}
+		(
+			{getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup(), 0)}?=>(
+				{
+					getUnorderedGroupHelper().select(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup(), 0);
+				}
+							({true}?=>(otherlv_1='run environment'
+							{
+								newLeafNode(otherlv_1, grammarAccess.getBuildEnvironmentAccess().getRunEnvironmentKeyword_0_0());
+							}
+							otherlv_2='('
+							{
+								newLeafNode(otherlv_2, grammarAccess.getBuildEnvironmentAccess().getLeftParenthesisKeyword_0_1());
+							}
+							otherlv_3='map'
+							{
+								newLeafNode(otherlv_3, grammarAccess.getBuildEnvironmentAccess().getMapKeyword_0_2());
+							}
+							otherlv_4='='
+							{
+								newLeafNode(otherlv_4, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_0_3());
+							}
+							(
 								(
-									(
-										{
-											if ($current==null) {
-												$current = createModelElement(grammarAccess.getBuildEnvironmentRule());
-											}
+									{
+										if ($current==null) {
+											$current = createModelElement(grammarAccess.getBuildEnvironmentRule());
 										}
-										otherlv_5=RULE_ID
-										{
-											newLeafNode(otherlv_5, grammarAccess.getBuildEnvironmentAccess().getMapCreateMapCrossReference_2_0_2_0());
-										}
-									)
+									}
+									otherlv_5=RULE_ID
+									{
+										newLeafNode(otherlv_5, grammarAccess.getBuildEnvironmentAccess().getMapCreateMapCrossReference_0_4_0());
+									}
 								)
-								))
-					{ 
-						getUnorderedGroupHelper().returnFromSelection(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2());
-					}
-				)
-			)|
-			(
-				{getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 1)}?=>(
-					{
-						getUnorderedGroupHelper().select(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 1);
-					}
-								({true}?=>(otherlv_6='obstacles'
-								{
-									newLeafNode(otherlv_6, grammarAccess.getBuildEnvironmentAccess().getObstaclesKeyword_2_1_0());
-								}
-								otherlv_7='='
-								{
-									newLeafNode(otherlv_7, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_1_1());
-								}
-								otherlv_8='['
-								{
-									newLeafNode(otherlv_8, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_1_2());
-								}
+							)
+							))
+				{ 
+					getUnorderedGroupHelper().returnFromSelection(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup());
+				}
+			)
+		)|
+		(
+			{getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup(), 1)}?=>(
+				{
+					getUnorderedGroupHelper().select(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup(), 1);
+				}
+							({true}?=>(otherlv_6='obstacles'
+							{
+								newLeafNode(otherlv_6, grammarAccess.getBuildEnvironmentAccess().getObstaclesKeyword_1_0());
+							}
+							otherlv_7='='
+							{
+								newLeafNode(otherlv_7, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_1_1());
+							}
+							otherlv_8='['
+							{
+								newLeafNode(otherlv_8, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_1_2());
+							}
+							(
 								(
 									(
 										{
@@ -994,14 +994,14 @@ ruleBuildEnvironment returns [EObject current=null]
 										}
 										otherlv_9=RULE_ID
 										{
-											newLeafNode(otherlv_9, grammarAccess.getBuildEnvironmentAccess().getObstaclesCreateObstacleCrossReference_2_1_3_0());
+											newLeafNode(otherlv_9, grammarAccess.getBuildEnvironmentAccess().getObstaclesCreateObstacleCrossReference_1_3_0_0());
 										}
 									)
 								)
 								(
 									otherlv_10=','
 									{
-										newLeafNode(otherlv_10, grammarAccess.getBuildEnvironmentAccess().getCommaKeyword_2_1_4_0());
+										newLeafNode(otherlv_10, grammarAccess.getBuildEnvironmentAccess().getCommaKeyword_1_3_1_0());
 									}
 									(
 										(
@@ -1012,38 +1012,40 @@ ruleBuildEnvironment returns [EObject current=null]
 											}
 											otherlv_11=RULE_ID
 											{
-												newLeafNode(otherlv_11, grammarAccess.getBuildEnvironmentAccess().getObstaclesCreateObstacleCrossReference_2_1_4_1_0());
+												newLeafNode(otherlv_11, grammarAccess.getBuildEnvironmentAccess().getObstaclesCreateObstacleCrossReference_1_3_1_1_0());
 											}
 										)
 									)
 								)*
-								otherlv_12=']'
-								{
-									newLeafNode(otherlv_12, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_1_5());
-								}
-								))
-					{ 
-						getUnorderedGroupHelper().returnFromSelection(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2());
-					}
-				)
-			)|
-			(
-				{getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 2)}?=>(
-					{
-						getUnorderedGroupHelper().select(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 2);
-					}
-								({true}?=>(otherlv_13='drones'
-								{
-									newLeafNode(otherlv_13, grammarAccess.getBuildEnvironmentAccess().getDronesKeyword_2_2_0());
-								}
-								otherlv_14='='
-								{
-									newLeafNode(otherlv_14, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_2_1());
-								}
-								otherlv_15='['
-								{
-									newLeafNode(otherlv_15, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_2_2());
-								}
+							)?
+							otherlv_12=']'
+							{
+								newLeafNode(otherlv_12, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_1_4());
+							}
+							))
+				{ 
+					getUnorderedGroupHelper().returnFromSelection(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup());
+				}
+			)
+		)|
+		(
+			{getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup(), 2)}?=>(
+				{
+					getUnorderedGroupHelper().select(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup(), 2);
+				}
+							({true}?=>(otherlv_13='drones'
+							{
+								newLeafNode(otherlv_13, grammarAccess.getBuildEnvironmentAccess().getDronesKeyword_2_0());
+							}
+							otherlv_14='='
+							{
+								newLeafNode(otherlv_14, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_1());
+							}
+							otherlv_15='['
+							{
+								newLeafNode(otherlv_15, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_2());
+							}
+							(
 								(
 									(
 										{
@@ -1053,14 +1055,14 @@ ruleBuildEnvironment returns [EObject current=null]
 										}
 										otherlv_16=RULE_ID
 										{
-											newLeafNode(otherlv_16, grammarAccess.getBuildEnvironmentAccess().getDronesCreateDroneCrossReference_2_2_3_0());
+											newLeafNode(otherlv_16, grammarAccess.getBuildEnvironmentAccess().getDronesCreateDroneCrossReference_2_3_0_0());
 										}
 									)
 								)
 								(
 									otherlv_17=','
 									{
-										newLeafNode(otherlv_17, grammarAccess.getBuildEnvironmentAccess().getCommaKeyword_2_2_4_0());
+										newLeafNode(otherlv_17, grammarAccess.getBuildEnvironmentAccess().getCommaKeyword_2_3_1_0());
 									}
 									(
 										(
@@ -1071,38 +1073,40 @@ ruleBuildEnvironment returns [EObject current=null]
 											}
 											otherlv_18=RULE_ID
 											{
-												newLeafNode(otherlv_18, grammarAccess.getBuildEnvironmentAccess().getDronesCreateDroneCrossReference_2_2_4_1_0());
+												newLeafNode(otherlv_18, grammarAccess.getBuildEnvironmentAccess().getDronesCreateDroneCrossReference_2_3_1_1_0());
 											}
 										)
 									)
 								)*
-								otherlv_19=']'
+							)?
+							otherlv_19=']'
+							{
+								newLeafNode(otherlv_19, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_4());
+							}
+							))
+				{ 
+					getUnorderedGroupHelper().returnFromSelection(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup());
+				}
+			)
+		)|
+		(
+			{getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup(), 3)}?=>(
+				{
+					getUnorderedGroupHelper().select(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup(), 3);
+				}
+							({true}?=>((
+								otherlv_20='stats'
 								{
-									newLeafNode(otherlv_19, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_2_5());
-								}
-								))
-					{ 
-						getUnorderedGroupHelper().returnFromSelection(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2());
-					}
-				)
-			)|
-			(
-				{getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 3)}?=>(
-					{
-						getUnorderedGroupHelper().select(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 3);
-					}
-								({true}?=>(otherlv_20='stats'
-								{
-									newLeafNode(otherlv_20, grammarAccess.getBuildEnvironmentAccess().getStatsKeyword_2_3_0());
+									newLeafNode(otherlv_20, grammarAccess.getBuildEnvironmentAccess().getStatsKeyword_3_0_0());
 								}
 								otherlv_21='='
 								{
-									newLeafNode(otherlv_21, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_3_1());
+									newLeafNode(otherlv_21, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_3_0_1());
 								}
 								(
 									(
 										{
-											newCompositeNode(grammarAccess.getBuildEnvironmentAccess().getStatsBOOLParserRuleCall_2_3_2_0());
+											newCompositeNode(grammarAccess.getBuildEnvironmentAccess().getStatsBOOLParserRuleCall_3_0_2_0());
 										}
 										lv_stats_22_0=ruleBOOL
 										{
@@ -1118,24 +1122,24 @@ ruleBuildEnvironment returns [EObject current=null]
 										}
 									)
 								)
-								))
-					{ 
-						getUnorderedGroupHelper().returnFromSelection(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2());
-					}
-				)
-			)
-					)+
-					{getUnorderedGroupHelper().canLeave(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2())}?
-				)
-			)
+							)?
+							otherlv_23=')'
+							{
+								newLeafNode(otherlv_23, grammarAccess.getBuildEnvironmentAccess().getRightParenthesisKeyword_3_1());
+							}
+							))
 				{ 
-				  getUnorderedGroupHelper().leave(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2());
+					getUnorderedGroupHelper().returnFromSelection(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup());
 				}
+			)
 		)
-		otherlv_23=')'
-		{
-			newLeafNode(otherlv_23, grammarAccess.getBuildEnvironmentAccess().getRightParenthesisKeyword_3());
-		}
+				)+
+				{getUnorderedGroupHelper().canLeave(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup())}?
+			)
+		)
+			{ 
+			  getUnorderedGroupHelper().leave(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup());
+			}
 	)
 ;
 

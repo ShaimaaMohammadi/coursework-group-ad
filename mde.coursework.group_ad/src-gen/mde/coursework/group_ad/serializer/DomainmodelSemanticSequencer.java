@@ -84,10 +84,9 @@ public class DomainmodelSemanticSequencer extends AbstractDelegatingSemanticSequ
 	 *
 	 * Constraint:
 	 *     (
-	 *         map=[CreateMap|ID] | 
-	 *         (obstacles+=[CreateObstacle|ID] obstacles+=[CreateObstacle|ID]*) | 
-	 *         (drones+=[CreateDrone|ID] drones+=[CreateDrone|ID]*) | 
-	 *         stats=BOOL
+	 *         (map=[CreateMap|ID] | stats=BOOL)? 
+	 *         (drones+=[CreateDrone|ID] drones+=[CreateDrone|ID]*)? 
+	 *         (obstacles+=[CreateObstacle|ID] obstacles+=[CreateObstacle|ID]*)?
 	 *     )+
 	 * </pre>
 	 */

@@ -57,7 +57,7 @@ class DomainmodelGenerator extends AbstractGenerator {
         var List<String> imports = newArrayList   
             
         for (element : resource.allContents.toIterable.filter(Element)) {
-                handleStatement(element, model, stringBuilder, imports, fsa)            
+            handleStatement(element, model, stringBuilder, imports, fsa)            
         }
         
         createImports(model, stringBuilder, imports)               
@@ -76,7 +76,7 @@ class DomainmodelGenerator extends AbstractGenerator {
      * @param imports A list of import statements required by the generated code.
      */
     def dispatch void handleStatement(BuildEnvironment element, DroneProgram program, StringBuilder stringBuilder, List<String> imports, IFileSystemAccess2 fsa) {
-        BuildEnvironmentCommand(program, element, stringBuilder, imports)
+        createEnvironment(program, element, stringBuilder, imports)
     }
     
     def dispatch void handleStatement(PrintStatsCommand element, DroneProgram program, StringBuilder stringBuilder, List<String> imports, IFileSystemAccess2 fsa) {
@@ -89,7 +89,7 @@ class DomainmodelGenerator extends AbstractGenerator {
 	        if (setupCommand.getSetupType == SetupType::AUTOMATIC) {
 	        	setupDependencies(fsa)
 	        }
-	    }        
+	    }     
     }
     
 	/**
@@ -172,7 +172,7 @@ class DomainmodelGenerator extends AbstractGenerator {
      * @param stringBuilder The StringBuilder for accumulating the generated code.
      * @param imports The list of import statements potentially needed based on the code generation.
      */
-    private def BuildEnvironmentCommand(DroneProgram program, BuildEnvironment environment, StringBuilder stringBuilder, List<String> imports) {    
+    private def createEnvironment(DroneProgram program, BuildEnvironment environment, StringBuilder stringBuilder, List<String> imports) {    
         createMapCommand(program, environment.map, stringBuilder)       
         createDroneCommand(program, environment.drones, stringBuilder)
         createObstacle(program, environment.obstacles, stringBuilder)                

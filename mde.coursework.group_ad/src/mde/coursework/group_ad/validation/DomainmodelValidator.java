@@ -42,6 +42,7 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
     public static final String DRONE_END_COORDINATE_CONSISTENCY_ERROR = "droneEndCoordinateConsistencyError";
     public static final String OBSTACLE_COORDINATE_CONSISTENCY_ERROR = "obstacleCoordinateConsistencyError";
     public static final String COORDINATE_INCONSISTENCY_ERROR = "coordinateInconsistencyError";
+    public static final String MISSING_SETUP_COMMAND = "missingSetupCommand";
 
     
     // Checks that a drone's start and end coordinates are not the same.
@@ -551,4 +552,25 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
             }
         }
     }
-    }
+    
+    // Validates that a config setup is defined in the DroneProgram.   
+    @Check
+    public void checkDroneProgramHasSetupCommand(DroneProgram program) {
+        boolean foundSetupCommand = false;
+        for (Element element : program.getElements()) {
+            if (element instanceof ConfigCommand) {
+                ConfigCommand configCommand = (ConfigCommand) element;
+                if (configCommand instanceof SetupCommand) {
+                    foundSetupCommand = true;
+                    break;
+                }
+            }
+        }
+
+        if (!foundSetupCommand) {
+            warning("A config setup is missing. For example, config setup automatic.",
+                  DomainmodelPackage.Literals.DRONE_PROGRAM__ELEMENTS,
+                  MISSING_SETUP_COMMAND);
+        }
+    }
+}

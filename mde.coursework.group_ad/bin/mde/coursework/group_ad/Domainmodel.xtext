@@ -69,11 +69,10 @@ CreateObstacle:
 
 BuildEnvironment:
     'run environment' '(' 
-	    ( 'map' '=' map=[CreateMap]
-	    & ('obstacles' '=' '[' obstacles+=[CreateObstacle] (',' obstacles+=[CreateObstacle])* ']')?
-	    & ('drones' '=' '[' drones+=[CreateDrone] (',' drones+=[CreateDrone])* ']')?
+	    'map' '=' map=[CreateMap]
+	    & ('obstacles' '=' '[' (obstacles+=[CreateObstacle] (',' obstacles+=[CreateObstacle])*)? ']')?
+	    & ('drones' '=' '[' (drones+=[CreateDrone] (',' drones+=[CreateDrone])*)? ']')?
     	& ('stats' '=' stats=BOOL)?
-	    ) 
     ')';
     
 PrintStatsCommand:

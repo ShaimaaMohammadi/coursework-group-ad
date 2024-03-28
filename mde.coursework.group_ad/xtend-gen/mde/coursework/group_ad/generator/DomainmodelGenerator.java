@@ -114,7 +114,7 @@ public class DomainmodelGenerator extends AbstractGenerator {
    * @param imports A list of import statements required by the generated code.
    */
   protected void _handleStatement(final BuildEnvironment element, final DroneProgram program, final StringBuilder stringBuilder, final List<String> imports, final IFileSystemAccess2 fsa) {
-    this.BuildEnvironmentCommand(program, element, stringBuilder, imports);
+    this.createEnvironment(program, element, stringBuilder, imports);
   }
 
   protected void _handleStatement(final PrintStatsCommand element, final DroneProgram program, final StringBuilder stringBuilder, final List<String> imports, final IFileSystemAccess2 fsa) {
@@ -342,7 +342,7 @@ public class DomainmodelGenerator extends AbstractGenerator {
    * @param stringBuilder The StringBuilder for accumulating the generated code.
    * @param imports The list of import statements potentially needed based on the code generation.
    */
-  private StringBuilder BuildEnvironmentCommand(final DroneProgram program, final BuildEnvironment environment, final StringBuilder stringBuilder, final List<String> imports) {
+  private StringBuilder createEnvironment(final DroneProgram program, final BuildEnvironment environment, final StringBuilder stringBuilder, final List<String> imports) {
     StringBuilder _xblockexpression = null;
     {
       this.createMapCommand(program, environment.getMap(), stringBuilder);
