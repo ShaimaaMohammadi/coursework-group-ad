@@ -1,0 +1,36 @@
+/* XPECT_SETUP mde.coursework.xpect.XPectTests END_SETUP */
+/*
+ XPECT generated ---
+from grid_utilities import set_environment
+from visualization import visualise_env
+
+
+# define grid size
+grid_size = (5,5,5)
+
+# define obstacle coordinates
+obstacles = [(1,1,1),(2,2,2),(3,3,3)]
+
+
+# set environment size and add obstacles
+env = set_environment(grid_size, obstacles)
+
+# visualise environment
+visualise_env(env)
+ ---
+ */
+ 
+create map myMap (
+    area = (5 5 5)
+)
+
+create obstacle myBuilding (
+    ( 1 1 1 )
+    ( 2 2 2 )
+    ( 3 3 3 )
+)
+
+run environment (
+    map = myMap
+    obstacles = [ myBuilding ]
+)

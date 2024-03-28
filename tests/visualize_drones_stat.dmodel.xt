@@ -1,0 +1,82 @@
+/* XPECT_SETUP mde.coursework.xpect.XPectTests END_SETUP */
+/*
+ XPECT generated ---
+from grid_utilities import set_environment
+from astar import calculate_many_paths
+from visualization import visualize_multiple
+import statistics as stat
+
+
+# define grid size
+grid_size = (6,6,6)
+
+# define drone start coordinates
+start = [(4,4,5),(2,2,4)]
+
+# define drone goal coordinates
+goal = [(3,1,1),(5,4,4)]
+
+# define obstacle coordinates
+obstacles = [(1,1,1),(2,2,2),(3,3,3)]
+
+
+# set environment size and add obstacles
+env = set_environment(grid_size, obstacles)
+
+# generate drone simulation path
+paths = calculate_many_paths(start, goal, env, grid_size)
+
+# visualise environment
+visualize_multiple(grid_size, obstacles, start, goal, paths)
+
+# define drone properties
+print_drones = [("droneA", 2.5, 10.0, 150.0),("droneB", 7.0, 10.0, 320.0)]
+
+# define drones to print stats for
+print_stat = ["droneA","droneB"]
+
+# print drone simulation stats
+stat.print_some_drones_statistics_by_name(print_drones, paths, print_stat)
+ ---
+ */
+ 
+create payload smallPackage (mass = 1.5)
+create payload largePackage (mass = 5.0)
+
+create drone deliveryDrone1 (
+    name = "droneA"
+    mass = 1.0
+    speed = 10.0
+    energy = 150.0
+    start = (4 4 5)
+    end = (3 1 1)
+    payload = smallPackage
+)
+
+create drone deliveryDrone2 (
+    name = "droneB"
+    mass = 2.0
+    speed = 10.0
+    energy = 320.0
+    start = (2 2 4)
+    end = (5 4 4)
+    payload = largePackage    
+)
+
+create map myMap (
+    area = (6 6 6)
+)
+
+create obstacle myBuilding (
+    ( 1 1 1 )
+    ( 2 2 2 )
+    ( 3 3 3 )
+)
+
+run environment (
+    map = myMap
+    obstacles = [ myBuilding ]
+    drones = [ deliveryDrone1, deliveryDrone2 ]
+)
+
+print stats for drones [ deliveryDrone1, deliveryDrone2 ]

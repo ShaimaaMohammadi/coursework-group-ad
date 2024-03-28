@@ -209,11 +209,7 @@ class DomainmodelGenerator extends AbstractGenerator {
 	
     /**
      * Generates the visualisation command based on the drone presence and count.
-     * 
-     * If no drones are present, it visualises the environment only.
-     * With multiple drones, it visualises multiple routes and obstacles.
-     * With a single drone, it visualises the route for that drone.
-     * 
+     *
      * @param program The entire drone program being processed.
      * @param stringBuilder The StringBuilder to append the visualisation command.
      */

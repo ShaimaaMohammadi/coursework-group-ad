@@ -1,0 +1,59 @@
+/* XPECT_SETUP mde.coursework.xpect.XPectTests END_SETUP */
+/*
+ XPECT generated ---
+from grid_utilities import set_environment
+from astar import calculate_many_paths
+from visualization import visualize_multiple
+
+
+# define grid size
+grid_size = (5,5,5)
+
+# define drone start coordinates
+start = [(1,2,1),(4,1,1)]
+
+# define drone goal coordinates
+goal = [(4,4,1),(3,2,1)]
+
+# define obstacle coordinates
+obstacles = [(1,1,1),(2,2,1),(3,3,1)]
+
+
+# set environment size and add obstacles
+env = set_environment(grid_size, obstacles)
+
+# generate drone simulation path
+paths = calculate_many_paths(start, goal, env, grid_size)
+
+# visualise environment
+visualize_multiple(grid_size, obstacles, start, goal, paths)
+ ---
+ */
+ 
+create map myMap (
+    area = (5 5 5)
+)
+
+
+create drone myDroneA (
+	start = ( 1 2 1)
+    end = ( 4 4 1 )
+)
+
+create drone myDroneB (
+	start = ( 4 1 1)
+    end = ( 3 2 1 )
+)
+
+
+create obstacle myBuilding (
+    ( 1 1 1 )
+    ( 2 2 1 )
+    ( 3 3 1 )
+)
+
+run environment (
+    map = myMap
+    obstacles = [ myBuilding ]
+    drones = [ myDroneA, myDroneB ]
+)
