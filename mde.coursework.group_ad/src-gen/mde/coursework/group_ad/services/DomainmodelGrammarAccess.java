@@ -9,6 +9,8 @@ import java.util.List;
 import org.eclipse.xtext.Alternatives;
 import org.eclipse.xtext.Assignment;
 import org.eclipse.xtext.CrossReference;
+import org.eclipse.xtext.EnumLiteralDeclaration;
+import org.eclipse.xtext.EnumRule;
 import org.eclipse.xtext.Grammar;
 import org.eclipse.xtext.GrammarUtil;
 import org.eclipse.xtext.Group;
@@ -49,6 +51,7 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 		private final RuleCall cBuildEnvironmentParserRuleCall_3 = (RuleCall)cAlternatives.eContents().get(3);
 		private final RuleCall cCreatePayloadParserRuleCall_4 = (RuleCall)cAlternatives.eContents().get(4);
 		private final RuleCall cConfigCommandParserRuleCall_5 = (RuleCall)cAlternatives.eContents().get(5);
+		private final RuleCall cPrintStatsCommandParserRuleCall_6 = (RuleCall)cAlternatives.eContents().get(6);
 		
 		//Element:
 		//    CreateMap |
@@ -56,7 +59,8 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 		//    CreateObstacle |
 		//    BuildEnvironment |
 		//    CreatePayload |
-		//    ConfigCommand
+		//    ConfigCommand |
+		//    PrintStatsCommand
 		//;
 		@Override public ParserRule getRule() { return rule; }
 		
@@ -65,7 +69,8 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 		//CreateObstacle |
 		//BuildEnvironment |
 		//CreatePayload |
-		//ConfigCommand
+		//ConfigCommand |
+		//PrintStatsCommand
 		public Alternatives getAlternatives() { return cAlternatives; }
 		
 		//CreateMap
@@ -85,6 +90,9 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 		
 		//ConfigCommand
 		public RuleCall getConfigCommandParserRuleCall_5() { return cConfigCommandParserRuleCall_5; }
+		
+		//PrintStatsCommand
+		public RuleCall getPrintStatsCommandParserRuleCall_6() { return cPrintStatsCommandParserRuleCall_6; }
 	}
 	public class CoordinatesElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "mde.coursework.group_ad.Domainmodel.Coordinates");
@@ -447,71 +455,70 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 		//')'
 		public Keyword getRightParenthesisKeyword_10() { return cRightParenthesisKeyword_10; }
 	}
-	public class EnvironmentDimensionElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "mde.coursework.group_ad.Domainmodel.EnvironmentDimension");
-		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
-		private final Keyword cDKeyword_0 = (Keyword)cAlternatives.eContents().get(0);
-		private final Keyword cDKeyword_1 = (Keyword)cAlternatives.eContents().get(1);
-		
-		//EnvironmentDimension: '2D' | '3D';
-		@Override public ParserRule getRule() { return rule; }
-		
-		//'2D' | '3D'
-		public Alternatives getAlternatives() { return cAlternatives; }
-		
-		//'2D'
-		public Keyword getDKeyword_0() { return cDKeyword_0; }
-		
-		//'3D'
-		public Keyword getDKeyword_1() { return cDKeyword_1; }
-	}
 	public class ConfigCommandElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "mde.coursework.group_ad.Domainmodel.ConfigCommand");
-		private final Group cGroup = (Group)rule.eContents().get(1);
-		private final Keyword cConfigKeyword_0 = (Keyword)cGroup.eContents().get(0);
-		private final Assignment cDimensionCommandAssignment_1 = (Assignment)cGroup.eContents().get(1);
-		private final RuleCall cDimensionCommandDimensionCommandParserRuleCall_1_0 = (RuleCall)cDimensionCommandAssignment_1.eContents().get(0);
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final RuleCall cSetupCommandParserRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
+		private final RuleCall cDimensionCommandParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
 		
 		//ConfigCommand:
-		//    'config' (dimensionCommand=DimensionCommand )
-		//;
+		//    SetupCommand | DimensionCommand;
 		@Override public ParserRule getRule() { return rule; }
 		
-		//'config' (dimensionCommand=DimensionCommand )
-		public Group getGroup() { return cGroup; }
+		//SetupCommand | DimensionCommand
+		public Alternatives getAlternatives() { return cAlternatives; }
 		
-		//'config'
-		public Keyword getConfigKeyword_0() { return cConfigKeyword_0; }
-		
-		//(dimensionCommand=DimensionCommand )
-		public Assignment getDimensionCommandAssignment_1() { return cDimensionCommandAssignment_1; }
+		//SetupCommand
+		public RuleCall getSetupCommandParserRuleCall_0() { return cSetupCommandParserRuleCall_0; }
 		
 		//DimensionCommand
-		public RuleCall getDimensionCommandDimensionCommandParserRuleCall_1_0() { return cDimensionCommandDimensionCommandParserRuleCall_1_0; }
+		public RuleCall getDimensionCommandParserRuleCall_1() { return cDimensionCommandParserRuleCall_1; }
+	}
+	public class SetupCommandElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "mde.coursework.group_ad.Domainmodel.SetupCommand");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Keyword cConfigSetupKeyword_0 = (Keyword)cGroup.eContents().get(0);
+		private final Assignment cSetupTypeAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cSetupTypeSetupTypeEnumRuleCall_1_0 = (RuleCall)cSetupTypeAssignment_1.eContents().get(0);
+		
+		//SetupCommand:
+		//    'config setup' setupType=SetupType;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//'config setup' setupType=SetupType
+		public Group getGroup() { return cGroup; }
+		
+		//'config setup'
+		public Keyword getConfigSetupKeyword_0() { return cConfigSetupKeyword_0; }
+		
+		//setupType=SetupType
+		public Assignment getSetupTypeAssignment_1() { return cSetupTypeAssignment_1; }
+		
+		//SetupType
+		public RuleCall getSetupTypeSetupTypeEnumRuleCall_1_0() { return cSetupTypeSetupTypeEnumRuleCall_1_0; }
 	}
 	public class DimensionCommandElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "mde.coursework.group_ad.Domainmodel.DimensionCommand");
 		private final Group cGroup = (Group)rule.eContents().get(1);
-		private final Keyword cDimensionKeyword_0 = (Keyword)cGroup.eContents().get(0);
+		private final Keyword cConfigDimensionKeyword_0 = (Keyword)cGroup.eContents().get(0);
 		private final Assignment cDimensionAssignment_1 = (Assignment)cGroup.eContents().get(1);
-		private final RuleCall cDimensionEnvironmentDimensionParserRuleCall_1_0 = (RuleCall)cDimensionAssignment_1.eContents().get(0);
+		private final RuleCall cDimensionDimensionTypeEnumRuleCall_1_0 = (RuleCall)cDimensionAssignment_1.eContents().get(0);
 		
 		//DimensionCommand:
-		//    'dimension' dimension=EnvironmentDimension
-		//;
+		//    'config dimension' dimension=DimensionType;
 		@Override public ParserRule getRule() { return rule; }
 		
-		//'dimension' dimension=EnvironmentDimension
+		//'config dimension' dimension=DimensionType
 		public Group getGroup() { return cGroup; }
 		
-		//'dimension'
-		public Keyword getDimensionKeyword_0() { return cDimensionKeyword_0; }
+		//'config dimension'
+		public Keyword getConfigDimensionKeyword_0() { return cConfigDimensionKeyword_0; }
 		
-		//dimension=EnvironmentDimension
+		//dimension=DimensionType
 		public Assignment getDimensionAssignment_1() { return cDimensionAssignment_1; }
 		
-		//EnvironmentDimension
-		public RuleCall getDimensionEnvironmentDimensionParserRuleCall_1_0() { return cDimensionEnvironmentDimensionParserRuleCall_1_0; }
+		//DimensionType
+		public RuleCall getDimensionDimensionTypeEnumRuleCall_1_0() { return cDimensionDimensionTypeEnumRuleCall_1_0; }
 	}
 	public class CreateObstacleElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "mde.coursework.group_ad.Domainmodel.CreateObstacle");
@@ -778,6 +785,62 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 		//')'
 		public Keyword getRightParenthesisKeyword_3() { return cRightParenthesisKeyword_3; }
 	}
+	public class PrintStatsCommandElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "mde.coursework.group_ad.Domainmodel.PrintStatsCommand");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Keyword cPrintStatsForDronesKeyword_0 = (Keyword)cGroup.eContents().get(0);
+		private final Keyword cLeftSquareBracketKeyword_1 = (Keyword)cGroup.eContents().get(1);
+		private final Assignment cDronesAssignment_2 = (Assignment)cGroup.eContents().get(2);
+		private final CrossReference cDronesCreateDroneCrossReference_2_0 = (CrossReference)cDronesAssignment_2.eContents().get(0);
+		private final RuleCall cDronesCreateDroneIDTerminalRuleCall_2_0_1 = (RuleCall)cDronesCreateDroneCrossReference_2_0.eContents().get(1);
+		private final Group cGroup_3 = (Group)cGroup.eContents().get(3);
+		private final Keyword cCommaKeyword_3_0 = (Keyword)cGroup_3.eContents().get(0);
+		private final Assignment cDronesAssignment_3_1 = (Assignment)cGroup_3.eContents().get(1);
+		private final CrossReference cDronesCreateDroneCrossReference_3_1_0 = (CrossReference)cDronesAssignment_3_1.eContents().get(0);
+		private final RuleCall cDronesCreateDroneIDTerminalRuleCall_3_1_0_1 = (RuleCall)cDronesCreateDroneCrossReference_3_1_0.eContents().get(1);
+		private final Keyword cRightSquareBracketKeyword_4 = (Keyword)cGroup.eContents().get(4);
+		
+		//PrintStatsCommand:
+		//    'print stats for drones' '[' drones+=[CreateDrone|ID] (',' drones+=[CreateDrone|ID])* ']'
+		//;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//'print stats for drones' '[' drones+=[CreateDrone|ID] (',' drones+=[CreateDrone|ID])* ']'
+		public Group getGroup() { return cGroup; }
+		
+		//'print stats for drones'
+		public Keyword getPrintStatsForDronesKeyword_0() { return cPrintStatsForDronesKeyword_0; }
+		
+		//'['
+		public Keyword getLeftSquareBracketKeyword_1() { return cLeftSquareBracketKeyword_1; }
+		
+		//drones+=[CreateDrone|ID]
+		public Assignment getDronesAssignment_2() { return cDronesAssignment_2; }
+		
+		//[CreateDrone|ID]
+		public CrossReference getDronesCreateDroneCrossReference_2_0() { return cDronesCreateDroneCrossReference_2_0; }
+		
+		//ID
+		public RuleCall getDronesCreateDroneIDTerminalRuleCall_2_0_1() { return cDronesCreateDroneIDTerminalRuleCall_2_0_1; }
+		
+		//(',' drones+=[CreateDrone|ID])*
+		public Group getGroup_3() { return cGroup_3; }
+		
+		//','
+		public Keyword getCommaKeyword_3_0() { return cCommaKeyword_3_0; }
+		
+		//drones+=[CreateDrone|ID]
+		public Assignment getDronesAssignment_3_1() { return cDronesAssignment_3_1; }
+		
+		//[CreateDrone|ID]
+		public CrossReference getDronesCreateDroneCrossReference_3_1_0() { return cDronesCreateDroneCrossReference_3_1_0; }
+		
+		//ID
+		public RuleCall getDronesCreateDroneIDTerminalRuleCall_3_1_0_1() { return cDronesCreateDroneIDTerminalRuleCall_3_1_0_1; }
+		
+		//']'
+		public Keyword getRightSquareBracketKeyword_4() { return cRightSquareBracketKeyword_4; }
+	}
 	public class BOOLElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "mde.coursework.group_ad.Domainmodel.BOOL");
 		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
@@ -827,6 +890,64 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 		public RuleCall getINTTerminalRuleCall_1_1() { return cINTTerminalRuleCall_1_1; }
 	}
 	
+	public class SetupTypeElements extends AbstractElementFinder.AbstractEnumRuleElementFinder {
+		private final EnumRule rule = (EnumRule) GrammarUtil.findRuleForName(getGrammar(), "mde.coursework.group_ad.Domainmodel.SetupType");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final EnumLiteralDeclaration cAutomaticEnumLiteralDeclaration_0 = (EnumLiteralDeclaration)cAlternatives.eContents().get(0);
+		private final Keyword cAutomaticAutomaticKeyword_0_0 = (Keyword)cAutomaticEnumLiteralDeclaration_0.eContents().get(0);
+		private final EnumLiteralDeclaration cManualEnumLiteralDeclaration_1 = (EnumLiteralDeclaration)cAlternatives.eContents().get(1);
+		private final Keyword cManualManualKeyword_1_0 = (Keyword)cManualEnumLiteralDeclaration_1.eContents().get(0);
+		
+		//enum SetupType:
+		//    Automatic='automatic' |
+		//    Manual='manual';
+		public EnumRule getRule() { return rule; }
+		
+		//Automatic='automatic' |
+		//Manual='manual'
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//Automatic='automatic'
+		public EnumLiteralDeclaration getAutomaticEnumLiteralDeclaration_0() { return cAutomaticEnumLiteralDeclaration_0; }
+		
+		//'automatic'
+		public Keyword getAutomaticAutomaticKeyword_0_0() { return cAutomaticAutomaticKeyword_0_0; }
+		
+		//Manual='manual'
+		public EnumLiteralDeclaration getManualEnumLiteralDeclaration_1() { return cManualEnumLiteralDeclaration_1; }
+		
+		//'manual'
+		public Keyword getManualManualKeyword_1_0() { return cManualManualKeyword_1_0; }
+	}
+	public class DimensionTypeElements extends AbstractElementFinder.AbstractEnumRuleElementFinder {
+		private final EnumRule rule = (EnumRule) GrammarUtil.findRuleForName(getGrammar(), "mde.coursework.group_ad.Domainmodel.DimensionType");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final EnumLiteralDeclaration c_2DEnumLiteralDeclaration_0 = (EnumLiteralDeclaration)cAlternatives.eContents().get(0);
+		private final Keyword c_2D2DKeyword_0_0 = (Keyword)c_2DEnumLiteralDeclaration_0.eContents().get(0);
+		private final EnumLiteralDeclaration c_3DEnumLiteralDeclaration_1 = (EnumLiteralDeclaration)cAlternatives.eContents().get(1);
+		private final Keyword c_3D3DKeyword_1_0 = (Keyword)c_3DEnumLiteralDeclaration_1.eContents().get(0);
+		
+		//enum DimensionType:
+		//    _2D='2D' |
+		//    _3D='3D';
+		public EnumRule getRule() { return rule; }
+		
+		//_2D='2D' |
+		//_3D='3D'
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//_2D='2D'
+		public EnumLiteralDeclaration get_2DEnumLiteralDeclaration_0() { return c_2DEnumLiteralDeclaration_0; }
+		
+		//'2D'
+		public Keyword get_2D2DKeyword_0_0() { return c_2D2DKeyword_0_0; }
+		
+		//_3D='3D'
+		public EnumLiteralDeclaration get_3DEnumLiteralDeclaration_1() { return c_3DEnumLiteralDeclaration_1; }
+		
+		//'3D'
+		public Keyword get_3D3DKeyword_1_0() { return c_3D3DKeyword_1_0; }
+	}
 	
 	private final DroneProgramElements pDroneProgram;
 	private final ElementElements pElement;
@@ -836,11 +957,14 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 	private final CreateMapElements pCreateMap;
 	private final CreatePayloadElements pCreatePayload;
 	private final CreateDroneElements pCreateDrone;
-	private final EnvironmentDimensionElements pEnvironmentDimension;
+	private final SetupTypeElements eSetupType;
+	private final DimensionTypeElements eDimensionType;
 	private final ConfigCommandElements pConfigCommand;
+	private final SetupCommandElements pSetupCommand;
 	private final DimensionCommandElements pDimensionCommand;
 	private final CreateObstacleElements pCreateObstacle;
 	private final BuildEnvironmentElements pBuildEnvironment;
+	private final PrintStatsCommandElements pPrintStatsCommand;
 	private final BOOLElements pBOOL;
 	private final FLOATElements pFLOAT;
 	
@@ -861,11 +985,14 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 		this.pCreateMap = new CreateMapElements();
 		this.pCreatePayload = new CreatePayloadElements();
 		this.pCreateDrone = new CreateDroneElements();
-		this.pEnvironmentDimension = new EnvironmentDimensionElements();
+		this.eSetupType = new SetupTypeElements();
+		this.eDimensionType = new DimensionTypeElements();
 		this.pConfigCommand = new ConfigCommandElements();
+		this.pSetupCommand = new SetupCommandElements();
 		this.pDimensionCommand = new DimensionCommandElements();
 		this.pCreateObstacle = new CreateObstacleElements();
 		this.pBuildEnvironment = new BuildEnvironmentElements();
+		this.pPrintStatsCommand = new PrintStatsCommandElements();
 		this.pBOOL = new BOOLElements();
 		this.pFLOAT = new FLOATElements();
 	}
@@ -914,7 +1041,8 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 	//    CreateObstacle |
 	//    BuildEnvironment |
 	//    CreatePayload |
-	//    ConfigCommand
+	//    ConfigCommand |
+	//    PrintStatsCommand
 	//;
 	public ElementElements getElementAccess() {
 		return pElement;
@@ -999,18 +1127,30 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 		return getCreateDroneAccess().getRule();
 	}
 	
-	//EnvironmentDimension: '2D' | '3D';
-	public EnvironmentDimensionElements getEnvironmentDimensionAccess() {
-		return pEnvironmentDimension;
+	//enum SetupType:
+	//    Automatic='automatic' |
+	//    Manual='manual';
+	public SetupTypeElements getSetupTypeAccess() {
+		return eSetupType;
 	}
 	
-	public ParserRule getEnvironmentDimensionRule() {
-		return getEnvironmentDimensionAccess().getRule();
+	public EnumRule getSetupTypeRule() {
+		return getSetupTypeAccess().getRule();
+	}
+	
+	//enum DimensionType:
+	//    _2D='2D' |
+	//    _3D='3D';
+	public DimensionTypeElements getDimensionTypeAccess() {
+		return eDimensionType;
+	}
+	
+	public EnumRule getDimensionTypeRule() {
+		return getDimensionTypeAccess().getRule();
 	}
 	
 	//ConfigCommand:
-	//    'config' (dimensionCommand=DimensionCommand )
-	//;
+	//    SetupCommand | DimensionCommand;
 	public ConfigCommandElements getConfigCommandAccess() {
 		return pConfigCommand;
 	}
@@ -1019,9 +1159,18 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 		return getConfigCommandAccess().getRule();
 	}
 	
+	//SetupCommand:
+	//    'config setup' setupType=SetupType;
+	public SetupCommandElements getSetupCommandAccess() {
+		return pSetupCommand;
+	}
+	
+	public ParserRule getSetupCommandRule() {
+		return getSetupCommandAccess().getRule();
+	}
+	
 	//DimensionCommand:
-	//    'dimension' dimension=EnvironmentDimension
-	//;
+	//    'config dimension' dimension=DimensionType;
 	public DimensionCommandElements getDimensionCommandAccess() {
 		return pDimensionCommand;
 	}
@@ -1056,6 +1205,17 @@ public class DomainmodelGrammarAccess extends AbstractElementFinder.AbstractGram
 	
 	public ParserRule getBuildEnvironmentRule() {
 		return getBuildEnvironmentAccess().getRule();
+	}
+	
+	//PrintStatsCommand:
+	//    'print stats for drones' '[' drones+=[CreateDrone|ID] (',' drones+=[CreateDrone|ID])* ']'
+	//;
+	public PrintStatsCommandElements getPrintStatsCommandAccess() {
+		return pPrintStatsCommand;
+	}
+	
+	public ParserRule getPrintStatsCommandRule() {
+		return getPrintStatsCommandAccess().getRule();
 	}
 	
 	//BOOL returns ecore::EBoolean:

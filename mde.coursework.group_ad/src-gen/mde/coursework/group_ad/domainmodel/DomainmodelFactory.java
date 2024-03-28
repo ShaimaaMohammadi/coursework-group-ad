@@ -105,6 +105,15 @@ public interface DomainmodelFactory extends EFactory
   ConfigCommand createConfigCommand();
 
   /**
+   * Returns a new object of class '<em>Setup Command</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Setup Command</em>'.
+   * @generated
+   */
+  SetupCommand createSetupCommand();
+
+  /**
    * Returns a new object of class '<em>Dimension Command</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -130,6 +139,15 @@ public interface DomainmodelFactory extends EFactory
    * @generated
    */
   BuildEnvironment createBuildEnvironment();
+
+  /**
+   * Returns a new object of class '<em>Print Stats Command</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Print Stats Command</em>'.
+   * @generated
+   */
+  PrintStatsCommand createPrintStatsCommand();
 
   /**
    * Returns the package supported by this factory.

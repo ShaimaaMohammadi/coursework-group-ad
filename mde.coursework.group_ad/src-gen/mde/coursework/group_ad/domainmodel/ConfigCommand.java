@@ -9,12 +9,6 @@ package mde.coursework.group_ad.domainmodel;
  * A representation of the model object '<em><b>Config Command</b></em>'.
  * <!-- end-user-doc -->
  *
- * <p>
- * The following features are supported:
- * </p>
- * <ul>
- *   <li>{@link mde.coursework.group_ad.domainmodel.ConfigCommand#getDimensionCommand <em>Dimension Command</em>}</li>
- * </ul>
  *
  * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getConfigCommand()
  * @model
@@ -22,26 +16,4 @@ package mde.coursework.group_ad.domainmodel;
  */
 public interface ConfigCommand extends Element
 {
-  /**
-   * Returns the value of the '<em><b>Dimension Command</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Dimension Command</em>' containment reference.
-   * @see #setDimensionCommand(DimensionCommand)
-   * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getConfigCommand_DimensionCommand()
-   * @model containment="true"
-   * @generated
-   */
-  DimensionCommand getDimensionCommand();
-
-  /**
-   * Sets the value of the '{@link mde.coursework.group_ad.domainmodel.ConfigCommand#getDimensionCommand <em>Dimension Command</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Dimension Command</em>' containment reference.
-   * @see #getDimensionCommand()
-   * @generated
-   */
-  void setDimensionCommand(DimensionCommand value);
-
 } // ConfigCommand

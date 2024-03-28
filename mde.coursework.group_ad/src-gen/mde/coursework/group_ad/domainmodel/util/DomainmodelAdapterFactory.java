@@ -121,6 +121,11 @@ public class DomainmodelAdapterFactory extends AdapterFactoryImpl
         return createConfigCommandAdapter();
       }
       @Override
+      public Adapter caseSetupCommand(SetupCommand object)
+      {
+        return createSetupCommandAdapter();
+      }
+      @Override
       public Adapter caseDimensionCommand(DimensionCommand object)
       {
         return createDimensionCommandAdapter();
@@ -134,6 +139,11 @@ public class DomainmodelAdapterFactory extends AdapterFactoryImpl
       public Adapter caseBuildEnvironment(BuildEnvironment object)
       {
         return createBuildEnvironmentAdapter();
+      }
+      @Override
+      public Adapter casePrintStatsCommand(PrintStatsCommand object)
+      {
+        return createPrintStatsCommandAdapter();
       }
       @Override
       public Adapter defaultCase(EObject object)
@@ -293,6 +303,21 @@ public class DomainmodelAdapterFactory extends AdapterFactoryImpl
   }
 
   /**
+   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.SetupCommand <em>Setup Command</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see mde.coursework.group_ad.domainmodel.SetupCommand
+   * @generated
+   */
+  public Adapter createSetupCommandAdapter()
+  {
+    return null;
+  }
+
+  /**
    * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.DimensionCommand <em>Dimension Command</em>}'.
    * <!-- begin-user-doc -->
    * This default implementation returns null so that we can easily ignore cases;
@@ -333,6 +358,21 @@ public class DomainmodelAdapterFactory extends AdapterFactoryImpl
    * @generated
    */
   public Adapter createBuildEnvironmentAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.PrintStatsCommand <em>Print Stats Command</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see mde.coursework.group_ad.domainmodel.PrintStatsCommand
+   * @generated
+   */
+  public Adapter createPrintStatsCommandAdapter()
   {
     return null;
   }

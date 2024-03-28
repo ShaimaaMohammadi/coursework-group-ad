@@ -10,21 +10,11 @@ import org.eclipse.xtext.generator.IGeneratorContext
 
 import mde.coursework.group_ad.domainmodel.*
 
-import java.nio.file.Files
-import java.nio.file.Paths
-import java.io.IOException
-
 import java.util.List;
-import java.util.ArrayList;
-import java.nio.charset.StandardCharsets
 import mde.coursework.group_ad.domainmodel.Coordinates
 import java.lang.String
 import org.eclipse.xtext.EcoreUtil2
 import org.eclipse.emf.common.util.EList
-import mde.coursework.group_ad.domainmodel.CreateDrone
-import mde.coursework.group_ad.domainmodel.CreateObstacle
-import java.nio.file.Path
-import java.nio.file.StandardCopyOption
 
 /**
  * Generates code from your model files on save.
@@ -39,6 +29,8 @@ class DomainmodelGenerator extends AbstractGenerator {
 	private static final String VAR_ENV = "env"
 	private static final String VAR_PATH = "paths"
 	private static final String VAR_OBSTACLE = "obstacles"
+	private static final String VAR_PRINT_DRONES = "print_drones"
+	private static final String VAR_PRINT_STAT_ = "print_stat"
 	
 	private static final String FN_SET_ENVIRONMENT = "set_environment";
 	private static final String FN_CALCULATE_MANY_PATHS = "calculate_many_paths";
@@ -46,7 +38,10 @@ class DomainmodelGenerator extends AbstractGenerator {
 	private static final String FN_A_STAR = "a_star";
 	private static final String FN_VISUALISE_ENVIRONMENT = "visualise_env";
 	private static final String FN_VISUALISE_ROUTE = "visualise_route";
-	
+	private static final String FN_PRINT_DRONES_STATS = "print_some_drones_statistics_by_name";
+	private static final String FN_PRINT_DRONE_STATS = "print_drone_statistic";	
+	private static final String FN_STAT = "stat";
+	private static final String FN_STATISTICS = "statistics";
 
     /**
      * The main entry point for code generation. This method is called automatically
@@ -59,28 +54,17 @@ class DomainmodelGenerator extends AbstractGenerator {
     override void doGenerate(Resource resource, IFileSystemAccess2 fsa, IGeneratorContext context) {
         val model = resource.contents.head as DroneProgram
         val stringBuilder = new StringBuilder()
-        var List<String> imports = newArrayList        
+        var List<String> imports = newArrayList   
+            
         for (element : resource.allContents.toIterable.filter(Element)) {
-            if (element instanceof BuildEnvironment) {
-                handleElement(element, model, stringBuilder, imports)
-            }            
+                handleStatement(element, model, stringBuilder, imports, fsa)            
         }
         
-        // Generate visualisation and import statements.
-        createVisualisation(model, stringBuilder)
-        createImports(model, stringBuilder, imports)
-                
-        
-        // Write the generated code to a Python file.
-        fsa.generateFile('GeneratedCode.py', stringBuilder.toString()) 
-        
-          
-        fsa.generateFile('grid_utilities.py', RunPythonScript.grid_utilities)          
-        fsa.generateFile('astar.py', RunPythonScript.astar)   
-        fsa.generateFile('statistics.py', RunPythonScript.statistics)   
-        fsa.generateFile('visualization.py', RunPythonScript.visualization)   
+        createImports(model, stringBuilder, imports)               
+        fsa.generateFile('GeneratedCode.py', stringBuilder.toString())         
 	}     
-    
+	
+	def dispatch void handleStatement(Element element, DroneProgram program, StringBuilder stringBuilder, List<String> imports, IFileSystemAccess2 fsa) {}
 
     /**
      * Dispatch method for handling different elements within the DroneProgram.
@@ -91,10 +75,62 @@ class DomainmodelGenerator extends AbstractGenerator {
      * @param stringBuilder The StringBuilder for accumulating the generated code.
      * @param imports A list of import statements required by the generated code.
      */
-    def dispatch void handleElement(BuildEnvironment element, DroneProgram program, StringBuilder stringBuilder, List<String> imports) {
+    def dispatch void handleStatement(BuildEnvironment element, DroneProgram program, StringBuilder stringBuilder, List<String> imports, IFileSystemAccess2 fsa) {
         BuildEnvironmentCommand(program, element, stringBuilder, imports)
     }
     
+    def dispatch void handleStatement(PrintStatsCommand element, DroneProgram program, StringBuilder stringBuilder, List<String> imports, IFileSystemAccess2 fsa) {
+        createStat(program, element, stringBuilder, imports)
+    }
+    
+    def dispatch void handleStatement(ConfigCommand element, DroneProgram ConfigCommand, StringBuilder stringBuilder, List<String> imports, IFileSystemAccess2 fsa) {
+	    if (element instanceof SetupCommand) {
+	        val SetupCommand setupCommand = element as SetupCommand
+	        if (setupCommand.getSetupType == SetupType::AUTOMATIC) {
+	        	setupDependencies(fsa)
+	        }
+	    }        
+    }
+    
+	/**
+	 * Generates statistical analysis commands for drones, based on their attributes.
+	 *
+	 * @param program The DroneProgram instance containing all the drone information.
+	 * @param drones The list of CreateDrone instances for which statistics will be generated.
+	 * @param stringBuilder The StringBuilder instance used to accumulate the generated Python code.
+	 * @param imports A list of import statements accumulated so far. This function may add to it if necessary.
+	 */    
+    def createStat(DroneProgram program, PrintStatsCommand droneStats, StringBuilder stringBuilder, List<String> imports) {  
+    	if (droneStats.drones.empty) return   
+    		    
+    	val String HINT_DRONES= "define drone properties"
+    	val String HINT_PRINT_STAT_DRONES = "define drones to print stats for"
+    	val String HINT_PRINT_STAT = "print drone simulation stats"	
+	    val droneStatements = newArrayList
+	    val droneNames = newArrayList
+	
+	    for (drone : droneStats.drones) {
+	        droneStatements += '''("«drone.droneName»", «getDroneMass(drone)», «drone.speed», «drone.energy»)'''
+	        droneNames += '''"«drone.droneName»"'''
+	    }
+	
+	    val dronesFormatted = (droneStats.drones.size > 1) ? '''[«droneStatements.join(',')»]''' : droneStatements.join(',')
+	    val droneNamesFormatted = (droneStats.drones.size > 1) ? '''[«droneNames.join(',')»]''' : droneNames.join(',')
+		val droneFunction = (droneStats.drones.size > 1) ? '''«FN_STAT».«FN_PRINT_DRONES_STATS»(«VAR_PRINT_DRONES», «VAR_PATH», «VAR_PRINT_STAT_»)''' : 
+			'''«FN_STAT».«FN_PRINT_DRONE_STATS»(«VAR_PRINT_DRONES», «VAR_PATH»)'''
+	
+	    stringBuilder
+			.append('\n')
+			.append(getComment(HINT_DRONES))
+			.append('''«VAR_PRINT_DRONES» = «dronesFormatted»''')
+			.append('\n')
+			.append(getComment(HINT_PRINT_STAT_DRONES))
+			.append('''«VAR_PRINT_STAT_» = «droneNamesFormatted»''')
+			.append('\n')
+			.append(getComment(HINT_PRINT_STAT))
+			.append(droneFunction)
+    }  
+        
     /**
      * Prepares import statements based on features used within the generated code.
      * This method checks the content of the stringBuilder to decide which imports are necessary.
@@ -118,12 +154,12 @@ class DomainmodelGenerator extends AbstractGenerator {
             imports += '''from visualization import «FN_VISUALISE_ENVIRONMENT»'''
         if (source.contains('''«FN_VISUALISE_ROUTE»'''))
             imports += '''from visualization import «FN_VISUALISE_ROUTE»'''
+        if (source.contains('''«FN_STAT»'''))
+            imports += '''import «FN_STATISTICS» as «FN_STAT»'''
         
-        // Ensure there's an empty line after the imports for readability.
         if (imports.size() > 1)
             imports += ''            
         
-        // Insert imports at the beginning of the generated code.
         stringBuilder.insert(0, imports.join('\n'))
     }
 
@@ -137,20 +173,12 @@ class DomainmodelGenerator extends AbstractGenerator {
      * @param imports The list of import statements potentially needed based on the code generation.
      */
     private def BuildEnvironmentCommand(DroneProgram program, BuildEnvironment environment, StringBuilder stringBuilder, List<String> imports) {    
-        // Generate commands for map, drones, and obstacles.
         createMapCommand(program, environment.map, stringBuilder)       
         createDroneCommand(program, environment.drones, stringBuilder)
-        createObstacle(program, environment.obstacles, stringBuilder)
-                
-        createEnvironment(stringBuilder);
-              
-        // Generate path finding and visualisation code.
-        createPath(program, stringBuilder)
-        
-        // If statistics are enabled, generate the corresponding code.
-        if (environment.stats) {
-            createStat(program, environment.drones, stringBuilder, imports)            
-        }                
+        createObstacle(program, environment.obstacles, stringBuilder)                
+        createEnvironment(stringBuilder)             
+        createPath(program, stringBuilder)        
+    	createVisualisation(program, stringBuilder)                    
     }
     
     private def createEnvironment(StringBuilder stringBuilder) {
@@ -176,76 +204,7 @@ class DomainmodelGenerator extends AbstractGenerator {
 	    	.append("\n")
 	    	.append(getComment(HINT_PATH))
 	    	.append(pathOutput)
-	}
-		
-//	private def createStat(DroneProgram program, PrintDroneStats droneStats, StringBuilder stringBuilder, List<String> imports) {			
-//		if (!hasMultipleDrones(program) && droneStats.drones.size() == 0) {
-//			return
-//		}
-//		
-//		imports += '''import statistics as stat'''
-//			
-//		val List<String> droneStatements = newArrayList		
-//		val List<String> droneNames= newArrayList		
-//		for (CreateDrone drone : droneStats.drones) {
-//			droneStatements += '''("«drone.droneName»", «getDroneMass(drone)», «drone.speed», «drone.energy»)'''
-//			droneNames += '''"«drone.droneName»"'''
-//		}		
-//		stringBuilder
-//			.append('\n')
-//			.append('''
-//				drones = [
-//				    «droneStatements.join(',\n')»
-//				]
-//				print_stat = [ «droneNames.join(',')»]
-//								
-//				stat.print_some_drones_statistics_by_name(drones, paths, print_stat)		
-//			''')	
-//	}
-	/**
-	 * Generates statistical analysis commands for drones, based on their attributes.
-	 *
-	 * @param program The DroneProgram instance containing all the drone information.
-	 * @param drones The list of CreateDrone instances for which statistics will be generated.
-	 * @param stringBuilder The StringBuilder instance used to accumulate the generated Python code.
-	 * @param imports A list of import statements accumulated so far. This function may add to it if necessary.
-	 */
-		
-	private def createStat(DroneProgram program, EList<CreateDrone> drones, StringBuilder stringBuilder, List<String> imports) {
-	    // Early return if the program does not have multiple drones and the drones list is empty
-	    if (!hasMultipleDrones(program) && drones.empty) {
-	        return
-	    }
-	    
-	    // Add the required import statement if not already added
-	    if (!imports.contains('''import statistics as stat''')) {
-	        imports += '''import statistics as stat'''
-	    }
-	    
-	    // Initialize lists for drone statements and names
-	    val ArrayList<String> droneStatements = newArrayList		
-		val ArrayList<String> droneNames = newArrayList	
-	    
-	    // Populate the lists with strings formatted with drone attributes
-	    for (drone : drones) {
-	        val droneStatement = '''("«drone.droneName»", «getDroneMass(drone)», «drone.speed», «drone.energy»)'''
-	        droneStatements += droneStatement
-	        droneNames += '''"«drone.droneName»"'''
-    	}
-    
-	    // Build the final string to append
-	    val dronesCodeBlock = '''
-	        drones = [
-	            «droneStatements.join(',\n')»
-	        ]
-	        print_stat = [«droneNames.join(',')»]
-	                        
-	        stat.print_some_drones_statistics_by_name(drones, print_stat)     
-	    '''    
-	    // Append the generated code block to the StringBuilder
-	    stringBuilder.append('\n').append(dronesCodeBlock)
-	}
-	
+	}	
 	
 	
     /**
@@ -303,42 +262,7 @@ class DomainmodelGenerator extends AbstractGenerator {
 			.append('''«VAR_OBSTACLE» = [«obstacleCoordinates.join(',')»]''')
 	}
 	
-//		private def void getCoordinatesFromFile(DroneProgram program, CreateObstacle obstacle, List<String> obstacleCoordinates) {
-//		    var DomainmodelFactory factory = DomainmodelFactory.eINSTANCE;
-//		    
-//		    try {
-//		        // Read all lines from the CSV file
-//		        val lines = Files.readAllLines(Paths.get(obstacle.path), StandardCharsets.UTF_8);
-//		        for (line : lines) {
-//		            try {
-//		                var parts = line.split(",").toList();
-//		                
-//		                // Determine if the coordinates are 2D or 3D based on the number of parts
-//		                if (parts.size() == 2) {
-//		                    // Create a 2D Coordinate instance
-//		                    var Coordinates2D c = factory.;
-//		                    c.setX(Integer.parseInt(parts.get(0)));
-//		                    c.setY(Integer.parseInt(parts.get(1)));
-//		                    obstacleCoordinates.add(getCoordinate(c));
-//		                } else if (parts.size() > 2) {
-//		                    // Create a 3D Coordinate instance
-//		                    var c = factory.createCoordinates();
-//		                    c.setX(Integer.parseInt(parts.get(0)));
-//		                    c.setY(Integer.parseInt(parts.get(1)));
-//		                    c.setZ(Integer.parseInt(parts.get(2))); // Set Z for 3D
-//		                    obstacleCoordinates.add(getCoordinate(c));
-//		                }
-//		            } catch(NumberFormatException e) {
-//		                // Handle parsing errors, e.g., logging or skipping the malformed line
-//		                System.err.println("Skipping malformed line: " + line);
-//		            }
-//		        }
-//		    } catch(IOException e) {
-//		        // Handle potential IOExceptions, e.g., file not found
-//		        e.printStackTrace();
-//		    }
-//
-//		}
+
 	
     private def processCoordinatesBasedObstacle(DroneProgram program, CreateObstacle obstacle, List<String> obstacleCoordinates) {
     	for (Coordinates coord : obstacle.getCoordinates()) {
@@ -443,27 +367,13 @@ class DomainmodelGenerator extends AbstractGenerator {
 	        totalMass += drone.payload.mass
 	    }
 	    return totalMass
-	}
-	
-    public static def copyAdditionalFiles() {
-    	val destinationDirectory = ""
-        val List<String> sourceFilePaths = List.of(
-            "/templates/astar.py",
-            "/templates/grid_utilities.py",
-            "/templates/statistics.py",
-            "/templates/visualization.py"
-            // Add other file paths here if needed
-        );
-        for (String sourceFilePath : sourceFilePaths) {
-            val Path sourcePath = Paths.get(sourceFilePath);
-            val Path destinationPath = Paths.get(destinationDirectory, sourcePath.getFileName().toString());
-            try {
-                Files.copy(sourcePath, destinationPath, StandardCopyOption.REPLACE_EXISTING);
-            } catch (IOException e) {
-                e.printStackTrace();
-                // Handle the exception as needed, maybe log an error or notify the user
-            }
-        }
+	}	
+    
+    private def setupDependencies(IFileSystemAccess2 fsa) {
+        fsa.generateFile('grid_utilities.py', RunPythonScript.grid_utilities)          
+        fsa.generateFile('astar.py', RunPythonScript.astar)   
+        fsa.generateFile('statistics.py', RunPythonScript.statistics)   
+        fsa.generateFile('visualization.py', RunPythonScript.visualization)      	
     }
 	    
 }

@@ -3,15 +3,13 @@
  */
 package mde.coursework.group_ad.generator;
 
+import com.google.common.base.Objects;
 import com.google.common.collect.Iterables;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import mde.coursework.group_ad.domainmodel.BuildEnvironment;
+import mde.coursework.group_ad.domainmodel.ConfigCommand;
 import mde.coursework.group_ad.domainmodel.Coordinates;
 import mde.coursework.group_ad.domainmodel.Coordinates2D;
 import mde.coursework.group_ad.domainmodel.Coordinates3D;
@@ -21,6 +19,9 @@ import mde.coursework.group_ad.domainmodel.CreateObstacle;
 import mde.coursework.group_ad.domainmodel.CreatePayload;
 import mde.coursework.group_ad.domainmodel.DroneProgram;
 import mde.coursework.group_ad.domainmodel.Element;
+import mde.coursework.group_ad.domainmodel.PrintStatsCommand;
+import mde.coursework.group_ad.domainmodel.SetupCommand;
+import mde.coursework.group_ad.domainmodel.SetupType;
 import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.resource.Resource;
@@ -30,7 +31,6 @@ import org.eclipse.xtext.generator.AbstractGenerator;
 import org.eclipse.xtext.generator.IFileSystemAccess2;
 import org.eclipse.xtext.generator.IGeneratorContext;
 import org.eclipse.xtext.xbase.lib.CollectionLiterals;
-import org.eclipse.xtext.xbase.lib.Exceptions;
 import org.eclipse.xtext.xbase.lib.Functions.Function1;
 import org.eclipse.xtext.xbase.lib.IterableExtensions;
 import org.eclipse.xtext.xbase.lib.IteratorExtensions;
@@ -55,6 +55,10 @@ public class DomainmodelGenerator extends AbstractGenerator {
 
   private static final String VAR_OBSTACLE = "obstacles";
 
+  private static final String VAR_PRINT_DRONES = "print_drones";
+
+  private static final String VAR_PRINT_STAT_ = "print_stat";
+
   private static final String FN_SET_ENVIRONMENT = "set_environment";
 
   private static final String FN_CALCULATE_MANY_PATHS = "calculate_many_paths";
@@ -66,6 +70,14 @@ public class DomainmodelGenerator extends AbstractGenerator {
   private static final String FN_VISUALISE_ENVIRONMENT = "visualise_env";
 
   private static final String FN_VISUALISE_ROUTE = "visualise_route";
+
+  private static final String FN_PRINT_DRONES_STATS = "print_some_drones_statistics_by_name";
+
+  private static final String FN_PRINT_DRONE_STATS = "print_drone_statistic";
+
+  private static final String FN_STAT = "stat";
+
+  private static final String FN_STATISTICS = "statistics";
 
   /**
    * The main entry point for code generation. This method is called automatically
@@ -83,17 +95,13 @@ public class DomainmodelGenerator extends AbstractGenerator {
     List<String> imports = CollectionLiterals.<String>newArrayList();
     Iterable<Element> _filter = Iterables.<Element>filter(IteratorExtensions.<EObject>toIterable(resource.getAllContents()), Element.class);
     for (final Element element : _filter) {
-      if ((element instanceof BuildEnvironment)) {
-        this.handleElement(((BuildEnvironment)element), model, stringBuilder, imports);
-      }
+      this.handleStatement(element, model, stringBuilder, imports, fsa);
     }
-    this.createVisualisation(model, stringBuilder);
     this.createImports(model, stringBuilder, imports);
     fsa.generateFile("GeneratedCode.py", stringBuilder.toString());
-    fsa.generateFile("grid_utilities.py", RunPythonScript.grid_utilities);
-    fsa.generateFile("astar.py", RunPythonScript.astar);
-    fsa.generateFile("statistics.py", RunPythonScript.statistics);
-    fsa.generateFile("visualization.py", RunPythonScript.visualization);
+  }
+
+  protected void _handleStatement(final Element element, final DroneProgram program, final StringBuilder stringBuilder, final List<String> imports, final IFileSystemAccess2 fsa) {
   }
 
   /**
@@ -105,8 +113,137 @@ public class DomainmodelGenerator extends AbstractGenerator {
    * @param stringBuilder The StringBuilder for accumulating the generated code.
    * @param imports A list of import statements required by the generated code.
    */
-  protected void _handleElement(final BuildEnvironment element, final DroneProgram program, final StringBuilder stringBuilder, final List<String> imports) {
+  protected void _handleStatement(final BuildEnvironment element, final DroneProgram program, final StringBuilder stringBuilder, final List<String> imports, final IFileSystemAccess2 fsa) {
     this.BuildEnvironmentCommand(program, element, stringBuilder, imports);
+  }
+
+  protected void _handleStatement(final PrintStatsCommand element, final DroneProgram program, final StringBuilder stringBuilder, final List<String> imports, final IFileSystemAccess2 fsa) {
+    this.createStat(program, element, stringBuilder, imports);
+  }
+
+  protected void _handleStatement(final ConfigCommand element, final DroneProgram ConfigCommand, final StringBuilder stringBuilder, final List<String> imports, final IFileSystemAccess2 fsa) {
+    if ((element instanceof SetupCommand)) {
+      final SetupCommand setupCommand = ((SetupCommand) element);
+      SetupType _setupType = setupCommand.getSetupType();
+      boolean _equals = Objects.equal(_setupType, SetupType.AUTOMATIC);
+      if (_equals) {
+        this.setupDependencies(fsa);
+      }
+    }
+  }
+
+  /**
+   * Generates statistical analysis commands for drones, based on their attributes.
+   * 
+   * @param program The DroneProgram instance containing all the drone information.
+   * @param drones The list of CreateDrone instances for which statistics will be generated.
+   * @param stringBuilder The StringBuilder instance used to accumulate the generated Python code.
+   * @param imports A list of import statements accumulated so far. This function may add to it if necessary.
+   */
+  public void createStat(final DroneProgram program, final PrintStatsCommand droneStats, final StringBuilder stringBuilder, final List<String> imports) {
+    boolean _isEmpty = droneStats.getDrones().isEmpty();
+    if (_isEmpty) {
+      return;
+    }
+    final String HINT_DRONES = "define drone properties";
+    final String HINT_PRINT_STAT_DRONES = "define drones to print stats for";
+    final String HINT_PRINT_STAT = "print drone simulation stats";
+    final ArrayList<String> droneStatements = CollectionLiterals.<String>newArrayList();
+    final ArrayList<String> droneNames = CollectionLiterals.<String>newArrayList();
+    EList<CreateDrone> _drones = droneStats.getDrones();
+    for (final CreateDrone drone : _drones) {
+      {
+        StringConcatenation _builder = new StringConcatenation();
+        _builder.append("(\"");
+        String _droneName = drone.getDroneName();
+        _builder.append(_droneName);
+        _builder.append("\", ");
+        float _droneMass = this.getDroneMass(drone);
+        _builder.append(_droneMass);
+        _builder.append(", ");
+        float _speed = drone.getSpeed();
+        _builder.append(_speed);
+        _builder.append(", ");
+        float _energy = drone.getEnergy();
+        _builder.append(_energy);
+        _builder.append(")");
+        droneStatements.add(_builder.toString());
+        StringConcatenation _builder_1 = new StringConcatenation();
+        _builder_1.append("\"");
+        String _droneName_1 = drone.getDroneName();
+        _builder_1.append(_droneName_1);
+        _builder_1.append("\"");
+        droneNames.add(_builder_1.toString());
+      }
+    }
+    String _xifexpression = null;
+    int _size = droneStats.getDrones().size();
+    boolean _greaterThan = (_size > 1);
+    if (_greaterThan) {
+      StringConcatenation _builder = new StringConcatenation();
+      _builder.append("[");
+      String _join = IterableExtensions.join(droneStatements, ",");
+      _builder.append(_join);
+      _builder.append("]");
+      _xifexpression = _builder.toString();
+    } else {
+      _xifexpression = IterableExtensions.join(droneStatements, ",");
+    }
+    final String dronesFormatted = _xifexpression;
+    String _xifexpression_1 = null;
+    int _size_1 = droneStats.getDrones().size();
+    boolean _greaterThan_1 = (_size_1 > 1);
+    if (_greaterThan_1) {
+      StringConcatenation _builder_1 = new StringConcatenation();
+      _builder_1.append("[");
+      String _join_1 = IterableExtensions.join(droneNames, ",");
+      _builder_1.append(_join_1);
+      _builder_1.append("]");
+      _xifexpression_1 = _builder_1.toString();
+    } else {
+      _xifexpression_1 = IterableExtensions.join(droneNames, ",");
+    }
+    final String droneNamesFormatted = _xifexpression_1;
+    String _xifexpression_2 = null;
+    int _size_2 = droneStats.getDrones().size();
+    boolean _greaterThan_2 = (_size_2 > 1);
+    if (_greaterThan_2) {
+      StringConcatenation _builder_2 = new StringConcatenation();
+      _builder_2.append(DomainmodelGenerator.FN_STAT);
+      _builder_2.append(".");
+      _builder_2.append(DomainmodelGenerator.FN_PRINT_DRONES_STATS);
+      _builder_2.append("(");
+      _builder_2.append(DomainmodelGenerator.VAR_PRINT_DRONES);
+      _builder_2.append(", ");
+      _builder_2.append(DomainmodelGenerator.VAR_PATH);
+      _builder_2.append(", ");
+      _builder_2.append(DomainmodelGenerator.VAR_PRINT_STAT_);
+      _builder_2.append(")");
+      _xifexpression_2 = _builder_2.toString();
+    } else {
+      StringConcatenation _builder_3 = new StringConcatenation();
+      _builder_3.append(DomainmodelGenerator.FN_STAT);
+      _builder_3.append(".");
+      _builder_3.append(DomainmodelGenerator.FN_PRINT_DRONE_STATS);
+      _builder_3.append("(");
+      _builder_3.append(DomainmodelGenerator.VAR_PRINT_DRONES);
+      _builder_3.append(", ");
+      _builder_3.append(DomainmodelGenerator.VAR_PATH);
+      _builder_3.append(")");
+      _xifexpression_2 = _builder_3.toString();
+    }
+    final String droneFunction = _xifexpression_2;
+    StringBuilder _append = stringBuilder.append("\n").append(this.getComment(HINT_DRONES));
+    StringConcatenation _builder_4 = new StringConcatenation();
+    _builder_4.append(DomainmodelGenerator.VAR_PRINT_DRONES);
+    _builder_4.append(" = ");
+    _builder_4.append(dronesFormatted);
+    StringBuilder _append_1 = _append.append(_builder_4).append("\n").append(this.getComment(HINT_PRINT_STAT_DRONES));
+    StringConcatenation _builder_5 = new StringConcatenation();
+    _builder_5.append(DomainmodelGenerator.VAR_PRINT_STAT_);
+    _builder_5.append(" = ");
+    _builder_5.append(droneNamesFormatted);
+    _append_1.append(_builder_5).append("\n").append(this.getComment(HINT_PRINT_STAT)).append(droneFunction);
   }
 
   /**
@@ -175,6 +312,17 @@ public class DomainmodelGenerator extends AbstractGenerator {
         _builder_11.append(DomainmodelGenerator.FN_VISUALISE_ROUTE);
         imports.add(_builder_11.toString());
       }
+      StringConcatenation _builder_12 = new StringConcatenation();
+      _builder_12.append(DomainmodelGenerator.FN_STAT);
+      boolean _contains_6 = source.contains(_builder_12);
+      if (_contains_6) {
+        StringConcatenation _builder_13 = new StringConcatenation();
+        _builder_13.append("import ");
+        _builder_13.append(DomainmodelGenerator.FN_STATISTICS);
+        _builder_13.append(" as ");
+        _builder_13.append(DomainmodelGenerator.FN_STAT);
+        imports.add(_builder_13.toString());
+      }
       int _size = imports.size();
       boolean _greaterThan = (_size > 1);
       if (_greaterThan) {
@@ -194,16 +342,17 @@ public class DomainmodelGenerator extends AbstractGenerator {
    * @param stringBuilder The StringBuilder for accumulating the generated code.
    * @param imports The list of import statements potentially needed based on the code generation.
    */
-  private void BuildEnvironmentCommand(final DroneProgram program, final BuildEnvironment environment, final StringBuilder stringBuilder, final List<String> imports) {
-    this.createMapCommand(program, environment.getMap(), stringBuilder);
-    this.createDroneCommand(program, environment.getDrones(), stringBuilder);
-    this.createObstacle(program, environment.getObstacles(), stringBuilder);
-    this.createEnvironment(stringBuilder);
-    this.createPath(program, stringBuilder);
-    boolean _isStats = environment.isStats();
-    if (_isStats) {
-      this.createStat(program, environment.getDrones(), stringBuilder, imports);
+  private StringBuilder BuildEnvironmentCommand(final DroneProgram program, final BuildEnvironment environment, final StringBuilder stringBuilder, final List<String> imports) {
+    StringBuilder _xblockexpression = null;
+    {
+      this.createMapCommand(program, environment.getMap(), stringBuilder);
+      this.createDroneCommand(program, environment.getDrones(), stringBuilder);
+      this.createObstacle(program, environment.getObstacles(), stringBuilder);
+      this.createEnvironment(stringBuilder);
+      this.createPath(program, stringBuilder);
+      _xblockexpression = this.createVisualisation(program, stringBuilder);
     }
+    return _xblockexpression;
   }
 
   private StringBuilder createEnvironment(final StringBuilder stringBuilder) {
@@ -265,77 +414,6 @@ public class DomainmodelGenerator extends AbstractGenerator {
     }
     final String pathOutput = _xifexpression;
     stringBuilder.append("\n").append(this.getComment(HINT_PATH)).append(pathOutput);
-  }
-
-  /**
-   * Generates statistical analysis commands for drones, based on their attributes.
-   * 
-   * @param program The DroneProgram instance containing all the drone information.
-   * @param drones The list of CreateDrone instances for which statistics will be generated.
-   * @param stringBuilder The StringBuilder instance used to accumulate the generated Python code.
-   * @param imports A list of import statements accumulated so far. This function may add to it if necessary.
-   */
-  private void createStat(final DroneProgram program, final EList<CreateDrone> drones, final StringBuilder stringBuilder, final List<String> imports) {
-    if (((!this.hasMultipleDrones(program)) && drones.isEmpty())) {
-      return;
-    }
-    StringConcatenation _builder = new StringConcatenation();
-    _builder.append("import statistics as stat");
-    boolean _contains = imports.contains(_builder);
-    boolean _not = (!_contains);
-    if (_not) {
-      StringConcatenation _builder_1 = new StringConcatenation();
-      _builder_1.append("import statistics as stat");
-      imports.add(_builder_1.toString());
-    }
-    final ArrayList<String> droneStatements = CollectionLiterals.<String>newArrayList();
-    final ArrayList<String> droneNames = CollectionLiterals.<String>newArrayList();
-    for (final CreateDrone drone : drones) {
-      {
-        StringConcatenation _builder_2 = new StringConcatenation();
-        _builder_2.append("(\"");
-        String _droneName = drone.getDroneName();
-        _builder_2.append(_droneName);
-        _builder_2.append("\", ");
-        float _droneMass = this.getDroneMass(drone);
-        _builder_2.append(_droneMass);
-        _builder_2.append(", ");
-        float _speed = drone.getSpeed();
-        _builder_2.append(_speed);
-        _builder_2.append(", ");
-        float _energy = drone.getEnergy();
-        _builder_2.append(_energy);
-        _builder_2.append(")");
-        final String droneStatement = _builder_2.toString();
-        droneStatements.add(droneStatement);
-        StringConcatenation _builder_3 = new StringConcatenation();
-        _builder_3.append("\"");
-        String _droneName_1 = drone.getDroneName();
-        _builder_3.append(_droneName_1);
-        _builder_3.append("\"");
-        droneNames.add(_builder_3.toString());
-      }
-    }
-    StringConcatenation _builder_2 = new StringConcatenation();
-    _builder_2.append("drones = [");
-    _builder_2.newLine();
-    _builder_2.append("    ");
-    String _join = IterableExtensions.join(droneStatements, ",\n");
-    _builder_2.append(_join, "    ");
-    _builder_2.newLineIfNotEmpty();
-    _builder_2.append("]");
-    _builder_2.newLine();
-    _builder_2.append("print_stat = [");
-    String _join_1 = IterableExtensions.join(droneNames, ",");
-    _builder_2.append(_join_1);
-    _builder_2.append("]");
-    _builder_2.newLineIfNotEmpty();
-    _builder_2.append("                ");
-    _builder_2.newLine();
-    _builder_2.append("stat.print_some_drones_statistics_by_name(drones, print_stat)     ");
-    _builder_2.newLine();
-    final String dronesCodeBlock = _builder_2.toString();
-    stringBuilder.append("\n").append(dronesCodeBlock);
   }
 
   /**
@@ -606,33 +684,29 @@ public class DomainmodelGenerator extends AbstractGenerator {
     return totalMass;
   }
 
-  public static void copyAdditionalFiles() {
-    final String destinationDirectory = "";
-    final List<String> sourceFilePaths = List.<String>of(
-      "/templates/astar.py", 
-      "/templates/grid_utilities.py", 
-      "/templates/statistics.py", 
-      "/templates/visualization.py");
-    for (final String sourceFilePath : sourceFilePaths) {
-      {
-        final Path sourcePath = Paths.get(sourceFilePath);
-        final Path destinationPath = Paths.get(destinationDirectory, sourcePath.getFileName().toString());
-        try {
-          Files.copy(sourcePath, destinationPath, StandardCopyOption.REPLACE_EXISTING);
-        } catch (final Throwable _t) {
-          if (_t instanceof IOException) {
-            final IOException e = (IOException)_t;
-            e.printStackTrace();
-          } else {
-            throw Exceptions.sneakyThrow(_t);
-          }
-        }
-      }
-    }
+  private void setupDependencies(final IFileSystemAccess2 fsa) {
+    fsa.generateFile("grid_utilities.py", RunPythonScript.grid_utilities);
+    fsa.generateFile("astar.py", RunPythonScript.astar);
+    fsa.generateFile("statistics.py", RunPythonScript.statistics);
+    fsa.generateFile("visualization.py", RunPythonScript.visualization);
   }
 
-  public void handleElement(final BuildEnvironment element, final DroneProgram program, final StringBuilder stringBuilder, final List<String> imports) {
-    _handleElement(element, program, stringBuilder, imports);
-    return;
+  public void handleStatement(final Element element, final DroneProgram program, final StringBuilder stringBuilder, final List<String> imports, final IFileSystemAccess2 fsa) {
+    if (element instanceof BuildEnvironment) {
+      _handleStatement((BuildEnvironment)element, program, stringBuilder, imports, fsa);
+      return;
+    } else if (element instanceof ConfigCommand) {
+      _handleStatement((ConfigCommand)element, program, stringBuilder, imports, fsa);
+      return;
+    } else if (element instanceof PrintStatsCommand) {
+      _handleStatement((PrintStatsCommand)element, program, stringBuilder, imports, fsa);
+      return;
+    } else if (element != null) {
+      _handleStatement(element, program, stringBuilder, imports, fsa);
+      return;
+    } else {
+      throw new IllegalArgumentException("Unhandled parameter types: " +
+        Arrays.<Object>asList(element, program, stringBuilder, imports, fsa).toString());
+    }
   }
 }

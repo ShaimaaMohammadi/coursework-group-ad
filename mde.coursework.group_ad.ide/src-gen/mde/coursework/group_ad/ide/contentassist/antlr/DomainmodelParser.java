@@ -33,9 +33,11 @@ public class DomainmodelParser extends AbstractContentAssistParser {
 		private static void init(ImmutableMap.Builder<AbstractElement, String> builder, DomainmodelGrammarAccess grammarAccess) {
 			builder.put(grammarAccess.getElementAccess().getAlternatives(), "rule__Element__Alternatives");
 			builder.put(grammarAccess.getCoordinatesAccess().getAlternatives(), "rule__Coordinates__Alternatives");
-			builder.put(grammarAccess.getEnvironmentDimensionAccess().getAlternatives(), "rule__EnvironmentDimension__Alternatives");
+			builder.put(grammarAccess.getConfigCommandAccess().getAlternatives(), "rule__ConfigCommand__Alternatives");
 			builder.put(grammarAccess.getCreateObstacleAccess().getAlternatives(), "rule__CreateObstacle__Alternatives");
 			builder.put(grammarAccess.getBOOLAccess().getAlternatives(), "rule__BOOL__Alternatives");
+			builder.put(grammarAccess.getSetupTypeAccess().getAlternatives(), "rule__SetupType__Alternatives");
+			builder.put(grammarAccess.getDimensionTypeAccess().getAlternatives(), "rule__DimensionType__Alternatives");
 			builder.put(grammarAccess.getCoordinates2DAccess().getGroup(), "rule__Coordinates2D__Group__0");
 			builder.put(grammarAccess.getCoordinates3DAccess().getGroup(), "rule__Coordinates3D__Group__0");
 			builder.put(grammarAccess.getCreateMapAccess().getGroup(), "rule__CreateMap__Group__0");
@@ -49,7 +51,7 @@ public class DomainmodelParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getCreateDroneAccess().getGroup_7(), "rule__CreateDrone__Group_7__0");
 			builder.put(grammarAccess.getCreateDroneAccess().getGroup_8(), "rule__CreateDrone__Group_8__0");
 			builder.put(grammarAccess.getCreateDroneAccess().getGroup_9(), "rule__CreateDrone__Group_9__0");
-			builder.put(grammarAccess.getConfigCommandAccess().getGroup(), "rule__ConfigCommand__Group__0");
+			builder.put(grammarAccess.getSetupCommandAccess().getGroup(), "rule__SetupCommand__Group__0");
 			builder.put(grammarAccess.getDimensionCommandAccess().getGroup(), "rule__DimensionCommand__Group__0");
 			builder.put(grammarAccess.getCreateObstacleAccess().getGroup_0(), "rule__CreateObstacle__Group_0__0");
 			builder.put(grammarAccess.getCreateObstacleAccess().getGroup_1(), "rule__CreateObstacle__Group_1__0");
@@ -60,6 +62,8 @@ public class DomainmodelParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getBuildEnvironmentAccess().getGroup_2_2(), "rule__BuildEnvironment__Group_2_2__0");
 			builder.put(grammarAccess.getBuildEnvironmentAccess().getGroup_2_2_4(), "rule__BuildEnvironment__Group_2_2_4__0");
 			builder.put(grammarAccess.getBuildEnvironmentAccess().getGroup_2_3(), "rule__BuildEnvironment__Group_2_3__0");
+			builder.put(grammarAccess.getPrintStatsCommandAccess().getGroup(), "rule__PrintStatsCommand__Group__0");
+			builder.put(grammarAccess.getPrintStatsCommandAccess().getGroup_3(), "rule__PrintStatsCommand__Group_3__0");
 			builder.put(grammarAccess.getFLOATAccess().getGroup(), "rule__FLOAT__Group__0");
 			builder.put(grammarAccess.getFLOATAccess().getGroup_1(), "rule__FLOAT__Group_1__0");
 			builder.put(grammarAccess.getDroneProgramAccess().getElementsAssignment(), "rule__DroneProgram__ElementsAssignment");
@@ -80,7 +84,7 @@ public class DomainmodelParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getCreateDroneAccess().getStartAssignment_7_1(), "rule__CreateDrone__StartAssignment_7_1");
 			builder.put(grammarAccess.getCreateDroneAccess().getEndAssignment_8_1(), "rule__CreateDrone__EndAssignment_8_1");
 			builder.put(grammarAccess.getCreateDroneAccess().getPayloadAssignment_9_1(), "rule__CreateDrone__PayloadAssignment_9_1");
-			builder.put(grammarAccess.getConfigCommandAccess().getDimensionCommandAssignment_1(), "rule__ConfigCommand__DimensionCommandAssignment_1");
+			builder.put(grammarAccess.getSetupCommandAccess().getSetupTypeAssignment_1(), "rule__SetupCommand__SetupTypeAssignment_1");
 			builder.put(grammarAccess.getDimensionCommandAccess().getDimensionAssignment_1(), "rule__DimensionCommand__DimensionAssignment_1");
 			builder.put(grammarAccess.getCreateObstacleAccess().getNameAssignment_0_1(), "rule__CreateObstacle__NameAssignment_0_1");
 			builder.put(grammarAccess.getCreateObstacleAccess().getCoordinatesAssignment_0_3(), "rule__CreateObstacle__CoordinatesAssignment_0_3");
@@ -92,6 +96,8 @@ public class DomainmodelParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getBuildEnvironmentAccess().getDronesAssignment_2_2_3(), "rule__BuildEnvironment__DronesAssignment_2_2_3");
 			builder.put(grammarAccess.getBuildEnvironmentAccess().getDronesAssignment_2_2_4_1(), "rule__BuildEnvironment__DronesAssignment_2_2_4_1");
 			builder.put(grammarAccess.getBuildEnvironmentAccess().getStatsAssignment_2_3_2(), "rule__BuildEnvironment__StatsAssignment_2_3_2");
+			builder.put(grammarAccess.getPrintStatsCommandAccess().getDronesAssignment_2(), "rule__PrintStatsCommand__DronesAssignment_2");
+			builder.put(grammarAccess.getPrintStatsCommandAccess().getDronesAssignment_3_1(), "rule__PrintStatsCommand__DronesAssignment_3_1");
 			builder.put(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), "rule__BuildEnvironment__UnorderedGroup_2");
 		}
 	}

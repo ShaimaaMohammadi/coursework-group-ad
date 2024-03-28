@@ -6,6 +6,14 @@
     complianceLevel="11.0" copyrightFields="false" runtimeVersion="2.29">
   <genPackages prefix="Domainmodel" basePackage="mde.coursework.group_ad" disposableProviderFactory="true"
       fileExtensions="dmodel" ecorePackage="Domainmodel.ecore#/">
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="Domainmodel.ecore#//SetupType">
+      <genEnumLiterals ecoreEnumLiteral="Domainmodel.ecore#//SetupType/Automatic"/>
+      <genEnumLiterals ecoreEnumLiteral="Domainmodel.ecore#//SetupType/Manual"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="Domainmodel.ecore#//DimensionType">
+      <genEnumLiterals ecoreEnumLiteral="Domainmodel.ecore#//DimensionType/_2D"/>
+      <genEnumLiterals ecoreEnumLiteral="Domainmodel.ecore#//DimensionType/_3D"/>
+    </genEnums>
     <genClasses ecoreClass="Domainmodel.ecore#//DroneProgram">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//DroneProgram/elements"/>
     </genClasses>
@@ -36,8 +44,9 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//CreateDrone/end"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//CreateDrone/payload"/>
     </genClasses>
-    <genClasses ecoreClass="Domainmodel.ecore#//ConfigCommand">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//ConfigCommand/dimensionCommand"/>
+    <genClasses ecoreClass="Domainmodel.ecore#//ConfigCommand"/>
+    <genClasses ecoreClass="Domainmodel.ecore#//SetupCommand">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//SetupCommand/setupType"/>
     </genClasses>
     <genClasses ecoreClass="Domainmodel.ecore#//DimensionCommand">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//DimensionCommand/dimension"/>
@@ -52,6 +61,9 @@
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//BuildEnvironment/obstacles"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//BuildEnvironment/drones"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//BuildEnvironment/stats"/>
+    </genClasses>
+    <genClasses ecoreClass="Domainmodel.ecore#//PrintStatsCommand">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//PrintStatsCommand/drones"/>
     </genClasses>
   </genPackages>
 </genmodel:GenModel>

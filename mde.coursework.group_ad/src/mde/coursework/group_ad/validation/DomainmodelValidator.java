@@ -28,12 +28,26 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
 	
     public static final String DUPLICATE_DRONE_NAME = "duplicateDroneName";
     public static final String DUPLICATE_OBSTACLE_NAME = "duplicateObstacleName";
-    public static final String DUPLICATE_MAP_NAME = "duplicateMapName";
-    
+    public static final String DUPLICATE_MAP_NAME = "duplicateMapName";    
     public static final String DUPLICATE_DRONE_ID = "duplicateDrone";
     public static final String DUPLICATE_OBSTACLE_ID = "duplicateObstacle";
     public static final String MULTIPLE_BUILD_ENVIRONMENTS = "multipleBuildEnvironments";
     public static final String NO_BUILD_ENVIRONMENT = "noBuildEnvironment";
+    public static final String ONLY_ONE_PRINT_STATS = "onlyOnePrintStats";
+    public static final String BUILD_ENV_BEFORE_PRINT_STATS = "buildEnvBeforePrintStats";
+    public static final String DRONE_PROPERTIES_FOR_PRINT_STATS = "dronePropertiesForPrintStats";
+    
+    public static final String START_END_SAME_ERROR = "startEndSameError";
+    public static final String DRONE_START_OUTSIDE_MAP = "droneStartOutsideMap";
+    public static final String DRONE_END_OUTSIDE_MAP = "droneEndOutsideMap";
+    public static final String OBSTACLE_COORDINATES_OUTSIDE_MAP = "obstacleCoordinatesOutsideMap";
+    public static final String COORDINATES_OBSTACLE_ERROR = "coordinatesObstacleError";
+    public static final String NO_ENVIRONMENT_OR_PRINT_COMMAND = "noEnvironmentOrPrintCommand";
+    public static final String DUPLICATE_PAYLOAD_NAME = "duplicatePayloadName"; // Assuming you meant Payload name here
+    public static final String ENVIRONMENT_MAP_MISSING = "environmentMapMissing";
+    public static final String DRONE_START_COORDINATE_CONSISTENCY_ERROR = "droneStartCoordinateConsistencyError";
+    public static final String DRONE_END_COORDINATE_CONSISTENCY_ERROR = "droneEndCoordinateConsistencyError";
+    public static final String OBSTACLE_COORDINATE_CONSISTENCY_ERROR = "obstacleCoordinateConsistencyError";
 
 
 	
@@ -78,19 +92,35 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
         CreateMap map = findMapForDrone(drone);
         if (map != null) {
             if (!coordinatesWithinMap(drone.getStart(), map)) {
-                error("Drone's start coordinates are outside the map boundaries",
+                error("Drone's start coordinates needs to be within map boundaries",
                       DomainmodelPackage.Literals.CREATE_DRONE__START,
                       ValidationMessageAcceptor.INSIGNIFICANT_INDEX,
                       "drone-start-outside-map");
             }
             if (!coordinatesWithinMap(drone.getEnd(), map)) {
-                error("Drone's end coordinates are outside the map boundaries",
+                error("Drone's end coordinates needs to be within map boundaries",
                       DomainmodelPackage.Literals.CREATE_DRONE__END,
                       ValidationMessageAcceptor.INSIGNIFICANT_INDEX,
                       "drone-end-outside-map");
             }
         }
     }
+    
+    @Check
+    public void checkObstacleCoordinatesWithinMap(CreateObstacle obstacle) {
+        CreateMap map = findMapForObstacle(obstacle);
+        if (map != null) {
+            for (Coordinates coord : obstacle.getCoordinates()) {
+                if (!coordinatesWithinMap(coord, map)) {
+                    error("Obstacle's coordinates must be within map boundaries",
+                          DomainmodelPackage.Literals.CREATE_OBSTACLE__COORDINATES, // Adjust this feature reference as needed
+                          ValidationMessageAcceptor.INSIGNIFICANT_INDEX,
+                          "obstacle-coordinates-outside-map");
+                }
+            }
+        }
+    }
+
     
     private void checkObstacleCoordinates(Coordinates droneCoordinates, CreateObstacle obstacle, String pointType) {
         EList<Coordinates> obstacleCoordinates = obstacle.getCoordinates();
@@ -99,7 +129,7 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
                 error("Drone's " + pointType + " coordinates must not coincide with obstacle coordinates",
                       DomainmodelPackage.Literals.CREATE_DRONE__START, // Use _END for "End" pointType
                       ValidationMessageAcceptor.INSIGNIFICANT_INDEX,
-                      pointType.toLowerCase() + "-coordinates-obstacle-error");
+                      "coordinates-obstacle-error");
             }
         }
     }
@@ -130,6 +160,19 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
         return null;
     }
     
+    private CreateMap findMapForObstacle(CreateObstacle obstacle) {
+        DroneProgram model = (DroneProgram) obstacle.eContainer();
+        for (Element element : model.getElements()) {
+            if (element instanceof BuildEnvironment) {
+                BuildEnvironment environment = (BuildEnvironment) element;
+                if (environment.getObstacles().contains(obstacle)) {
+                    return environment.getMap();
+                }
+            }
+        }
+        return null;
+    }
+    
     private boolean coordinatesWithinMap(Coordinates coordinates, CreateMap map) {
         Integer x = extractX(coordinates);
         Integer y = extractY(coordinates);
@@ -139,8 +182,8 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
         Integer mapY = extractY(map.getArea());
         Integer mapZ = extractZ(map.getArea()); // This might be null for 2D maps
 
-        boolean within2D = x >= 0 && x <= mapX && y >= 0 && y <= mapY;
-        boolean within3D = mapZ == null || (z != null && z >= 0 && z <= mapZ);
+        boolean within2D = x >= 0 && x < mapX && y >= 0 && y < mapY;
+        boolean within3D = mapZ == null || (z != null && z >= 0 && z < mapZ);
 
         return within2D && within3D;
     }
@@ -148,19 +191,29 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
     @Check
     public void checkUnusedDrones(CreateDrone drone) {
         boolean isUsed = false;
-        // Assuming 'getContainingModel' is a method that retrieves the root of your model.
-        // You might need to implement a way to traverse back to the root element from a drone.
-    	DroneProgram model = (DroneProgram) drone.eContainer();
+        DroneProgram model = (DroneProgram) drone.eContainer();
         
         if (model != null) {
-            // Loop through all environments to check if the drone is used
+            // Check usage in BuildEnvironment
             for (Element element : model.getElements()) {
                 if (element instanceof BuildEnvironment) {
                     BuildEnvironment env = (BuildEnvironment) element;
-                    // Check if the drone is in the list of drones for this environment
                     if (env.getDrones().contains(drone)) {
                         isUsed = true;
                         break;
+                    }
+                }
+            }
+
+            if (!isUsed) {
+                for (Element element : model.getElements()) {
+                    if (element instanceof PrintStatsCommand) {
+                        PrintStatsCommand printCommand = (PrintStatsCommand) element;
+                        // Assuming PrintStatsCommand has a list of drone references (drones)
+                        if (printCommand.getDrones().contains(drone)) {
+                            isUsed = true;
+                            break;
+                        }
                     }
                 }
             }
@@ -196,6 +249,29 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
     }
     
     @Check
+    public void checkUnusedPayloads(CreatePayload payload) {
+        boolean isUsed = false;
+        DroneProgram model = (DroneProgram) payload.eContainer();
+
+        if (model != null) {
+            for (Element element : model.getElements()) {
+                if (element instanceof CreateDrone) {
+                    CreateDrone drone = (CreateDrone) element;
+                    if (drone.getPayload() != null && drone.getPayload().equals(payload)) {
+                        isUsed = true;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (!isUsed) {
+            warning("The payload '" + payload.getName() + "' is defined but not used.",
+                    DomainmodelPackage.Literals.CREATE_PAYLOAD__NAME); // Ensure this feature name matches your model
+        }
+    }
+    
+    @Check
     public void checkForSingleBuildEnvironment(DroneProgram program) {
         long buildEnvironmentCount = program.getElements().stream()
                 .filter(element -> element instanceof BuildEnvironment)
@@ -211,17 +287,51 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
     
 
     @Check
-    public void checkForAtLeastOneBuildEnvironment(DroneProgram program) {
-        boolean foundBuildEnvironment = program.getElements().stream()
-                .anyMatch(element -> element instanceof BuildEnvironment);
+    public void checkForAtLeastOneBuildEnvironmentOrPrintStatsCommand(DroneProgram program) {
+        boolean foundBuildEnvironment = false;
+        boolean foundPrintStatsCommand = false;
+        
+        for (Element element : program.getElements()) {
+            if (element instanceof BuildEnvironment) {
+                foundBuildEnvironment = true;
+            } else if (element instanceof PrintStatsCommand) {
+                foundPrintStatsCommand = true;
+            }
+            
+            // If at least one of each is found, no need to continue the loop
+            if (foundBuildEnvironment || foundPrintStatsCommand) {
+                break;
+            }
+        }
 
-        if (!foundBuildEnvironment) {
-            warning("No BuildEnvironment defined.",
-                    program,
-                    DomainmodelPackage.Literals.DRONE_PROGRAM__ELEMENTS,
-                    NO_BUILD_ENVIRONMENT);
+        if (!foundBuildEnvironment && !foundPrintStatsCommand) {
+        	warning("The program must define at least one run environment or a print stats statement.",
+                  // Assuming you have a suitable feature in DroneProgram to attach this error. Adjust as necessary.
+                  DomainmodelPackage.Literals.DRONE_PROGRAM__ELEMENTS,
+                  ValidationMessageAcceptor.INSIGNIFICANT_INDEX,
+                  "no-environment-or-print-command");
         }
     }
+
+    @Check
+    public void checkDronePropertiesForPrintStats(DroneProgram program) {
+        for (Element element : program.getElements()) {
+            if (element instanceof PrintStatsCommand) {
+                validateDroneProperties((PrintStatsCommand) element);
+            }
+        }
+    }
+
+    private void validateDroneProperties(PrintStatsCommand command) {
+        for (CreateDrone drone : command.getDrones()) {
+            if (drone.getMass() == 0 || drone.getSpeed() == 0 || drone.getEnergy() == 0) {
+                error("All drones in a 'print stats' must have 'name', 'mass', 'speed', and 'energy' properties defined.",
+                      DomainmodelPackage.Literals.DRONE_PROGRAM__ELEMENTS,
+                      DRONE_PROPERTIES_FOR_PRINT_STATS);
+            }
+        }
+    }
+
     
 
     @Check
@@ -400,24 +510,41 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
         return null;
     }
     
-//    @Check
-//    public void checkDronesHaveEssentialPropertiesWhenStatsTrue(BuildEnvironment environment) {
-//        if (environment.isStats()) { // Check if stats is true
-//            for (CreateDrone drone : environment.getDrones()) {
-//                // Validate that each drone has a non-null and non-empty name, and non-null mass, speed, and energy.
-//                boolean hasName = drone.getDroneName() != null && !drone.getDroneName().isEmpty();
-//                boolean hasMass = drone.getMass() != null;
-//                boolean hasSpeed = drone.getSpeed() != null;
-//                boolean hasEnergy = drone.getEnergy() != null;
-//
-//                if (!hasName || !hasMass || !hasSpeed || !hasEnergy) {
-//                    error("When stats is true, all drones must have name, mass, speed, and energy properties",
-//                          DomainmodelPackage.Literals.BUILD_ENVIRONMENT__DRONES,
-//                          drone.hashCode()); // Unique identifier for the drone object
-//                }
-//            }
-//        }
-//    }
+   
+    @Check
+    public void checkDroneProgramHasOnlyOnePrintStatsCommand(DroneProgram program) {
+        int printStatsCommands = 0;
+        
+        for (Element element : program.getElements()) {
+            if (element instanceof PrintStatsCommand) {
+                printStatsCommands++;
+            }
+        }
+        
+        if (printStatsCommands > 1) {
+            error("The drone program must contain only one 'print stats' command.", 
+                  DomainmodelPackage.Literals.DRONE_PROGRAM__ELEMENTS,
+                  ONLY_ONE_PRINT_STATS);
+        }
+    }
+    
+    @Check
+    public void checkBuildEnvironmentBeforePrintStats(DroneProgram program) {
+        boolean foundBuildEnv = false;
+        for (Element element : program.getElements()) {
+            if (element instanceof BuildEnvironment) {
+                foundBuildEnv = true;
+            }
+            if (element instanceof PrintStatsCommand && !foundBuildEnv) {
+                error("A 'run environment' command must be defined before any 'print stats'.",
+                      DomainmodelPackage.Literals.DRONE_PROGRAM__ELEMENTS,
+                      BUILD_ENV_BEFORE_PRINT_STATS);
+                break;
+            }
+        }
+    }
+    
+
 
 }    
 

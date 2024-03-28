@@ -142,10 +142,21 @@ public class DomainmodelSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
+      case DomainmodelPackage.SETUP_COMMAND:
+      {
+        SetupCommand setupCommand = (SetupCommand)theEObject;
+        T result = caseSetupCommand(setupCommand);
+        if (result == null) result = caseConfigCommand(setupCommand);
+        if (result == null) result = caseElement(setupCommand);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
       case DomainmodelPackage.DIMENSION_COMMAND:
       {
         DimensionCommand dimensionCommand = (DimensionCommand)theEObject;
         T result = caseDimensionCommand(dimensionCommand);
+        if (result == null) result = caseConfigCommand(dimensionCommand);
+        if (result == null) result = caseElement(dimensionCommand);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -162,6 +173,14 @@ public class DomainmodelSwitch<T> extends Switch<T>
         BuildEnvironment buildEnvironment = (BuildEnvironment)theEObject;
         T result = caseBuildEnvironment(buildEnvironment);
         if (result == null) result = caseElement(buildEnvironment);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DomainmodelPackage.PRINT_STATS_COMMAND:
+      {
+        PrintStatsCommand printStatsCommand = (PrintStatsCommand)theEObject;
+        T result = casePrintStatsCommand(printStatsCommand);
+        if (result == null) result = caseElement(printStatsCommand);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -314,6 +333,22 @@ public class DomainmodelSwitch<T> extends Switch<T>
   }
 
   /**
+   * Returns the result of interpreting the object as an instance of '<em>Setup Command</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Setup Command</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseSetupCommand(SetupCommand object)
+  {
+    return null;
+  }
+
+  /**
    * Returns the result of interpreting the object as an instance of '<em>Dimension Command</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
@@ -357,6 +392,22 @@ public class DomainmodelSwitch<T> extends Switch<T>
    * @generated
    */
   public T caseBuildEnvironment(BuildEnvironment object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Print Stats Command</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Print Stats Command</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T casePrintStatsCommand(PrintStatsCommand object)
   {
     return null;
   }

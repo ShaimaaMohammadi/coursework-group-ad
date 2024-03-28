@@ -14,7 +14,8 @@ Element:
     CreateObstacle |
     BuildEnvironment |
     CreatePayload |
-    ConfigCommand
+    ConfigCommand |
+    PrintStatsCommand 
 ;
 
 Coordinates:
@@ -51,15 +52,22 @@ CreateDrone:
     ')'
 ;
 
-EnvironmentDimension: '2D' | '3D';
+enum SetupType:
+    Automatic='automatic' |
+    Manual='manual';
+
+enum DimensionType:
+    _2D='2D' |
+    _3D='3D';
 
 ConfigCommand:
-    'config' (dimensionCommand=DimensionCommand )
-;
+    SetupCommand | DimensionCommand;
+
+SetupCommand:
+    'config setup' setupType=SetupType;
 
 DimensionCommand: 
-    'dimension' dimension=EnvironmentDimension
-;
+    'config dimension' dimension=DimensionType;
 
 CreateObstacle:
     'create obstacle' name=ID '(' coordinates+=Coordinates+ ')' |
@@ -74,6 +82,10 @@ BuildEnvironment:
     	& ('stats' '=' stats=BOOL)?
 	    ) 
     ')';
+    
+PrintStatsCommand:
+    'print stats for drones' '[' drones+=[CreateDrone|ID] (',' drones+=[CreateDrone|ID])* ']'
+;
 
 BOOL returns ecore::EBoolean:
     'true' | 'false'

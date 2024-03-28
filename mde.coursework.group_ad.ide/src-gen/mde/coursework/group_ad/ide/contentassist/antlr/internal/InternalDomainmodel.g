@@ -249,31 +249,6 @@ finally {
 	restoreStackSize(stackSize);
 }
 
-// Entry rule entryRuleEnvironmentDimension
-entryRuleEnvironmentDimension
-:
-{ before(grammarAccess.getEnvironmentDimensionRule()); }
-	 ruleEnvironmentDimension
-{ after(grammarAccess.getEnvironmentDimensionRule()); } 
-	 EOF 
-;
-
-// Rule EnvironmentDimension
-ruleEnvironmentDimension 
-	@init {
-		int stackSize = keepStackSize();
-	}
-	:
-	(
-		{ before(grammarAccess.getEnvironmentDimensionAccess().getAlternatives()); }
-		(rule__EnvironmentDimension__Alternatives)
-		{ after(grammarAccess.getEnvironmentDimensionAccess().getAlternatives()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
 // Entry rule entryRuleConfigCommand
 entryRuleConfigCommand
 :
@@ -290,9 +265,34 @@ ruleConfigCommand
 	}
 	:
 	(
-		{ before(grammarAccess.getConfigCommandAccess().getGroup()); }
-		(rule__ConfigCommand__Group__0)
-		{ after(grammarAccess.getConfigCommandAccess().getGroup()); }
+		{ before(grammarAccess.getConfigCommandAccess().getAlternatives()); }
+		(rule__ConfigCommand__Alternatives)
+		{ after(grammarAccess.getConfigCommandAccess().getAlternatives()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+// Entry rule entryRuleSetupCommand
+entryRuleSetupCommand
+:
+{ before(grammarAccess.getSetupCommandRule()); }
+	 ruleSetupCommand
+{ after(grammarAccess.getSetupCommandRule()); } 
+	 EOF 
+;
+
+// Rule SetupCommand
+ruleSetupCommand 
+	@init {
+		int stackSize = keepStackSize();
+	}
+	:
+	(
+		{ before(grammarAccess.getSetupCommandAccess().getGroup()); }
+		(rule__SetupCommand__Group__0)
+		{ after(grammarAccess.getSetupCommandAccess().getGroup()); }
 	)
 ;
 finally {
@@ -374,6 +374,31 @@ finally {
 	restoreStackSize(stackSize);
 }
 
+// Entry rule entryRulePrintStatsCommand
+entryRulePrintStatsCommand
+:
+{ before(grammarAccess.getPrintStatsCommandRule()); }
+	 rulePrintStatsCommand
+{ after(grammarAccess.getPrintStatsCommandRule()); } 
+	 EOF 
+;
+
+// Rule PrintStatsCommand
+rulePrintStatsCommand 
+	@init {
+		int stackSize = keepStackSize();
+	}
+	:
+	(
+		{ before(grammarAccess.getPrintStatsCommandAccess().getGroup()); }
+		(rule__PrintStatsCommand__Group__0)
+		{ after(grammarAccess.getPrintStatsCommandAccess().getGroup()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
 // Entry rule entryRuleBOOL
 entryRuleBOOL
 :
@@ -424,6 +449,38 @@ finally {
 	restoreStackSize(stackSize);
 }
 
+// Rule SetupType
+ruleSetupType
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getSetupTypeAccess().getAlternatives()); }
+		(rule__SetupType__Alternatives)
+		{ after(grammarAccess.getSetupTypeAccess().getAlternatives()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+// Rule DimensionType
+ruleDimensionType
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getDimensionTypeAccess().getAlternatives()); }
+		(rule__DimensionType__Alternatives)
+		{ after(grammarAccess.getDimensionTypeAccess().getAlternatives()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
 rule__Element__Alternatives
 	@init {
 		int stackSize = keepStackSize();
@@ -464,6 +521,12 @@ rule__Element__Alternatives
 		ruleConfigCommand
 		{ after(grammarAccess.getElementAccess().getConfigCommandParserRuleCall_5()); }
 	)
+	|
+	(
+		{ before(grammarAccess.getElementAccess().getPrintStatsCommandParserRuleCall_6()); }
+		rulePrintStatsCommand
+		{ after(grammarAccess.getElementAccess().getPrintStatsCommandParserRuleCall_6()); }
+	)
 ;
 finally {
 	restoreStackSize(stackSize);
@@ -490,21 +553,21 @@ finally {
 	restoreStackSize(stackSize);
 }
 
-rule__EnvironmentDimension__Alternatives
+rule__ConfigCommand__Alternatives
 	@init {
 		int stackSize = keepStackSize();
 	}
 :
 	(
-		{ before(grammarAccess.getEnvironmentDimensionAccess().getDKeyword_0()); }
-		'2D'
-		{ after(grammarAccess.getEnvironmentDimensionAccess().getDKeyword_0()); }
+		{ before(grammarAccess.getConfigCommandAccess().getSetupCommandParserRuleCall_0()); }
+		ruleSetupCommand
+		{ after(grammarAccess.getConfigCommandAccess().getSetupCommandParserRuleCall_0()); }
 	)
 	|
 	(
-		{ before(grammarAccess.getEnvironmentDimensionAccess().getDKeyword_1()); }
-		'3D'
-		{ after(grammarAccess.getEnvironmentDimensionAccess().getDKeyword_1()); }
+		{ before(grammarAccess.getConfigCommandAccess().getDimensionCommandParserRuleCall_1()); }
+		ruleDimensionCommand
+		{ after(grammarAccess.getConfigCommandAccess().getDimensionCommandParserRuleCall_1()); }
 	)
 ;
 finally {
@@ -547,6 +610,48 @@ rule__BOOL__Alternatives
 		{ before(grammarAccess.getBOOLAccess().getFalseKeyword_1()); }
 		'false'
 		{ after(grammarAccess.getBOOLAccess().getFalseKeyword_1()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__SetupType__Alternatives
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getSetupTypeAccess().getAutomaticEnumLiteralDeclaration_0()); }
+		('automatic')
+		{ after(grammarAccess.getSetupTypeAccess().getAutomaticEnumLiteralDeclaration_0()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getSetupTypeAccess().getManualEnumLiteralDeclaration_1()); }
+		('manual')
+		{ after(grammarAccess.getSetupTypeAccess().getManualEnumLiteralDeclaration_1()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__DimensionType__Alternatives
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getDimensionTypeAccess().get_2DEnumLiteralDeclaration_0()); }
+		('2D')
+		{ after(grammarAccess.getDimensionTypeAccess().get_2DEnumLiteralDeclaration_0()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getDimensionTypeAccess().get_3DEnumLiteralDeclaration_1()); }
+		('3D')
+		{ after(grammarAccess.getDimensionTypeAccess().get_3DEnumLiteralDeclaration_1()); }
 	)
 ;
 finally {
@@ -1822,53 +1927,53 @@ finally {
 }
 
 
-rule__ConfigCommand__Group__0
+rule__SetupCommand__Group__0
 	@init {
 		int stackSize = keepStackSize();
 	}
 :
-	rule__ConfigCommand__Group__0__Impl
-	rule__ConfigCommand__Group__1
+	rule__SetupCommand__Group__0__Impl
+	rule__SetupCommand__Group__1
 ;
 finally {
 	restoreStackSize(stackSize);
 }
 
-rule__ConfigCommand__Group__0__Impl
+rule__SetupCommand__Group__0__Impl
 	@init {
 		int stackSize = keepStackSize();
 	}
 :
 (
-	{ before(grammarAccess.getConfigCommandAccess().getConfigKeyword_0()); }
-	'config'
-	{ after(grammarAccess.getConfigCommandAccess().getConfigKeyword_0()); }
+	{ before(grammarAccess.getSetupCommandAccess().getConfigSetupKeyword_0()); }
+	'config setup'
+	{ after(grammarAccess.getSetupCommandAccess().getConfigSetupKeyword_0()); }
 )
 ;
 finally {
 	restoreStackSize(stackSize);
 }
 
-rule__ConfigCommand__Group__1
+rule__SetupCommand__Group__1
 	@init {
 		int stackSize = keepStackSize();
 	}
 :
-	rule__ConfigCommand__Group__1__Impl
+	rule__SetupCommand__Group__1__Impl
 ;
 finally {
 	restoreStackSize(stackSize);
 }
 
-rule__ConfigCommand__Group__1__Impl
+rule__SetupCommand__Group__1__Impl
 	@init {
 		int stackSize = keepStackSize();
 	}
 :
 (
-	{ before(grammarAccess.getConfigCommandAccess().getDimensionCommandAssignment_1()); }
-	(rule__ConfigCommand__DimensionCommandAssignment_1)
-	{ after(grammarAccess.getConfigCommandAccess().getDimensionCommandAssignment_1()); }
+	{ before(grammarAccess.getSetupCommandAccess().getSetupTypeAssignment_1()); }
+	(rule__SetupCommand__SetupTypeAssignment_1)
+	{ after(grammarAccess.getSetupCommandAccess().getSetupTypeAssignment_1()); }
 )
 ;
 finally {
@@ -1894,9 +1999,9 @@ rule__DimensionCommand__Group__0__Impl
 	}
 :
 (
-	{ before(grammarAccess.getDimensionCommandAccess().getDimensionKeyword_0()); }
-	'dimension'
-	{ after(grammarAccess.getDimensionCommandAccess().getDimensionKeyword_0()); }
+	{ before(grammarAccess.getDimensionCommandAccess().getConfigDimensionKeyword_0()); }
+	'config dimension'
+	{ after(grammarAccess.getDimensionCommandAccess().getConfigDimensionKeyword_0()); }
 )
 ;
 finally {
@@ -2882,6 +2987,195 @@ finally {
 }
 
 
+rule__PrintStatsCommand__Group__0
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__PrintStatsCommand__Group__0__Impl
+	rule__PrintStatsCommand__Group__1
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__PrintStatsCommand__Group__0__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getPrintStatsCommandAccess().getPrintStatsForDronesKeyword_0()); }
+	'print stats for drones'
+	{ after(grammarAccess.getPrintStatsCommandAccess().getPrintStatsForDronesKeyword_0()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__PrintStatsCommand__Group__1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__PrintStatsCommand__Group__1__Impl
+	rule__PrintStatsCommand__Group__2
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__PrintStatsCommand__Group__1__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getPrintStatsCommandAccess().getLeftSquareBracketKeyword_1()); }
+	'['
+	{ after(grammarAccess.getPrintStatsCommandAccess().getLeftSquareBracketKeyword_1()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__PrintStatsCommand__Group__2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__PrintStatsCommand__Group__2__Impl
+	rule__PrintStatsCommand__Group__3
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__PrintStatsCommand__Group__2__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getPrintStatsCommandAccess().getDronesAssignment_2()); }
+	(rule__PrintStatsCommand__DronesAssignment_2)
+	{ after(grammarAccess.getPrintStatsCommandAccess().getDronesAssignment_2()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__PrintStatsCommand__Group__3
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__PrintStatsCommand__Group__3__Impl
+	rule__PrintStatsCommand__Group__4
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__PrintStatsCommand__Group__3__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getPrintStatsCommandAccess().getGroup_3()); }
+	(rule__PrintStatsCommand__Group_3__0)*
+	{ after(grammarAccess.getPrintStatsCommandAccess().getGroup_3()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__PrintStatsCommand__Group__4
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__PrintStatsCommand__Group__4__Impl
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__PrintStatsCommand__Group__4__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getPrintStatsCommandAccess().getRightSquareBracketKeyword_4()); }
+	']'
+	{ after(grammarAccess.getPrintStatsCommandAccess().getRightSquareBracketKeyword_4()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+
+rule__PrintStatsCommand__Group_3__0
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__PrintStatsCommand__Group_3__0__Impl
+	rule__PrintStatsCommand__Group_3__1
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__PrintStatsCommand__Group_3__0__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getPrintStatsCommandAccess().getCommaKeyword_3_0()); }
+	','
+	{ after(grammarAccess.getPrintStatsCommandAccess().getCommaKeyword_3_0()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__PrintStatsCommand__Group_3__1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__PrintStatsCommand__Group_3__1__Impl
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__PrintStatsCommand__Group_3__1__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getPrintStatsCommandAccess().getDronesAssignment_3_1()); }
+	(rule__PrintStatsCommand__DronesAssignment_3_1)
+	{ after(grammarAccess.getPrintStatsCommandAccess().getDronesAssignment_3_1()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+
 rule__FLOAT__Group__0
 	@init {
 		int stackSize = keepStackSize();
@@ -3401,15 +3695,15 @@ finally {
 	restoreStackSize(stackSize);
 }
 
-rule__ConfigCommand__DimensionCommandAssignment_1
+rule__SetupCommand__SetupTypeAssignment_1
 	@init {
 		int stackSize = keepStackSize();
 	}
 :
 	(
-		{ before(grammarAccess.getConfigCommandAccess().getDimensionCommandDimensionCommandParserRuleCall_1_0()); }
-		ruleDimensionCommand
-		{ after(grammarAccess.getConfigCommandAccess().getDimensionCommandDimensionCommandParserRuleCall_1_0()); }
+		{ before(grammarAccess.getSetupCommandAccess().getSetupTypeSetupTypeEnumRuleCall_1_0()); }
+		ruleSetupType
+		{ after(grammarAccess.getSetupCommandAccess().getSetupTypeSetupTypeEnumRuleCall_1_0()); }
 	)
 ;
 finally {
@@ -3422,9 +3716,9 @@ rule__DimensionCommand__DimensionAssignment_1
 	}
 :
 	(
-		{ before(grammarAccess.getDimensionCommandAccess().getDimensionEnvironmentDimensionParserRuleCall_1_0()); }
-		ruleEnvironmentDimension
-		{ after(grammarAccess.getDimensionCommandAccess().getDimensionEnvironmentDimensionParserRuleCall_1_0()); }
+		{ before(grammarAccess.getDimensionCommandAccess().getDimensionDimensionTypeEnumRuleCall_1_0()); }
+		ruleDimensionType
+		{ after(grammarAccess.getDimensionCommandAccess().getDimensionDimensionTypeEnumRuleCall_1_0()); }
 	)
 ;
 finally {
@@ -3595,6 +3889,44 @@ rule__BuildEnvironment__StatsAssignment_2_3_2
 		{ before(grammarAccess.getBuildEnvironmentAccess().getStatsBOOLParserRuleCall_2_3_2_0()); }
 		ruleBOOL
 		{ after(grammarAccess.getBuildEnvironmentAccess().getStatsBOOLParserRuleCall_2_3_2_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__PrintStatsCommand__DronesAssignment_2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getPrintStatsCommandAccess().getDronesCreateDroneCrossReference_2_0()); }
+		(
+			{ before(grammarAccess.getPrintStatsCommandAccess().getDronesCreateDroneIDTerminalRuleCall_2_0_1()); }
+			RULE_ID
+			{ after(grammarAccess.getPrintStatsCommandAccess().getDronesCreateDroneIDTerminalRuleCall_2_0_1()); }
+		)
+		{ after(grammarAccess.getPrintStatsCommandAccess().getDronesCreateDroneCrossReference_2_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__PrintStatsCommand__DronesAssignment_3_1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getPrintStatsCommandAccess().getDronesCreateDroneCrossReference_3_1_0()); }
+		(
+			{ before(grammarAccess.getPrintStatsCommandAccess().getDronesCreateDroneIDTerminalRuleCall_3_1_0_1()); }
+			RULE_ID
+			{ after(grammarAccess.getPrintStatsCommandAccess().getDronesCreateDroneIDTerminalRuleCall_3_1_0_1()); }
+		)
+		{ after(grammarAccess.getPrintStatsCommandAccess().getDronesCreateDroneCrossReference_3_1_0()); }
 	)
 ;
 finally {

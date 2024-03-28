@@ -4,42 +4,19 @@
 package mde.coursework.group_ad.domainmodel.impl;
 
 import mde.coursework.group_ad.domainmodel.ConfigCommand;
-import mde.coursework.group_ad.domainmodel.DimensionCommand;
 import mde.coursework.group_ad.domainmodel.DomainmodelPackage;
 
-import org.eclipse.emf.common.notify.Notification;
-import org.eclipse.emf.common.notify.NotificationChain;
-
 import org.eclipse.emf.ecore.EClass;
-import org.eclipse.emf.ecore.InternalEObject;
-
-import org.eclipse.emf.ecore.impl.ENotificationImpl;
 
 /**
  * <!-- begin-user-doc -->
  * An implementation of the model object '<em><b>Config Command</b></em>'.
  * <!-- end-user-doc -->
- * <p>
- * The following features are implemented:
- * </p>
- * <ul>
- *   <li>{@link mde.coursework.group_ad.domainmodel.impl.ConfigCommandImpl#getDimensionCommand <em>Dimension Command</em>}</li>
- * </ul>
  *
  * @generated
  */
 public class ConfigCommandImpl extends ElementImpl implements ConfigCommand
 {
-  /**
-   * The cached value of the '{@link #getDimensionCommand() <em>Dimension Command</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getDimensionCommand()
-   * @generated
-   * @ordered
-   */
-  protected DimensionCommand dimensionCommand;
-
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -59,138 +36,6 @@ public class ConfigCommandImpl extends ElementImpl implements ConfigCommand
   protected EClass eStaticClass()
   {
     return DomainmodelPackage.Literals.CONFIG_COMMAND;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public DimensionCommand getDimensionCommand()
-  {
-    return dimensionCommand;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public NotificationChain basicSetDimensionCommand(DimensionCommand newDimensionCommand, NotificationChain msgs)
-  {
-    DimensionCommand oldDimensionCommand = dimensionCommand;
-    dimensionCommand = newDimensionCommand;
-    if (eNotificationRequired())
-    {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CONFIG_COMMAND__DIMENSION_COMMAND, oldDimensionCommand, newDimensionCommand);
-      if (msgs == null) msgs = notification; else msgs.add(notification);
-    }
-    return msgs;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setDimensionCommand(DimensionCommand newDimensionCommand)
-  {
-    if (newDimensionCommand != dimensionCommand)
-    {
-      NotificationChain msgs = null;
-      if (dimensionCommand != null)
-        msgs = ((InternalEObject)dimensionCommand).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DomainmodelPackage.CONFIG_COMMAND__DIMENSION_COMMAND, null, msgs);
-      if (newDimensionCommand != null)
-        msgs = ((InternalEObject)newDimensionCommand).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DomainmodelPackage.CONFIG_COMMAND__DIMENSION_COMMAND, null, msgs);
-      msgs = basicSetDimensionCommand(newDimensionCommand, msgs);
-      if (msgs != null) msgs.dispatch();
-    }
-    else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.CONFIG_COMMAND__DIMENSION_COMMAND, newDimensionCommand, newDimensionCommand));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs)
-  {
-    switch (featureID)
-    {
-      case DomainmodelPackage.CONFIG_COMMAND__DIMENSION_COMMAND:
-        return basicSetDimensionCommand(null, msgs);
-    }
-    return super.eInverseRemove(otherEnd, featureID, msgs);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public Object eGet(int featureID, boolean resolve, boolean coreType)
-  {
-    switch (featureID)
-    {
-      case DomainmodelPackage.CONFIG_COMMAND__DIMENSION_COMMAND:
-        return getDimensionCommand();
-    }
-    return super.eGet(featureID, resolve, coreType);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void eSet(int featureID, Object newValue)
-  {
-    switch (featureID)
-    {
-      case DomainmodelPackage.CONFIG_COMMAND__DIMENSION_COMMAND:
-        setDimensionCommand((DimensionCommand)newValue);
-        return;
-    }
-    super.eSet(featureID, newValue);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void eUnset(int featureID)
-  {
-    switch (featureID)
-    {
-      case DomainmodelPackage.CONFIG_COMMAND__DIMENSION_COMMAND:
-        setDimensionCommand((DimensionCommand)null);
-        return;
-    }
-    super.eUnset(featureID);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public boolean eIsSet(int featureID)
-  {
-    switch (featureID)
-    {
-      case DomainmodelPackage.CONFIG_COMMAND__DIMENSION_COMMAND:
-        return dimensionCommand != null;
-    }
-    return super.eIsSet(featureID);
   }
 
 } //ConfigCommandImpl

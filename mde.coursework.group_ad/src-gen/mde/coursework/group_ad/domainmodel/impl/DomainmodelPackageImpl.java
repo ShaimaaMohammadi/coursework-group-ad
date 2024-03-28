@@ -13,13 +13,18 @@ import mde.coursework.group_ad.domainmodel.CreateMap;
 import mde.coursework.group_ad.domainmodel.CreateObstacle;
 import mde.coursework.group_ad.domainmodel.CreatePayload;
 import mde.coursework.group_ad.domainmodel.DimensionCommand;
+import mde.coursework.group_ad.domainmodel.DimensionType;
 import mde.coursework.group_ad.domainmodel.DomainmodelFactory;
 import mde.coursework.group_ad.domainmodel.DomainmodelPackage;
 import mde.coursework.group_ad.domainmodel.DroneProgram;
 import mde.coursework.group_ad.domainmodel.Element;
+import mde.coursework.group_ad.domainmodel.PrintStatsCommand;
+import mde.coursework.group_ad.domainmodel.SetupCommand;
+import mde.coursework.group_ad.domainmodel.SetupType;
 
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EEnum;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
@@ -101,6 +106,13 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * <!-- end-user-doc -->
    * @generated
    */
+  private EClass setupCommandEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
   private EClass dimensionCommandEClass = null;
 
   /**
@@ -116,6 +128,27 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   private EClass buildEnvironmentEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  private EClass printStatsCommandEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  private EEnum setupTypeEEnum = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  private EEnum dimensionTypeEEnum = null;
 
   /**
    * Creates an instance of the model <b>Package</b>, registered with
@@ -460,9 +493,20 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
-  public EReference getConfigCommand_DimensionCommand()
+  public EClass getSetupCommand()
   {
-    return (EReference)configCommandEClass.getEStructuralFeatures().get(0);
+    return setupCommandEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getSetupCommand_SetupType()
+  {
+    return (EAttribute)setupCommandEClass.getEStructuralFeatures().get(0);
   }
 
   /**
@@ -592,6 +636,50 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
+  public EClass getPrintStatsCommand()
+  {
+    return printStatsCommandEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getPrintStatsCommand_Drones()
+  {
+    return (EReference)printStatsCommandEClass.getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EEnum getSetupType()
+  {
+    return setupTypeEEnum;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EEnum getDimensionType()
+  {
+    return dimensionTypeEEnum;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public DomainmodelFactory getDomainmodelFactory()
   {
     return (DomainmodelFactory)getEFactoryInstance();
@@ -650,7 +738,9 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
     createEReference(createDroneEClass, CREATE_DRONE__PAYLOAD);
 
     configCommandEClass = createEClass(CONFIG_COMMAND);
-    createEReference(configCommandEClass, CONFIG_COMMAND__DIMENSION_COMMAND);
+
+    setupCommandEClass = createEClass(SETUP_COMMAND);
+    createEAttribute(setupCommandEClass, SETUP_COMMAND__SETUP_TYPE);
 
     dimensionCommandEClass = createEClass(DIMENSION_COMMAND);
     createEAttribute(dimensionCommandEClass, DIMENSION_COMMAND__DIMENSION);
@@ -665,6 +755,13 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
     createEReference(buildEnvironmentEClass, BUILD_ENVIRONMENT__OBSTACLES);
     createEReference(buildEnvironmentEClass, BUILD_ENVIRONMENT__DRONES);
     createEAttribute(buildEnvironmentEClass, BUILD_ENVIRONMENT__STATS);
+
+    printStatsCommandEClass = createEClass(PRINT_STATS_COMMAND);
+    createEReference(printStatsCommandEClass, PRINT_STATS_COMMAND__DRONES);
+
+    // Create enums
+    setupTypeEEnum = createEEnum(SETUP_TYPE);
+    dimensionTypeEEnum = createEEnum(DIMENSION_TYPE);
   }
 
   /**
@@ -702,8 +799,11 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
     createPayloadEClass.getESuperTypes().add(this.getElement());
     createDroneEClass.getESuperTypes().add(this.getElement());
     configCommandEClass.getESuperTypes().add(this.getElement());
+    setupCommandEClass.getESuperTypes().add(this.getConfigCommand());
+    dimensionCommandEClass.getESuperTypes().add(this.getConfigCommand());
     createObstacleEClass.getESuperTypes().add(this.getElement());
     buildEnvironmentEClass.getESuperTypes().add(this.getElement());
+    printStatsCommandEClass.getESuperTypes().add(this.getElement());
 
     // Initialize classes and features; add operations and parameters
     initEClass(droneProgramEClass, DroneProgram.class, "DroneProgram", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
@@ -739,10 +839,12 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
     initEReference(getCreateDrone_Payload(), this.getCreatePayload(), null, "payload", null, 0, 1, CreateDrone.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(configCommandEClass, ConfigCommand.class, "ConfigCommand", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEReference(getConfigCommand_DimensionCommand(), this.getDimensionCommand(), null, "dimensionCommand", null, 0, 1, ConfigCommand.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+    initEClass(setupCommandEClass, SetupCommand.class, "SetupCommand", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+    initEAttribute(getSetupCommand_SetupType(), this.getSetupType(), "setupType", null, 0, 1, SetupCommand.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(dimensionCommandEClass, DimensionCommand.class, "DimensionCommand", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEAttribute(getDimensionCommand_Dimension(), ecorePackage.getEString(), "dimension", null, 0, 1, DimensionCommand.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEAttribute(getDimensionCommand_Dimension(), this.getDimensionType(), "dimension", null, 0, 1, DimensionCommand.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(createObstacleEClass, CreateObstacle.class, "CreateObstacle", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEAttribute(getCreateObstacle_Name(), ecorePackage.getEString(), "name", null, 0, 1, CreateObstacle.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
@@ -754,6 +856,18 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
     initEReference(getBuildEnvironment_Obstacles(), this.getCreateObstacle(), null, "obstacles", null, 0, -1, BuildEnvironment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getBuildEnvironment_Drones(), this.getCreateDrone(), null, "drones", null, 0, -1, BuildEnvironment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEAttribute(getBuildEnvironment_Stats(), ecorePackage.getEBoolean(), "stats", null, 0, 1, BuildEnvironment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+    initEClass(printStatsCommandEClass, PrintStatsCommand.class, "PrintStatsCommand", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+    initEReference(getPrintStatsCommand_Drones(), this.getCreateDrone(), null, "drones", null, 0, -1, PrintStatsCommand.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+    // Initialize enums and add enum literals
+    initEEnum(setupTypeEEnum, SetupType.class, "SetupType");
+    addEEnumLiteral(setupTypeEEnum, SetupType.AUTOMATIC);
+    addEEnumLiteral(setupTypeEEnum, SetupType.MANUAL);
+
+    initEEnum(dimensionTypeEEnum, DimensionType.class, "DimensionType");
+    addEEnumLiteral(dimensionTypeEEnum, DimensionType._2D);
+    addEEnumLiteral(dimensionTypeEEnum, DimensionType._3D);
 
     // Create resource
     createResource(eNS_URI);

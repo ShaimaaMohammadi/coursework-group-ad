@@ -6,6 +6,7 @@ package mde.coursework.group_ad.domainmodel.impl;
 import mde.coursework.group_ad.domainmodel.*;
 
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EDataType;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EPackage;
 
@@ -74,11 +75,51 @@ public class DomainmodelFactoryImpl extends EFactoryImpl implements DomainmodelF
       case DomainmodelPackage.CREATE_PAYLOAD: return createCreatePayload();
       case DomainmodelPackage.CREATE_DRONE: return createCreateDrone();
       case DomainmodelPackage.CONFIG_COMMAND: return createConfigCommand();
+      case DomainmodelPackage.SETUP_COMMAND: return createSetupCommand();
       case DomainmodelPackage.DIMENSION_COMMAND: return createDimensionCommand();
       case DomainmodelPackage.CREATE_OBSTACLE: return createCreateObstacle();
       case DomainmodelPackage.BUILD_ENVIRONMENT: return createBuildEnvironment();
+      case DomainmodelPackage.PRINT_STATS_COMMAND: return createPrintStatsCommand();
       default:
         throw new IllegalArgumentException("The class '" + eClass.getName() + "' is not a valid classifier");
+    }
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public Object createFromString(EDataType eDataType, String initialValue)
+  {
+    switch (eDataType.getClassifierID())
+    {
+      case DomainmodelPackage.SETUP_TYPE:
+        return createSetupTypeFromString(eDataType, initialValue);
+      case DomainmodelPackage.DIMENSION_TYPE:
+        return createDimensionTypeFromString(eDataType, initialValue);
+      default:
+        throw new IllegalArgumentException("The datatype '" + eDataType.getName() + "' is not a valid classifier");
+    }
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public String convertToString(EDataType eDataType, Object instanceValue)
+  {
+    switch (eDataType.getClassifierID())
+    {
+      case DomainmodelPackage.SETUP_TYPE:
+        return convertSetupTypeToString(eDataType, instanceValue);
+      case DomainmodelPackage.DIMENSION_TYPE:
+        return convertDimensionTypeToString(eDataType, instanceValue);
+      default:
+        throw new IllegalArgumentException("The datatype '" + eDataType.getName() + "' is not a valid classifier");
     }
   }
 
@@ -196,6 +237,18 @@ public class DomainmodelFactoryImpl extends EFactoryImpl implements DomainmodelF
    * @generated
    */
   @Override
+  public SetupCommand createSetupCommand()
+  {
+    SetupCommandImpl setupCommand = new SetupCommandImpl();
+    return setupCommand;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public DimensionCommand createDimensionCommand()
   {
     DimensionCommandImpl dimensionCommand = new DimensionCommandImpl();
@@ -224,6 +277,62 @@ public class DomainmodelFactoryImpl extends EFactoryImpl implements DomainmodelF
   {
     BuildEnvironmentImpl buildEnvironment = new BuildEnvironmentImpl();
     return buildEnvironment;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public PrintStatsCommand createPrintStatsCommand()
+  {
+    PrintStatsCommandImpl printStatsCommand = new PrintStatsCommandImpl();
+    return printStatsCommand;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public SetupType createSetupTypeFromString(EDataType eDataType, String initialValue)
+  {
+    SetupType result = SetupType.get(initialValue);
+    if (result == null) throw new IllegalArgumentException("The value '" + initialValue + "' is not a valid enumerator of '" + eDataType.getName() + "'");
+    return result;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public String convertSetupTypeToString(EDataType eDataType, Object instanceValue)
+  {
+    return instanceValue == null ? null : instanceValue.toString();
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public DimensionType createDimensionTypeFromString(EDataType eDataType, String initialValue)
+  {
+    DimensionType result = DimensionType.get(initialValue);
+    if (result == null) throw new IllegalArgumentException("The value '" + initialValue + "' is not a valid enumerator of '" + eDataType.getName() + "'");
+    return result;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public String convertDimensionTypeToString(EDataType eDataType, Object instanceValue)
+  {
+    return instanceValue == null ? null : instanceValue.toString();
   }
 
   /**

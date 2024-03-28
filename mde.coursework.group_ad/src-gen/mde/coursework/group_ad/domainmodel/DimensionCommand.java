@@ -3,7 +3,6 @@
  */
 package mde.coursework.group_ad.domainmodel;
 
-import org.eclipse.emf.ecore.EObject;
 
 /**
  * <!-- begin-user-doc -->
@@ -21,28 +20,31 @@ import org.eclipse.emf.ecore.EObject;
  * @model
  * @generated
  */
-public interface DimensionCommand extends EObject
+public interface DimensionCommand extends ConfigCommand
 {
   /**
    * Returns the value of the '<em><b>Dimension</b></em>' attribute.
+   * The literals are from the enumeration {@link mde.coursework.group_ad.domainmodel.DimensionType}.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @return the value of the '<em>Dimension</em>' attribute.
-   * @see #setDimension(String)
+   * @see mde.coursework.group_ad.domainmodel.DimensionType
+   * @see #setDimension(DimensionType)
    * @see mde.coursework.group_ad.domainmodel.DomainmodelPackage#getDimensionCommand_Dimension()
    * @model
    * @generated
    */
-  String getDimension();
+  DimensionType getDimension();
 
   /**
    * Sets the value of the '{@link mde.coursework.group_ad.domainmodel.DimensionCommand#getDimension <em>Dimension</em>}' attribute.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @param value the new value of the '<em>Dimension</em>' attribute.
+   * @see mde.coursework.group_ad.domainmodel.DimensionType
    * @see #getDimension()
    * @generated
    */
-  void setDimension(String value);
+  void setDimension(DimensionType value);
 
 } // DimensionCommand

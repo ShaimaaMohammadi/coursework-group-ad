@@ -23,6 +23,7 @@ import org.eclipse.xtext.parser.*;
 import org.eclipse.xtext.parser.impl.*;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.common.util.Enumerator;
 import org.eclipse.xtext.parser.antlr.AbstractInternalAntlrParser;
 import org.eclipse.xtext.parser.antlr.XtextTokenStream;
 import org.eclipse.xtext.parser.antlr.XtextTokenStream.HiddenTokens;
@@ -163,6 +164,15 @@ ruleElement returns [EObject current=null]
 		this_ConfigCommand_5=ruleConfigCommand
 		{
 			$current = $this_ConfigCommand_5.current;
+			afterParserOrEnumRuleCall();
+		}
+		    |
+		{
+			newCompositeNode(grammarAccess.getElementAccess().getPrintStatsCommandParserRuleCall_6());
+		}
+		this_PrintStatsCommand_6=rulePrintStatsCommand
+		{
+			$current = $this_PrintStatsCommand_6.current;
 			afterParserOrEnumRuleCall();
 		}
 	)
@@ -711,36 +721,6 @@ ruleCreateDrone returns [EObject current=null]
 	)
 ;
 
-// Entry rule entryRuleEnvironmentDimension
-entryRuleEnvironmentDimension returns [String current=null]:
-	{ newCompositeNode(grammarAccess.getEnvironmentDimensionRule()); }
-	iv_ruleEnvironmentDimension=ruleEnvironmentDimension
-	{ $current=$iv_ruleEnvironmentDimension.current.getText(); }
-	EOF;
-
-// Rule EnvironmentDimension
-ruleEnvironmentDimension returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()]
-@init {
-	enterRule();
-}
-@after {
-	leaveRule();
-}:
-	(
-		kw='2D'
-		{
-			$current.merge(kw);
-			newLeafNode(kw, grammarAccess.getEnvironmentDimensionAccess().getDKeyword_0());
-		}
-		    |
-		kw='3D'
-		{
-			$current.merge(kw);
-			newLeafNode(kw, grammarAccess.getEnvironmentDimensionAccess().getDKeyword_1());
-		}
-	)
-;
-
 // Entry rule entryRuleConfigCommand
 entryRuleConfigCommand returns [EObject current=null]:
 	{ newCompositeNode(grammarAccess.getConfigCommandRule()); }
@@ -757,25 +737,61 @@ ruleConfigCommand returns [EObject current=null]
 	leaveRule();
 }:
 	(
-		otherlv_0='config'
 		{
-			newLeafNode(otherlv_0, grammarAccess.getConfigCommandAccess().getConfigKeyword_0());
+			newCompositeNode(grammarAccess.getConfigCommandAccess().getSetupCommandParserRuleCall_0());
+		}
+		this_SetupCommand_0=ruleSetupCommand
+		{
+			$current = $this_SetupCommand_0.current;
+			afterParserOrEnumRuleCall();
+		}
+		    |
+		{
+			newCompositeNode(grammarAccess.getConfigCommandAccess().getDimensionCommandParserRuleCall_1());
+		}
+		this_DimensionCommand_1=ruleDimensionCommand
+		{
+			$current = $this_DimensionCommand_1.current;
+			afterParserOrEnumRuleCall();
+		}
+	)
+;
+
+// Entry rule entryRuleSetupCommand
+entryRuleSetupCommand returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getSetupCommandRule()); }
+	iv_ruleSetupCommand=ruleSetupCommand
+	{ $current=$iv_ruleSetupCommand.current; }
+	EOF;
+
+// Rule SetupCommand
+ruleSetupCommand returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		otherlv_0='config setup'
+		{
+			newLeafNode(otherlv_0, grammarAccess.getSetupCommandAccess().getConfigSetupKeyword_0());
 		}
 		(
 			(
 				{
-					newCompositeNode(grammarAccess.getConfigCommandAccess().getDimensionCommandDimensionCommandParserRuleCall_1_0());
+					newCompositeNode(grammarAccess.getSetupCommandAccess().getSetupTypeSetupTypeEnumRuleCall_1_0());
 				}
-				lv_dimensionCommand_1_0=ruleDimensionCommand
+				lv_setupType_1_0=ruleSetupType
 				{
 					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getConfigCommandRule());
+						$current = createModelElementForParent(grammarAccess.getSetupCommandRule());
 					}
 					set(
 						$current,
-						"dimensionCommand",
-						lv_dimensionCommand_1_0,
-						"mde.coursework.group_ad.Domainmodel.DimensionCommand");
+						"setupType",
+						lv_setupType_1_0,
+						"mde.coursework.group_ad.Domainmodel.SetupType");
 					afterParserOrEnumRuleCall();
 				}
 			)
@@ -799,16 +815,16 @@ ruleDimensionCommand returns [EObject current=null]
 	leaveRule();
 }:
 	(
-		otherlv_0='dimension'
+		otherlv_0='config dimension'
 		{
-			newLeafNode(otherlv_0, grammarAccess.getDimensionCommandAccess().getDimensionKeyword_0());
+			newLeafNode(otherlv_0, grammarAccess.getDimensionCommandAccess().getConfigDimensionKeyword_0());
 		}
 		(
 			(
 				{
-					newCompositeNode(grammarAccess.getDimensionCommandAccess().getDimensionEnvironmentDimensionParserRuleCall_1_0());
+					newCompositeNode(grammarAccess.getDimensionCommandAccess().getDimensionDimensionTypeEnumRuleCall_1_0());
 				}
-				lv_dimension_1_0=ruleEnvironmentDimension
+				lv_dimension_1_0=ruleDimensionType
 				{
 					if ($current==null) {
 						$current = createModelElementForParent(grammarAccess.getDimensionCommandRule());
@@ -817,7 +833,7 @@ ruleDimensionCommand returns [EObject current=null]
 						$current,
 						"dimension",
 						lv_dimension_1_0,
-						"mde.coursework.group_ad.Domainmodel.EnvironmentDimension");
+						"mde.coursework.group_ad.Domainmodel.DimensionType");
 					afterParserOrEnumRuleCall();
 				}
 			)
@@ -1176,6 +1192,69 @@ ruleBuildEnvironment returns [EObject current=null]
 	)
 ;
 
+// Entry rule entryRulePrintStatsCommand
+entryRulePrintStatsCommand returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getPrintStatsCommandRule()); }
+	iv_rulePrintStatsCommand=rulePrintStatsCommand
+	{ $current=$iv_rulePrintStatsCommand.current; }
+	EOF;
+
+// Rule PrintStatsCommand
+rulePrintStatsCommand returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		otherlv_0='print stats for drones'
+		{
+			newLeafNode(otherlv_0, grammarAccess.getPrintStatsCommandAccess().getPrintStatsForDronesKeyword_0());
+		}
+		otherlv_1='['
+		{
+			newLeafNode(otherlv_1, grammarAccess.getPrintStatsCommandAccess().getLeftSquareBracketKeyword_1());
+		}
+		(
+			(
+				{
+					if ($current==null) {
+						$current = createModelElement(grammarAccess.getPrintStatsCommandRule());
+					}
+				}
+				otherlv_2=RULE_ID
+				{
+					newLeafNode(otherlv_2, grammarAccess.getPrintStatsCommandAccess().getDronesCreateDroneCrossReference_2_0());
+				}
+			)
+		)
+		(
+			otherlv_3=','
+			{
+				newLeafNode(otherlv_3, grammarAccess.getPrintStatsCommandAccess().getCommaKeyword_3_0());
+			}
+			(
+				(
+					{
+						if ($current==null) {
+							$current = createModelElement(grammarAccess.getPrintStatsCommandRule());
+						}
+					}
+					otherlv_4=RULE_ID
+					{
+						newLeafNode(otherlv_4, grammarAccess.getPrintStatsCommandAccess().getDronesCreateDroneCrossReference_3_1_0());
+					}
+				)
+			)
+		)*
+		otherlv_5=']'
+		{
+			newLeafNode(otherlv_5, grammarAccess.getPrintStatsCommandAccess().getRightSquareBracketKeyword_4());
+		}
+	)
+;
+
 // Entry rule entryRuleBOOL
 entryRuleBOOL returns [String current=null]:
 	{ newCompositeNode(grammarAccess.getBOOLRule()); }
@@ -1245,6 +1324,60 @@ ruleFLOAT returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()]
 				}
 			)?
 		)?
+	)
+;
+
+// Rule SetupType
+ruleSetupType returns [Enumerator current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		(
+			enumLiteral_0='automatic'
+			{
+				$current = grammarAccess.getSetupTypeAccess().getAutomaticEnumLiteralDeclaration_0().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_0, grammarAccess.getSetupTypeAccess().getAutomaticEnumLiteralDeclaration_0());
+			}
+		)
+		    |
+		(
+			enumLiteral_1='manual'
+			{
+				$current = grammarAccess.getSetupTypeAccess().getManualEnumLiteralDeclaration_1().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_1, grammarAccess.getSetupTypeAccess().getManualEnumLiteralDeclaration_1());
+			}
+		)
+	)
+;
+
+// Rule DimensionType
+ruleDimensionType returns [Enumerator current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		(
+			enumLiteral_0='2D'
+			{
+				$current = grammarAccess.getDimensionTypeAccess().get_2DEnumLiteralDeclaration_0().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_0, grammarAccess.getDimensionTypeAccess().get_2DEnumLiteralDeclaration_0());
+			}
+		)
+		    |
+		(
+			enumLiteral_1='3D'
+			{
+				$current = grammarAccess.getDimensionTypeAccess().get_3DEnumLiteralDeclaration_1().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_1, grammarAccess.getDimensionTypeAccess().get_3DEnumLiteralDeclaration_1());
+			}
+		)
 	)
 ;
 

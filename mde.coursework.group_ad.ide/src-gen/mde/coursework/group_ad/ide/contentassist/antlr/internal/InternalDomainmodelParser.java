@@ -22,33 +22,18 @@ import java.util.ArrayList;
 @SuppressWarnings("all")
 public class InternalDomainmodelParser extends AbstractInternalContentAssistParser {
     public static final String[] tokenNames = new String[] {
-        "<invalid>", "<EOR>", "<DOWN>", "<UP>", "RULE_INT", "RULE_ID", "RULE_STRING", "RULE_ML_COMMENT", "RULE_SL_COMMENT", "RULE_WS", "RULE_ANY_OTHER", "'2D'", "'3D'", "'true'", "'false'", "'('", "')'", "'create map'", "'area ='", "'create payload'", "'mass ='", "'create drone'", "'name ='", "'speed ='", "'energy ='", "'start ='", "'end ='", "'payload ='", "'config'", "'dimension'", "'create obstacle'", "'from'", "'run environment'", "'map'", "'='", "'obstacles'", "'['", "']'", "','", "'drones'", "'stats'", "'.'"
+        "<invalid>", "<EOR>", "<DOWN>", "<UP>", "RULE_INT", "RULE_ID", "RULE_STRING", "RULE_ML_COMMENT", "RULE_SL_COMMENT", "RULE_WS", "RULE_ANY_OTHER", "'true'", "'false'", "'automatic'", "'manual'", "'2D'", "'3D'", "'('", "')'", "'create map'", "'area ='", "'create payload'", "'mass ='", "'create drone'", "'name ='", "'speed ='", "'energy ='", "'start ='", "'end ='", "'payload ='", "'config setup'", "'config dimension'", "'create obstacle'", "'from'", "'run environment'", "'map'", "'='", "'obstacles'", "'['", "']'", "','", "'drones'", "'stats'", "'print stats for drones'", "'.'"
     };
-    public static final int RULE_STRING=6;
-    public static final int RULE_SL_COMMENT=8;
     public static final int T__19=19;
     public static final int T__15=15;
-    public static final int T__37=37;
     public static final int T__16=16;
-    public static final int T__38=38;
     public static final int T__17=17;
-    public static final int T__39=39;
     public static final int T__18=18;
     public static final int T__11=11;
-    public static final int T__33=33;
     public static final int T__12=12;
-    public static final int T__34=34;
     public static final int T__13=13;
-    public static final int T__35=35;
     public static final int T__14=14;
-    public static final int T__36=36;
-    public static final int EOF=-1;
-    public static final int T__30=30;
-    public static final int T__31=31;
-    public static final int T__32=32;
     public static final int RULE_ID=5;
-    public static final int RULE_WS=9;
-    public static final int RULE_ANY_OTHER=10;
     public static final int T__26=26;
     public static final int T__27=27;
     public static final int T__28=28;
@@ -59,10 +44,28 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
     public static final int T__23=23;
     public static final int T__24=24;
     public static final int T__25=25;
-    public static final int T__40=40;
-    public static final int T__41=41;
     public static final int T__20=20;
     public static final int T__21=21;
+    public static final int RULE_STRING=6;
+    public static final int RULE_SL_COMMENT=8;
+    public static final int T__37=37;
+    public static final int T__38=38;
+    public static final int T__39=39;
+    public static final int T__33=33;
+    public static final int T__34=34;
+    public static final int T__35=35;
+    public static final int T__36=36;
+    public static final int EOF=-1;
+    public static final int T__30=30;
+    public static final int T__31=31;
+    public static final int T__32=32;
+    public static final int RULE_WS=9;
+    public static final int RULE_ANY_OTHER=10;
+    public static final int T__44=44;
+    public static final int T__40=40;
+    public static final int T__41=41;
+    public static final int T__42=42;
+    public static final int T__43=43;
 
     // delegates
     // delegators
@@ -149,7 +152,7 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
                 int alt1=2;
                 int LA1_0 = input.LA(1);
 
-                if ( (LA1_0==17||LA1_0==19||LA1_0==21||LA1_0==28||LA1_0==30||LA1_0==32) ) {
+                if ( (LA1_0==19||LA1_0==21||LA1_0==23||(LA1_0>=30 && LA1_0<=32)||LA1_0==34||LA1_0==43) ) {
                     alt1=1;
                 }
 
@@ -733,89 +736,12 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
     // $ANTLR end "ruleCreateDrone"
 
 
-    // $ANTLR start "entryRuleEnvironmentDimension"
-    // InternalDomainmodel.g:253:1: entryRuleEnvironmentDimension : ruleEnvironmentDimension EOF ;
-    public final void entryRuleEnvironmentDimension() throws RecognitionException {
-        try {
-            // InternalDomainmodel.g:254:1: ( ruleEnvironmentDimension EOF )
-            // InternalDomainmodel.g:255:1: ruleEnvironmentDimension EOF
-            {
-             before(grammarAccess.getEnvironmentDimensionRule()); 
-            pushFollow(FOLLOW_1);
-            ruleEnvironmentDimension();
-
-            state._fsp--;
-
-             after(grammarAccess.getEnvironmentDimensionRule()); 
-            match(input,EOF,FOLLOW_2); 
-
-            }
-
-        }
-        catch (RecognitionException re) {
-            reportError(re);
-            recover(input,re);
-        }
-        finally {
-        }
-        return ;
-    }
-    // $ANTLR end "entryRuleEnvironmentDimension"
-
-
-    // $ANTLR start "ruleEnvironmentDimension"
-    // InternalDomainmodel.g:262:1: ruleEnvironmentDimension : ( ( rule__EnvironmentDimension__Alternatives ) ) ;
-    public final void ruleEnvironmentDimension() throws RecognitionException {
-
-        		int stackSize = keepStackSize();
-        	
-        try {
-            // InternalDomainmodel.g:266:2: ( ( ( rule__EnvironmentDimension__Alternatives ) ) )
-            // InternalDomainmodel.g:267:2: ( ( rule__EnvironmentDimension__Alternatives ) )
-            {
-            // InternalDomainmodel.g:267:2: ( ( rule__EnvironmentDimension__Alternatives ) )
-            // InternalDomainmodel.g:268:3: ( rule__EnvironmentDimension__Alternatives )
-            {
-             before(grammarAccess.getEnvironmentDimensionAccess().getAlternatives()); 
-            // InternalDomainmodel.g:269:3: ( rule__EnvironmentDimension__Alternatives )
-            // InternalDomainmodel.g:269:4: rule__EnvironmentDimension__Alternatives
-            {
-            pushFollow(FOLLOW_2);
-            rule__EnvironmentDimension__Alternatives();
-
-            state._fsp--;
-
-
-            }
-
-             after(grammarAccess.getEnvironmentDimensionAccess().getAlternatives()); 
-
-            }
-
-
-            }
-
-        }
-        catch (RecognitionException re) {
-            reportError(re);
-            recover(input,re);
-        }
-        finally {
-
-            	restoreStackSize(stackSize);
-
-        }
-        return ;
-    }
-    // $ANTLR end "ruleEnvironmentDimension"
-
-
     // $ANTLR start "entryRuleConfigCommand"
-    // InternalDomainmodel.g:278:1: entryRuleConfigCommand : ruleConfigCommand EOF ;
+    // InternalDomainmodel.g:253:1: entryRuleConfigCommand : ruleConfigCommand EOF ;
     public final void entryRuleConfigCommand() throws RecognitionException {
         try {
-            // InternalDomainmodel.g:279:1: ( ruleConfigCommand EOF )
-            // InternalDomainmodel.g:280:1: ruleConfigCommand EOF
+            // InternalDomainmodel.g:254:1: ( ruleConfigCommand EOF )
+            // InternalDomainmodel.g:255:1: ruleConfigCommand EOF
             {
              before(grammarAccess.getConfigCommandRule()); 
             pushFollow(FOLLOW_1);
@@ -841,31 +767,31 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "ruleConfigCommand"
-    // InternalDomainmodel.g:287:1: ruleConfigCommand : ( ( rule__ConfigCommand__Group__0 ) ) ;
+    // InternalDomainmodel.g:262:1: ruleConfigCommand : ( ( rule__ConfigCommand__Alternatives ) ) ;
     public final void ruleConfigCommand() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:291:2: ( ( ( rule__ConfigCommand__Group__0 ) ) )
-            // InternalDomainmodel.g:292:2: ( ( rule__ConfigCommand__Group__0 ) )
+            // InternalDomainmodel.g:266:2: ( ( ( rule__ConfigCommand__Alternatives ) ) )
+            // InternalDomainmodel.g:267:2: ( ( rule__ConfigCommand__Alternatives ) )
             {
-            // InternalDomainmodel.g:292:2: ( ( rule__ConfigCommand__Group__0 ) )
-            // InternalDomainmodel.g:293:3: ( rule__ConfigCommand__Group__0 )
+            // InternalDomainmodel.g:267:2: ( ( rule__ConfigCommand__Alternatives ) )
+            // InternalDomainmodel.g:268:3: ( rule__ConfigCommand__Alternatives )
             {
-             before(grammarAccess.getConfigCommandAccess().getGroup()); 
-            // InternalDomainmodel.g:294:3: ( rule__ConfigCommand__Group__0 )
-            // InternalDomainmodel.g:294:4: rule__ConfigCommand__Group__0
+             before(grammarAccess.getConfigCommandAccess().getAlternatives()); 
+            // InternalDomainmodel.g:269:3: ( rule__ConfigCommand__Alternatives )
+            // InternalDomainmodel.g:269:4: rule__ConfigCommand__Alternatives
             {
             pushFollow(FOLLOW_2);
-            rule__ConfigCommand__Group__0();
+            rule__ConfigCommand__Alternatives();
 
             state._fsp--;
 
 
             }
 
-             after(grammarAccess.getConfigCommandAccess().getGroup()); 
+             after(grammarAccess.getConfigCommandAccess().getAlternatives()); 
 
             }
 
@@ -885,6 +811,83 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
         return ;
     }
     // $ANTLR end "ruleConfigCommand"
+
+
+    // $ANTLR start "entryRuleSetupCommand"
+    // InternalDomainmodel.g:278:1: entryRuleSetupCommand : ruleSetupCommand EOF ;
+    public final void entryRuleSetupCommand() throws RecognitionException {
+        try {
+            // InternalDomainmodel.g:279:1: ( ruleSetupCommand EOF )
+            // InternalDomainmodel.g:280:1: ruleSetupCommand EOF
+            {
+             before(grammarAccess.getSetupCommandRule()); 
+            pushFollow(FOLLOW_1);
+            ruleSetupCommand();
+
+            state._fsp--;
+
+             after(grammarAccess.getSetupCommandRule()); 
+            match(input,EOF,FOLLOW_2); 
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+        }
+        return ;
+    }
+    // $ANTLR end "entryRuleSetupCommand"
+
+
+    // $ANTLR start "ruleSetupCommand"
+    // InternalDomainmodel.g:287:1: ruleSetupCommand : ( ( rule__SetupCommand__Group__0 ) ) ;
+    public final void ruleSetupCommand() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalDomainmodel.g:291:2: ( ( ( rule__SetupCommand__Group__0 ) ) )
+            // InternalDomainmodel.g:292:2: ( ( rule__SetupCommand__Group__0 ) )
+            {
+            // InternalDomainmodel.g:292:2: ( ( rule__SetupCommand__Group__0 ) )
+            // InternalDomainmodel.g:293:3: ( rule__SetupCommand__Group__0 )
+            {
+             before(grammarAccess.getSetupCommandAccess().getGroup()); 
+            // InternalDomainmodel.g:294:3: ( rule__SetupCommand__Group__0 )
+            // InternalDomainmodel.g:294:4: rule__SetupCommand__Group__0
+            {
+            pushFollow(FOLLOW_2);
+            rule__SetupCommand__Group__0();
+
+            state._fsp--;
+
+
+            }
+
+             after(grammarAccess.getSetupCommandAccess().getGroup()); 
+
+            }
+
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "ruleSetupCommand"
 
 
     // $ANTLR start "entryRuleDimensionCommand"
@@ -1118,12 +1121,89 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
     // $ANTLR end "ruleBuildEnvironment"
 
 
+    // $ANTLR start "entryRulePrintStatsCommand"
+    // InternalDomainmodel.g:378:1: entryRulePrintStatsCommand : rulePrintStatsCommand EOF ;
+    public final void entryRulePrintStatsCommand() throws RecognitionException {
+        try {
+            // InternalDomainmodel.g:379:1: ( rulePrintStatsCommand EOF )
+            // InternalDomainmodel.g:380:1: rulePrintStatsCommand EOF
+            {
+             before(grammarAccess.getPrintStatsCommandRule()); 
+            pushFollow(FOLLOW_1);
+            rulePrintStatsCommand();
+
+            state._fsp--;
+
+             after(grammarAccess.getPrintStatsCommandRule()); 
+            match(input,EOF,FOLLOW_2); 
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+        }
+        return ;
+    }
+    // $ANTLR end "entryRulePrintStatsCommand"
+
+
+    // $ANTLR start "rulePrintStatsCommand"
+    // InternalDomainmodel.g:387:1: rulePrintStatsCommand : ( ( rule__PrintStatsCommand__Group__0 ) ) ;
+    public final void rulePrintStatsCommand() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalDomainmodel.g:391:2: ( ( ( rule__PrintStatsCommand__Group__0 ) ) )
+            // InternalDomainmodel.g:392:2: ( ( rule__PrintStatsCommand__Group__0 ) )
+            {
+            // InternalDomainmodel.g:392:2: ( ( rule__PrintStatsCommand__Group__0 ) )
+            // InternalDomainmodel.g:393:3: ( rule__PrintStatsCommand__Group__0 )
+            {
+             before(grammarAccess.getPrintStatsCommandAccess().getGroup()); 
+            // InternalDomainmodel.g:394:3: ( rule__PrintStatsCommand__Group__0 )
+            // InternalDomainmodel.g:394:4: rule__PrintStatsCommand__Group__0
+            {
+            pushFollow(FOLLOW_2);
+            rule__PrintStatsCommand__Group__0();
+
+            state._fsp--;
+
+
+            }
+
+             after(grammarAccess.getPrintStatsCommandAccess().getGroup()); 
+
+            }
+
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "rulePrintStatsCommand"
+
+
     // $ANTLR start "entryRuleBOOL"
-    // InternalDomainmodel.g:378:1: entryRuleBOOL : ruleBOOL EOF ;
+    // InternalDomainmodel.g:403:1: entryRuleBOOL : ruleBOOL EOF ;
     public final void entryRuleBOOL() throws RecognitionException {
         try {
-            // InternalDomainmodel.g:379:1: ( ruleBOOL EOF )
-            // InternalDomainmodel.g:380:1: ruleBOOL EOF
+            // InternalDomainmodel.g:404:1: ( ruleBOOL EOF )
+            // InternalDomainmodel.g:405:1: ruleBOOL EOF
             {
              before(grammarAccess.getBOOLRule()); 
             pushFollow(FOLLOW_1);
@@ -1149,21 +1229,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "ruleBOOL"
-    // InternalDomainmodel.g:387:1: ruleBOOL : ( ( rule__BOOL__Alternatives ) ) ;
+    // InternalDomainmodel.g:412:1: ruleBOOL : ( ( rule__BOOL__Alternatives ) ) ;
     public final void ruleBOOL() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:391:2: ( ( ( rule__BOOL__Alternatives ) ) )
-            // InternalDomainmodel.g:392:2: ( ( rule__BOOL__Alternatives ) )
+            // InternalDomainmodel.g:416:2: ( ( ( rule__BOOL__Alternatives ) ) )
+            // InternalDomainmodel.g:417:2: ( ( rule__BOOL__Alternatives ) )
             {
-            // InternalDomainmodel.g:392:2: ( ( rule__BOOL__Alternatives ) )
-            // InternalDomainmodel.g:393:3: ( rule__BOOL__Alternatives )
+            // InternalDomainmodel.g:417:2: ( ( rule__BOOL__Alternatives ) )
+            // InternalDomainmodel.g:418:3: ( rule__BOOL__Alternatives )
             {
              before(grammarAccess.getBOOLAccess().getAlternatives()); 
-            // InternalDomainmodel.g:394:3: ( rule__BOOL__Alternatives )
-            // InternalDomainmodel.g:394:4: rule__BOOL__Alternatives
+            // InternalDomainmodel.g:419:3: ( rule__BOOL__Alternatives )
+            // InternalDomainmodel.g:419:4: rule__BOOL__Alternatives
             {
             pushFollow(FOLLOW_2);
             rule__BOOL__Alternatives();
@@ -1196,11 +1276,11 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "entryRuleFLOAT"
-    // InternalDomainmodel.g:403:1: entryRuleFLOAT : ruleFLOAT EOF ;
+    // InternalDomainmodel.g:428:1: entryRuleFLOAT : ruleFLOAT EOF ;
     public final void entryRuleFLOAT() throws RecognitionException {
         try {
-            // InternalDomainmodel.g:404:1: ( ruleFLOAT EOF )
-            // InternalDomainmodel.g:405:1: ruleFLOAT EOF
+            // InternalDomainmodel.g:429:1: ( ruleFLOAT EOF )
+            // InternalDomainmodel.g:430:1: ruleFLOAT EOF
             {
              before(grammarAccess.getFLOATRule()); 
             pushFollow(FOLLOW_1);
@@ -1226,21 +1306,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "ruleFLOAT"
-    // InternalDomainmodel.g:412:1: ruleFLOAT : ( ( rule__FLOAT__Group__0 ) ) ;
+    // InternalDomainmodel.g:437:1: ruleFLOAT : ( ( rule__FLOAT__Group__0 ) ) ;
     public final void ruleFLOAT() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:416:2: ( ( ( rule__FLOAT__Group__0 ) ) )
-            // InternalDomainmodel.g:417:2: ( ( rule__FLOAT__Group__0 ) )
+            // InternalDomainmodel.g:441:2: ( ( ( rule__FLOAT__Group__0 ) ) )
+            // InternalDomainmodel.g:442:2: ( ( rule__FLOAT__Group__0 ) )
             {
-            // InternalDomainmodel.g:417:2: ( ( rule__FLOAT__Group__0 ) )
-            // InternalDomainmodel.g:418:3: ( rule__FLOAT__Group__0 )
+            // InternalDomainmodel.g:442:2: ( ( rule__FLOAT__Group__0 ) )
+            // InternalDomainmodel.g:443:3: ( rule__FLOAT__Group__0 )
             {
              before(grammarAccess.getFLOATAccess().getGroup()); 
-            // InternalDomainmodel.g:419:3: ( rule__FLOAT__Group__0 )
-            // InternalDomainmodel.g:419:4: rule__FLOAT__Group__0
+            // InternalDomainmodel.g:444:3: ( rule__FLOAT__Group__0 )
+            // InternalDomainmodel.g:444:4: rule__FLOAT__Group__0
             {
             pushFollow(FOLLOW_2);
             rule__FLOAT__Group__0();
@@ -1272,44 +1352,144 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
     // $ANTLR end "ruleFLOAT"
 
 
+    // $ANTLR start "ruleSetupType"
+    // InternalDomainmodel.g:453:1: ruleSetupType : ( ( rule__SetupType__Alternatives ) ) ;
+    public final void ruleSetupType() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalDomainmodel.g:457:1: ( ( ( rule__SetupType__Alternatives ) ) )
+            // InternalDomainmodel.g:458:2: ( ( rule__SetupType__Alternatives ) )
+            {
+            // InternalDomainmodel.g:458:2: ( ( rule__SetupType__Alternatives ) )
+            // InternalDomainmodel.g:459:3: ( rule__SetupType__Alternatives )
+            {
+             before(grammarAccess.getSetupTypeAccess().getAlternatives()); 
+            // InternalDomainmodel.g:460:3: ( rule__SetupType__Alternatives )
+            // InternalDomainmodel.g:460:4: rule__SetupType__Alternatives
+            {
+            pushFollow(FOLLOW_2);
+            rule__SetupType__Alternatives();
+
+            state._fsp--;
+
+
+            }
+
+             after(grammarAccess.getSetupTypeAccess().getAlternatives()); 
+
+            }
+
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "ruleSetupType"
+
+
+    // $ANTLR start "ruleDimensionType"
+    // InternalDomainmodel.g:469:1: ruleDimensionType : ( ( rule__DimensionType__Alternatives ) ) ;
+    public final void ruleDimensionType() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalDomainmodel.g:473:1: ( ( ( rule__DimensionType__Alternatives ) ) )
+            // InternalDomainmodel.g:474:2: ( ( rule__DimensionType__Alternatives ) )
+            {
+            // InternalDomainmodel.g:474:2: ( ( rule__DimensionType__Alternatives ) )
+            // InternalDomainmodel.g:475:3: ( rule__DimensionType__Alternatives )
+            {
+             before(grammarAccess.getDimensionTypeAccess().getAlternatives()); 
+            // InternalDomainmodel.g:476:3: ( rule__DimensionType__Alternatives )
+            // InternalDomainmodel.g:476:4: rule__DimensionType__Alternatives
+            {
+            pushFollow(FOLLOW_2);
+            rule__DimensionType__Alternatives();
+
+            state._fsp--;
+
+
+            }
+
+             after(grammarAccess.getDimensionTypeAccess().getAlternatives()); 
+
+            }
+
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "ruleDimensionType"
+
+
     // $ANTLR start "rule__Element__Alternatives"
-    // InternalDomainmodel.g:427:1: rule__Element__Alternatives : ( ( ruleCreateMap ) | ( ruleCreateDrone ) | ( ruleCreateObstacle ) | ( ruleBuildEnvironment ) | ( ruleCreatePayload ) | ( ruleConfigCommand ) );
+    // InternalDomainmodel.g:484:1: rule__Element__Alternatives : ( ( ruleCreateMap ) | ( ruleCreateDrone ) | ( ruleCreateObstacle ) | ( ruleBuildEnvironment ) | ( ruleCreatePayload ) | ( ruleConfigCommand ) | ( rulePrintStatsCommand ) );
     public final void rule__Element__Alternatives() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:431:1: ( ( ruleCreateMap ) | ( ruleCreateDrone ) | ( ruleCreateObstacle ) | ( ruleBuildEnvironment ) | ( ruleCreatePayload ) | ( ruleConfigCommand ) )
-            int alt2=6;
+            // InternalDomainmodel.g:488:1: ( ( ruleCreateMap ) | ( ruleCreateDrone ) | ( ruleCreateObstacle ) | ( ruleBuildEnvironment ) | ( ruleCreatePayload ) | ( ruleConfigCommand ) | ( rulePrintStatsCommand ) )
+            int alt2=7;
             switch ( input.LA(1) ) {
-            case 17:
+            case 19:
                 {
                 alt2=1;
                 }
                 break;
-            case 21:
+            case 23:
                 {
                 alt2=2;
                 }
                 break;
-            case 30:
+            case 32:
                 {
                 alt2=3;
                 }
                 break;
-            case 32:
+            case 34:
                 {
                 alt2=4;
                 }
                 break;
-            case 19:
+            case 21:
                 {
                 alt2=5;
                 }
                 break;
-            case 28:
+            case 30:
+            case 31:
                 {
                 alt2=6;
+                }
+                break;
+            case 43:
+                {
+                alt2=7;
                 }
                 break;
             default:
@@ -1321,10 +1501,10 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
             switch (alt2) {
                 case 1 :
-                    // InternalDomainmodel.g:432:2: ( ruleCreateMap )
+                    // InternalDomainmodel.g:489:2: ( ruleCreateMap )
                     {
-                    // InternalDomainmodel.g:432:2: ( ruleCreateMap )
-                    // InternalDomainmodel.g:433:3: ruleCreateMap
+                    // InternalDomainmodel.g:489:2: ( ruleCreateMap )
+                    // InternalDomainmodel.g:490:3: ruleCreateMap
                     {
                      before(grammarAccess.getElementAccess().getCreateMapParserRuleCall_0()); 
                     pushFollow(FOLLOW_2);
@@ -1340,10 +1520,10 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
                     }
                     break;
                 case 2 :
-                    // InternalDomainmodel.g:438:2: ( ruleCreateDrone )
+                    // InternalDomainmodel.g:495:2: ( ruleCreateDrone )
                     {
-                    // InternalDomainmodel.g:438:2: ( ruleCreateDrone )
-                    // InternalDomainmodel.g:439:3: ruleCreateDrone
+                    // InternalDomainmodel.g:495:2: ( ruleCreateDrone )
+                    // InternalDomainmodel.g:496:3: ruleCreateDrone
                     {
                      before(grammarAccess.getElementAccess().getCreateDroneParserRuleCall_1()); 
                     pushFollow(FOLLOW_2);
@@ -1359,10 +1539,10 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
                     }
                     break;
                 case 3 :
-                    // InternalDomainmodel.g:444:2: ( ruleCreateObstacle )
+                    // InternalDomainmodel.g:501:2: ( ruleCreateObstacle )
                     {
-                    // InternalDomainmodel.g:444:2: ( ruleCreateObstacle )
-                    // InternalDomainmodel.g:445:3: ruleCreateObstacle
+                    // InternalDomainmodel.g:501:2: ( ruleCreateObstacle )
+                    // InternalDomainmodel.g:502:3: ruleCreateObstacle
                     {
                      before(grammarAccess.getElementAccess().getCreateObstacleParserRuleCall_2()); 
                     pushFollow(FOLLOW_2);
@@ -1378,10 +1558,10 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
                     }
                     break;
                 case 4 :
-                    // InternalDomainmodel.g:450:2: ( ruleBuildEnvironment )
+                    // InternalDomainmodel.g:507:2: ( ruleBuildEnvironment )
                     {
-                    // InternalDomainmodel.g:450:2: ( ruleBuildEnvironment )
-                    // InternalDomainmodel.g:451:3: ruleBuildEnvironment
+                    // InternalDomainmodel.g:507:2: ( ruleBuildEnvironment )
+                    // InternalDomainmodel.g:508:3: ruleBuildEnvironment
                     {
                      before(grammarAccess.getElementAccess().getBuildEnvironmentParserRuleCall_3()); 
                     pushFollow(FOLLOW_2);
@@ -1397,10 +1577,10 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
                     }
                     break;
                 case 5 :
-                    // InternalDomainmodel.g:456:2: ( ruleCreatePayload )
+                    // InternalDomainmodel.g:513:2: ( ruleCreatePayload )
                     {
-                    // InternalDomainmodel.g:456:2: ( ruleCreatePayload )
-                    // InternalDomainmodel.g:457:3: ruleCreatePayload
+                    // InternalDomainmodel.g:513:2: ( ruleCreatePayload )
+                    // InternalDomainmodel.g:514:3: ruleCreatePayload
                     {
                      before(grammarAccess.getElementAccess().getCreatePayloadParserRuleCall_4()); 
                     pushFollow(FOLLOW_2);
@@ -1416,10 +1596,10 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
                     }
                     break;
                 case 6 :
-                    // InternalDomainmodel.g:462:2: ( ruleConfigCommand )
+                    // InternalDomainmodel.g:519:2: ( ruleConfigCommand )
                     {
-                    // InternalDomainmodel.g:462:2: ( ruleConfigCommand )
-                    // InternalDomainmodel.g:463:3: ruleConfigCommand
+                    // InternalDomainmodel.g:519:2: ( ruleConfigCommand )
+                    // InternalDomainmodel.g:520:3: ruleConfigCommand
                     {
                      before(grammarAccess.getElementAccess().getConfigCommandParserRuleCall_5()); 
                     pushFollow(FOLLOW_2);
@@ -1428,6 +1608,25 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
                     state._fsp--;
 
                      after(grammarAccess.getElementAccess().getConfigCommandParserRuleCall_5()); 
+
+                    }
+
+
+                    }
+                    break;
+                case 7 :
+                    // InternalDomainmodel.g:525:2: ( rulePrintStatsCommand )
+                    {
+                    // InternalDomainmodel.g:525:2: ( rulePrintStatsCommand )
+                    // InternalDomainmodel.g:526:3: rulePrintStatsCommand
+                    {
+                     before(grammarAccess.getElementAccess().getPrintStatsCommandParserRuleCall_6()); 
+                    pushFollow(FOLLOW_2);
+                    rulePrintStatsCommand();
+
+                    state._fsp--;
+
+                     after(grammarAccess.getElementAccess().getPrintStatsCommandParserRuleCall_6()); 
 
                     }
 
@@ -1452,17 +1651,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__Coordinates__Alternatives"
-    // InternalDomainmodel.g:472:1: rule__Coordinates__Alternatives : ( ( ruleCoordinates2D ) | ( ruleCoordinates3D ) );
+    // InternalDomainmodel.g:535:1: rule__Coordinates__Alternatives : ( ( ruleCoordinates2D ) | ( ruleCoordinates3D ) );
     public final void rule__Coordinates__Alternatives() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:476:1: ( ( ruleCoordinates2D ) | ( ruleCoordinates3D ) )
+            // InternalDomainmodel.g:539:1: ( ( ruleCoordinates2D ) | ( ruleCoordinates3D ) )
             int alt3=2;
             int LA3_0 = input.LA(1);
 
-            if ( (LA3_0==15) ) {
+            if ( (LA3_0==17) ) {
                 int LA3_1 = input.LA(2);
 
                 if ( (LA3_1==RULE_INT) ) {
@@ -1474,7 +1673,7 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
                         if ( (LA3_3==RULE_INT) ) {
                             alt3=2;
                         }
-                        else if ( (LA3_3==16) ) {
+                        else if ( (LA3_3==18) ) {
                             alt3=1;
                         }
                         else {
@@ -1506,10 +1705,10 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
             }
             switch (alt3) {
                 case 1 :
-                    // InternalDomainmodel.g:477:2: ( ruleCoordinates2D )
+                    // InternalDomainmodel.g:540:2: ( ruleCoordinates2D )
                     {
-                    // InternalDomainmodel.g:477:2: ( ruleCoordinates2D )
-                    // InternalDomainmodel.g:478:3: ruleCoordinates2D
+                    // InternalDomainmodel.g:540:2: ( ruleCoordinates2D )
+                    // InternalDomainmodel.g:541:3: ruleCoordinates2D
                     {
                      before(grammarAccess.getCoordinatesAccess().getCoordinates2DParserRuleCall_0()); 
                     pushFollow(FOLLOW_2);
@@ -1525,10 +1724,10 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
                     }
                     break;
                 case 2 :
-                    // InternalDomainmodel.g:483:2: ( ruleCoordinates3D )
+                    // InternalDomainmodel.g:546:2: ( ruleCoordinates3D )
                     {
-                    // InternalDomainmodel.g:483:2: ( ruleCoordinates3D )
-                    // InternalDomainmodel.g:484:3: ruleCoordinates3D
+                    // InternalDomainmodel.g:546:2: ( ruleCoordinates3D )
+                    // InternalDomainmodel.g:547:3: ruleCoordinates3D
                     {
                      before(grammarAccess.getCoordinatesAccess().getCoordinates3DParserRuleCall_1()); 
                     pushFollow(FOLLOW_2);
@@ -1560,21 +1759,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
     // $ANTLR end "rule__Coordinates__Alternatives"
 
 
-    // $ANTLR start "rule__EnvironmentDimension__Alternatives"
-    // InternalDomainmodel.g:493:1: rule__EnvironmentDimension__Alternatives : ( ( '2D' ) | ( '3D' ) );
-    public final void rule__EnvironmentDimension__Alternatives() throws RecognitionException {
+    // $ANTLR start "rule__ConfigCommand__Alternatives"
+    // InternalDomainmodel.g:556:1: rule__ConfigCommand__Alternatives : ( ( ruleSetupCommand ) | ( ruleDimensionCommand ) );
+    public final void rule__ConfigCommand__Alternatives() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:497:1: ( ( '2D' ) | ( '3D' ) )
+            // InternalDomainmodel.g:560:1: ( ( ruleSetupCommand ) | ( ruleDimensionCommand ) )
             int alt4=2;
             int LA4_0 = input.LA(1);
 
-            if ( (LA4_0==11) ) {
+            if ( (LA4_0==30) ) {
                 alt4=1;
             }
-            else if ( (LA4_0==12) ) {
+            else if ( (LA4_0==31) ) {
                 alt4=2;
             }
             else {
@@ -1585,14 +1784,18 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
             }
             switch (alt4) {
                 case 1 :
-                    // InternalDomainmodel.g:498:2: ( '2D' )
+                    // InternalDomainmodel.g:561:2: ( ruleSetupCommand )
                     {
-                    // InternalDomainmodel.g:498:2: ( '2D' )
-                    // InternalDomainmodel.g:499:3: '2D'
+                    // InternalDomainmodel.g:561:2: ( ruleSetupCommand )
+                    // InternalDomainmodel.g:562:3: ruleSetupCommand
                     {
-                     before(grammarAccess.getEnvironmentDimensionAccess().getDKeyword_0()); 
-                    match(input,11,FOLLOW_2); 
-                     after(grammarAccess.getEnvironmentDimensionAccess().getDKeyword_0()); 
+                     before(grammarAccess.getConfigCommandAccess().getSetupCommandParserRuleCall_0()); 
+                    pushFollow(FOLLOW_2);
+                    ruleSetupCommand();
+
+                    state._fsp--;
+
+                     after(grammarAccess.getConfigCommandAccess().getSetupCommandParserRuleCall_0()); 
 
                     }
 
@@ -1600,14 +1803,18 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
                     }
                     break;
                 case 2 :
-                    // InternalDomainmodel.g:504:2: ( '3D' )
+                    // InternalDomainmodel.g:567:2: ( ruleDimensionCommand )
                     {
-                    // InternalDomainmodel.g:504:2: ( '3D' )
-                    // InternalDomainmodel.g:505:3: '3D'
+                    // InternalDomainmodel.g:567:2: ( ruleDimensionCommand )
+                    // InternalDomainmodel.g:568:3: ruleDimensionCommand
                     {
-                     before(grammarAccess.getEnvironmentDimensionAccess().getDKeyword_1()); 
-                    match(input,12,FOLLOW_2); 
-                     after(grammarAccess.getEnvironmentDimensionAccess().getDKeyword_1()); 
+                     before(grammarAccess.getConfigCommandAccess().getDimensionCommandParserRuleCall_1()); 
+                    pushFollow(FOLLOW_2);
+                    ruleDimensionCommand();
+
+                    state._fsp--;
+
+                     after(grammarAccess.getConfigCommandAccess().getDimensionCommandParserRuleCall_1()); 
 
                     }
 
@@ -1628,31 +1835,31 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
         }
         return ;
     }
-    // $ANTLR end "rule__EnvironmentDimension__Alternatives"
+    // $ANTLR end "rule__ConfigCommand__Alternatives"
 
 
     // $ANTLR start "rule__CreateObstacle__Alternatives"
-    // InternalDomainmodel.g:514:1: rule__CreateObstacle__Alternatives : ( ( ( rule__CreateObstacle__Group_0__0 ) ) | ( ( rule__CreateObstacle__Group_1__0 ) ) );
+    // InternalDomainmodel.g:577:1: rule__CreateObstacle__Alternatives : ( ( ( rule__CreateObstacle__Group_0__0 ) ) | ( ( rule__CreateObstacle__Group_1__0 ) ) );
     public final void rule__CreateObstacle__Alternatives() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:518:1: ( ( ( rule__CreateObstacle__Group_0__0 ) ) | ( ( rule__CreateObstacle__Group_1__0 ) ) )
+            // InternalDomainmodel.g:581:1: ( ( ( rule__CreateObstacle__Group_0__0 ) ) | ( ( rule__CreateObstacle__Group_1__0 ) ) )
             int alt5=2;
             int LA5_0 = input.LA(1);
 
-            if ( (LA5_0==30) ) {
+            if ( (LA5_0==32) ) {
                 int LA5_1 = input.LA(2);
 
                 if ( (LA5_1==RULE_ID) ) {
                     int LA5_2 = input.LA(3);
 
-                    if ( (LA5_2==15) ) {
-                        alt5=1;
-                    }
-                    else if ( (LA5_2==31) ) {
+                    if ( (LA5_2==33) ) {
                         alt5=2;
+                    }
+                    else if ( (LA5_2==17) ) {
+                        alt5=1;
                     }
                     else {
                         NoViableAltException nvae =
@@ -1676,14 +1883,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
             }
             switch (alt5) {
                 case 1 :
-                    // InternalDomainmodel.g:519:2: ( ( rule__CreateObstacle__Group_0__0 ) )
+                    // InternalDomainmodel.g:582:2: ( ( rule__CreateObstacle__Group_0__0 ) )
                     {
-                    // InternalDomainmodel.g:519:2: ( ( rule__CreateObstacle__Group_0__0 ) )
-                    // InternalDomainmodel.g:520:3: ( rule__CreateObstacle__Group_0__0 )
+                    // InternalDomainmodel.g:582:2: ( ( rule__CreateObstacle__Group_0__0 ) )
+                    // InternalDomainmodel.g:583:3: ( rule__CreateObstacle__Group_0__0 )
                     {
                      before(grammarAccess.getCreateObstacleAccess().getGroup_0()); 
-                    // InternalDomainmodel.g:521:3: ( rule__CreateObstacle__Group_0__0 )
-                    // InternalDomainmodel.g:521:4: rule__CreateObstacle__Group_0__0
+                    // InternalDomainmodel.g:584:3: ( rule__CreateObstacle__Group_0__0 )
+                    // InternalDomainmodel.g:584:4: rule__CreateObstacle__Group_0__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__CreateObstacle__Group_0__0();
@@ -1701,14 +1908,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
                     }
                     break;
                 case 2 :
-                    // InternalDomainmodel.g:525:2: ( ( rule__CreateObstacle__Group_1__0 ) )
+                    // InternalDomainmodel.g:588:2: ( ( rule__CreateObstacle__Group_1__0 ) )
                     {
-                    // InternalDomainmodel.g:525:2: ( ( rule__CreateObstacle__Group_1__0 ) )
-                    // InternalDomainmodel.g:526:3: ( rule__CreateObstacle__Group_1__0 )
+                    // InternalDomainmodel.g:588:2: ( ( rule__CreateObstacle__Group_1__0 ) )
+                    // InternalDomainmodel.g:589:3: ( rule__CreateObstacle__Group_1__0 )
                     {
                      before(grammarAccess.getCreateObstacleAccess().getGroup_1()); 
-                    // InternalDomainmodel.g:527:3: ( rule__CreateObstacle__Group_1__0 )
-                    // InternalDomainmodel.g:527:4: rule__CreateObstacle__Group_1__0
+                    // InternalDomainmodel.g:590:3: ( rule__CreateObstacle__Group_1__0 )
+                    // InternalDomainmodel.g:590:4: rule__CreateObstacle__Group_1__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__CreateObstacle__Group_1__0();
@@ -1743,20 +1950,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BOOL__Alternatives"
-    // InternalDomainmodel.g:535:1: rule__BOOL__Alternatives : ( ( 'true' ) | ( 'false' ) );
+    // InternalDomainmodel.g:598:1: rule__BOOL__Alternatives : ( ( 'true' ) | ( 'false' ) );
     public final void rule__BOOL__Alternatives() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:539:1: ( ( 'true' ) | ( 'false' ) )
+            // InternalDomainmodel.g:602:1: ( ( 'true' ) | ( 'false' ) )
             int alt6=2;
             int LA6_0 = input.LA(1);
 
-            if ( (LA6_0==13) ) {
+            if ( (LA6_0==11) ) {
                 alt6=1;
             }
-            else if ( (LA6_0==14) ) {
+            else if ( (LA6_0==12) ) {
                 alt6=2;
             }
             else {
@@ -1767,13 +1974,13 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
             }
             switch (alt6) {
                 case 1 :
-                    // InternalDomainmodel.g:540:2: ( 'true' )
+                    // InternalDomainmodel.g:603:2: ( 'true' )
                     {
-                    // InternalDomainmodel.g:540:2: ( 'true' )
-                    // InternalDomainmodel.g:541:3: 'true'
+                    // InternalDomainmodel.g:603:2: ( 'true' )
+                    // InternalDomainmodel.g:604:3: 'true'
                     {
                      before(grammarAccess.getBOOLAccess().getTrueKeyword_0()); 
-                    match(input,13,FOLLOW_2); 
+                    match(input,11,FOLLOW_2); 
                      after(grammarAccess.getBOOLAccess().getTrueKeyword_0()); 
 
                     }
@@ -1782,13 +1989,13 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
                     }
                     break;
                 case 2 :
-                    // InternalDomainmodel.g:546:2: ( 'false' )
+                    // InternalDomainmodel.g:609:2: ( 'false' )
                     {
-                    // InternalDomainmodel.g:546:2: ( 'false' )
-                    // InternalDomainmodel.g:547:3: 'false'
+                    // InternalDomainmodel.g:609:2: ( 'false' )
+                    // InternalDomainmodel.g:610:3: 'false'
                     {
                      before(grammarAccess.getBOOLAccess().getFalseKeyword_1()); 
-                    match(input,14,FOLLOW_2); 
+                    match(input,12,FOLLOW_2); 
                      after(grammarAccess.getBOOLAccess().getFalseKeyword_1()); 
 
                     }
@@ -1813,15 +2020,181 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
     // $ANTLR end "rule__BOOL__Alternatives"
 
 
+    // $ANTLR start "rule__SetupType__Alternatives"
+    // InternalDomainmodel.g:619:1: rule__SetupType__Alternatives : ( ( ( 'automatic' ) ) | ( ( 'manual' ) ) );
+    public final void rule__SetupType__Alternatives() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalDomainmodel.g:623:1: ( ( ( 'automatic' ) ) | ( ( 'manual' ) ) )
+            int alt7=2;
+            int LA7_0 = input.LA(1);
+
+            if ( (LA7_0==13) ) {
+                alt7=1;
+            }
+            else if ( (LA7_0==14) ) {
+                alt7=2;
+            }
+            else {
+                NoViableAltException nvae =
+                    new NoViableAltException("", 7, 0, input);
+
+                throw nvae;
+            }
+            switch (alt7) {
+                case 1 :
+                    // InternalDomainmodel.g:624:2: ( ( 'automatic' ) )
+                    {
+                    // InternalDomainmodel.g:624:2: ( ( 'automatic' ) )
+                    // InternalDomainmodel.g:625:3: ( 'automatic' )
+                    {
+                     before(grammarAccess.getSetupTypeAccess().getAutomaticEnumLiteralDeclaration_0()); 
+                    // InternalDomainmodel.g:626:3: ( 'automatic' )
+                    // InternalDomainmodel.g:626:4: 'automatic'
+                    {
+                    match(input,13,FOLLOW_2); 
+
+                    }
+
+                     after(grammarAccess.getSetupTypeAccess().getAutomaticEnumLiteralDeclaration_0()); 
+
+                    }
+
+
+                    }
+                    break;
+                case 2 :
+                    // InternalDomainmodel.g:630:2: ( ( 'manual' ) )
+                    {
+                    // InternalDomainmodel.g:630:2: ( ( 'manual' ) )
+                    // InternalDomainmodel.g:631:3: ( 'manual' )
+                    {
+                     before(grammarAccess.getSetupTypeAccess().getManualEnumLiteralDeclaration_1()); 
+                    // InternalDomainmodel.g:632:3: ( 'manual' )
+                    // InternalDomainmodel.g:632:4: 'manual'
+                    {
+                    match(input,14,FOLLOW_2); 
+
+                    }
+
+                     after(grammarAccess.getSetupTypeAccess().getManualEnumLiteralDeclaration_1()); 
+
+                    }
+
+
+                    }
+                    break;
+
+            }
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "rule__SetupType__Alternatives"
+
+
+    // $ANTLR start "rule__DimensionType__Alternatives"
+    // InternalDomainmodel.g:640:1: rule__DimensionType__Alternatives : ( ( ( '2D' ) ) | ( ( '3D' ) ) );
+    public final void rule__DimensionType__Alternatives() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalDomainmodel.g:644:1: ( ( ( '2D' ) ) | ( ( '3D' ) ) )
+            int alt8=2;
+            int LA8_0 = input.LA(1);
+
+            if ( (LA8_0==15) ) {
+                alt8=1;
+            }
+            else if ( (LA8_0==16) ) {
+                alt8=2;
+            }
+            else {
+                NoViableAltException nvae =
+                    new NoViableAltException("", 8, 0, input);
+
+                throw nvae;
+            }
+            switch (alt8) {
+                case 1 :
+                    // InternalDomainmodel.g:645:2: ( ( '2D' ) )
+                    {
+                    // InternalDomainmodel.g:645:2: ( ( '2D' ) )
+                    // InternalDomainmodel.g:646:3: ( '2D' )
+                    {
+                     before(grammarAccess.getDimensionTypeAccess().get_2DEnumLiteralDeclaration_0()); 
+                    // InternalDomainmodel.g:647:3: ( '2D' )
+                    // InternalDomainmodel.g:647:4: '2D'
+                    {
+                    match(input,15,FOLLOW_2); 
+
+                    }
+
+                     after(grammarAccess.getDimensionTypeAccess().get_2DEnumLiteralDeclaration_0()); 
+
+                    }
+
+
+                    }
+                    break;
+                case 2 :
+                    // InternalDomainmodel.g:651:2: ( ( '3D' ) )
+                    {
+                    // InternalDomainmodel.g:651:2: ( ( '3D' ) )
+                    // InternalDomainmodel.g:652:3: ( '3D' )
+                    {
+                     before(grammarAccess.getDimensionTypeAccess().get_3DEnumLiteralDeclaration_1()); 
+                    // InternalDomainmodel.g:653:3: ( '3D' )
+                    // InternalDomainmodel.g:653:4: '3D'
+                    {
+                    match(input,16,FOLLOW_2); 
+
+                    }
+
+                     after(grammarAccess.getDimensionTypeAccess().get_3DEnumLiteralDeclaration_1()); 
+
+                    }
+
+
+                    }
+                    break;
+
+            }
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "rule__DimensionType__Alternatives"
+
+
     // $ANTLR start "rule__Coordinates2D__Group__0"
-    // InternalDomainmodel.g:556:1: rule__Coordinates2D__Group__0 : rule__Coordinates2D__Group__0__Impl rule__Coordinates2D__Group__1 ;
+    // InternalDomainmodel.g:661:1: rule__Coordinates2D__Group__0 : rule__Coordinates2D__Group__0__Impl rule__Coordinates2D__Group__1 ;
     public final void rule__Coordinates2D__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:560:1: ( rule__Coordinates2D__Group__0__Impl rule__Coordinates2D__Group__1 )
-            // InternalDomainmodel.g:561:2: rule__Coordinates2D__Group__0__Impl rule__Coordinates2D__Group__1
+            // InternalDomainmodel.g:665:1: ( rule__Coordinates2D__Group__0__Impl rule__Coordinates2D__Group__1 )
+            // InternalDomainmodel.g:666:2: rule__Coordinates2D__Group__0__Impl rule__Coordinates2D__Group__1
             {
             pushFollow(FOLLOW_4);
             rule__Coordinates2D__Group__0__Impl();
@@ -1852,20 +2225,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__Coordinates2D__Group__0__Impl"
-    // InternalDomainmodel.g:568:1: rule__Coordinates2D__Group__0__Impl : ( '(' ) ;
+    // InternalDomainmodel.g:673:1: rule__Coordinates2D__Group__0__Impl : ( '(' ) ;
     public final void rule__Coordinates2D__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:572:1: ( ( '(' ) )
-            // InternalDomainmodel.g:573:1: ( '(' )
+            // InternalDomainmodel.g:677:1: ( ( '(' ) )
+            // InternalDomainmodel.g:678:1: ( '(' )
             {
-            // InternalDomainmodel.g:573:1: ( '(' )
-            // InternalDomainmodel.g:574:2: '('
+            // InternalDomainmodel.g:678:1: ( '(' )
+            // InternalDomainmodel.g:679:2: '('
             {
              before(grammarAccess.getCoordinates2DAccess().getLeftParenthesisKeyword_0()); 
-            match(input,15,FOLLOW_2); 
+            match(input,17,FOLLOW_2); 
              after(grammarAccess.getCoordinates2DAccess().getLeftParenthesisKeyword_0()); 
 
             }
@@ -1889,14 +2262,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__Coordinates2D__Group__1"
-    // InternalDomainmodel.g:583:1: rule__Coordinates2D__Group__1 : rule__Coordinates2D__Group__1__Impl rule__Coordinates2D__Group__2 ;
+    // InternalDomainmodel.g:688:1: rule__Coordinates2D__Group__1 : rule__Coordinates2D__Group__1__Impl rule__Coordinates2D__Group__2 ;
     public final void rule__Coordinates2D__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:587:1: ( rule__Coordinates2D__Group__1__Impl rule__Coordinates2D__Group__2 )
-            // InternalDomainmodel.g:588:2: rule__Coordinates2D__Group__1__Impl rule__Coordinates2D__Group__2
+            // InternalDomainmodel.g:692:1: ( rule__Coordinates2D__Group__1__Impl rule__Coordinates2D__Group__2 )
+            // InternalDomainmodel.g:693:2: rule__Coordinates2D__Group__1__Impl rule__Coordinates2D__Group__2
             {
             pushFollow(FOLLOW_4);
             rule__Coordinates2D__Group__1__Impl();
@@ -1927,21 +2300,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__Coordinates2D__Group__1__Impl"
-    // InternalDomainmodel.g:595:1: rule__Coordinates2D__Group__1__Impl : ( ( rule__Coordinates2D__XAssignment_1 ) ) ;
+    // InternalDomainmodel.g:700:1: rule__Coordinates2D__Group__1__Impl : ( ( rule__Coordinates2D__XAssignment_1 ) ) ;
     public final void rule__Coordinates2D__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:599:1: ( ( ( rule__Coordinates2D__XAssignment_1 ) ) )
-            // InternalDomainmodel.g:600:1: ( ( rule__Coordinates2D__XAssignment_1 ) )
+            // InternalDomainmodel.g:704:1: ( ( ( rule__Coordinates2D__XAssignment_1 ) ) )
+            // InternalDomainmodel.g:705:1: ( ( rule__Coordinates2D__XAssignment_1 ) )
             {
-            // InternalDomainmodel.g:600:1: ( ( rule__Coordinates2D__XAssignment_1 ) )
-            // InternalDomainmodel.g:601:2: ( rule__Coordinates2D__XAssignment_1 )
+            // InternalDomainmodel.g:705:1: ( ( rule__Coordinates2D__XAssignment_1 ) )
+            // InternalDomainmodel.g:706:2: ( rule__Coordinates2D__XAssignment_1 )
             {
              before(grammarAccess.getCoordinates2DAccess().getXAssignment_1()); 
-            // InternalDomainmodel.g:602:2: ( rule__Coordinates2D__XAssignment_1 )
-            // InternalDomainmodel.g:602:3: rule__Coordinates2D__XAssignment_1
+            // InternalDomainmodel.g:707:2: ( rule__Coordinates2D__XAssignment_1 )
+            // InternalDomainmodel.g:707:3: rule__Coordinates2D__XAssignment_1
             {
             pushFollow(FOLLOW_2);
             rule__Coordinates2D__XAssignment_1();
@@ -1974,14 +2347,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__Coordinates2D__Group__2"
-    // InternalDomainmodel.g:610:1: rule__Coordinates2D__Group__2 : rule__Coordinates2D__Group__2__Impl rule__Coordinates2D__Group__3 ;
+    // InternalDomainmodel.g:715:1: rule__Coordinates2D__Group__2 : rule__Coordinates2D__Group__2__Impl rule__Coordinates2D__Group__3 ;
     public final void rule__Coordinates2D__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:614:1: ( rule__Coordinates2D__Group__2__Impl rule__Coordinates2D__Group__3 )
-            // InternalDomainmodel.g:615:2: rule__Coordinates2D__Group__2__Impl rule__Coordinates2D__Group__3
+            // InternalDomainmodel.g:719:1: ( rule__Coordinates2D__Group__2__Impl rule__Coordinates2D__Group__3 )
+            // InternalDomainmodel.g:720:2: rule__Coordinates2D__Group__2__Impl rule__Coordinates2D__Group__3
             {
             pushFollow(FOLLOW_5);
             rule__Coordinates2D__Group__2__Impl();
@@ -2012,21 +2385,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__Coordinates2D__Group__2__Impl"
-    // InternalDomainmodel.g:622:1: rule__Coordinates2D__Group__2__Impl : ( ( rule__Coordinates2D__YAssignment_2 ) ) ;
+    // InternalDomainmodel.g:727:1: rule__Coordinates2D__Group__2__Impl : ( ( rule__Coordinates2D__YAssignment_2 ) ) ;
     public final void rule__Coordinates2D__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:626:1: ( ( ( rule__Coordinates2D__YAssignment_2 ) ) )
-            // InternalDomainmodel.g:627:1: ( ( rule__Coordinates2D__YAssignment_2 ) )
+            // InternalDomainmodel.g:731:1: ( ( ( rule__Coordinates2D__YAssignment_2 ) ) )
+            // InternalDomainmodel.g:732:1: ( ( rule__Coordinates2D__YAssignment_2 ) )
             {
-            // InternalDomainmodel.g:627:1: ( ( rule__Coordinates2D__YAssignment_2 ) )
-            // InternalDomainmodel.g:628:2: ( rule__Coordinates2D__YAssignment_2 )
+            // InternalDomainmodel.g:732:1: ( ( rule__Coordinates2D__YAssignment_2 ) )
+            // InternalDomainmodel.g:733:2: ( rule__Coordinates2D__YAssignment_2 )
             {
              before(grammarAccess.getCoordinates2DAccess().getYAssignment_2()); 
-            // InternalDomainmodel.g:629:2: ( rule__Coordinates2D__YAssignment_2 )
-            // InternalDomainmodel.g:629:3: rule__Coordinates2D__YAssignment_2
+            // InternalDomainmodel.g:734:2: ( rule__Coordinates2D__YAssignment_2 )
+            // InternalDomainmodel.g:734:3: rule__Coordinates2D__YAssignment_2
             {
             pushFollow(FOLLOW_2);
             rule__Coordinates2D__YAssignment_2();
@@ -2059,14 +2432,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__Coordinates2D__Group__3"
-    // InternalDomainmodel.g:637:1: rule__Coordinates2D__Group__3 : rule__Coordinates2D__Group__3__Impl ;
+    // InternalDomainmodel.g:742:1: rule__Coordinates2D__Group__3 : rule__Coordinates2D__Group__3__Impl ;
     public final void rule__Coordinates2D__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:641:1: ( rule__Coordinates2D__Group__3__Impl )
-            // InternalDomainmodel.g:642:2: rule__Coordinates2D__Group__3__Impl
+            // InternalDomainmodel.g:746:1: ( rule__Coordinates2D__Group__3__Impl )
+            // InternalDomainmodel.g:747:2: rule__Coordinates2D__Group__3__Impl
             {
             pushFollow(FOLLOW_2);
             rule__Coordinates2D__Group__3__Impl();
@@ -2092,20 +2465,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__Coordinates2D__Group__3__Impl"
-    // InternalDomainmodel.g:648:1: rule__Coordinates2D__Group__3__Impl : ( ')' ) ;
+    // InternalDomainmodel.g:753:1: rule__Coordinates2D__Group__3__Impl : ( ')' ) ;
     public final void rule__Coordinates2D__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:652:1: ( ( ')' ) )
-            // InternalDomainmodel.g:653:1: ( ')' )
+            // InternalDomainmodel.g:757:1: ( ( ')' ) )
+            // InternalDomainmodel.g:758:1: ( ')' )
             {
-            // InternalDomainmodel.g:653:1: ( ')' )
-            // InternalDomainmodel.g:654:2: ')'
+            // InternalDomainmodel.g:758:1: ( ')' )
+            // InternalDomainmodel.g:759:2: ')'
             {
              before(grammarAccess.getCoordinates2DAccess().getRightParenthesisKeyword_3()); 
-            match(input,16,FOLLOW_2); 
+            match(input,18,FOLLOW_2); 
              after(grammarAccess.getCoordinates2DAccess().getRightParenthesisKeyword_3()); 
 
             }
@@ -2129,14 +2502,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__Coordinates3D__Group__0"
-    // InternalDomainmodel.g:664:1: rule__Coordinates3D__Group__0 : rule__Coordinates3D__Group__0__Impl rule__Coordinates3D__Group__1 ;
+    // InternalDomainmodel.g:769:1: rule__Coordinates3D__Group__0 : rule__Coordinates3D__Group__0__Impl rule__Coordinates3D__Group__1 ;
     public final void rule__Coordinates3D__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:668:1: ( rule__Coordinates3D__Group__0__Impl rule__Coordinates3D__Group__1 )
-            // InternalDomainmodel.g:669:2: rule__Coordinates3D__Group__0__Impl rule__Coordinates3D__Group__1
+            // InternalDomainmodel.g:773:1: ( rule__Coordinates3D__Group__0__Impl rule__Coordinates3D__Group__1 )
+            // InternalDomainmodel.g:774:2: rule__Coordinates3D__Group__0__Impl rule__Coordinates3D__Group__1
             {
             pushFollow(FOLLOW_4);
             rule__Coordinates3D__Group__0__Impl();
@@ -2167,20 +2540,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__Coordinates3D__Group__0__Impl"
-    // InternalDomainmodel.g:676:1: rule__Coordinates3D__Group__0__Impl : ( '(' ) ;
+    // InternalDomainmodel.g:781:1: rule__Coordinates3D__Group__0__Impl : ( '(' ) ;
     public final void rule__Coordinates3D__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:680:1: ( ( '(' ) )
-            // InternalDomainmodel.g:681:1: ( '(' )
+            // InternalDomainmodel.g:785:1: ( ( '(' ) )
+            // InternalDomainmodel.g:786:1: ( '(' )
             {
-            // InternalDomainmodel.g:681:1: ( '(' )
-            // InternalDomainmodel.g:682:2: '('
+            // InternalDomainmodel.g:786:1: ( '(' )
+            // InternalDomainmodel.g:787:2: '('
             {
              before(grammarAccess.getCoordinates3DAccess().getLeftParenthesisKeyword_0()); 
-            match(input,15,FOLLOW_2); 
+            match(input,17,FOLLOW_2); 
              after(grammarAccess.getCoordinates3DAccess().getLeftParenthesisKeyword_0()); 
 
             }
@@ -2204,14 +2577,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__Coordinates3D__Group__1"
-    // InternalDomainmodel.g:691:1: rule__Coordinates3D__Group__1 : rule__Coordinates3D__Group__1__Impl rule__Coordinates3D__Group__2 ;
+    // InternalDomainmodel.g:796:1: rule__Coordinates3D__Group__1 : rule__Coordinates3D__Group__1__Impl rule__Coordinates3D__Group__2 ;
     public final void rule__Coordinates3D__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:695:1: ( rule__Coordinates3D__Group__1__Impl rule__Coordinates3D__Group__2 )
-            // InternalDomainmodel.g:696:2: rule__Coordinates3D__Group__1__Impl rule__Coordinates3D__Group__2
+            // InternalDomainmodel.g:800:1: ( rule__Coordinates3D__Group__1__Impl rule__Coordinates3D__Group__2 )
+            // InternalDomainmodel.g:801:2: rule__Coordinates3D__Group__1__Impl rule__Coordinates3D__Group__2
             {
             pushFollow(FOLLOW_4);
             rule__Coordinates3D__Group__1__Impl();
@@ -2242,21 +2615,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__Coordinates3D__Group__1__Impl"
-    // InternalDomainmodel.g:703:1: rule__Coordinates3D__Group__1__Impl : ( ( rule__Coordinates3D__XAssignment_1 ) ) ;
+    // InternalDomainmodel.g:808:1: rule__Coordinates3D__Group__1__Impl : ( ( rule__Coordinates3D__XAssignment_1 ) ) ;
     public final void rule__Coordinates3D__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:707:1: ( ( ( rule__Coordinates3D__XAssignment_1 ) ) )
-            // InternalDomainmodel.g:708:1: ( ( rule__Coordinates3D__XAssignment_1 ) )
+            // InternalDomainmodel.g:812:1: ( ( ( rule__Coordinates3D__XAssignment_1 ) ) )
+            // InternalDomainmodel.g:813:1: ( ( rule__Coordinates3D__XAssignment_1 ) )
             {
-            // InternalDomainmodel.g:708:1: ( ( rule__Coordinates3D__XAssignment_1 ) )
-            // InternalDomainmodel.g:709:2: ( rule__Coordinates3D__XAssignment_1 )
+            // InternalDomainmodel.g:813:1: ( ( rule__Coordinates3D__XAssignment_1 ) )
+            // InternalDomainmodel.g:814:2: ( rule__Coordinates3D__XAssignment_1 )
             {
              before(grammarAccess.getCoordinates3DAccess().getXAssignment_1()); 
-            // InternalDomainmodel.g:710:2: ( rule__Coordinates3D__XAssignment_1 )
-            // InternalDomainmodel.g:710:3: rule__Coordinates3D__XAssignment_1
+            // InternalDomainmodel.g:815:2: ( rule__Coordinates3D__XAssignment_1 )
+            // InternalDomainmodel.g:815:3: rule__Coordinates3D__XAssignment_1
             {
             pushFollow(FOLLOW_2);
             rule__Coordinates3D__XAssignment_1();
@@ -2289,14 +2662,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__Coordinates3D__Group__2"
-    // InternalDomainmodel.g:718:1: rule__Coordinates3D__Group__2 : rule__Coordinates3D__Group__2__Impl rule__Coordinates3D__Group__3 ;
+    // InternalDomainmodel.g:823:1: rule__Coordinates3D__Group__2 : rule__Coordinates3D__Group__2__Impl rule__Coordinates3D__Group__3 ;
     public final void rule__Coordinates3D__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:722:1: ( rule__Coordinates3D__Group__2__Impl rule__Coordinates3D__Group__3 )
-            // InternalDomainmodel.g:723:2: rule__Coordinates3D__Group__2__Impl rule__Coordinates3D__Group__3
+            // InternalDomainmodel.g:827:1: ( rule__Coordinates3D__Group__2__Impl rule__Coordinates3D__Group__3 )
+            // InternalDomainmodel.g:828:2: rule__Coordinates3D__Group__2__Impl rule__Coordinates3D__Group__3
             {
             pushFollow(FOLLOW_4);
             rule__Coordinates3D__Group__2__Impl();
@@ -2327,21 +2700,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__Coordinates3D__Group__2__Impl"
-    // InternalDomainmodel.g:730:1: rule__Coordinates3D__Group__2__Impl : ( ( rule__Coordinates3D__YAssignment_2 ) ) ;
+    // InternalDomainmodel.g:835:1: rule__Coordinates3D__Group__2__Impl : ( ( rule__Coordinates3D__YAssignment_2 ) ) ;
     public final void rule__Coordinates3D__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:734:1: ( ( ( rule__Coordinates3D__YAssignment_2 ) ) )
-            // InternalDomainmodel.g:735:1: ( ( rule__Coordinates3D__YAssignment_2 ) )
+            // InternalDomainmodel.g:839:1: ( ( ( rule__Coordinates3D__YAssignment_2 ) ) )
+            // InternalDomainmodel.g:840:1: ( ( rule__Coordinates3D__YAssignment_2 ) )
             {
-            // InternalDomainmodel.g:735:1: ( ( rule__Coordinates3D__YAssignment_2 ) )
-            // InternalDomainmodel.g:736:2: ( rule__Coordinates3D__YAssignment_2 )
+            // InternalDomainmodel.g:840:1: ( ( rule__Coordinates3D__YAssignment_2 ) )
+            // InternalDomainmodel.g:841:2: ( rule__Coordinates3D__YAssignment_2 )
             {
              before(grammarAccess.getCoordinates3DAccess().getYAssignment_2()); 
-            // InternalDomainmodel.g:737:2: ( rule__Coordinates3D__YAssignment_2 )
-            // InternalDomainmodel.g:737:3: rule__Coordinates3D__YAssignment_2
+            // InternalDomainmodel.g:842:2: ( rule__Coordinates3D__YAssignment_2 )
+            // InternalDomainmodel.g:842:3: rule__Coordinates3D__YAssignment_2
             {
             pushFollow(FOLLOW_2);
             rule__Coordinates3D__YAssignment_2();
@@ -2374,14 +2747,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__Coordinates3D__Group__3"
-    // InternalDomainmodel.g:745:1: rule__Coordinates3D__Group__3 : rule__Coordinates3D__Group__3__Impl rule__Coordinates3D__Group__4 ;
+    // InternalDomainmodel.g:850:1: rule__Coordinates3D__Group__3 : rule__Coordinates3D__Group__3__Impl rule__Coordinates3D__Group__4 ;
     public final void rule__Coordinates3D__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:749:1: ( rule__Coordinates3D__Group__3__Impl rule__Coordinates3D__Group__4 )
-            // InternalDomainmodel.g:750:2: rule__Coordinates3D__Group__3__Impl rule__Coordinates3D__Group__4
+            // InternalDomainmodel.g:854:1: ( rule__Coordinates3D__Group__3__Impl rule__Coordinates3D__Group__4 )
+            // InternalDomainmodel.g:855:2: rule__Coordinates3D__Group__3__Impl rule__Coordinates3D__Group__4
             {
             pushFollow(FOLLOW_5);
             rule__Coordinates3D__Group__3__Impl();
@@ -2412,21 +2785,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__Coordinates3D__Group__3__Impl"
-    // InternalDomainmodel.g:757:1: rule__Coordinates3D__Group__3__Impl : ( ( rule__Coordinates3D__ZAssignment_3 ) ) ;
+    // InternalDomainmodel.g:862:1: rule__Coordinates3D__Group__3__Impl : ( ( rule__Coordinates3D__ZAssignment_3 ) ) ;
     public final void rule__Coordinates3D__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:761:1: ( ( ( rule__Coordinates3D__ZAssignment_3 ) ) )
-            // InternalDomainmodel.g:762:1: ( ( rule__Coordinates3D__ZAssignment_3 ) )
+            // InternalDomainmodel.g:866:1: ( ( ( rule__Coordinates3D__ZAssignment_3 ) ) )
+            // InternalDomainmodel.g:867:1: ( ( rule__Coordinates3D__ZAssignment_3 ) )
             {
-            // InternalDomainmodel.g:762:1: ( ( rule__Coordinates3D__ZAssignment_3 ) )
-            // InternalDomainmodel.g:763:2: ( rule__Coordinates3D__ZAssignment_3 )
+            // InternalDomainmodel.g:867:1: ( ( rule__Coordinates3D__ZAssignment_3 ) )
+            // InternalDomainmodel.g:868:2: ( rule__Coordinates3D__ZAssignment_3 )
             {
              before(grammarAccess.getCoordinates3DAccess().getZAssignment_3()); 
-            // InternalDomainmodel.g:764:2: ( rule__Coordinates3D__ZAssignment_3 )
-            // InternalDomainmodel.g:764:3: rule__Coordinates3D__ZAssignment_3
+            // InternalDomainmodel.g:869:2: ( rule__Coordinates3D__ZAssignment_3 )
+            // InternalDomainmodel.g:869:3: rule__Coordinates3D__ZAssignment_3
             {
             pushFollow(FOLLOW_2);
             rule__Coordinates3D__ZAssignment_3();
@@ -2459,14 +2832,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__Coordinates3D__Group__4"
-    // InternalDomainmodel.g:772:1: rule__Coordinates3D__Group__4 : rule__Coordinates3D__Group__4__Impl ;
+    // InternalDomainmodel.g:877:1: rule__Coordinates3D__Group__4 : rule__Coordinates3D__Group__4__Impl ;
     public final void rule__Coordinates3D__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:776:1: ( rule__Coordinates3D__Group__4__Impl )
-            // InternalDomainmodel.g:777:2: rule__Coordinates3D__Group__4__Impl
+            // InternalDomainmodel.g:881:1: ( rule__Coordinates3D__Group__4__Impl )
+            // InternalDomainmodel.g:882:2: rule__Coordinates3D__Group__4__Impl
             {
             pushFollow(FOLLOW_2);
             rule__Coordinates3D__Group__4__Impl();
@@ -2492,20 +2865,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__Coordinates3D__Group__4__Impl"
-    // InternalDomainmodel.g:783:1: rule__Coordinates3D__Group__4__Impl : ( ')' ) ;
+    // InternalDomainmodel.g:888:1: rule__Coordinates3D__Group__4__Impl : ( ')' ) ;
     public final void rule__Coordinates3D__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:787:1: ( ( ')' ) )
-            // InternalDomainmodel.g:788:1: ( ')' )
+            // InternalDomainmodel.g:892:1: ( ( ')' ) )
+            // InternalDomainmodel.g:893:1: ( ')' )
             {
-            // InternalDomainmodel.g:788:1: ( ')' )
-            // InternalDomainmodel.g:789:2: ')'
+            // InternalDomainmodel.g:893:1: ( ')' )
+            // InternalDomainmodel.g:894:2: ')'
             {
              before(grammarAccess.getCoordinates3DAccess().getRightParenthesisKeyword_4()); 
-            match(input,16,FOLLOW_2); 
+            match(input,18,FOLLOW_2); 
              after(grammarAccess.getCoordinates3DAccess().getRightParenthesisKeyword_4()); 
 
             }
@@ -2529,14 +2902,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateMap__Group__0"
-    // InternalDomainmodel.g:799:1: rule__CreateMap__Group__0 : rule__CreateMap__Group__0__Impl rule__CreateMap__Group__1 ;
+    // InternalDomainmodel.g:904:1: rule__CreateMap__Group__0 : rule__CreateMap__Group__0__Impl rule__CreateMap__Group__1 ;
     public final void rule__CreateMap__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:803:1: ( rule__CreateMap__Group__0__Impl rule__CreateMap__Group__1 )
-            // InternalDomainmodel.g:804:2: rule__CreateMap__Group__0__Impl rule__CreateMap__Group__1
+            // InternalDomainmodel.g:908:1: ( rule__CreateMap__Group__0__Impl rule__CreateMap__Group__1 )
+            // InternalDomainmodel.g:909:2: rule__CreateMap__Group__0__Impl rule__CreateMap__Group__1
             {
             pushFollow(FOLLOW_6);
             rule__CreateMap__Group__0__Impl();
@@ -2567,20 +2940,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateMap__Group__0__Impl"
-    // InternalDomainmodel.g:811:1: rule__CreateMap__Group__0__Impl : ( 'create map' ) ;
+    // InternalDomainmodel.g:916:1: rule__CreateMap__Group__0__Impl : ( 'create map' ) ;
     public final void rule__CreateMap__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:815:1: ( ( 'create map' ) )
-            // InternalDomainmodel.g:816:1: ( 'create map' )
+            // InternalDomainmodel.g:920:1: ( ( 'create map' ) )
+            // InternalDomainmodel.g:921:1: ( 'create map' )
             {
-            // InternalDomainmodel.g:816:1: ( 'create map' )
-            // InternalDomainmodel.g:817:2: 'create map'
+            // InternalDomainmodel.g:921:1: ( 'create map' )
+            // InternalDomainmodel.g:922:2: 'create map'
             {
              before(grammarAccess.getCreateMapAccess().getCreateMapKeyword_0()); 
-            match(input,17,FOLLOW_2); 
+            match(input,19,FOLLOW_2); 
              after(grammarAccess.getCreateMapAccess().getCreateMapKeyword_0()); 
 
             }
@@ -2604,14 +2977,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateMap__Group__1"
-    // InternalDomainmodel.g:826:1: rule__CreateMap__Group__1 : rule__CreateMap__Group__1__Impl rule__CreateMap__Group__2 ;
+    // InternalDomainmodel.g:931:1: rule__CreateMap__Group__1 : rule__CreateMap__Group__1__Impl rule__CreateMap__Group__2 ;
     public final void rule__CreateMap__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:830:1: ( rule__CreateMap__Group__1__Impl rule__CreateMap__Group__2 )
-            // InternalDomainmodel.g:831:2: rule__CreateMap__Group__1__Impl rule__CreateMap__Group__2
+            // InternalDomainmodel.g:935:1: ( rule__CreateMap__Group__1__Impl rule__CreateMap__Group__2 )
+            // InternalDomainmodel.g:936:2: rule__CreateMap__Group__1__Impl rule__CreateMap__Group__2
             {
             pushFollow(FOLLOW_7);
             rule__CreateMap__Group__1__Impl();
@@ -2642,21 +3015,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateMap__Group__1__Impl"
-    // InternalDomainmodel.g:838:1: rule__CreateMap__Group__1__Impl : ( ( rule__CreateMap__NameAssignment_1 ) ) ;
+    // InternalDomainmodel.g:943:1: rule__CreateMap__Group__1__Impl : ( ( rule__CreateMap__NameAssignment_1 ) ) ;
     public final void rule__CreateMap__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:842:1: ( ( ( rule__CreateMap__NameAssignment_1 ) ) )
-            // InternalDomainmodel.g:843:1: ( ( rule__CreateMap__NameAssignment_1 ) )
+            // InternalDomainmodel.g:947:1: ( ( ( rule__CreateMap__NameAssignment_1 ) ) )
+            // InternalDomainmodel.g:948:1: ( ( rule__CreateMap__NameAssignment_1 ) )
             {
-            // InternalDomainmodel.g:843:1: ( ( rule__CreateMap__NameAssignment_1 ) )
-            // InternalDomainmodel.g:844:2: ( rule__CreateMap__NameAssignment_1 )
+            // InternalDomainmodel.g:948:1: ( ( rule__CreateMap__NameAssignment_1 ) )
+            // InternalDomainmodel.g:949:2: ( rule__CreateMap__NameAssignment_1 )
             {
              before(grammarAccess.getCreateMapAccess().getNameAssignment_1()); 
-            // InternalDomainmodel.g:845:2: ( rule__CreateMap__NameAssignment_1 )
-            // InternalDomainmodel.g:845:3: rule__CreateMap__NameAssignment_1
+            // InternalDomainmodel.g:950:2: ( rule__CreateMap__NameAssignment_1 )
+            // InternalDomainmodel.g:950:3: rule__CreateMap__NameAssignment_1
             {
             pushFollow(FOLLOW_2);
             rule__CreateMap__NameAssignment_1();
@@ -2689,14 +3062,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateMap__Group__2"
-    // InternalDomainmodel.g:853:1: rule__CreateMap__Group__2 : rule__CreateMap__Group__2__Impl rule__CreateMap__Group__3 ;
+    // InternalDomainmodel.g:958:1: rule__CreateMap__Group__2 : rule__CreateMap__Group__2__Impl rule__CreateMap__Group__3 ;
     public final void rule__CreateMap__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:857:1: ( rule__CreateMap__Group__2__Impl rule__CreateMap__Group__3 )
-            // InternalDomainmodel.g:858:2: rule__CreateMap__Group__2__Impl rule__CreateMap__Group__3
+            // InternalDomainmodel.g:962:1: ( rule__CreateMap__Group__2__Impl rule__CreateMap__Group__3 )
+            // InternalDomainmodel.g:963:2: rule__CreateMap__Group__2__Impl rule__CreateMap__Group__3
             {
             pushFollow(FOLLOW_8);
             rule__CreateMap__Group__2__Impl();
@@ -2727,20 +3100,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateMap__Group__2__Impl"
-    // InternalDomainmodel.g:865:1: rule__CreateMap__Group__2__Impl : ( '(' ) ;
+    // InternalDomainmodel.g:970:1: rule__CreateMap__Group__2__Impl : ( '(' ) ;
     public final void rule__CreateMap__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:869:1: ( ( '(' ) )
-            // InternalDomainmodel.g:870:1: ( '(' )
+            // InternalDomainmodel.g:974:1: ( ( '(' ) )
+            // InternalDomainmodel.g:975:1: ( '(' )
             {
-            // InternalDomainmodel.g:870:1: ( '(' )
-            // InternalDomainmodel.g:871:2: '('
+            // InternalDomainmodel.g:975:1: ( '(' )
+            // InternalDomainmodel.g:976:2: '('
             {
              before(grammarAccess.getCreateMapAccess().getLeftParenthesisKeyword_2()); 
-            match(input,15,FOLLOW_2); 
+            match(input,17,FOLLOW_2); 
              after(grammarAccess.getCreateMapAccess().getLeftParenthesisKeyword_2()); 
 
             }
@@ -2764,14 +3137,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateMap__Group__3"
-    // InternalDomainmodel.g:880:1: rule__CreateMap__Group__3 : rule__CreateMap__Group__3__Impl rule__CreateMap__Group__4 ;
+    // InternalDomainmodel.g:985:1: rule__CreateMap__Group__3 : rule__CreateMap__Group__3__Impl rule__CreateMap__Group__4 ;
     public final void rule__CreateMap__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:884:1: ( rule__CreateMap__Group__3__Impl rule__CreateMap__Group__4 )
-            // InternalDomainmodel.g:885:2: rule__CreateMap__Group__3__Impl rule__CreateMap__Group__4
+            // InternalDomainmodel.g:989:1: ( rule__CreateMap__Group__3__Impl rule__CreateMap__Group__4 )
+            // InternalDomainmodel.g:990:2: rule__CreateMap__Group__3__Impl rule__CreateMap__Group__4
             {
             pushFollow(FOLLOW_7);
             rule__CreateMap__Group__3__Impl();
@@ -2802,20 +3175,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateMap__Group__3__Impl"
-    // InternalDomainmodel.g:892:1: rule__CreateMap__Group__3__Impl : ( 'area =' ) ;
+    // InternalDomainmodel.g:997:1: rule__CreateMap__Group__3__Impl : ( 'area =' ) ;
     public final void rule__CreateMap__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:896:1: ( ( 'area =' ) )
-            // InternalDomainmodel.g:897:1: ( 'area =' )
+            // InternalDomainmodel.g:1001:1: ( ( 'area =' ) )
+            // InternalDomainmodel.g:1002:1: ( 'area =' )
             {
-            // InternalDomainmodel.g:897:1: ( 'area =' )
-            // InternalDomainmodel.g:898:2: 'area ='
+            // InternalDomainmodel.g:1002:1: ( 'area =' )
+            // InternalDomainmodel.g:1003:2: 'area ='
             {
              before(grammarAccess.getCreateMapAccess().getAreaKeyword_3()); 
-            match(input,18,FOLLOW_2); 
+            match(input,20,FOLLOW_2); 
              after(grammarAccess.getCreateMapAccess().getAreaKeyword_3()); 
 
             }
@@ -2839,14 +3212,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateMap__Group__4"
-    // InternalDomainmodel.g:907:1: rule__CreateMap__Group__4 : rule__CreateMap__Group__4__Impl rule__CreateMap__Group__5 ;
+    // InternalDomainmodel.g:1012:1: rule__CreateMap__Group__4 : rule__CreateMap__Group__4__Impl rule__CreateMap__Group__5 ;
     public final void rule__CreateMap__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:911:1: ( rule__CreateMap__Group__4__Impl rule__CreateMap__Group__5 )
-            // InternalDomainmodel.g:912:2: rule__CreateMap__Group__4__Impl rule__CreateMap__Group__5
+            // InternalDomainmodel.g:1016:1: ( rule__CreateMap__Group__4__Impl rule__CreateMap__Group__5 )
+            // InternalDomainmodel.g:1017:2: rule__CreateMap__Group__4__Impl rule__CreateMap__Group__5
             {
             pushFollow(FOLLOW_5);
             rule__CreateMap__Group__4__Impl();
@@ -2877,21 +3250,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateMap__Group__4__Impl"
-    // InternalDomainmodel.g:919:1: rule__CreateMap__Group__4__Impl : ( ( rule__CreateMap__AreaAssignment_4 ) ) ;
+    // InternalDomainmodel.g:1024:1: rule__CreateMap__Group__4__Impl : ( ( rule__CreateMap__AreaAssignment_4 ) ) ;
     public final void rule__CreateMap__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:923:1: ( ( ( rule__CreateMap__AreaAssignment_4 ) ) )
-            // InternalDomainmodel.g:924:1: ( ( rule__CreateMap__AreaAssignment_4 ) )
+            // InternalDomainmodel.g:1028:1: ( ( ( rule__CreateMap__AreaAssignment_4 ) ) )
+            // InternalDomainmodel.g:1029:1: ( ( rule__CreateMap__AreaAssignment_4 ) )
             {
-            // InternalDomainmodel.g:924:1: ( ( rule__CreateMap__AreaAssignment_4 ) )
-            // InternalDomainmodel.g:925:2: ( rule__CreateMap__AreaAssignment_4 )
+            // InternalDomainmodel.g:1029:1: ( ( rule__CreateMap__AreaAssignment_4 ) )
+            // InternalDomainmodel.g:1030:2: ( rule__CreateMap__AreaAssignment_4 )
             {
              before(grammarAccess.getCreateMapAccess().getAreaAssignment_4()); 
-            // InternalDomainmodel.g:926:2: ( rule__CreateMap__AreaAssignment_4 )
-            // InternalDomainmodel.g:926:3: rule__CreateMap__AreaAssignment_4
+            // InternalDomainmodel.g:1031:2: ( rule__CreateMap__AreaAssignment_4 )
+            // InternalDomainmodel.g:1031:3: rule__CreateMap__AreaAssignment_4
             {
             pushFollow(FOLLOW_2);
             rule__CreateMap__AreaAssignment_4();
@@ -2924,14 +3297,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateMap__Group__5"
-    // InternalDomainmodel.g:934:1: rule__CreateMap__Group__5 : rule__CreateMap__Group__5__Impl ;
+    // InternalDomainmodel.g:1039:1: rule__CreateMap__Group__5 : rule__CreateMap__Group__5__Impl ;
     public final void rule__CreateMap__Group__5() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:938:1: ( rule__CreateMap__Group__5__Impl )
-            // InternalDomainmodel.g:939:2: rule__CreateMap__Group__5__Impl
+            // InternalDomainmodel.g:1043:1: ( rule__CreateMap__Group__5__Impl )
+            // InternalDomainmodel.g:1044:2: rule__CreateMap__Group__5__Impl
             {
             pushFollow(FOLLOW_2);
             rule__CreateMap__Group__5__Impl();
@@ -2957,20 +3330,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateMap__Group__5__Impl"
-    // InternalDomainmodel.g:945:1: rule__CreateMap__Group__5__Impl : ( ')' ) ;
+    // InternalDomainmodel.g:1050:1: rule__CreateMap__Group__5__Impl : ( ')' ) ;
     public final void rule__CreateMap__Group__5__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:949:1: ( ( ')' ) )
-            // InternalDomainmodel.g:950:1: ( ')' )
+            // InternalDomainmodel.g:1054:1: ( ( ')' ) )
+            // InternalDomainmodel.g:1055:1: ( ')' )
             {
-            // InternalDomainmodel.g:950:1: ( ')' )
-            // InternalDomainmodel.g:951:2: ')'
+            // InternalDomainmodel.g:1055:1: ( ')' )
+            // InternalDomainmodel.g:1056:2: ')'
             {
              before(grammarAccess.getCreateMapAccess().getRightParenthesisKeyword_5()); 
-            match(input,16,FOLLOW_2); 
+            match(input,18,FOLLOW_2); 
              after(grammarAccess.getCreateMapAccess().getRightParenthesisKeyword_5()); 
 
             }
@@ -2994,14 +3367,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreatePayload__Group__0"
-    // InternalDomainmodel.g:961:1: rule__CreatePayload__Group__0 : rule__CreatePayload__Group__0__Impl rule__CreatePayload__Group__1 ;
+    // InternalDomainmodel.g:1066:1: rule__CreatePayload__Group__0 : rule__CreatePayload__Group__0__Impl rule__CreatePayload__Group__1 ;
     public final void rule__CreatePayload__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:965:1: ( rule__CreatePayload__Group__0__Impl rule__CreatePayload__Group__1 )
-            // InternalDomainmodel.g:966:2: rule__CreatePayload__Group__0__Impl rule__CreatePayload__Group__1
+            // InternalDomainmodel.g:1070:1: ( rule__CreatePayload__Group__0__Impl rule__CreatePayload__Group__1 )
+            // InternalDomainmodel.g:1071:2: rule__CreatePayload__Group__0__Impl rule__CreatePayload__Group__1
             {
             pushFollow(FOLLOW_6);
             rule__CreatePayload__Group__0__Impl();
@@ -3032,20 +3405,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreatePayload__Group__0__Impl"
-    // InternalDomainmodel.g:973:1: rule__CreatePayload__Group__0__Impl : ( 'create payload' ) ;
+    // InternalDomainmodel.g:1078:1: rule__CreatePayload__Group__0__Impl : ( 'create payload' ) ;
     public final void rule__CreatePayload__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:977:1: ( ( 'create payload' ) )
-            // InternalDomainmodel.g:978:1: ( 'create payload' )
+            // InternalDomainmodel.g:1082:1: ( ( 'create payload' ) )
+            // InternalDomainmodel.g:1083:1: ( 'create payload' )
             {
-            // InternalDomainmodel.g:978:1: ( 'create payload' )
-            // InternalDomainmodel.g:979:2: 'create payload'
+            // InternalDomainmodel.g:1083:1: ( 'create payload' )
+            // InternalDomainmodel.g:1084:2: 'create payload'
             {
              before(grammarAccess.getCreatePayloadAccess().getCreatePayloadKeyword_0()); 
-            match(input,19,FOLLOW_2); 
+            match(input,21,FOLLOW_2); 
              after(grammarAccess.getCreatePayloadAccess().getCreatePayloadKeyword_0()); 
 
             }
@@ -3069,14 +3442,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreatePayload__Group__1"
-    // InternalDomainmodel.g:988:1: rule__CreatePayload__Group__1 : rule__CreatePayload__Group__1__Impl rule__CreatePayload__Group__2 ;
+    // InternalDomainmodel.g:1093:1: rule__CreatePayload__Group__1 : rule__CreatePayload__Group__1__Impl rule__CreatePayload__Group__2 ;
     public final void rule__CreatePayload__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:992:1: ( rule__CreatePayload__Group__1__Impl rule__CreatePayload__Group__2 )
-            // InternalDomainmodel.g:993:2: rule__CreatePayload__Group__1__Impl rule__CreatePayload__Group__2
+            // InternalDomainmodel.g:1097:1: ( rule__CreatePayload__Group__1__Impl rule__CreatePayload__Group__2 )
+            // InternalDomainmodel.g:1098:2: rule__CreatePayload__Group__1__Impl rule__CreatePayload__Group__2
             {
             pushFollow(FOLLOW_7);
             rule__CreatePayload__Group__1__Impl();
@@ -3107,21 +3480,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreatePayload__Group__1__Impl"
-    // InternalDomainmodel.g:1000:1: rule__CreatePayload__Group__1__Impl : ( ( rule__CreatePayload__NameAssignment_1 ) ) ;
+    // InternalDomainmodel.g:1105:1: rule__CreatePayload__Group__1__Impl : ( ( rule__CreatePayload__NameAssignment_1 ) ) ;
     public final void rule__CreatePayload__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1004:1: ( ( ( rule__CreatePayload__NameAssignment_1 ) ) )
-            // InternalDomainmodel.g:1005:1: ( ( rule__CreatePayload__NameAssignment_1 ) )
+            // InternalDomainmodel.g:1109:1: ( ( ( rule__CreatePayload__NameAssignment_1 ) ) )
+            // InternalDomainmodel.g:1110:1: ( ( rule__CreatePayload__NameAssignment_1 ) )
             {
-            // InternalDomainmodel.g:1005:1: ( ( rule__CreatePayload__NameAssignment_1 ) )
-            // InternalDomainmodel.g:1006:2: ( rule__CreatePayload__NameAssignment_1 )
+            // InternalDomainmodel.g:1110:1: ( ( rule__CreatePayload__NameAssignment_1 ) )
+            // InternalDomainmodel.g:1111:2: ( rule__CreatePayload__NameAssignment_1 )
             {
              before(grammarAccess.getCreatePayloadAccess().getNameAssignment_1()); 
-            // InternalDomainmodel.g:1007:2: ( rule__CreatePayload__NameAssignment_1 )
-            // InternalDomainmodel.g:1007:3: rule__CreatePayload__NameAssignment_1
+            // InternalDomainmodel.g:1112:2: ( rule__CreatePayload__NameAssignment_1 )
+            // InternalDomainmodel.g:1112:3: rule__CreatePayload__NameAssignment_1
             {
             pushFollow(FOLLOW_2);
             rule__CreatePayload__NameAssignment_1();
@@ -3154,14 +3527,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreatePayload__Group__2"
-    // InternalDomainmodel.g:1015:1: rule__CreatePayload__Group__2 : rule__CreatePayload__Group__2__Impl rule__CreatePayload__Group__3 ;
+    // InternalDomainmodel.g:1120:1: rule__CreatePayload__Group__2 : rule__CreatePayload__Group__2__Impl rule__CreatePayload__Group__3 ;
     public final void rule__CreatePayload__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1019:1: ( rule__CreatePayload__Group__2__Impl rule__CreatePayload__Group__3 )
-            // InternalDomainmodel.g:1020:2: rule__CreatePayload__Group__2__Impl rule__CreatePayload__Group__3
+            // InternalDomainmodel.g:1124:1: ( rule__CreatePayload__Group__2__Impl rule__CreatePayload__Group__3 )
+            // InternalDomainmodel.g:1125:2: rule__CreatePayload__Group__2__Impl rule__CreatePayload__Group__3
             {
             pushFollow(FOLLOW_9);
             rule__CreatePayload__Group__2__Impl();
@@ -3192,20 +3565,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreatePayload__Group__2__Impl"
-    // InternalDomainmodel.g:1027:1: rule__CreatePayload__Group__2__Impl : ( '(' ) ;
+    // InternalDomainmodel.g:1132:1: rule__CreatePayload__Group__2__Impl : ( '(' ) ;
     public final void rule__CreatePayload__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1031:1: ( ( '(' ) )
-            // InternalDomainmodel.g:1032:1: ( '(' )
+            // InternalDomainmodel.g:1136:1: ( ( '(' ) )
+            // InternalDomainmodel.g:1137:1: ( '(' )
             {
-            // InternalDomainmodel.g:1032:1: ( '(' )
-            // InternalDomainmodel.g:1033:2: '('
+            // InternalDomainmodel.g:1137:1: ( '(' )
+            // InternalDomainmodel.g:1138:2: '('
             {
              before(grammarAccess.getCreatePayloadAccess().getLeftParenthesisKeyword_2()); 
-            match(input,15,FOLLOW_2); 
+            match(input,17,FOLLOW_2); 
              after(grammarAccess.getCreatePayloadAccess().getLeftParenthesisKeyword_2()); 
 
             }
@@ -3229,14 +3602,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreatePayload__Group__3"
-    // InternalDomainmodel.g:1042:1: rule__CreatePayload__Group__3 : rule__CreatePayload__Group__3__Impl rule__CreatePayload__Group__4 ;
+    // InternalDomainmodel.g:1147:1: rule__CreatePayload__Group__3 : rule__CreatePayload__Group__3__Impl rule__CreatePayload__Group__4 ;
     public final void rule__CreatePayload__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1046:1: ( rule__CreatePayload__Group__3__Impl rule__CreatePayload__Group__4 )
-            // InternalDomainmodel.g:1047:2: rule__CreatePayload__Group__3__Impl rule__CreatePayload__Group__4
+            // InternalDomainmodel.g:1151:1: ( rule__CreatePayload__Group__3__Impl rule__CreatePayload__Group__4 )
+            // InternalDomainmodel.g:1152:2: rule__CreatePayload__Group__3__Impl rule__CreatePayload__Group__4
             {
             pushFollow(FOLLOW_9);
             rule__CreatePayload__Group__3__Impl();
@@ -3267,29 +3640,29 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreatePayload__Group__3__Impl"
-    // InternalDomainmodel.g:1054:1: rule__CreatePayload__Group__3__Impl : ( ( rule__CreatePayload__Group_3__0 )? ) ;
+    // InternalDomainmodel.g:1159:1: rule__CreatePayload__Group__3__Impl : ( ( rule__CreatePayload__Group_3__0 )? ) ;
     public final void rule__CreatePayload__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1058:1: ( ( ( rule__CreatePayload__Group_3__0 )? ) )
-            // InternalDomainmodel.g:1059:1: ( ( rule__CreatePayload__Group_3__0 )? )
+            // InternalDomainmodel.g:1163:1: ( ( ( rule__CreatePayload__Group_3__0 )? ) )
+            // InternalDomainmodel.g:1164:1: ( ( rule__CreatePayload__Group_3__0 )? )
             {
-            // InternalDomainmodel.g:1059:1: ( ( rule__CreatePayload__Group_3__0 )? )
-            // InternalDomainmodel.g:1060:2: ( rule__CreatePayload__Group_3__0 )?
+            // InternalDomainmodel.g:1164:1: ( ( rule__CreatePayload__Group_3__0 )? )
+            // InternalDomainmodel.g:1165:2: ( rule__CreatePayload__Group_3__0 )?
             {
              before(grammarAccess.getCreatePayloadAccess().getGroup_3()); 
-            // InternalDomainmodel.g:1061:2: ( rule__CreatePayload__Group_3__0 )?
-            int alt7=2;
-            int LA7_0 = input.LA(1);
+            // InternalDomainmodel.g:1166:2: ( rule__CreatePayload__Group_3__0 )?
+            int alt9=2;
+            int LA9_0 = input.LA(1);
 
-            if ( (LA7_0==20) ) {
-                alt7=1;
+            if ( (LA9_0==22) ) {
+                alt9=1;
             }
-            switch (alt7) {
+            switch (alt9) {
                 case 1 :
-                    // InternalDomainmodel.g:1061:3: rule__CreatePayload__Group_3__0
+                    // InternalDomainmodel.g:1166:3: rule__CreatePayload__Group_3__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__CreatePayload__Group_3__0();
@@ -3325,14 +3698,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreatePayload__Group__4"
-    // InternalDomainmodel.g:1069:1: rule__CreatePayload__Group__4 : rule__CreatePayload__Group__4__Impl ;
+    // InternalDomainmodel.g:1174:1: rule__CreatePayload__Group__4 : rule__CreatePayload__Group__4__Impl ;
     public final void rule__CreatePayload__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1073:1: ( rule__CreatePayload__Group__4__Impl )
-            // InternalDomainmodel.g:1074:2: rule__CreatePayload__Group__4__Impl
+            // InternalDomainmodel.g:1178:1: ( rule__CreatePayload__Group__4__Impl )
+            // InternalDomainmodel.g:1179:2: rule__CreatePayload__Group__4__Impl
             {
             pushFollow(FOLLOW_2);
             rule__CreatePayload__Group__4__Impl();
@@ -3358,20 +3731,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreatePayload__Group__4__Impl"
-    // InternalDomainmodel.g:1080:1: rule__CreatePayload__Group__4__Impl : ( ')' ) ;
+    // InternalDomainmodel.g:1185:1: rule__CreatePayload__Group__4__Impl : ( ')' ) ;
     public final void rule__CreatePayload__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1084:1: ( ( ')' ) )
-            // InternalDomainmodel.g:1085:1: ( ')' )
+            // InternalDomainmodel.g:1189:1: ( ( ')' ) )
+            // InternalDomainmodel.g:1190:1: ( ')' )
             {
-            // InternalDomainmodel.g:1085:1: ( ')' )
-            // InternalDomainmodel.g:1086:2: ')'
+            // InternalDomainmodel.g:1190:1: ( ')' )
+            // InternalDomainmodel.g:1191:2: ')'
             {
              before(grammarAccess.getCreatePayloadAccess().getRightParenthesisKeyword_4()); 
-            match(input,16,FOLLOW_2); 
+            match(input,18,FOLLOW_2); 
              after(grammarAccess.getCreatePayloadAccess().getRightParenthesisKeyword_4()); 
 
             }
@@ -3395,14 +3768,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreatePayload__Group_3__0"
-    // InternalDomainmodel.g:1096:1: rule__CreatePayload__Group_3__0 : rule__CreatePayload__Group_3__0__Impl rule__CreatePayload__Group_3__1 ;
+    // InternalDomainmodel.g:1201:1: rule__CreatePayload__Group_3__0 : rule__CreatePayload__Group_3__0__Impl rule__CreatePayload__Group_3__1 ;
     public final void rule__CreatePayload__Group_3__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1100:1: ( rule__CreatePayload__Group_3__0__Impl rule__CreatePayload__Group_3__1 )
-            // InternalDomainmodel.g:1101:2: rule__CreatePayload__Group_3__0__Impl rule__CreatePayload__Group_3__1
+            // InternalDomainmodel.g:1205:1: ( rule__CreatePayload__Group_3__0__Impl rule__CreatePayload__Group_3__1 )
+            // InternalDomainmodel.g:1206:2: rule__CreatePayload__Group_3__0__Impl rule__CreatePayload__Group_3__1
             {
             pushFollow(FOLLOW_4);
             rule__CreatePayload__Group_3__0__Impl();
@@ -3433,20 +3806,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreatePayload__Group_3__0__Impl"
-    // InternalDomainmodel.g:1108:1: rule__CreatePayload__Group_3__0__Impl : ( 'mass =' ) ;
+    // InternalDomainmodel.g:1213:1: rule__CreatePayload__Group_3__0__Impl : ( 'mass =' ) ;
     public final void rule__CreatePayload__Group_3__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1112:1: ( ( 'mass =' ) )
-            // InternalDomainmodel.g:1113:1: ( 'mass =' )
+            // InternalDomainmodel.g:1217:1: ( ( 'mass =' ) )
+            // InternalDomainmodel.g:1218:1: ( 'mass =' )
             {
-            // InternalDomainmodel.g:1113:1: ( 'mass =' )
-            // InternalDomainmodel.g:1114:2: 'mass ='
+            // InternalDomainmodel.g:1218:1: ( 'mass =' )
+            // InternalDomainmodel.g:1219:2: 'mass ='
             {
              before(grammarAccess.getCreatePayloadAccess().getMassKeyword_3_0()); 
-            match(input,20,FOLLOW_2); 
+            match(input,22,FOLLOW_2); 
              after(grammarAccess.getCreatePayloadAccess().getMassKeyword_3_0()); 
 
             }
@@ -3470,14 +3843,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreatePayload__Group_3__1"
-    // InternalDomainmodel.g:1123:1: rule__CreatePayload__Group_3__1 : rule__CreatePayload__Group_3__1__Impl ;
+    // InternalDomainmodel.g:1228:1: rule__CreatePayload__Group_3__1 : rule__CreatePayload__Group_3__1__Impl ;
     public final void rule__CreatePayload__Group_3__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1127:1: ( rule__CreatePayload__Group_3__1__Impl )
-            // InternalDomainmodel.g:1128:2: rule__CreatePayload__Group_3__1__Impl
+            // InternalDomainmodel.g:1232:1: ( rule__CreatePayload__Group_3__1__Impl )
+            // InternalDomainmodel.g:1233:2: rule__CreatePayload__Group_3__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__CreatePayload__Group_3__1__Impl();
@@ -3503,21 +3876,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreatePayload__Group_3__1__Impl"
-    // InternalDomainmodel.g:1134:1: rule__CreatePayload__Group_3__1__Impl : ( ( rule__CreatePayload__MassAssignment_3_1 ) ) ;
+    // InternalDomainmodel.g:1239:1: rule__CreatePayload__Group_3__1__Impl : ( ( rule__CreatePayload__MassAssignment_3_1 ) ) ;
     public final void rule__CreatePayload__Group_3__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1138:1: ( ( ( rule__CreatePayload__MassAssignment_3_1 ) ) )
-            // InternalDomainmodel.g:1139:1: ( ( rule__CreatePayload__MassAssignment_3_1 ) )
+            // InternalDomainmodel.g:1243:1: ( ( ( rule__CreatePayload__MassAssignment_3_1 ) ) )
+            // InternalDomainmodel.g:1244:1: ( ( rule__CreatePayload__MassAssignment_3_1 ) )
             {
-            // InternalDomainmodel.g:1139:1: ( ( rule__CreatePayload__MassAssignment_3_1 ) )
-            // InternalDomainmodel.g:1140:2: ( rule__CreatePayload__MassAssignment_3_1 )
+            // InternalDomainmodel.g:1244:1: ( ( rule__CreatePayload__MassAssignment_3_1 ) )
+            // InternalDomainmodel.g:1245:2: ( rule__CreatePayload__MassAssignment_3_1 )
             {
              before(grammarAccess.getCreatePayloadAccess().getMassAssignment_3_1()); 
-            // InternalDomainmodel.g:1141:2: ( rule__CreatePayload__MassAssignment_3_1 )
-            // InternalDomainmodel.g:1141:3: rule__CreatePayload__MassAssignment_3_1
+            // InternalDomainmodel.g:1246:2: ( rule__CreatePayload__MassAssignment_3_1 )
+            // InternalDomainmodel.g:1246:3: rule__CreatePayload__MassAssignment_3_1
             {
             pushFollow(FOLLOW_2);
             rule__CreatePayload__MassAssignment_3_1();
@@ -3550,14 +3923,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group__0"
-    // InternalDomainmodel.g:1150:1: rule__CreateDrone__Group__0 : rule__CreateDrone__Group__0__Impl rule__CreateDrone__Group__1 ;
+    // InternalDomainmodel.g:1255:1: rule__CreateDrone__Group__0 : rule__CreateDrone__Group__0__Impl rule__CreateDrone__Group__1 ;
     public final void rule__CreateDrone__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1154:1: ( rule__CreateDrone__Group__0__Impl rule__CreateDrone__Group__1 )
-            // InternalDomainmodel.g:1155:2: rule__CreateDrone__Group__0__Impl rule__CreateDrone__Group__1
+            // InternalDomainmodel.g:1259:1: ( rule__CreateDrone__Group__0__Impl rule__CreateDrone__Group__1 )
+            // InternalDomainmodel.g:1260:2: rule__CreateDrone__Group__0__Impl rule__CreateDrone__Group__1
             {
             pushFollow(FOLLOW_6);
             rule__CreateDrone__Group__0__Impl();
@@ -3588,20 +3961,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group__0__Impl"
-    // InternalDomainmodel.g:1162:1: rule__CreateDrone__Group__0__Impl : ( 'create drone' ) ;
+    // InternalDomainmodel.g:1267:1: rule__CreateDrone__Group__0__Impl : ( 'create drone' ) ;
     public final void rule__CreateDrone__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1166:1: ( ( 'create drone' ) )
-            // InternalDomainmodel.g:1167:1: ( 'create drone' )
+            // InternalDomainmodel.g:1271:1: ( ( 'create drone' ) )
+            // InternalDomainmodel.g:1272:1: ( 'create drone' )
             {
-            // InternalDomainmodel.g:1167:1: ( 'create drone' )
-            // InternalDomainmodel.g:1168:2: 'create drone'
+            // InternalDomainmodel.g:1272:1: ( 'create drone' )
+            // InternalDomainmodel.g:1273:2: 'create drone'
             {
              before(grammarAccess.getCreateDroneAccess().getCreateDroneKeyword_0()); 
-            match(input,21,FOLLOW_2); 
+            match(input,23,FOLLOW_2); 
              after(grammarAccess.getCreateDroneAccess().getCreateDroneKeyword_0()); 
 
             }
@@ -3625,14 +3998,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group__1"
-    // InternalDomainmodel.g:1177:1: rule__CreateDrone__Group__1 : rule__CreateDrone__Group__1__Impl rule__CreateDrone__Group__2 ;
+    // InternalDomainmodel.g:1282:1: rule__CreateDrone__Group__1 : rule__CreateDrone__Group__1__Impl rule__CreateDrone__Group__2 ;
     public final void rule__CreateDrone__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1181:1: ( rule__CreateDrone__Group__1__Impl rule__CreateDrone__Group__2 )
-            // InternalDomainmodel.g:1182:2: rule__CreateDrone__Group__1__Impl rule__CreateDrone__Group__2
+            // InternalDomainmodel.g:1286:1: ( rule__CreateDrone__Group__1__Impl rule__CreateDrone__Group__2 )
+            // InternalDomainmodel.g:1287:2: rule__CreateDrone__Group__1__Impl rule__CreateDrone__Group__2
             {
             pushFollow(FOLLOW_7);
             rule__CreateDrone__Group__1__Impl();
@@ -3663,21 +4036,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group__1__Impl"
-    // InternalDomainmodel.g:1189:1: rule__CreateDrone__Group__1__Impl : ( ( rule__CreateDrone__NameAssignment_1 ) ) ;
+    // InternalDomainmodel.g:1294:1: rule__CreateDrone__Group__1__Impl : ( ( rule__CreateDrone__NameAssignment_1 ) ) ;
     public final void rule__CreateDrone__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1193:1: ( ( ( rule__CreateDrone__NameAssignment_1 ) ) )
-            // InternalDomainmodel.g:1194:1: ( ( rule__CreateDrone__NameAssignment_1 ) )
+            // InternalDomainmodel.g:1298:1: ( ( ( rule__CreateDrone__NameAssignment_1 ) ) )
+            // InternalDomainmodel.g:1299:1: ( ( rule__CreateDrone__NameAssignment_1 ) )
             {
-            // InternalDomainmodel.g:1194:1: ( ( rule__CreateDrone__NameAssignment_1 ) )
-            // InternalDomainmodel.g:1195:2: ( rule__CreateDrone__NameAssignment_1 )
+            // InternalDomainmodel.g:1299:1: ( ( rule__CreateDrone__NameAssignment_1 ) )
+            // InternalDomainmodel.g:1300:2: ( rule__CreateDrone__NameAssignment_1 )
             {
              before(grammarAccess.getCreateDroneAccess().getNameAssignment_1()); 
-            // InternalDomainmodel.g:1196:2: ( rule__CreateDrone__NameAssignment_1 )
-            // InternalDomainmodel.g:1196:3: rule__CreateDrone__NameAssignment_1
+            // InternalDomainmodel.g:1301:2: ( rule__CreateDrone__NameAssignment_1 )
+            // InternalDomainmodel.g:1301:3: rule__CreateDrone__NameAssignment_1
             {
             pushFollow(FOLLOW_2);
             rule__CreateDrone__NameAssignment_1();
@@ -3710,14 +4083,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group__2"
-    // InternalDomainmodel.g:1204:1: rule__CreateDrone__Group__2 : rule__CreateDrone__Group__2__Impl rule__CreateDrone__Group__3 ;
+    // InternalDomainmodel.g:1309:1: rule__CreateDrone__Group__2 : rule__CreateDrone__Group__2__Impl rule__CreateDrone__Group__3 ;
     public final void rule__CreateDrone__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1208:1: ( rule__CreateDrone__Group__2__Impl rule__CreateDrone__Group__3 )
-            // InternalDomainmodel.g:1209:2: rule__CreateDrone__Group__2__Impl rule__CreateDrone__Group__3
+            // InternalDomainmodel.g:1313:1: ( rule__CreateDrone__Group__2__Impl rule__CreateDrone__Group__3 )
+            // InternalDomainmodel.g:1314:2: rule__CreateDrone__Group__2__Impl rule__CreateDrone__Group__3
             {
             pushFollow(FOLLOW_10);
             rule__CreateDrone__Group__2__Impl();
@@ -3748,20 +4121,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group__2__Impl"
-    // InternalDomainmodel.g:1216:1: rule__CreateDrone__Group__2__Impl : ( '(' ) ;
+    // InternalDomainmodel.g:1321:1: rule__CreateDrone__Group__2__Impl : ( '(' ) ;
     public final void rule__CreateDrone__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1220:1: ( ( '(' ) )
-            // InternalDomainmodel.g:1221:1: ( '(' )
+            // InternalDomainmodel.g:1325:1: ( ( '(' ) )
+            // InternalDomainmodel.g:1326:1: ( '(' )
             {
-            // InternalDomainmodel.g:1221:1: ( '(' )
-            // InternalDomainmodel.g:1222:2: '('
+            // InternalDomainmodel.g:1326:1: ( '(' )
+            // InternalDomainmodel.g:1327:2: '('
             {
              before(grammarAccess.getCreateDroneAccess().getLeftParenthesisKeyword_2()); 
-            match(input,15,FOLLOW_2); 
+            match(input,17,FOLLOW_2); 
              after(grammarAccess.getCreateDroneAccess().getLeftParenthesisKeyword_2()); 
 
             }
@@ -3785,14 +4158,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group__3"
-    // InternalDomainmodel.g:1231:1: rule__CreateDrone__Group__3 : rule__CreateDrone__Group__3__Impl rule__CreateDrone__Group__4 ;
+    // InternalDomainmodel.g:1336:1: rule__CreateDrone__Group__3 : rule__CreateDrone__Group__3__Impl rule__CreateDrone__Group__4 ;
     public final void rule__CreateDrone__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1235:1: ( rule__CreateDrone__Group__3__Impl rule__CreateDrone__Group__4 )
-            // InternalDomainmodel.g:1236:2: rule__CreateDrone__Group__3__Impl rule__CreateDrone__Group__4
+            // InternalDomainmodel.g:1340:1: ( rule__CreateDrone__Group__3__Impl rule__CreateDrone__Group__4 )
+            // InternalDomainmodel.g:1341:2: rule__CreateDrone__Group__3__Impl rule__CreateDrone__Group__4
             {
             pushFollow(FOLLOW_10);
             rule__CreateDrone__Group__3__Impl();
@@ -3823,29 +4196,29 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group__3__Impl"
-    // InternalDomainmodel.g:1243:1: rule__CreateDrone__Group__3__Impl : ( ( rule__CreateDrone__Group_3__0 )? ) ;
+    // InternalDomainmodel.g:1348:1: rule__CreateDrone__Group__3__Impl : ( ( rule__CreateDrone__Group_3__0 )? ) ;
     public final void rule__CreateDrone__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1247:1: ( ( ( rule__CreateDrone__Group_3__0 )? ) )
-            // InternalDomainmodel.g:1248:1: ( ( rule__CreateDrone__Group_3__0 )? )
+            // InternalDomainmodel.g:1352:1: ( ( ( rule__CreateDrone__Group_3__0 )? ) )
+            // InternalDomainmodel.g:1353:1: ( ( rule__CreateDrone__Group_3__0 )? )
             {
-            // InternalDomainmodel.g:1248:1: ( ( rule__CreateDrone__Group_3__0 )? )
-            // InternalDomainmodel.g:1249:2: ( rule__CreateDrone__Group_3__0 )?
+            // InternalDomainmodel.g:1353:1: ( ( rule__CreateDrone__Group_3__0 )? )
+            // InternalDomainmodel.g:1354:2: ( rule__CreateDrone__Group_3__0 )?
             {
              before(grammarAccess.getCreateDroneAccess().getGroup_3()); 
-            // InternalDomainmodel.g:1250:2: ( rule__CreateDrone__Group_3__0 )?
-            int alt8=2;
-            int LA8_0 = input.LA(1);
+            // InternalDomainmodel.g:1355:2: ( rule__CreateDrone__Group_3__0 )?
+            int alt10=2;
+            int LA10_0 = input.LA(1);
 
-            if ( (LA8_0==22) ) {
-                alt8=1;
+            if ( (LA10_0==24) ) {
+                alt10=1;
             }
-            switch (alt8) {
+            switch (alt10) {
                 case 1 :
-                    // InternalDomainmodel.g:1250:3: rule__CreateDrone__Group_3__0
+                    // InternalDomainmodel.g:1355:3: rule__CreateDrone__Group_3__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__CreateDrone__Group_3__0();
@@ -3881,14 +4254,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group__4"
-    // InternalDomainmodel.g:1258:1: rule__CreateDrone__Group__4 : rule__CreateDrone__Group__4__Impl rule__CreateDrone__Group__5 ;
+    // InternalDomainmodel.g:1363:1: rule__CreateDrone__Group__4 : rule__CreateDrone__Group__4__Impl rule__CreateDrone__Group__5 ;
     public final void rule__CreateDrone__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1262:1: ( rule__CreateDrone__Group__4__Impl rule__CreateDrone__Group__5 )
-            // InternalDomainmodel.g:1263:2: rule__CreateDrone__Group__4__Impl rule__CreateDrone__Group__5
+            // InternalDomainmodel.g:1367:1: ( rule__CreateDrone__Group__4__Impl rule__CreateDrone__Group__5 )
+            // InternalDomainmodel.g:1368:2: rule__CreateDrone__Group__4__Impl rule__CreateDrone__Group__5
             {
             pushFollow(FOLLOW_10);
             rule__CreateDrone__Group__4__Impl();
@@ -3919,29 +4292,29 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group__4__Impl"
-    // InternalDomainmodel.g:1270:1: rule__CreateDrone__Group__4__Impl : ( ( rule__CreateDrone__Group_4__0 )? ) ;
+    // InternalDomainmodel.g:1375:1: rule__CreateDrone__Group__4__Impl : ( ( rule__CreateDrone__Group_4__0 )? ) ;
     public final void rule__CreateDrone__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1274:1: ( ( ( rule__CreateDrone__Group_4__0 )? ) )
-            // InternalDomainmodel.g:1275:1: ( ( rule__CreateDrone__Group_4__0 )? )
+            // InternalDomainmodel.g:1379:1: ( ( ( rule__CreateDrone__Group_4__0 )? ) )
+            // InternalDomainmodel.g:1380:1: ( ( rule__CreateDrone__Group_4__0 )? )
             {
-            // InternalDomainmodel.g:1275:1: ( ( rule__CreateDrone__Group_4__0 )? )
-            // InternalDomainmodel.g:1276:2: ( rule__CreateDrone__Group_4__0 )?
+            // InternalDomainmodel.g:1380:1: ( ( rule__CreateDrone__Group_4__0 )? )
+            // InternalDomainmodel.g:1381:2: ( rule__CreateDrone__Group_4__0 )?
             {
              before(grammarAccess.getCreateDroneAccess().getGroup_4()); 
-            // InternalDomainmodel.g:1277:2: ( rule__CreateDrone__Group_4__0 )?
-            int alt9=2;
-            int LA9_0 = input.LA(1);
+            // InternalDomainmodel.g:1382:2: ( rule__CreateDrone__Group_4__0 )?
+            int alt11=2;
+            int LA11_0 = input.LA(1);
 
-            if ( (LA9_0==20) ) {
-                alt9=1;
+            if ( (LA11_0==22) ) {
+                alt11=1;
             }
-            switch (alt9) {
+            switch (alt11) {
                 case 1 :
-                    // InternalDomainmodel.g:1277:3: rule__CreateDrone__Group_4__0
+                    // InternalDomainmodel.g:1382:3: rule__CreateDrone__Group_4__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__CreateDrone__Group_4__0();
@@ -3977,14 +4350,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group__5"
-    // InternalDomainmodel.g:1285:1: rule__CreateDrone__Group__5 : rule__CreateDrone__Group__5__Impl rule__CreateDrone__Group__6 ;
+    // InternalDomainmodel.g:1390:1: rule__CreateDrone__Group__5 : rule__CreateDrone__Group__5__Impl rule__CreateDrone__Group__6 ;
     public final void rule__CreateDrone__Group__5() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1289:1: ( rule__CreateDrone__Group__5__Impl rule__CreateDrone__Group__6 )
-            // InternalDomainmodel.g:1290:2: rule__CreateDrone__Group__5__Impl rule__CreateDrone__Group__6
+            // InternalDomainmodel.g:1394:1: ( rule__CreateDrone__Group__5__Impl rule__CreateDrone__Group__6 )
+            // InternalDomainmodel.g:1395:2: rule__CreateDrone__Group__5__Impl rule__CreateDrone__Group__6
             {
             pushFollow(FOLLOW_10);
             rule__CreateDrone__Group__5__Impl();
@@ -4015,29 +4388,29 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group__5__Impl"
-    // InternalDomainmodel.g:1297:1: rule__CreateDrone__Group__5__Impl : ( ( rule__CreateDrone__Group_5__0 )? ) ;
+    // InternalDomainmodel.g:1402:1: rule__CreateDrone__Group__5__Impl : ( ( rule__CreateDrone__Group_5__0 )? ) ;
     public final void rule__CreateDrone__Group__5__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1301:1: ( ( ( rule__CreateDrone__Group_5__0 )? ) )
-            // InternalDomainmodel.g:1302:1: ( ( rule__CreateDrone__Group_5__0 )? )
+            // InternalDomainmodel.g:1406:1: ( ( ( rule__CreateDrone__Group_5__0 )? ) )
+            // InternalDomainmodel.g:1407:1: ( ( rule__CreateDrone__Group_5__0 )? )
             {
-            // InternalDomainmodel.g:1302:1: ( ( rule__CreateDrone__Group_5__0 )? )
-            // InternalDomainmodel.g:1303:2: ( rule__CreateDrone__Group_5__0 )?
+            // InternalDomainmodel.g:1407:1: ( ( rule__CreateDrone__Group_5__0 )? )
+            // InternalDomainmodel.g:1408:2: ( rule__CreateDrone__Group_5__0 )?
             {
              before(grammarAccess.getCreateDroneAccess().getGroup_5()); 
-            // InternalDomainmodel.g:1304:2: ( rule__CreateDrone__Group_5__0 )?
-            int alt10=2;
-            int LA10_0 = input.LA(1);
+            // InternalDomainmodel.g:1409:2: ( rule__CreateDrone__Group_5__0 )?
+            int alt12=2;
+            int LA12_0 = input.LA(1);
 
-            if ( (LA10_0==23) ) {
-                alt10=1;
+            if ( (LA12_0==25) ) {
+                alt12=1;
             }
-            switch (alt10) {
+            switch (alt12) {
                 case 1 :
-                    // InternalDomainmodel.g:1304:3: rule__CreateDrone__Group_5__0
+                    // InternalDomainmodel.g:1409:3: rule__CreateDrone__Group_5__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__CreateDrone__Group_5__0();
@@ -4073,14 +4446,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group__6"
-    // InternalDomainmodel.g:1312:1: rule__CreateDrone__Group__6 : rule__CreateDrone__Group__6__Impl rule__CreateDrone__Group__7 ;
+    // InternalDomainmodel.g:1417:1: rule__CreateDrone__Group__6 : rule__CreateDrone__Group__6__Impl rule__CreateDrone__Group__7 ;
     public final void rule__CreateDrone__Group__6() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1316:1: ( rule__CreateDrone__Group__6__Impl rule__CreateDrone__Group__7 )
-            // InternalDomainmodel.g:1317:2: rule__CreateDrone__Group__6__Impl rule__CreateDrone__Group__7
+            // InternalDomainmodel.g:1421:1: ( rule__CreateDrone__Group__6__Impl rule__CreateDrone__Group__7 )
+            // InternalDomainmodel.g:1422:2: rule__CreateDrone__Group__6__Impl rule__CreateDrone__Group__7
             {
             pushFollow(FOLLOW_10);
             rule__CreateDrone__Group__6__Impl();
@@ -4111,29 +4484,29 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group__6__Impl"
-    // InternalDomainmodel.g:1324:1: rule__CreateDrone__Group__6__Impl : ( ( rule__CreateDrone__Group_6__0 )? ) ;
+    // InternalDomainmodel.g:1429:1: rule__CreateDrone__Group__6__Impl : ( ( rule__CreateDrone__Group_6__0 )? ) ;
     public final void rule__CreateDrone__Group__6__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1328:1: ( ( ( rule__CreateDrone__Group_6__0 )? ) )
-            // InternalDomainmodel.g:1329:1: ( ( rule__CreateDrone__Group_6__0 )? )
+            // InternalDomainmodel.g:1433:1: ( ( ( rule__CreateDrone__Group_6__0 )? ) )
+            // InternalDomainmodel.g:1434:1: ( ( rule__CreateDrone__Group_6__0 )? )
             {
-            // InternalDomainmodel.g:1329:1: ( ( rule__CreateDrone__Group_6__0 )? )
-            // InternalDomainmodel.g:1330:2: ( rule__CreateDrone__Group_6__0 )?
+            // InternalDomainmodel.g:1434:1: ( ( rule__CreateDrone__Group_6__0 )? )
+            // InternalDomainmodel.g:1435:2: ( rule__CreateDrone__Group_6__0 )?
             {
              before(grammarAccess.getCreateDroneAccess().getGroup_6()); 
-            // InternalDomainmodel.g:1331:2: ( rule__CreateDrone__Group_6__0 )?
-            int alt11=2;
-            int LA11_0 = input.LA(1);
+            // InternalDomainmodel.g:1436:2: ( rule__CreateDrone__Group_6__0 )?
+            int alt13=2;
+            int LA13_0 = input.LA(1);
 
-            if ( (LA11_0==24) ) {
-                alt11=1;
+            if ( (LA13_0==26) ) {
+                alt13=1;
             }
-            switch (alt11) {
+            switch (alt13) {
                 case 1 :
-                    // InternalDomainmodel.g:1331:3: rule__CreateDrone__Group_6__0
+                    // InternalDomainmodel.g:1436:3: rule__CreateDrone__Group_6__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__CreateDrone__Group_6__0();
@@ -4169,14 +4542,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group__7"
-    // InternalDomainmodel.g:1339:1: rule__CreateDrone__Group__7 : rule__CreateDrone__Group__7__Impl rule__CreateDrone__Group__8 ;
+    // InternalDomainmodel.g:1444:1: rule__CreateDrone__Group__7 : rule__CreateDrone__Group__7__Impl rule__CreateDrone__Group__8 ;
     public final void rule__CreateDrone__Group__7() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1343:1: ( rule__CreateDrone__Group__7__Impl rule__CreateDrone__Group__8 )
-            // InternalDomainmodel.g:1344:2: rule__CreateDrone__Group__7__Impl rule__CreateDrone__Group__8
+            // InternalDomainmodel.g:1448:1: ( rule__CreateDrone__Group__7__Impl rule__CreateDrone__Group__8 )
+            // InternalDomainmodel.g:1449:2: rule__CreateDrone__Group__7__Impl rule__CreateDrone__Group__8
             {
             pushFollow(FOLLOW_10);
             rule__CreateDrone__Group__7__Impl();
@@ -4207,29 +4580,29 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group__7__Impl"
-    // InternalDomainmodel.g:1351:1: rule__CreateDrone__Group__7__Impl : ( ( rule__CreateDrone__Group_7__0 )? ) ;
+    // InternalDomainmodel.g:1456:1: rule__CreateDrone__Group__7__Impl : ( ( rule__CreateDrone__Group_7__0 )? ) ;
     public final void rule__CreateDrone__Group__7__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1355:1: ( ( ( rule__CreateDrone__Group_7__0 )? ) )
-            // InternalDomainmodel.g:1356:1: ( ( rule__CreateDrone__Group_7__0 )? )
+            // InternalDomainmodel.g:1460:1: ( ( ( rule__CreateDrone__Group_7__0 )? ) )
+            // InternalDomainmodel.g:1461:1: ( ( rule__CreateDrone__Group_7__0 )? )
             {
-            // InternalDomainmodel.g:1356:1: ( ( rule__CreateDrone__Group_7__0 )? )
-            // InternalDomainmodel.g:1357:2: ( rule__CreateDrone__Group_7__0 )?
+            // InternalDomainmodel.g:1461:1: ( ( rule__CreateDrone__Group_7__0 )? )
+            // InternalDomainmodel.g:1462:2: ( rule__CreateDrone__Group_7__0 )?
             {
              before(grammarAccess.getCreateDroneAccess().getGroup_7()); 
-            // InternalDomainmodel.g:1358:2: ( rule__CreateDrone__Group_7__0 )?
-            int alt12=2;
-            int LA12_0 = input.LA(1);
+            // InternalDomainmodel.g:1463:2: ( rule__CreateDrone__Group_7__0 )?
+            int alt14=2;
+            int LA14_0 = input.LA(1);
 
-            if ( (LA12_0==25) ) {
-                alt12=1;
+            if ( (LA14_0==27) ) {
+                alt14=1;
             }
-            switch (alt12) {
+            switch (alt14) {
                 case 1 :
-                    // InternalDomainmodel.g:1358:3: rule__CreateDrone__Group_7__0
+                    // InternalDomainmodel.g:1463:3: rule__CreateDrone__Group_7__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__CreateDrone__Group_7__0();
@@ -4265,14 +4638,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group__8"
-    // InternalDomainmodel.g:1366:1: rule__CreateDrone__Group__8 : rule__CreateDrone__Group__8__Impl rule__CreateDrone__Group__9 ;
+    // InternalDomainmodel.g:1471:1: rule__CreateDrone__Group__8 : rule__CreateDrone__Group__8__Impl rule__CreateDrone__Group__9 ;
     public final void rule__CreateDrone__Group__8() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1370:1: ( rule__CreateDrone__Group__8__Impl rule__CreateDrone__Group__9 )
-            // InternalDomainmodel.g:1371:2: rule__CreateDrone__Group__8__Impl rule__CreateDrone__Group__9
+            // InternalDomainmodel.g:1475:1: ( rule__CreateDrone__Group__8__Impl rule__CreateDrone__Group__9 )
+            // InternalDomainmodel.g:1476:2: rule__CreateDrone__Group__8__Impl rule__CreateDrone__Group__9
             {
             pushFollow(FOLLOW_10);
             rule__CreateDrone__Group__8__Impl();
@@ -4303,29 +4676,29 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group__8__Impl"
-    // InternalDomainmodel.g:1378:1: rule__CreateDrone__Group__8__Impl : ( ( rule__CreateDrone__Group_8__0 )? ) ;
+    // InternalDomainmodel.g:1483:1: rule__CreateDrone__Group__8__Impl : ( ( rule__CreateDrone__Group_8__0 )? ) ;
     public final void rule__CreateDrone__Group__8__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1382:1: ( ( ( rule__CreateDrone__Group_8__0 )? ) )
-            // InternalDomainmodel.g:1383:1: ( ( rule__CreateDrone__Group_8__0 )? )
+            // InternalDomainmodel.g:1487:1: ( ( ( rule__CreateDrone__Group_8__0 )? ) )
+            // InternalDomainmodel.g:1488:1: ( ( rule__CreateDrone__Group_8__0 )? )
             {
-            // InternalDomainmodel.g:1383:1: ( ( rule__CreateDrone__Group_8__0 )? )
-            // InternalDomainmodel.g:1384:2: ( rule__CreateDrone__Group_8__0 )?
+            // InternalDomainmodel.g:1488:1: ( ( rule__CreateDrone__Group_8__0 )? )
+            // InternalDomainmodel.g:1489:2: ( rule__CreateDrone__Group_8__0 )?
             {
              before(grammarAccess.getCreateDroneAccess().getGroup_8()); 
-            // InternalDomainmodel.g:1385:2: ( rule__CreateDrone__Group_8__0 )?
-            int alt13=2;
-            int LA13_0 = input.LA(1);
+            // InternalDomainmodel.g:1490:2: ( rule__CreateDrone__Group_8__0 )?
+            int alt15=2;
+            int LA15_0 = input.LA(1);
 
-            if ( (LA13_0==26) ) {
-                alt13=1;
+            if ( (LA15_0==28) ) {
+                alt15=1;
             }
-            switch (alt13) {
+            switch (alt15) {
                 case 1 :
-                    // InternalDomainmodel.g:1385:3: rule__CreateDrone__Group_8__0
+                    // InternalDomainmodel.g:1490:3: rule__CreateDrone__Group_8__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__CreateDrone__Group_8__0();
@@ -4361,14 +4734,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group__9"
-    // InternalDomainmodel.g:1393:1: rule__CreateDrone__Group__9 : rule__CreateDrone__Group__9__Impl rule__CreateDrone__Group__10 ;
+    // InternalDomainmodel.g:1498:1: rule__CreateDrone__Group__9 : rule__CreateDrone__Group__9__Impl rule__CreateDrone__Group__10 ;
     public final void rule__CreateDrone__Group__9() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1397:1: ( rule__CreateDrone__Group__9__Impl rule__CreateDrone__Group__10 )
-            // InternalDomainmodel.g:1398:2: rule__CreateDrone__Group__9__Impl rule__CreateDrone__Group__10
+            // InternalDomainmodel.g:1502:1: ( rule__CreateDrone__Group__9__Impl rule__CreateDrone__Group__10 )
+            // InternalDomainmodel.g:1503:2: rule__CreateDrone__Group__9__Impl rule__CreateDrone__Group__10
             {
             pushFollow(FOLLOW_10);
             rule__CreateDrone__Group__9__Impl();
@@ -4399,29 +4772,29 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group__9__Impl"
-    // InternalDomainmodel.g:1405:1: rule__CreateDrone__Group__9__Impl : ( ( rule__CreateDrone__Group_9__0 )? ) ;
+    // InternalDomainmodel.g:1510:1: rule__CreateDrone__Group__9__Impl : ( ( rule__CreateDrone__Group_9__0 )? ) ;
     public final void rule__CreateDrone__Group__9__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1409:1: ( ( ( rule__CreateDrone__Group_9__0 )? ) )
-            // InternalDomainmodel.g:1410:1: ( ( rule__CreateDrone__Group_9__0 )? )
+            // InternalDomainmodel.g:1514:1: ( ( ( rule__CreateDrone__Group_9__0 )? ) )
+            // InternalDomainmodel.g:1515:1: ( ( rule__CreateDrone__Group_9__0 )? )
             {
-            // InternalDomainmodel.g:1410:1: ( ( rule__CreateDrone__Group_9__0 )? )
-            // InternalDomainmodel.g:1411:2: ( rule__CreateDrone__Group_9__0 )?
+            // InternalDomainmodel.g:1515:1: ( ( rule__CreateDrone__Group_9__0 )? )
+            // InternalDomainmodel.g:1516:2: ( rule__CreateDrone__Group_9__0 )?
             {
              before(grammarAccess.getCreateDroneAccess().getGroup_9()); 
-            // InternalDomainmodel.g:1412:2: ( rule__CreateDrone__Group_9__0 )?
-            int alt14=2;
-            int LA14_0 = input.LA(1);
+            // InternalDomainmodel.g:1517:2: ( rule__CreateDrone__Group_9__0 )?
+            int alt16=2;
+            int LA16_0 = input.LA(1);
 
-            if ( (LA14_0==27) ) {
-                alt14=1;
+            if ( (LA16_0==29) ) {
+                alt16=1;
             }
-            switch (alt14) {
+            switch (alt16) {
                 case 1 :
-                    // InternalDomainmodel.g:1412:3: rule__CreateDrone__Group_9__0
+                    // InternalDomainmodel.g:1517:3: rule__CreateDrone__Group_9__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__CreateDrone__Group_9__0();
@@ -4457,14 +4830,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group__10"
-    // InternalDomainmodel.g:1420:1: rule__CreateDrone__Group__10 : rule__CreateDrone__Group__10__Impl ;
+    // InternalDomainmodel.g:1525:1: rule__CreateDrone__Group__10 : rule__CreateDrone__Group__10__Impl ;
     public final void rule__CreateDrone__Group__10() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1424:1: ( rule__CreateDrone__Group__10__Impl )
-            // InternalDomainmodel.g:1425:2: rule__CreateDrone__Group__10__Impl
+            // InternalDomainmodel.g:1529:1: ( rule__CreateDrone__Group__10__Impl )
+            // InternalDomainmodel.g:1530:2: rule__CreateDrone__Group__10__Impl
             {
             pushFollow(FOLLOW_2);
             rule__CreateDrone__Group__10__Impl();
@@ -4490,20 +4863,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group__10__Impl"
-    // InternalDomainmodel.g:1431:1: rule__CreateDrone__Group__10__Impl : ( ')' ) ;
+    // InternalDomainmodel.g:1536:1: rule__CreateDrone__Group__10__Impl : ( ')' ) ;
     public final void rule__CreateDrone__Group__10__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1435:1: ( ( ')' ) )
-            // InternalDomainmodel.g:1436:1: ( ')' )
+            // InternalDomainmodel.g:1540:1: ( ( ')' ) )
+            // InternalDomainmodel.g:1541:1: ( ')' )
             {
-            // InternalDomainmodel.g:1436:1: ( ')' )
-            // InternalDomainmodel.g:1437:2: ')'
+            // InternalDomainmodel.g:1541:1: ( ')' )
+            // InternalDomainmodel.g:1542:2: ')'
             {
              before(grammarAccess.getCreateDroneAccess().getRightParenthesisKeyword_10()); 
-            match(input,16,FOLLOW_2); 
+            match(input,18,FOLLOW_2); 
              after(grammarAccess.getCreateDroneAccess().getRightParenthesisKeyword_10()); 
 
             }
@@ -4527,14 +4900,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_3__0"
-    // InternalDomainmodel.g:1447:1: rule__CreateDrone__Group_3__0 : rule__CreateDrone__Group_3__0__Impl rule__CreateDrone__Group_3__1 ;
+    // InternalDomainmodel.g:1552:1: rule__CreateDrone__Group_3__0 : rule__CreateDrone__Group_3__0__Impl rule__CreateDrone__Group_3__1 ;
     public final void rule__CreateDrone__Group_3__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1451:1: ( rule__CreateDrone__Group_3__0__Impl rule__CreateDrone__Group_3__1 )
-            // InternalDomainmodel.g:1452:2: rule__CreateDrone__Group_3__0__Impl rule__CreateDrone__Group_3__1
+            // InternalDomainmodel.g:1556:1: ( rule__CreateDrone__Group_3__0__Impl rule__CreateDrone__Group_3__1 )
+            // InternalDomainmodel.g:1557:2: rule__CreateDrone__Group_3__0__Impl rule__CreateDrone__Group_3__1
             {
             pushFollow(FOLLOW_11);
             rule__CreateDrone__Group_3__0__Impl();
@@ -4565,20 +4938,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_3__0__Impl"
-    // InternalDomainmodel.g:1459:1: rule__CreateDrone__Group_3__0__Impl : ( 'name =' ) ;
+    // InternalDomainmodel.g:1564:1: rule__CreateDrone__Group_3__0__Impl : ( 'name =' ) ;
     public final void rule__CreateDrone__Group_3__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1463:1: ( ( 'name =' ) )
-            // InternalDomainmodel.g:1464:1: ( 'name =' )
+            // InternalDomainmodel.g:1568:1: ( ( 'name =' ) )
+            // InternalDomainmodel.g:1569:1: ( 'name =' )
             {
-            // InternalDomainmodel.g:1464:1: ( 'name =' )
-            // InternalDomainmodel.g:1465:2: 'name ='
+            // InternalDomainmodel.g:1569:1: ( 'name =' )
+            // InternalDomainmodel.g:1570:2: 'name ='
             {
              before(grammarAccess.getCreateDroneAccess().getNameKeyword_3_0()); 
-            match(input,22,FOLLOW_2); 
+            match(input,24,FOLLOW_2); 
              after(grammarAccess.getCreateDroneAccess().getNameKeyword_3_0()); 
 
             }
@@ -4602,14 +4975,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_3__1"
-    // InternalDomainmodel.g:1474:1: rule__CreateDrone__Group_3__1 : rule__CreateDrone__Group_3__1__Impl ;
+    // InternalDomainmodel.g:1579:1: rule__CreateDrone__Group_3__1 : rule__CreateDrone__Group_3__1__Impl ;
     public final void rule__CreateDrone__Group_3__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1478:1: ( rule__CreateDrone__Group_3__1__Impl )
-            // InternalDomainmodel.g:1479:2: rule__CreateDrone__Group_3__1__Impl
+            // InternalDomainmodel.g:1583:1: ( rule__CreateDrone__Group_3__1__Impl )
+            // InternalDomainmodel.g:1584:2: rule__CreateDrone__Group_3__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__CreateDrone__Group_3__1__Impl();
@@ -4635,21 +5008,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_3__1__Impl"
-    // InternalDomainmodel.g:1485:1: rule__CreateDrone__Group_3__1__Impl : ( ( rule__CreateDrone__DroneNameAssignment_3_1 ) ) ;
+    // InternalDomainmodel.g:1590:1: rule__CreateDrone__Group_3__1__Impl : ( ( rule__CreateDrone__DroneNameAssignment_3_1 ) ) ;
     public final void rule__CreateDrone__Group_3__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1489:1: ( ( ( rule__CreateDrone__DroneNameAssignment_3_1 ) ) )
-            // InternalDomainmodel.g:1490:1: ( ( rule__CreateDrone__DroneNameAssignment_3_1 ) )
+            // InternalDomainmodel.g:1594:1: ( ( ( rule__CreateDrone__DroneNameAssignment_3_1 ) ) )
+            // InternalDomainmodel.g:1595:1: ( ( rule__CreateDrone__DroneNameAssignment_3_1 ) )
             {
-            // InternalDomainmodel.g:1490:1: ( ( rule__CreateDrone__DroneNameAssignment_3_1 ) )
-            // InternalDomainmodel.g:1491:2: ( rule__CreateDrone__DroneNameAssignment_3_1 )
+            // InternalDomainmodel.g:1595:1: ( ( rule__CreateDrone__DroneNameAssignment_3_1 ) )
+            // InternalDomainmodel.g:1596:2: ( rule__CreateDrone__DroneNameAssignment_3_1 )
             {
              before(grammarAccess.getCreateDroneAccess().getDroneNameAssignment_3_1()); 
-            // InternalDomainmodel.g:1492:2: ( rule__CreateDrone__DroneNameAssignment_3_1 )
-            // InternalDomainmodel.g:1492:3: rule__CreateDrone__DroneNameAssignment_3_1
+            // InternalDomainmodel.g:1597:2: ( rule__CreateDrone__DroneNameAssignment_3_1 )
+            // InternalDomainmodel.g:1597:3: rule__CreateDrone__DroneNameAssignment_3_1
             {
             pushFollow(FOLLOW_2);
             rule__CreateDrone__DroneNameAssignment_3_1();
@@ -4682,14 +5055,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_4__0"
-    // InternalDomainmodel.g:1501:1: rule__CreateDrone__Group_4__0 : rule__CreateDrone__Group_4__0__Impl rule__CreateDrone__Group_4__1 ;
+    // InternalDomainmodel.g:1606:1: rule__CreateDrone__Group_4__0 : rule__CreateDrone__Group_4__0__Impl rule__CreateDrone__Group_4__1 ;
     public final void rule__CreateDrone__Group_4__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1505:1: ( rule__CreateDrone__Group_4__0__Impl rule__CreateDrone__Group_4__1 )
-            // InternalDomainmodel.g:1506:2: rule__CreateDrone__Group_4__0__Impl rule__CreateDrone__Group_4__1
+            // InternalDomainmodel.g:1610:1: ( rule__CreateDrone__Group_4__0__Impl rule__CreateDrone__Group_4__1 )
+            // InternalDomainmodel.g:1611:2: rule__CreateDrone__Group_4__0__Impl rule__CreateDrone__Group_4__1
             {
             pushFollow(FOLLOW_4);
             rule__CreateDrone__Group_4__0__Impl();
@@ -4720,20 +5093,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_4__0__Impl"
-    // InternalDomainmodel.g:1513:1: rule__CreateDrone__Group_4__0__Impl : ( 'mass =' ) ;
+    // InternalDomainmodel.g:1618:1: rule__CreateDrone__Group_4__0__Impl : ( 'mass =' ) ;
     public final void rule__CreateDrone__Group_4__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1517:1: ( ( 'mass =' ) )
-            // InternalDomainmodel.g:1518:1: ( 'mass =' )
+            // InternalDomainmodel.g:1622:1: ( ( 'mass =' ) )
+            // InternalDomainmodel.g:1623:1: ( 'mass =' )
             {
-            // InternalDomainmodel.g:1518:1: ( 'mass =' )
-            // InternalDomainmodel.g:1519:2: 'mass ='
+            // InternalDomainmodel.g:1623:1: ( 'mass =' )
+            // InternalDomainmodel.g:1624:2: 'mass ='
             {
              before(grammarAccess.getCreateDroneAccess().getMassKeyword_4_0()); 
-            match(input,20,FOLLOW_2); 
+            match(input,22,FOLLOW_2); 
              after(grammarAccess.getCreateDroneAccess().getMassKeyword_4_0()); 
 
             }
@@ -4757,14 +5130,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_4__1"
-    // InternalDomainmodel.g:1528:1: rule__CreateDrone__Group_4__1 : rule__CreateDrone__Group_4__1__Impl ;
+    // InternalDomainmodel.g:1633:1: rule__CreateDrone__Group_4__1 : rule__CreateDrone__Group_4__1__Impl ;
     public final void rule__CreateDrone__Group_4__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1532:1: ( rule__CreateDrone__Group_4__1__Impl )
-            // InternalDomainmodel.g:1533:2: rule__CreateDrone__Group_4__1__Impl
+            // InternalDomainmodel.g:1637:1: ( rule__CreateDrone__Group_4__1__Impl )
+            // InternalDomainmodel.g:1638:2: rule__CreateDrone__Group_4__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__CreateDrone__Group_4__1__Impl();
@@ -4790,21 +5163,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_4__1__Impl"
-    // InternalDomainmodel.g:1539:1: rule__CreateDrone__Group_4__1__Impl : ( ( rule__CreateDrone__MassAssignment_4_1 ) ) ;
+    // InternalDomainmodel.g:1644:1: rule__CreateDrone__Group_4__1__Impl : ( ( rule__CreateDrone__MassAssignment_4_1 ) ) ;
     public final void rule__CreateDrone__Group_4__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1543:1: ( ( ( rule__CreateDrone__MassAssignment_4_1 ) ) )
-            // InternalDomainmodel.g:1544:1: ( ( rule__CreateDrone__MassAssignment_4_1 ) )
+            // InternalDomainmodel.g:1648:1: ( ( ( rule__CreateDrone__MassAssignment_4_1 ) ) )
+            // InternalDomainmodel.g:1649:1: ( ( rule__CreateDrone__MassAssignment_4_1 ) )
             {
-            // InternalDomainmodel.g:1544:1: ( ( rule__CreateDrone__MassAssignment_4_1 ) )
-            // InternalDomainmodel.g:1545:2: ( rule__CreateDrone__MassAssignment_4_1 )
+            // InternalDomainmodel.g:1649:1: ( ( rule__CreateDrone__MassAssignment_4_1 ) )
+            // InternalDomainmodel.g:1650:2: ( rule__CreateDrone__MassAssignment_4_1 )
             {
              before(grammarAccess.getCreateDroneAccess().getMassAssignment_4_1()); 
-            // InternalDomainmodel.g:1546:2: ( rule__CreateDrone__MassAssignment_4_1 )
-            // InternalDomainmodel.g:1546:3: rule__CreateDrone__MassAssignment_4_1
+            // InternalDomainmodel.g:1651:2: ( rule__CreateDrone__MassAssignment_4_1 )
+            // InternalDomainmodel.g:1651:3: rule__CreateDrone__MassAssignment_4_1
             {
             pushFollow(FOLLOW_2);
             rule__CreateDrone__MassAssignment_4_1();
@@ -4837,14 +5210,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_5__0"
-    // InternalDomainmodel.g:1555:1: rule__CreateDrone__Group_5__0 : rule__CreateDrone__Group_5__0__Impl rule__CreateDrone__Group_5__1 ;
+    // InternalDomainmodel.g:1660:1: rule__CreateDrone__Group_5__0 : rule__CreateDrone__Group_5__0__Impl rule__CreateDrone__Group_5__1 ;
     public final void rule__CreateDrone__Group_5__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1559:1: ( rule__CreateDrone__Group_5__0__Impl rule__CreateDrone__Group_5__1 )
-            // InternalDomainmodel.g:1560:2: rule__CreateDrone__Group_5__0__Impl rule__CreateDrone__Group_5__1
+            // InternalDomainmodel.g:1664:1: ( rule__CreateDrone__Group_5__0__Impl rule__CreateDrone__Group_5__1 )
+            // InternalDomainmodel.g:1665:2: rule__CreateDrone__Group_5__0__Impl rule__CreateDrone__Group_5__1
             {
             pushFollow(FOLLOW_4);
             rule__CreateDrone__Group_5__0__Impl();
@@ -4875,20 +5248,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_5__0__Impl"
-    // InternalDomainmodel.g:1567:1: rule__CreateDrone__Group_5__0__Impl : ( 'speed =' ) ;
+    // InternalDomainmodel.g:1672:1: rule__CreateDrone__Group_5__0__Impl : ( 'speed =' ) ;
     public final void rule__CreateDrone__Group_5__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1571:1: ( ( 'speed =' ) )
-            // InternalDomainmodel.g:1572:1: ( 'speed =' )
+            // InternalDomainmodel.g:1676:1: ( ( 'speed =' ) )
+            // InternalDomainmodel.g:1677:1: ( 'speed =' )
             {
-            // InternalDomainmodel.g:1572:1: ( 'speed =' )
-            // InternalDomainmodel.g:1573:2: 'speed ='
+            // InternalDomainmodel.g:1677:1: ( 'speed =' )
+            // InternalDomainmodel.g:1678:2: 'speed ='
             {
              before(grammarAccess.getCreateDroneAccess().getSpeedKeyword_5_0()); 
-            match(input,23,FOLLOW_2); 
+            match(input,25,FOLLOW_2); 
              after(grammarAccess.getCreateDroneAccess().getSpeedKeyword_5_0()); 
 
             }
@@ -4912,14 +5285,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_5__1"
-    // InternalDomainmodel.g:1582:1: rule__CreateDrone__Group_5__1 : rule__CreateDrone__Group_5__1__Impl ;
+    // InternalDomainmodel.g:1687:1: rule__CreateDrone__Group_5__1 : rule__CreateDrone__Group_5__1__Impl ;
     public final void rule__CreateDrone__Group_5__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1586:1: ( rule__CreateDrone__Group_5__1__Impl )
-            // InternalDomainmodel.g:1587:2: rule__CreateDrone__Group_5__1__Impl
+            // InternalDomainmodel.g:1691:1: ( rule__CreateDrone__Group_5__1__Impl )
+            // InternalDomainmodel.g:1692:2: rule__CreateDrone__Group_5__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__CreateDrone__Group_5__1__Impl();
@@ -4945,21 +5318,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_5__1__Impl"
-    // InternalDomainmodel.g:1593:1: rule__CreateDrone__Group_5__1__Impl : ( ( rule__CreateDrone__SpeedAssignment_5_1 ) ) ;
+    // InternalDomainmodel.g:1698:1: rule__CreateDrone__Group_5__1__Impl : ( ( rule__CreateDrone__SpeedAssignment_5_1 ) ) ;
     public final void rule__CreateDrone__Group_5__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1597:1: ( ( ( rule__CreateDrone__SpeedAssignment_5_1 ) ) )
-            // InternalDomainmodel.g:1598:1: ( ( rule__CreateDrone__SpeedAssignment_5_1 ) )
+            // InternalDomainmodel.g:1702:1: ( ( ( rule__CreateDrone__SpeedAssignment_5_1 ) ) )
+            // InternalDomainmodel.g:1703:1: ( ( rule__CreateDrone__SpeedAssignment_5_1 ) )
             {
-            // InternalDomainmodel.g:1598:1: ( ( rule__CreateDrone__SpeedAssignment_5_1 ) )
-            // InternalDomainmodel.g:1599:2: ( rule__CreateDrone__SpeedAssignment_5_1 )
+            // InternalDomainmodel.g:1703:1: ( ( rule__CreateDrone__SpeedAssignment_5_1 ) )
+            // InternalDomainmodel.g:1704:2: ( rule__CreateDrone__SpeedAssignment_5_1 )
             {
              before(grammarAccess.getCreateDroneAccess().getSpeedAssignment_5_1()); 
-            // InternalDomainmodel.g:1600:2: ( rule__CreateDrone__SpeedAssignment_5_1 )
-            // InternalDomainmodel.g:1600:3: rule__CreateDrone__SpeedAssignment_5_1
+            // InternalDomainmodel.g:1705:2: ( rule__CreateDrone__SpeedAssignment_5_1 )
+            // InternalDomainmodel.g:1705:3: rule__CreateDrone__SpeedAssignment_5_1
             {
             pushFollow(FOLLOW_2);
             rule__CreateDrone__SpeedAssignment_5_1();
@@ -4992,14 +5365,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_6__0"
-    // InternalDomainmodel.g:1609:1: rule__CreateDrone__Group_6__0 : rule__CreateDrone__Group_6__0__Impl rule__CreateDrone__Group_6__1 ;
+    // InternalDomainmodel.g:1714:1: rule__CreateDrone__Group_6__0 : rule__CreateDrone__Group_6__0__Impl rule__CreateDrone__Group_6__1 ;
     public final void rule__CreateDrone__Group_6__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1613:1: ( rule__CreateDrone__Group_6__0__Impl rule__CreateDrone__Group_6__1 )
-            // InternalDomainmodel.g:1614:2: rule__CreateDrone__Group_6__0__Impl rule__CreateDrone__Group_6__1
+            // InternalDomainmodel.g:1718:1: ( rule__CreateDrone__Group_6__0__Impl rule__CreateDrone__Group_6__1 )
+            // InternalDomainmodel.g:1719:2: rule__CreateDrone__Group_6__0__Impl rule__CreateDrone__Group_6__1
             {
             pushFollow(FOLLOW_4);
             rule__CreateDrone__Group_6__0__Impl();
@@ -5030,20 +5403,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_6__0__Impl"
-    // InternalDomainmodel.g:1621:1: rule__CreateDrone__Group_6__0__Impl : ( 'energy =' ) ;
+    // InternalDomainmodel.g:1726:1: rule__CreateDrone__Group_6__0__Impl : ( 'energy =' ) ;
     public final void rule__CreateDrone__Group_6__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1625:1: ( ( 'energy =' ) )
-            // InternalDomainmodel.g:1626:1: ( 'energy =' )
+            // InternalDomainmodel.g:1730:1: ( ( 'energy =' ) )
+            // InternalDomainmodel.g:1731:1: ( 'energy =' )
             {
-            // InternalDomainmodel.g:1626:1: ( 'energy =' )
-            // InternalDomainmodel.g:1627:2: 'energy ='
+            // InternalDomainmodel.g:1731:1: ( 'energy =' )
+            // InternalDomainmodel.g:1732:2: 'energy ='
             {
              before(grammarAccess.getCreateDroneAccess().getEnergyKeyword_6_0()); 
-            match(input,24,FOLLOW_2); 
+            match(input,26,FOLLOW_2); 
              after(grammarAccess.getCreateDroneAccess().getEnergyKeyword_6_0()); 
 
             }
@@ -5067,14 +5440,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_6__1"
-    // InternalDomainmodel.g:1636:1: rule__CreateDrone__Group_6__1 : rule__CreateDrone__Group_6__1__Impl ;
+    // InternalDomainmodel.g:1741:1: rule__CreateDrone__Group_6__1 : rule__CreateDrone__Group_6__1__Impl ;
     public final void rule__CreateDrone__Group_6__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1640:1: ( rule__CreateDrone__Group_6__1__Impl )
-            // InternalDomainmodel.g:1641:2: rule__CreateDrone__Group_6__1__Impl
+            // InternalDomainmodel.g:1745:1: ( rule__CreateDrone__Group_6__1__Impl )
+            // InternalDomainmodel.g:1746:2: rule__CreateDrone__Group_6__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__CreateDrone__Group_6__1__Impl();
@@ -5100,21 +5473,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_6__1__Impl"
-    // InternalDomainmodel.g:1647:1: rule__CreateDrone__Group_6__1__Impl : ( ( rule__CreateDrone__EnergyAssignment_6_1 ) ) ;
+    // InternalDomainmodel.g:1752:1: rule__CreateDrone__Group_6__1__Impl : ( ( rule__CreateDrone__EnergyAssignment_6_1 ) ) ;
     public final void rule__CreateDrone__Group_6__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1651:1: ( ( ( rule__CreateDrone__EnergyAssignment_6_1 ) ) )
-            // InternalDomainmodel.g:1652:1: ( ( rule__CreateDrone__EnergyAssignment_6_1 ) )
+            // InternalDomainmodel.g:1756:1: ( ( ( rule__CreateDrone__EnergyAssignment_6_1 ) ) )
+            // InternalDomainmodel.g:1757:1: ( ( rule__CreateDrone__EnergyAssignment_6_1 ) )
             {
-            // InternalDomainmodel.g:1652:1: ( ( rule__CreateDrone__EnergyAssignment_6_1 ) )
-            // InternalDomainmodel.g:1653:2: ( rule__CreateDrone__EnergyAssignment_6_1 )
+            // InternalDomainmodel.g:1757:1: ( ( rule__CreateDrone__EnergyAssignment_6_1 ) )
+            // InternalDomainmodel.g:1758:2: ( rule__CreateDrone__EnergyAssignment_6_1 )
             {
              before(grammarAccess.getCreateDroneAccess().getEnergyAssignment_6_1()); 
-            // InternalDomainmodel.g:1654:2: ( rule__CreateDrone__EnergyAssignment_6_1 )
-            // InternalDomainmodel.g:1654:3: rule__CreateDrone__EnergyAssignment_6_1
+            // InternalDomainmodel.g:1759:2: ( rule__CreateDrone__EnergyAssignment_6_1 )
+            // InternalDomainmodel.g:1759:3: rule__CreateDrone__EnergyAssignment_6_1
             {
             pushFollow(FOLLOW_2);
             rule__CreateDrone__EnergyAssignment_6_1();
@@ -5147,14 +5520,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_7__0"
-    // InternalDomainmodel.g:1663:1: rule__CreateDrone__Group_7__0 : rule__CreateDrone__Group_7__0__Impl rule__CreateDrone__Group_7__1 ;
+    // InternalDomainmodel.g:1768:1: rule__CreateDrone__Group_7__0 : rule__CreateDrone__Group_7__0__Impl rule__CreateDrone__Group_7__1 ;
     public final void rule__CreateDrone__Group_7__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1667:1: ( rule__CreateDrone__Group_7__0__Impl rule__CreateDrone__Group_7__1 )
-            // InternalDomainmodel.g:1668:2: rule__CreateDrone__Group_7__0__Impl rule__CreateDrone__Group_7__1
+            // InternalDomainmodel.g:1772:1: ( rule__CreateDrone__Group_7__0__Impl rule__CreateDrone__Group_7__1 )
+            // InternalDomainmodel.g:1773:2: rule__CreateDrone__Group_7__0__Impl rule__CreateDrone__Group_7__1
             {
             pushFollow(FOLLOW_7);
             rule__CreateDrone__Group_7__0__Impl();
@@ -5185,20 +5558,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_7__0__Impl"
-    // InternalDomainmodel.g:1675:1: rule__CreateDrone__Group_7__0__Impl : ( 'start =' ) ;
+    // InternalDomainmodel.g:1780:1: rule__CreateDrone__Group_7__0__Impl : ( 'start =' ) ;
     public final void rule__CreateDrone__Group_7__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1679:1: ( ( 'start =' ) )
-            // InternalDomainmodel.g:1680:1: ( 'start =' )
+            // InternalDomainmodel.g:1784:1: ( ( 'start =' ) )
+            // InternalDomainmodel.g:1785:1: ( 'start =' )
             {
-            // InternalDomainmodel.g:1680:1: ( 'start =' )
-            // InternalDomainmodel.g:1681:2: 'start ='
+            // InternalDomainmodel.g:1785:1: ( 'start =' )
+            // InternalDomainmodel.g:1786:2: 'start ='
             {
              before(grammarAccess.getCreateDroneAccess().getStartKeyword_7_0()); 
-            match(input,25,FOLLOW_2); 
+            match(input,27,FOLLOW_2); 
              after(grammarAccess.getCreateDroneAccess().getStartKeyword_7_0()); 
 
             }
@@ -5222,14 +5595,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_7__1"
-    // InternalDomainmodel.g:1690:1: rule__CreateDrone__Group_7__1 : rule__CreateDrone__Group_7__1__Impl ;
+    // InternalDomainmodel.g:1795:1: rule__CreateDrone__Group_7__1 : rule__CreateDrone__Group_7__1__Impl ;
     public final void rule__CreateDrone__Group_7__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1694:1: ( rule__CreateDrone__Group_7__1__Impl )
-            // InternalDomainmodel.g:1695:2: rule__CreateDrone__Group_7__1__Impl
+            // InternalDomainmodel.g:1799:1: ( rule__CreateDrone__Group_7__1__Impl )
+            // InternalDomainmodel.g:1800:2: rule__CreateDrone__Group_7__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__CreateDrone__Group_7__1__Impl();
@@ -5255,21 +5628,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_7__1__Impl"
-    // InternalDomainmodel.g:1701:1: rule__CreateDrone__Group_7__1__Impl : ( ( rule__CreateDrone__StartAssignment_7_1 ) ) ;
+    // InternalDomainmodel.g:1806:1: rule__CreateDrone__Group_7__1__Impl : ( ( rule__CreateDrone__StartAssignment_7_1 ) ) ;
     public final void rule__CreateDrone__Group_7__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1705:1: ( ( ( rule__CreateDrone__StartAssignment_7_1 ) ) )
-            // InternalDomainmodel.g:1706:1: ( ( rule__CreateDrone__StartAssignment_7_1 ) )
+            // InternalDomainmodel.g:1810:1: ( ( ( rule__CreateDrone__StartAssignment_7_1 ) ) )
+            // InternalDomainmodel.g:1811:1: ( ( rule__CreateDrone__StartAssignment_7_1 ) )
             {
-            // InternalDomainmodel.g:1706:1: ( ( rule__CreateDrone__StartAssignment_7_1 ) )
-            // InternalDomainmodel.g:1707:2: ( rule__CreateDrone__StartAssignment_7_1 )
+            // InternalDomainmodel.g:1811:1: ( ( rule__CreateDrone__StartAssignment_7_1 ) )
+            // InternalDomainmodel.g:1812:2: ( rule__CreateDrone__StartAssignment_7_1 )
             {
              before(grammarAccess.getCreateDroneAccess().getStartAssignment_7_1()); 
-            // InternalDomainmodel.g:1708:2: ( rule__CreateDrone__StartAssignment_7_1 )
-            // InternalDomainmodel.g:1708:3: rule__CreateDrone__StartAssignment_7_1
+            // InternalDomainmodel.g:1813:2: ( rule__CreateDrone__StartAssignment_7_1 )
+            // InternalDomainmodel.g:1813:3: rule__CreateDrone__StartAssignment_7_1
             {
             pushFollow(FOLLOW_2);
             rule__CreateDrone__StartAssignment_7_1();
@@ -5302,14 +5675,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_8__0"
-    // InternalDomainmodel.g:1717:1: rule__CreateDrone__Group_8__0 : rule__CreateDrone__Group_8__0__Impl rule__CreateDrone__Group_8__1 ;
+    // InternalDomainmodel.g:1822:1: rule__CreateDrone__Group_8__0 : rule__CreateDrone__Group_8__0__Impl rule__CreateDrone__Group_8__1 ;
     public final void rule__CreateDrone__Group_8__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1721:1: ( rule__CreateDrone__Group_8__0__Impl rule__CreateDrone__Group_8__1 )
-            // InternalDomainmodel.g:1722:2: rule__CreateDrone__Group_8__0__Impl rule__CreateDrone__Group_8__1
+            // InternalDomainmodel.g:1826:1: ( rule__CreateDrone__Group_8__0__Impl rule__CreateDrone__Group_8__1 )
+            // InternalDomainmodel.g:1827:2: rule__CreateDrone__Group_8__0__Impl rule__CreateDrone__Group_8__1
             {
             pushFollow(FOLLOW_7);
             rule__CreateDrone__Group_8__0__Impl();
@@ -5340,20 +5713,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_8__0__Impl"
-    // InternalDomainmodel.g:1729:1: rule__CreateDrone__Group_8__0__Impl : ( 'end =' ) ;
+    // InternalDomainmodel.g:1834:1: rule__CreateDrone__Group_8__0__Impl : ( 'end =' ) ;
     public final void rule__CreateDrone__Group_8__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1733:1: ( ( 'end =' ) )
-            // InternalDomainmodel.g:1734:1: ( 'end =' )
+            // InternalDomainmodel.g:1838:1: ( ( 'end =' ) )
+            // InternalDomainmodel.g:1839:1: ( 'end =' )
             {
-            // InternalDomainmodel.g:1734:1: ( 'end =' )
-            // InternalDomainmodel.g:1735:2: 'end ='
+            // InternalDomainmodel.g:1839:1: ( 'end =' )
+            // InternalDomainmodel.g:1840:2: 'end ='
             {
              before(grammarAccess.getCreateDroneAccess().getEndKeyword_8_0()); 
-            match(input,26,FOLLOW_2); 
+            match(input,28,FOLLOW_2); 
              after(grammarAccess.getCreateDroneAccess().getEndKeyword_8_0()); 
 
             }
@@ -5377,14 +5750,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_8__1"
-    // InternalDomainmodel.g:1744:1: rule__CreateDrone__Group_8__1 : rule__CreateDrone__Group_8__1__Impl ;
+    // InternalDomainmodel.g:1849:1: rule__CreateDrone__Group_8__1 : rule__CreateDrone__Group_8__1__Impl ;
     public final void rule__CreateDrone__Group_8__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1748:1: ( rule__CreateDrone__Group_8__1__Impl )
-            // InternalDomainmodel.g:1749:2: rule__CreateDrone__Group_8__1__Impl
+            // InternalDomainmodel.g:1853:1: ( rule__CreateDrone__Group_8__1__Impl )
+            // InternalDomainmodel.g:1854:2: rule__CreateDrone__Group_8__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__CreateDrone__Group_8__1__Impl();
@@ -5410,21 +5783,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_8__1__Impl"
-    // InternalDomainmodel.g:1755:1: rule__CreateDrone__Group_8__1__Impl : ( ( rule__CreateDrone__EndAssignment_8_1 ) ) ;
+    // InternalDomainmodel.g:1860:1: rule__CreateDrone__Group_8__1__Impl : ( ( rule__CreateDrone__EndAssignment_8_1 ) ) ;
     public final void rule__CreateDrone__Group_8__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1759:1: ( ( ( rule__CreateDrone__EndAssignment_8_1 ) ) )
-            // InternalDomainmodel.g:1760:1: ( ( rule__CreateDrone__EndAssignment_8_1 ) )
+            // InternalDomainmodel.g:1864:1: ( ( ( rule__CreateDrone__EndAssignment_8_1 ) ) )
+            // InternalDomainmodel.g:1865:1: ( ( rule__CreateDrone__EndAssignment_8_1 ) )
             {
-            // InternalDomainmodel.g:1760:1: ( ( rule__CreateDrone__EndAssignment_8_1 ) )
-            // InternalDomainmodel.g:1761:2: ( rule__CreateDrone__EndAssignment_8_1 )
+            // InternalDomainmodel.g:1865:1: ( ( rule__CreateDrone__EndAssignment_8_1 ) )
+            // InternalDomainmodel.g:1866:2: ( rule__CreateDrone__EndAssignment_8_1 )
             {
              before(grammarAccess.getCreateDroneAccess().getEndAssignment_8_1()); 
-            // InternalDomainmodel.g:1762:2: ( rule__CreateDrone__EndAssignment_8_1 )
-            // InternalDomainmodel.g:1762:3: rule__CreateDrone__EndAssignment_8_1
+            // InternalDomainmodel.g:1867:2: ( rule__CreateDrone__EndAssignment_8_1 )
+            // InternalDomainmodel.g:1867:3: rule__CreateDrone__EndAssignment_8_1
             {
             pushFollow(FOLLOW_2);
             rule__CreateDrone__EndAssignment_8_1();
@@ -5457,14 +5830,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_9__0"
-    // InternalDomainmodel.g:1771:1: rule__CreateDrone__Group_9__0 : rule__CreateDrone__Group_9__0__Impl rule__CreateDrone__Group_9__1 ;
+    // InternalDomainmodel.g:1876:1: rule__CreateDrone__Group_9__0 : rule__CreateDrone__Group_9__0__Impl rule__CreateDrone__Group_9__1 ;
     public final void rule__CreateDrone__Group_9__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1775:1: ( rule__CreateDrone__Group_9__0__Impl rule__CreateDrone__Group_9__1 )
-            // InternalDomainmodel.g:1776:2: rule__CreateDrone__Group_9__0__Impl rule__CreateDrone__Group_9__1
+            // InternalDomainmodel.g:1880:1: ( rule__CreateDrone__Group_9__0__Impl rule__CreateDrone__Group_9__1 )
+            // InternalDomainmodel.g:1881:2: rule__CreateDrone__Group_9__0__Impl rule__CreateDrone__Group_9__1
             {
             pushFollow(FOLLOW_6);
             rule__CreateDrone__Group_9__0__Impl();
@@ -5495,20 +5868,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_9__0__Impl"
-    // InternalDomainmodel.g:1783:1: rule__CreateDrone__Group_9__0__Impl : ( 'payload =' ) ;
+    // InternalDomainmodel.g:1888:1: rule__CreateDrone__Group_9__0__Impl : ( 'payload =' ) ;
     public final void rule__CreateDrone__Group_9__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1787:1: ( ( 'payload =' ) )
-            // InternalDomainmodel.g:1788:1: ( 'payload =' )
+            // InternalDomainmodel.g:1892:1: ( ( 'payload =' ) )
+            // InternalDomainmodel.g:1893:1: ( 'payload =' )
             {
-            // InternalDomainmodel.g:1788:1: ( 'payload =' )
-            // InternalDomainmodel.g:1789:2: 'payload ='
+            // InternalDomainmodel.g:1893:1: ( 'payload =' )
+            // InternalDomainmodel.g:1894:2: 'payload ='
             {
              before(grammarAccess.getCreateDroneAccess().getPayloadKeyword_9_0()); 
-            match(input,27,FOLLOW_2); 
+            match(input,29,FOLLOW_2); 
              after(grammarAccess.getCreateDroneAccess().getPayloadKeyword_9_0()); 
 
             }
@@ -5532,14 +5905,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_9__1"
-    // InternalDomainmodel.g:1798:1: rule__CreateDrone__Group_9__1 : rule__CreateDrone__Group_9__1__Impl ;
+    // InternalDomainmodel.g:1903:1: rule__CreateDrone__Group_9__1 : rule__CreateDrone__Group_9__1__Impl ;
     public final void rule__CreateDrone__Group_9__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1802:1: ( rule__CreateDrone__Group_9__1__Impl )
-            // InternalDomainmodel.g:1803:2: rule__CreateDrone__Group_9__1__Impl
+            // InternalDomainmodel.g:1907:1: ( rule__CreateDrone__Group_9__1__Impl )
+            // InternalDomainmodel.g:1908:2: rule__CreateDrone__Group_9__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__CreateDrone__Group_9__1__Impl();
@@ -5565,21 +5938,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__Group_9__1__Impl"
-    // InternalDomainmodel.g:1809:1: rule__CreateDrone__Group_9__1__Impl : ( ( rule__CreateDrone__PayloadAssignment_9_1 ) ) ;
+    // InternalDomainmodel.g:1914:1: rule__CreateDrone__Group_9__1__Impl : ( ( rule__CreateDrone__PayloadAssignment_9_1 ) ) ;
     public final void rule__CreateDrone__Group_9__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1813:1: ( ( ( rule__CreateDrone__PayloadAssignment_9_1 ) ) )
-            // InternalDomainmodel.g:1814:1: ( ( rule__CreateDrone__PayloadAssignment_9_1 ) )
+            // InternalDomainmodel.g:1918:1: ( ( ( rule__CreateDrone__PayloadAssignment_9_1 ) ) )
+            // InternalDomainmodel.g:1919:1: ( ( rule__CreateDrone__PayloadAssignment_9_1 ) )
             {
-            // InternalDomainmodel.g:1814:1: ( ( rule__CreateDrone__PayloadAssignment_9_1 ) )
-            // InternalDomainmodel.g:1815:2: ( rule__CreateDrone__PayloadAssignment_9_1 )
+            // InternalDomainmodel.g:1919:1: ( ( rule__CreateDrone__PayloadAssignment_9_1 ) )
+            // InternalDomainmodel.g:1920:2: ( rule__CreateDrone__PayloadAssignment_9_1 )
             {
              before(grammarAccess.getCreateDroneAccess().getPayloadAssignment_9_1()); 
-            // InternalDomainmodel.g:1816:2: ( rule__CreateDrone__PayloadAssignment_9_1 )
-            // InternalDomainmodel.g:1816:3: rule__CreateDrone__PayloadAssignment_9_1
+            // InternalDomainmodel.g:1921:2: ( rule__CreateDrone__PayloadAssignment_9_1 )
+            // InternalDomainmodel.g:1921:3: rule__CreateDrone__PayloadAssignment_9_1
             {
             pushFollow(FOLLOW_2);
             rule__CreateDrone__PayloadAssignment_9_1();
@@ -5611,23 +5984,23 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
     // $ANTLR end "rule__CreateDrone__Group_9__1__Impl"
 
 
-    // $ANTLR start "rule__ConfigCommand__Group__0"
-    // InternalDomainmodel.g:1825:1: rule__ConfigCommand__Group__0 : rule__ConfigCommand__Group__0__Impl rule__ConfigCommand__Group__1 ;
-    public final void rule__ConfigCommand__Group__0() throws RecognitionException {
+    // $ANTLR start "rule__SetupCommand__Group__0"
+    // InternalDomainmodel.g:1930:1: rule__SetupCommand__Group__0 : rule__SetupCommand__Group__0__Impl rule__SetupCommand__Group__1 ;
+    public final void rule__SetupCommand__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1829:1: ( rule__ConfigCommand__Group__0__Impl rule__ConfigCommand__Group__1 )
-            // InternalDomainmodel.g:1830:2: rule__ConfigCommand__Group__0__Impl rule__ConfigCommand__Group__1
+            // InternalDomainmodel.g:1934:1: ( rule__SetupCommand__Group__0__Impl rule__SetupCommand__Group__1 )
+            // InternalDomainmodel.g:1935:2: rule__SetupCommand__Group__0__Impl rule__SetupCommand__Group__1
             {
             pushFollow(FOLLOW_12);
-            rule__ConfigCommand__Group__0__Impl();
+            rule__SetupCommand__Group__0__Impl();
 
             state._fsp--;
 
             pushFollow(FOLLOW_2);
-            rule__ConfigCommand__Group__1();
+            rule__SetupCommand__Group__1();
 
             state._fsp--;
 
@@ -5646,25 +6019,25 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
         }
         return ;
     }
-    // $ANTLR end "rule__ConfigCommand__Group__0"
+    // $ANTLR end "rule__SetupCommand__Group__0"
 
 
-    // $ANTLR start "rule__ConfigCommand__Group__0__Impl"
-    // InternalDomainmodel.g:1837:1: rule__ConfigCommand__Group__0__Impl : ( 'config' ) ;
-    public final void rule__ConfigCommand__Group__0__Impl() throws RecognitionException {
+    // $ANTLR start "rule__SetupCommand__Group__0__Impl"
+    // InternalDomainmodel.g:1942:1: rule__SetupCommand__Group__0__Impl : ( 'config setup' ) ;
+    public final void rule__SetupCommand__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1841:1: ( ( 'config' ) )
-            // InternalDomainmodel.g:1842:1: ( 'config' )
+            // InternalDomainmodel.g:1946:1: ( ( 'config setup' ) )
+            // InternalDomainmodel.g:1947:1: ( 'config setup' )
             {
-            // InternalDomainmodel.g:1842:1: ( 'config' )
-            // InternalDomainmodel.g:1843:2: 'config'
+            // InternalDomainmodel.g:1947:1: ( 'config setup' )
+            // InternalDomainmodel.g:1948:2: 'config setup'
             {
-             before(grammarAccess.getConfigCommandAccess().getConfigKeyword_0()); 
-            match(input,28,FOLLOW_2); 
-             after(grammarAccess.getConfigCommandAccess().getConfigKeyword_0()); 
+             before(grammarAccess.getSetupCommandAccess().getConfigSetupKeyword_0()); 
+            match(input,30,FOLLOW_2); 
+             after(grammarAccess.getSetupCommandAccess().getConfigSetupKeyword_0()); 
 
             }
 
@@ -5683,21 +6056,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
         }
         return ;
     }
-    // $ANTLR end "rule__ConfigCommand__Group__0__Impl"
+    // $ANTLR end "rule__SetupCommand__Group__0__Impl"
 
 
-    // $ANTLR start "rule__ConfigCommand__Group__1"
-    // InternalDomainmodel.g:1852:1: rule__ConfigCommand__Group__1 : rule__ConfigCommand__Group__1__Impl ;
-    public final void rule__ConfigCommand__Group__1() throws RecognitionException {
+    // $ANTLR start "rule__SetupCommand__Group__1"
+    // InternalDomainmodel.g:1957:1: rule__SetupCommand__Group__1 : rule__SetupCommand__Group__1__Impl ;
+    public final void rule__SetupCommand__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1856:1: ( rule__ConfigCommand__Group__1__Impl )
-            // InternalDomainmodel.g:1857:2: rule__ConfigCommand__Group__1__Impl
+            // InternalDomainmodel.g:1961:1: ( rule__SetupCommand__Group__1__Impl )
+            // InternalDomainmodel.g:1962:2: rule__SetupCommand__Group__1__Impl
             {
             pushFollow(FOLLOW_2);
-            rule__ConfigCommand__Group__1__Impl();
+            rule__SetupCommand__Group__1__Impl();
 
             state._fsp--;
 
@@ -5716,35 +6089,35 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
         }
         return ;
     }
-    // $ANTLR end "rule__ConfigCommand__Group__1"
+    // $ANTLR end "rule__SetupCommand__Group__1"
 
 
-    // $ANTLR start "rule__ConfigCommand__Group__1__Impl"
-    // InternalDomainmodel.g:1863:1: rule__ConfigCommand__Group__1__Impl : ( ( rule__ConfigCommand__DimensionCommandAssignment_1 ) ) ;
-    public final void rule__ConfigCommand__Group__1__Impl() throws RecognitionException {
+    // $ANTLR start "rule__SetupCommand__Group__1__Impl"
+    // InternalDomainmodel.g:1968:1: rule__SetupCommand__Group__1__Impl : ( ( rule__SetupCommand__SetupTypeAssignment_1 ) ) ;
+    public final void rule__SetupCommand__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1867:1: ( ( ( rule__ConfigCommand__DimensionCommandAssignment_1 ) ) )
-            // InternalDomainmodel.g:1868:1: ( ( rule__ConfigCommand__DimensionCommandAssignment_1 ) )
+            // InternalDomainmodel.g:1972:1: ( ( ( rule__SetupCommand__SetupTypeAssignment_1 ) ) )
+            // InternalDomainmodel.g:1973:1: ( ( rule__SetupCommand__SetupTypeAssignment_1 ) )
             {
-            // InternalDomainmodel.g:1868:1: ( ( rule__ConfigCommand__DimensionCommandAssignment_1 ) )
-            // InternalDomainmodel.g:1869:2: ( rule__ConfigCommand__DimensionCommandAssignment_1 )
+            // InternalDomainmodel.g:1973:1: ( ( rule__SetupCommand__SetupTypeAssignment_1 ) )
+            // InternalDomainmodel.g:1974:2: ( rule__SetupCommand__SetupTypeAssignment_1 )
             {
-             before(grammarAccess.getConfigCommandAccess().getDimensionCommandAssignment_1()); 
-            // InternalDomainmodel.g:1870:2: ( rule__ConfigCommand__DimensionCommandAssignment_1 )
-            // InternalDomainmodel.g:1870:3: rule__ConfigCommand__DimensionCommandAssignment_1
+             before(grammarAccess.getSetupCommandAccess().getSetupTypeAssignment_1()); 
+            // InternalDomainmodel.g:1975:2: ( rule__SetupCommand__SetupTypeAssignment_1 )
+            // InternalDomainmodel.g:1975:3: rule__SetupCommand__SetupTypeAssignment_1
             {
             pushFollow(FOLLOW_2);
-            rule__ConfigCommand__DimensionCommandAssignment_1();
+            rule__SetupCommand__SetupTypeAssignment_1();
 
             state._fsp--;
 
 
             }
 
-             after(grammarAccess.getConfigCommandAccess().getDimensionCommandAssignment_1()); 
+             after(grammarAccess.getSetupCommandAccess().getSetupTypeAssignment_1()); 
 
             }
 
@@ -5763,18 +6136,18 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
         }
         return ;
     }
-    // $ANTLR end "rule__ConfigCommand__Group__1__Impl"
+    // $ANTLR end "rule__SetupCommand__Group__1__Impl"
 
 
     // $ANTLR start "rule__DimensionCommand__Group__0"
-    // InternalDomainmodel.g:1879:1: rule__DimensionCommand__Group__0 : rule__DimensionCommand__Group__0__Impl rule__DimensionCommand__Group__1 ;
+    // InternalDomainmodel.g:1984:1: rule__DimensionCommand__Group__0 : rule__DimensionCommand__Group__0__Impl rule__DimensionCommand__Group__1 ;
     public final void rule__DimensionCommand__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1883:1: ( rule__DimensionCommand__Group__0__Impl rule__DimensionCommand__Group__1 )
-            // InternalDomainmodel.g:1884:2: rule__DimensionCommand__Group__0__Impl rule__DimensionCommand__Group__1
+            // InternalDomainmodel.g:1988:1: ( rule__DimensionCommand__Group__0__Impl rule__DimensionCommand__Group__1 )
+            // InternalDomainmodel.g:1989:2: rule__DimensionCommand__Group__0__Impl rule__DimensionCommand__Group__1
             {
             pushFollow(FOLLOW_13);
             rule__DimensionCommand__Group__0__Impl();
@@ -5805,21 +6178,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__DimensionCommand__Group__0__Impl"
-    // InternalDomainmodel.g:1891:1: rule__DimensionCommand__Group__0__Impl : ( 'dimension' ) ;
+    // InternalDomainmodel.g:1996:1: rule__DimensionCommand__Group__0__Impl : ( 'config dimension' ) ;
     public final void rule__DimensionCommand__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1895:1: ( ( 'dimension' ) )
-            // InternalDomainmodel.g:1896:1: ( 'dimension' )
+            // InternalDomainmodel.g:2000:1: ( ( 'config dimension' ) )
+            // InternalDomainmodel.g:2001:1: ( 'config dimension' )
             {
-            // InternalDomainmodel.g:1896:1: ( 'dimension' )
-            // InternalDomainmodel.g:1897:2: 'dimension'
+            // InternalDomainmodel.g:2001:1: ( 'config dimension' )
+            // InternalDomainmodel.g:2002:2: 'config dimension'
             {
-             before(grammarAccess.getDimensionCommandAccess().getDimensionKeyword_0()); 
-            match(input,29,FOLLOW_2); 
-             after(grammarAccess.getDimensionCommandAccess().getDimensionKeyword_0()); 
+             before(grammarAccess.getDimensionCommandAccess().getConfigDimensionKeyword_0()); 
+            match(input,31,FOLLOW_2); 
+             after(grammarAccess.getDimensionCommandAccess().getConfigDimensionKeyword_0()); 
 
             }
 
@@ -5842,14 +6215,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__DimensionCommand__Group__1"
-    // InternalDomainmodel.g:1906:1: rule__DimensionCommand__Group__1 : rule__DimensionCommand__Group__1__Impl ;
+    // InternalDomainmodel.g:2011:1: rule__DimensionCommand__Group__1 : rule__DimensionCommand__Group__1__Impl ;
     public final void rule__DimensionCommand__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1910:1: ( rule__DimensionCommand__Group__1__Impl )
-            // InternalDomainmodel.g:1911:2: rule__DimensionCommand__Group__1__Impl
+            // InternalDomainmodel.g:2015:1: ( rule__DimensionCommand__Group__1__Impl )
+            // InternalDomainmodel.g:2016:2: rule__DimensionCommand__Group__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__DimensionCommand__Group__1__Impl();
@@ -5875,21 +6248,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__DimensionCommand__Group__1__Impl"
-    // InternalDomainmodel.g:1917:1: rule__DimensionCommand__Group__1__Impl : ( ( rule__DimensionCommand__DimensionAssignment_1 ) ) ;
+    // InternalDomainmodel.g:2022:1: rule__DimensionCommand__Group__1__Impl : ( ( rule__DimensionCommand__DimensionAssignment_1 ) ) ;
     public final void rule__DimensionCommand__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1921:1: ( ( ( rule__DimensionCommand__DimensionAssignment_1 ) ) )
-            // InternalDomainmodel.g:1922:1: ( ( rule__DimensionCommand__DimensionAssignment_1 ) )
+            // InternalDomainmodel.g:2026:1: ( ( ( rule__DimensionCommand__DimensionAssignment_1 ) ) )
+            // InternalDomainmodel.g:2027:1: ( ( rule__DimensionCommand__DimensionAssignment_1 ) )
             {
-            // InternalDomainmodel.g:1922:1: ( ( rule__DimensionCommand__DimensionAssignment_1 ) )
-            // InternalDomainmodel.g:1923:2: ( rule__DimensionCommand__DimensionAssignment_1 )
+            // InternalDomainmodel.g:2027:1: ( ( rule__DimensionCommand__DimensionAssignment_1 ) )
+            // InternalDomainmodel.g:2028:2: ( rule__DimensionCommand__DimensionAssignment_1 )
             {
              before(grammarAccess.getDimensionCommandAccess().getDimensionAssignment_1()); 
-            // InternalDomainmodel.g:1924:2: ( rule__DimensionCommand__DimensionAssignment_1 )
-            // InternalDomainmodel.g:1924:3: rule__DimensionCommand__DimensionAssignment_1
+            // InternalDomainmodel.g:2029:2: ( rule__DimensionCommand__DimensionAssignment_1 )
+            // InternalDomainmodel.g:2029:3: rule__DimensionCommand__DimensionAssignment_1
             {
             pushFollow(FOLLOW_2);
             rule__DimensionCommand__DimensionAssignment_1();
@@ -5922,14 +6295,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateObstacle__Group_0__0"
-    // InternalDomainmodel.g:1933:1: rule__CreateObstacle__Group_0__0 : rule__CreateObstacle__Group_0__0__Impl rule__CreateObstacle__Group_0__1 ;
+    // InternalDomainmodel.g:2038:1: rule__CreateObstacle__Group_0__0 : rule__CreateObstacle__Group_0__0__Impl rule__CreateObstacle__Group_0__1 ;
     public final void rule__CreateObstacle__Group_0__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1937:1: ( rule__CreateObstacle__Group_0__0__Impl rule__CreateObstacle__Group_0__1 )
-            // InternalDomainmodel.g:1938:2: rule__CreateObstacle__Group_0__0__Impl rule__CreateObstacle__Group_0__1
+            // InternalDomainmodel.g:2042:1: ( rule__CreateObstacle__Group_0__0__Impl rule__CreateObstacle__Group_0__1 )
+            // InternalDomainmodel.g:2043:2: rule__CreateObstacle__Group_0__0__Impl rule__CreateObstacle__Group_0__1
             {
             pushFollow(FOLLOW_6);
             rule__CreateObstacle__Group_0__0__Impl();
@@ -5960,20 +6333,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateObstacle__Group_0__0__Impl"
-    // InternalDomainmodel.g:1945:1: rule__CreateObstacle__Group_0__0__Impl : ( 'create obstacle' ) ;
+    // InternalDomainmodel.g:2050:1: rule__CreateObstacle__Group_0__0__Impl : ( 'create obstacle' ) ;
     public final void rule__CreateObstacle__Group_0__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1949:1: ( ( 'create obstacle' ) )
-            // InternalDomainmodel.g:1950:1: ( 'create obstacle' )
+            // InternalDomainmodel.g:2054:1: ( ( 'create obstacle' ) )
+            // InternalDomainmodel.g:2055:1: ( 'create obstacle' )
             {
-            // InternalDomainmodel.g:1950:1: ( 'create obstacle' )
-            // InternalDomainmodel.g:1951:2: 'create obstacle'
+            // InternalDomainmodel.g:2055:1: ( 'create obstacle' )
+            // InternalDomainmodel.g:2056:2: 'create obstacle'
             {
              before(grammarAccess.getCreateObstacleAccess().getCreateObstacleKeyword_0_0()); 
-            match(input,30,FOLLOW_2); 
+            match(input,32,FOLLOW_2); 
              after(grammarAccess.getCreateObstacleAccess().getCreateObstacleKeyword_0_0()); 
 
             }
@@ -5997,14 +6370,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateObstacle__Group_0__1"
-    // InternalDomainmodel.g:1960:1: rule__CreateObstacle__Group_0__1 : rule__CreateObstacle__Group_0__1__Impl rule__CreateObstacle__Group_0__2 ;
+    // InternalDomainmodel.g:2065:1: rule__CreateObstacle__Group_0__1 : rule__CreateObstacle__Group_0__1__Impl rule__CreateObstacle__Group_0__2 ;
     public final void rule__CreateObstacle__Group_0__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1964:1: ( rule__CreateObstacle__Group_0__1__Impl rule__CreateObstacle__Group_0__2 )
-            // InternalDomainmodel.g:1965:2: rule__CreateObstacle__Group_0__1__Impl rule__CreateObstacle__Group_0__2
+            // InternalDomainmodel.g:2069:1: ( rule__CreateObstacle__Group_0__1__Impl rule__CreateObstacle__Group_0__2 )
+            // InternalDomainmodel.g:2070:2: rule__CreateObstacle__Group_0__1__Impl rule__CreateObstacle__Group_0__2
             {
             pushFollow(FOLLOW_7);
             rule__CreateObstacle__Group_0__1__Impl();
@@ -6035,21 +6408,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateObstacle__Group_0__1__Impl"
-    // InternalDomainmodel.g:1972:1: rule__CreateObstacle__Group_0__1__Impl : ( ( rule__CreateObstacle__NameAssignment_0_1 ) ) ;
+    // InternalDomainmodel.g:2077:1: rule__CreateObstacle__Group_0__1__Impl : ( ( rule__CreateObstacle__NameAssignment_0_1 ) ) ;
     public final void rule__CreateObstacle__Group_0__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1976:1: ( ( ( rule__CreateObstacle__NameAssignment_0_1 ) ) )
-            // InternalDomainmodel.g:1977:1: ( ( rule__CreateObstacle__NameAssignment_0_1 ) )
+            // InternalDomainmodel.g:2081:1: ( ( ( rule__CreateObstacle__NameAssignment_0_1 ) ) )
+            // InternalDomainmodel.g:2082:1: ( ( rule__CreateObstacle__NameAssignment_0_1 ) )
             {
-            // InternalDomainmodel.g:1977:1: ( ( rule__CreateObstacle__NameAssignment_0_1 ) )
-            // InternalDomainmodel.g:1978:2: ( rule__CreateObstacle__NameAssignment_0_1 )
+            // InternalDomainmodel.g:2082:1: ( ( rule__CreateObstacle__NameAssignment_0_1 ) )
+            // InternalDomainmodel.g:2083:2: ( rule__CreateObstacle__NameAssignment_0_1 )
             {
              before(grammarAccess.getCreateObstacleAccess().getNameAssignment_0_1()); 
-            // InternalDomainmodel.g:1979:2: ( rule__CreateObstacle__NameAssignment_0_1 )
-            // InternalDomainmodel.g:1979:3: rule__CreateObstacle__NameAssignment_0_1
+            // InternalDomainmodel.g:2084:2: ( rule__CreateObstacle__NameAssignment_0_1 )
+            // InternalDomainmodel.g:2084:3: rule__CreateObstacle__NameAssignment_0_1
             {
             pushFollow(FOLLOW_2);
             rule__CreateObstacle__NameAssignment_0_1();
@@ -6082,14 +6455,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateObstacle__Group_0__2"
-    // InternalDomainmodel.g:1987:1: rule__CreateObstacle__Group_0__2 : rule__CreateObstacle__Group_0__2__Impl rule__CreateObstacle__Group_0__3 ;
+    // InternalDomainmodel.g:2092:1: rule__CreateObstacle__Group_0__2 : rule__CreateObstacle__Group_0__2__Impl rule__CreateObstacle__Group_0__3 ;
     public final void rule__CreateObstacle__Group_0__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:1991:1: ( rule__CreateObstacle__Group_0__2__Impl rule__CreateObstacle__Group_0__3 )
-            // InternalDomainmodel.g:1992:2: rule__CreateObstacle__Group_0__2__Impl rule__CreateObstacle__Group_0__3
+            // InternalDomainmodel.g:2096:1: ( rule__CreateObstacle__Group_0__2__Impl rule__CreateObstacle__Group_0__3 )
+            // InternalDomainmodel.g:2097:2: rule__CreateObstacle__Group_0__2__Impl rule__CreateObstacle__Group_0__3
             {
             pushFollow(FOLLOW_7);
             rule__CreateObstacle__Group_0__2__Impl();
@@ -6120,20 +6493,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateObstacle__Group_0__2__Impl"
-    // InternalDomainmodel.g:1999:1: rule__CreateObstacle__Group_0__2__Impl : ( '(' ) ;
+    // InternalDomainmodel.g:2104:1: rule__CreateObstacle__Group_0__2__Impl : ( '(' ) ;
     public final void rule__CreateObstacle__Group_0__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2003:1: ( ( '(' ) )
-            // InternalDomainmodel.g:2004:1: ( '(' )
+            // InternalDomainmodel.g:2108:1: ( ( '(' ) )
+            // InternalDomainmodel.g:2109:1: ( '(' )
             {
-            // InternalDomainmodel.g:2004:1: ( '(' )
-            // InternalDomainmodel.g:2005:2: '('
+            // InternalDomainmodel.g:2109:1: ( '(' )
+            // InternalDomainmodel.g:2110:2: '('
             {
              before(grammarAccess.getCreateObstacleAccess().getLeftParenthesisKeyword_0_2()); 
-            match(input,15,FOLLOW_2); 
+            match(input,17,FOLLOW_2); 
              after(grammarAccess.getCreateObstacleAccess().getLeftParenthesisKeyword_0_2()); 
 
             }
@@ -6157,14 +6530,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateObstacle__Group_0__3"
-    // InternalDomainmodel.g:2014:1: rule__CreateObstacle__Group_0__3 : rule__CreateObstacle__Group_0__3__Impl rule__CreateObstacle__Group_0__4 ;
+    // InternalDomainmodel.g:2119:1: rule__CreateObstacle__Group_0__3 : rule__CreateObstacle__Group_0__3__Impl rule__CreateObstacle__Group_0__4 ;
     public final void rule__CreateObstacle__Group_0__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2018:1: ( rule__CreateObstacle__Group_0__3__Impl rule__CreateObstacle__Group_0__4 )
-            // InternalDomainmodel.g:2019:2: rule__CreateObstacle__Group_0__3__Impl rule__CreateObstacle__Group_0__4
+            // InternalDomainmodel.g:2123:1: ( rule__CreateObstacle__Group_0__3__Impl rule__CreateObstacle__Group_0__4 )
+            // InternalDomainmodel.g:2124:2: rule__CreateObstacle__Group_0__3__Impl rule__CreateObstacle__Group_0__4
             {
             pushFollow(FOLLOW_5);
             rule__CreateObstacle__Group_0__3__Impl();
@@ -6195,24 +6568,24 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateObstacle__Group_0__3__Impl"
-    // InternalDomainmodel.g:2026:1: rule__CreateObstacle__Group_0__3__Impl : ( ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 ) ) ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 )* ) ) ;
+    // InternalDomainmodel.g:2131:1: rule__CreateObstacle__Group_0__3__Impl : ( ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 ) ) ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 )* ) ) ;
     public final void rule__CreateObstacle__Group_0__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2030:1: ( ( ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 ) ) ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 )* ) ) )
-            // InternalDomainmodel.g:2031:1: ( ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 ) ) ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 )* ) )
+            // InternalDomainmodel.g:2135:1: ( ( ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 ) ) ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 )* ) ) )
+            // InternalDomainmodel.g:2136:1: ( ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 ) ) ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 )* ) )
             {
-            // InternalDomainmodel.g:2031:1: ( ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 ) ) ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 )* ) )
-            // InternalDomainmodel.g:2032:2: ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 ) ) ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 )* )
+            // InternalDomainmodel.g:2136:1: ( ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 ) ) ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 )* ) )
+            // InternalDomainmodel.g:2137:2: ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 ) ) ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 )* )
             {
-            // InternalDomainmodel.g:2032:2: ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 ) )
-            // InternalDomainmodel.g:2033:3: ( rule__CreateObstacle__CoordinatesAssignment_0_3 )
+            // InternalDomainmodel.g:2137:2: ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 ) )
+            // InternalDomainmodel.g:2138:3: ( rule__CreateObstacle__CoordinatesAssignment_0_3 )
             {
              before(grammarAccess.getCreateObstacleAccess().getCoordinatesAssignment_0_3()); 
-            // InternalDomainmodel.g:2034:3: ( rule__CreateObstacle__CoordinatesAssignment_0_3 )
-            // InternalDomainmodel.g:2034:4: rule__CreateObstacle__CoordinatesAssignment_0_3
+            // InternalDomainmodel.g:2139:3: ( rule__CreateObstacle__CoordinatesAssignment_0_3 )
+            // InternalDomainmodel.g:2139:4: rule__CreateObstacle__CoordinatesAssignment_0_3
             {
             pushFollow(FOLLOW_14);
             rule__CreateObstacle__CoordinatesAssignment_0_3();
@@ -6226,24 +6599,24 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
             }
 
-            // InternalDomainmodel.g:2037:2: ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 )* )
-            // InternalDomainmodel.g:2038:3: ( rule__CreateObstacle__CoordinatesAssignment_0_3 )*
+            // InternalDomainmodel.g:2142:2: ( ( rule__CreateObstacle__CoordinatesAssignment_0_3 )* )
+            // InternalDomainmodel.g:2143:3: ( rule__CreateObstacle__CoordinatesAssignment_0_3 )*
             {
              before(grammarAccess.getCreateObstacleAccess().getCoordinatesAssignment_0_3()); 
-            // InternalDomainmodel.g:2039:3: ( rule__CreateObstacle__CoordinatesAssignment_0_3 )*
-            loop15:
+            // InternalDomainmodel.g:2144:3: ( rule__CreateObstacle__CoordinatesAssignment_0_3 )*
+            loop17:
             do {
-                int alt15=2;
-                int LA15_0 = input.LA(1);
+                int alt17=2;
+                int LA17_0 = input.LA(1);
 
-                if ( (LA15_0==15) ) {
-                    alt15=1;
+                if ( (LA17_0==17) ) {
+                    alt17=1;
                 }
 
 
-                switch (alt15) {
+                switch (alt17) {
             	case 1 :
-            	    // InternalDomainmodel.g:2039:4: rule__CreateObstacle__CoordinatesAssignment_0_3
+            	    // InternalDomainmodel.g:2144:4: rule__CreateObstacle__CoordinatesAssignment_0_3
             	    {
             	    pushFollow(FOLLOW_14);
             	    rule__CreateObstacle__CoordinatesAssignment_0_3();
@@ -6255,7 +6628,7 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
             	    break;
 
             	default :
-            	    break loop15;
+            	    break loop17;
                 }
             } while (true);
 
@@ -6285,14 +6658,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateObstacle__Group_0__4"
-    // InternalDomainmodel.g:2048:1: rule__CreateObstacle__Group_0__4 : rule__CreateObstacle__Group_0__4__Impl ;
+    // InternalDomainmodel.g:2153:1: rule__CreateObstacle__Group_0__4 : rule__CreateObstacle__Group_0__4__Impl ;
     public final void rule__CreateObstacle__Group_0__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2052:1: ( rule__CreateObstacle__Group_0__4__Impl )
-            // InternalDomainmodel.g:2053:2: rule__CreateObstacle__Group_0__4__Impl
+            // InternalDomainmodel.g:2157:1: ( rule__CreateObstacle__Group_0__4__Impl )
+            // InternalDomainmodel.g:2158:2: rule__CreateObstacle__Group_0__4__Impl
             {
             pushFollow(FOLLOW_2);
             rule__CreateObstacle__Group_0__4__Impl();
@@ -6318,20 +6691,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateObstacle__Group_0__4__Impl"
-    // InternalDomainmodel.g:2059:1: rule__CreateObstacle__Group_0__4__Impl : ( ')' ) ;
+    // InternalDomainmodel.g:2164:1: rule__CreateObstacle__Group_0__4__Impl : ( ')' ) ;
     public final void rule__CreateObstacle__Group_0__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2063:1: ( ( ')' ) )
-            // InternalDomainmodel.g:2064:1: ( ')' )
+            // InternalDomainmodel.g:2168:1: ( ( ')' ) )
+            // InternalDomainmodel.g:2169:1: ( ')' )
             {
-            // InternalDomainmodel.g:2064:1: ( ')' )
-            // InternalDomainmodel.g:2065:2: ')'
+            // InternalDomainmodel.g:2169:1: ( ')' )
+            // InternalDomainmodel.g:2170:2: ')'
             {
              before(grammarAccess.getCreateObstacleAccess().getRightParenthesisKeyword_0_4()); 
-            match(input,16,FOLLOW_2); 
+            match(input,18,FOLLOW_2); 
              after(grammarAccess.getCreateObstacleAccess().getRightParenthesisKeyword_0_4()); 
 
             }
@@ -6355,14 +6728,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateObstacle__Group_1__0"
-    // InternalDomainmodel.g:2075:1: rule__CreateObstacle__Group_1__0 : rule__CreateObstacle__Group_1__0__Impl rule__CreateObstacle__Group_1__1 ;
+    // InternalDomainmodel.g:2180:1: rule__CreateObstacle__Group_1__0 : rule__CreateObstacle__Group_1__0__Impl rule__CreateObstacle__Group_1__1 ;
     public final void rule__CreateObstacle__Group_1__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2079:1: ( rule__CreateObstacle__Group_1__0__Impl rule__CreateObstacle__Group_1__1 )
-            // InternalDomainmodel.g:2080:2: rule__CreateObstacle__Group_1__0__Impl rule__CreateObstacle__Group_1__1
+            // InternalDomainmodel.g:2184:1: ( rule__CreateObstacle__Group_1__0__Impl rule__CreateObstacle__Group_1__1 )
+            // InternalDomainmodel.g:2185:2: rule__CreateObstacle__Group_1__0__Impl rule__CreateObstacle__Group_1__1
             {
             pushFollow(FOLLOW_6);
             rule__CreateObstacle__Group_1__0__Impl();
@@ -6393,20 +6766,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateObstacle__Group_1__0__Impl"
-    // InternalDomainmodel.g:2087:1: rule__CreateObstacle__Group_1__0__Impl : ( 'create obstacle' ) ;
+    // InternalDomainmodel.g:2192:1: rule__CreateObstacle__Group_1__0__Impl : ( 'create obstacle' ) ;
     public final void rule__CreateObstacle__Group_1__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2091:1: ( ( 'create obstacle' ) )
-            // InternalDomainmodel.g:2092:1: ( 'create obstacle' )
+            // InternalDomainmodel.g:2196:1: ( ( 'create obstacle' ) )
+            // InternalDomainmodel.g:2197:1: ( 'create obstacle' )
             {
-            // InternalDomainmodel.g:2092:1: ( 'create obstacle' )
-            // InternalDomainmodel.g:2093:2: 'create obstacle'
+            // InternalDomainmodel.g:2197:1: ( 'create obstacle' )
+            // InternalDomainmodel.g:2198:2: 'create obstacle'
             {
              before(grammarAccess.getCreateObstacleAccess().getCreateObstacleKeyword_1_0()); 
-            match(input,30,FOLLOW_2); 
+            match(input,32,FOLLOW_2); 
              after(grammarAccess.getCreateObstacleAccess().getCreateObstacleKeyword_1_0()); 
 
             }
@@ -6430,14 +6803,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateObstacle__Group_1__1"
-    // InternalDomainmodel.g:2102:1: rule__CreateObstacle__Group_1__1 : rule__CreateObstacle__Group_1__1__Impl rule__CreateObstacle__Group_1__2 ;
+    // InternalDomainmodel.g:2207:1: rule__CreateObstacle__Group_1__1 : rule__CreateObstacle__Group_1__1__Impl rule__CreateObstacle__Group_1__2 ;
     public final void rule__CreateObstacle__Group_1__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2106:1: ( rule__CreateObstacle__Group_1__1__Impl rule__CreateObstacle__Group_1__2 )
-            // InternalDomainmodel.g:2107:2: rule__CreateObstacle__Group_1__1__Impl rule__CreateObstacle__Group_1__2
+            // InternalDomainmodel.g:2211:1: ( rule__CreateObstacle__Group_1__1__Impl rule__CreateObstacle__Group_1__2 )
+            // InternalDomainmodel.g:2212:2: rule__CreateObstacle__Group_1__1__Impl rule__CreateObstacle__Group_1__2
             {
             pushFollow(FOLLOW_15);
             rule__CreateObstacle__Group_1__1__Impl();
@@ -6468,21 +6841,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateObstacle__Group_1__1__Impl"
-    // InternalDomainmodel.g:2114:1: rule__CreateObstacle__Group_1__1__Impl : ( ( rule__CreateObstacle__NameAssignment_1_1 ) ) ;
+    // InternalDomainmodel.g:2219:1: rule__CreateObstacle__Group_1__1__Impl : ( ( rule__CreateObstacle__NameAssignment_1_1 ) ) ;
     public final void rule__CreateObstacle__Group_1__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2118:1: ( ( ( rule__CreateObstacle__NameAssignment_1_1 ) ) )
-            // InternalDomainmodel.g:2119:1: ( ( rule__CreateObstacle__NameAssignment_1_1 ) )
+            // InternalDomainmodel.g:2223:1: ( ( ( rule__CreateObstacle__NameAssignment_1_1 ) ) )
+            // InternalDomainmodel.g:2224:1: ( ( rule__CreateObstacle__NameAssignment_1_1 ) )
             {
-            // InternalDomainmodel.g:2119:1: ( ( rule__CreateObstacle__NameAssignment_1_1 ) )
-            // InternalDomainmodel.g:2120:2: ( rule__CreateObstacle__NameAssignment_1_1 )
+            // InternalDomainmodel.g:2224:1: ( ( rule__CreateObstacle__NameAssignment_1_1 ) )
+            // InternalDomainmodel.g:2225:2: ( rule__CreateObstacle__NameAssignment_1_1 )
             {
              before(grammarAccess.getCreateObstacleAccess().getNameAssignment_1_1()); 
-            // InternalDomainmodel.g:2121:2: ( rule__CreateObstacle__NameAssignment_1_1 )
-            // InternalDomainmodel.g:2121:3: rule__CreateObstacle__NameAssignment_1_1
+            // InternalDomainmodel.g:2226:2: ( rule__CreateObstacle__NameAssignment_1_1 )
+            // InternalDomainmodel.g:2226:3: rule__CreateObstacle__NameAssignment_1_1
             {
             pushFollow(FOLLOW_2);
             rule__CreateObstacle__NameAssignment_1_1();
@@ -6515,14 +6888,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateObstacle__Group_1__2"
-    // InternalDomainmodel.g:2129:1: rule__CreateObstacle__Group_1__2 : rule__CreateObstacle__Group_1__2__Impl rule__CreateObstacle__Group_1__3 ;
+    // InternalDomainmodel.g:2234:1: rule__CreateObstacle__Group_1__2 : rule__CreateObstacle__Group_1__2__Impl rule__CreateObstacle__Group_1__3 ;
     public final void rule__CreateObstacle__Group_1__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2133:1: ( rule__CreateObstacle__Group_1__2__Impl rule__CreateObstacle__Group_1__3 )
-            // InternalDomainmodel.g:2134:2: rule__CreateObstacle__Group_1__2__Impl rule__CreateObstacle__Group_1__3
+            // InternalDomainmodel.g:2238:1: ( rule__CreateObstacle__Group_1__2__Impl rule__CreateObstacle__Group_1__3 )
+            // InternalDomainmodel.g:2239:2: rule__CreateObstacle__Group_1__2__Impl rule__CreateObstacle__Group_1__3
             {
             pushFollow(FOLLOW_11);
             rule__CreateObstacle__Group_1__2__Impl();
@@ -6553,20 +6926,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateObstacle__Group_1__2__Impl"
-    // InternalDomainmodel.g:2141:1: rule__CreateObstacle__Group_1__2__Impl : ( 'from' ) ;
+    // InternalDomainmodel.g:2246:1: rule__CreateObstacle__Group_1__2__Impl : ( 'from' ) ;
     public final void rule__CreateObstacle__Group_1__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2145:1: ( ( 'from' ) )
-            // InternalDomainmodel.g:2146:1: ( 'from' )
+            // InternalDomainmodel.g:2250:1: ( ( 'from' ) )
+            // InternalDomainmodel.g:2251:1: ( 'from' )
             {
-            // InternalDomainmodel.g:2146:1: ( 'from' )
-            // InternalDomainmodel.g:2147:2: 'from'
+            // InternalDomainmodel.g:2251:1: ( 'from' )
+            // InternalDomainmodel.g:2252:2: 'from'
             {
              before(grammarAccess.getCreateObstacleAccess().getFromKeyword_1_2()); 
-            match(input,31,FOLLOW_2); 
+            match(input,33,FOLLOW_2); 
              after(grammarAccess.getCreateObstacleAccess().getFromKeyword_1_2()); 
 
             }
@@ -6590,14 +6963,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateObstacle__Group_1__3"
-    // InternalDomainmodel.g:2156:1: rule__CreateObstacle__Group_1__3 : rule__CreateObstacle__Group_1__3__Impl ;
+    // InternalDomainmodel.g:2261:1: rule__CreateObstacle__Group_1__3 : rule__CreateObstacle__Group_1__3__Impl ;
     public final void rule__CreateObstacle__Group_1__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2160:1: ( rule__CreateObstacle__Group_1__3__Impl )
-            // InternalDomainmodel.g:2161:2: rule__CreateObstacle__Group_1__3__Impl
+            // InternalDomainmodel.g:2265:1: ( rule__CreateObstacle__Group_1__3__Impl )
+            // InternalDomainmodel.g:2266:2: rule__CreateObstacle__Group_1__3__Impl
             {
             pushFollow(FOLLOW_2);
             rule__CreateObstacle__Group_1__3__Impl();
@@ -6623,21 +6996,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateObstacle__Group_1__3__Impl"
-    // InternalDomainmodel.g:2167:1: rule__CreateObstacle__Group_1__3__Impl : ( ( rule__CreateObstacle__PathAssignment_1_3 ) ) ;
+    // InternalDomainmodel.g:2272:1: rule__CreateObstacle__Group_1__3__Impl : ( ( rule__CreateObstacle__PathAssignment_1_3 ) ) ;
     public final void rule__CreateObstacle__Group_1__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2171:1: ( ( ( rule__CreateObstacle__PathAssignment_1_3 ) ) )
-            // InternalDomainmodel.g:2172:1: ( ( rule__CreateObstacle__PathAssignment_1_3 ) )
+            // InternalDomainmodel.g:2276:1: ( ( ( rule__CreateObstacle__PathAssignment_1_3 ) ) )
+            // InternalDomainmodel.g:2277:1: ( ( rule__CreateObstacle__PathAssignment_1_3 ) )
             {
-            // InternalDomainmodel.g:2172:1: ( ( rule__CreateObstacle__PathAssignment_1_3 ) )
-            // InternalDomainmodel.g:2173:2: ( rule__CreateObstacle__PathAssignment_1_3 )
+            // InternalDomainmodel.g:2277:1: ( ( rule__CreateObstacle__PathAssignment_1_3 ) )
+            // InternalDomainmodel.g:2278:2: ( rule__CreateObstacle__PathAssignment_1_3 )
             {
              before(grammarAccess.getCreateObstacleAccess().getPathAssignment_1_3()); 
-            // InternalDomainmodel.g:2174:2: ( rule__CreateObstacle__PathAssignment_1_3 )
-            // InternalDomainmodel.g:2174:3: rule__CreateObstacle__PathAssignment_1_3
+            // InternalDomainmodel.g:2279:2: ( rule__CreateObstacle__PathAssignment_1_3 )
+            // InternalDomainmodel.g:2279:3: rule__CreateObstacle__PathAssignment_1_3
             {
             pushFollow(FOLLOW_2);
             rule__CreateObstacle__PathAssignment_1_3();
@@ -6670,14 +7043,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group__0"
-    // InternalDomainmodel.g:2183:1: rule__BuildEnvironment__Group__0 : rule__BuildEnvironment__Group__0__Impl rule__BuildEnvironment__Group__1 ;
+    // InternalDomainmodel.g:2288:1: rule__BuildEnvironment__Group__0 : rule__BuildEnvironment__Group__0__Impl rule__BuildEnvironment__Group__1 ;
     public final void rule__BuildEnvironment__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2187:1: ( rule__BuildEnvironment__Group__0__Impl rule__BuildEnvironment__Group__1 )
-            // InternalDomainmodel.g:2188:2: rule__BuildEnvironment__Group__0__Impl rule__BuildEnvironment__Group__1
+            // InternalDomainmodel.g:2292:1: ( rule__BuildEnvironment__Group__0__Impl rule__BuildEnvironment__Group__1 )
+            // InternalDomainmodel.g:2293:2: rule__BuildEnvironment__Group__0__Impl rule__BuildEnvironment__Group__1
             {
             pushFollow(FOLLOW_7);
             rule__BuildEnvironment__Group__0__Impl();
@@ -6708,20 +7081,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group__0__Impl"
-    // InternalDomainmodel.g:2195:1: rule__BuildEnvironment__Group__0__Impl : ( 'run environment' ) ;
+    // InternalDomainmodel.g:2300:1: rule__BuildEnvironment__Group__0__Impl : ( 'run environment' ) ;
     public final void rule__BuildEnvironment__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2199:1: ( ( 'run environment' ) )
-            // InternalDomainmodel.g:2200:1: ( 'run environment' )
+            // InternalDomainmodel.g:2304:1: ( ( 'run environment' ) )
+            // InternalDomainmodel.g:2305:1: ( 'run environment' )
             {
-            // InternalDomainmodel.g:2200:1: ( 'run environment' )
-            // InternalDomainmodel.g:2201:2: 'run environment'
+            // InternalDomainmodel.g:2305:1: ( 'run environment' )
+            // InternalDomainmodel.g:2306:2: 'run environment'
             {
              before(grammarAccess.getBuildEnvironmentAccess().getRunEnvironmentKeyword_0()); 
-            match(input,32,FOLLOW_2); 
+            match(input,34,FOLLOW_2); 
              after(grammarAccess.getBuildEnvironmentAccess().getRunEnvironmentKeyword_0()); 
 
             }
@@ -6745,14 +7118,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group__1"
-    // InternalDomainmodel.g:2210:1: rule__BuildEnvironment__Group__1 : rule__BuildEnvironment__Group__1__Impl rule__BuildEnvironment__Group__2 ;
+    // InternalDomainmodel.g:2315:1: rule__BuildEnvironment__Group__1 : rule__BuildEnvironment__Group__1__Impl rule__BuildEnvironment__Group__2 ;
     public final void rule__BuildEnvironment__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2214:1: ( rule__BuildEnvironment__Group__1__Impl rule__BuildEnvironment__Group__2 )
-            // InternalDomainmodel.g:2215:2: rule__BuildEnvironment__Group__1__Impl rule__BuildEnvironment__Group__2
+            // InternalDomainmodel.g:2319:1: ( rule__BuildEnvironment__Group__1__Impl rule__BuildEnvironment__Group__2 )
+            // InternalDomainmodel.g:2320:2: rule__BuildEnvironment__Group__1__Impl rule__BuildEnvironment__Group__2
             {
             pushFollow(FOLLOW_16);
             rule__BuildEnvironment__Group__1__Impl();
@@ -6783,20 +7156,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group__1__Impl"
-    // InternalDomainmodel.g:2222:1: rule__BuildEnvironment__Group__1__Impl : ( '(' ) ;
+    // InternalDomainmodel.g:2327:1: rule__BuildEnvironment__Group__1__Impl : ( '(' ) ;
     public final void rule__BuildEnvironment__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2226:1: ( ( '(' ) )
-            // InternalDomainmodel.g:2227:1: ( '(' )
+            // InternalDomainmodel.g:2331:1: ( ( '(' ) )
+            // InternalDomainmodel.g:2332:1: ( '(' )
             {
-            // InternalDomainmodel.g:2227:1: ( '(' )
-            // InternalDomainmodel.g:2228:2: '('
+            // InternalDomainmodel.g:2332:1: ( '(' )
+            // InternalDomainmodel.g:2333:2: '('
             {
              before(grammarAccess.getBuildEnvironmentAccess().getLeftParenthesisKeyword_1()); 
-            match(input,15,FOLLOW_2); 
+            match(input,17,FOLLOW_2); 
              after(grammarAccess.getBuildEnvironmentAccess().getLeftParenthesisKeyword_1()); 
 
             }
@@ -6820,14 +7193,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group__2"
-    // InternalDomainmodel.g:2237:1: rule__BuildEnvironment__Group__2 : rule__BuildEnvironment__Group__2__Impl rule__BuildEnvironment__Group__3 ;
+    // InternalDomainmodel.g:2342:1: rule__BuildEnvironment__Group__2 : rule__BuildEnvironment__Group__2__Impl rule__BuildEnvironment__Group__3 ;
     public final void rule__BuildEnvironment__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2241:1: ( rule__BuildEnvironment__Group__2__Impl rule__BuildEnvironment__Group__3 )
-            // InternalDomainmodel.g:2242:2: rule__BuildEnvironment__Group__2__Impl rule__BuildEnvironment__Group__3
+            // InternalDomainmodel.g:2346:1: ( rule__BuildEnvironment__Group__2__Impl rule__BuildEnvironment__Group__3 )
+            // InternalDomainmodel.g:2347:2: rule__BuildEnvironment__Group__2__Impl rule__BuildEnvironment__Group__3
             {
             pushFollow(FOLLOW_5);
             rule__BuildEnvironment__Group__2__Impl();
@@ -6858,21 +7231,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group__2__Impl"
-    // InternalDomainmodel.g:2249:1: rule__BuildEnvironment__Group__2__Impl : ( ( rule__BuildEnvironment__UnorderedGroup_2 ) ) ;
+    // InternalDomainmodel.g:2354:1: rule__BuildEnvironment__Group__2__Impl : ( ( rule__BuildEnvironment__UnorderedGroup_2 ) ) ;
     public final void rule__BuildEnvironment__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2253:1: ( ( ( rule__BuildEnvironment__UnorderedGroup_2 ) ) )
-            // InternalDomainmodel.g:2254:1: ( ( rule__BuildEnvironment__UnorderedGroup_2 ) )
+            // InternalDomainmodel.g:2358:1: ( ( ( rule__BuildEnvironment__UnorderedGroup_2 ) ) )
+            // InternalDomainmodel.g:2359:1: ( ( rule__BuildEnvironment__UnorderedGroup_2 ) )
             {
-            // InternalDomainmodel.g:2254:1: ( ( rule__BuildEnvironment__UnorderedGroup_2 ) )
-            // InternalDomainmodel.g:2255:2: ( rule__BuildEnvironment__UnorderedGroup_2 )
+            // InternalDomainmodel.g:2359:1: ( ( rule__BuildEnvironment__UnorderedGroup_2 ) )
+            // InternalDomainmodel.g:2360:2: ( rule__BuildEnvironment__UnorderedGroup_2 )
             {
              before(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2()); 
-            // InternalDomainmodel.g:2256:2: ( rule__BuildEnvironment__UnorderedGroup_2 )
-            // InternalDomainmodel.g:2256:3: rule__BuildEnvironment__UnorderedGroup_2
+            // InternalDomainmodel.g:2361:2: ( rule__BuildEnvironment__UnorderedGroup_2 )
+            // InternalDomainmodel.g:2361:3: rule__BuildEnvironment__UnorderedGroup_2
             {
             pushFollow(FOLLOW_2);
             rule__BuildEnvironment__UnorderedGroup_2();
@@ -6905,14 +7278,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group__3"
-    // InternalDomainmodel.g:2264:1: rule__BuildEnvironment__Group__3 : rule__BuildEnvironment__Group__3__Impl ;
+    // InternalDomainmodel.g:2369:1: rule__BuildEnvironment__Group__3 : rule__BuildEnvironment__Group__3__Impl ;
     public final void rule__BuildEnvironment__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2268:1: ( rule__BuildEnvironment__Group__3__Impl )
-            // InternalDomainmodel.g:2269:2: rule__BuildEnvironment__Group__3__Impl
+            // InternalDomainmodel.g:2373:1: ( rule__BuildEnvironment__Group__3__Impl )
+            // InternalDomainmodel.g:2374:2: rule__BuildEnvironment__Group__3__Impl
             {
             pushFollow(FOLLOW_2);
             rule__BuildEnvironment__Group__3__Impl();
@@ -6938,20 +7311,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group__3__Impl"
-    // InternalDomainmodel.g:2275:1: rule__BuildEnvironment__Group__3__Impl : ( ')' ) ;
+    // InternalDomainmodel.g:2380:1: rule__BuildEnvironment__Group__3__Impl : ( ')' ) ;
     public final void rule__BuildEnvironment__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2279:1: ( ( ')' ) )
-            // InternalDomainmodel.g:2280:1: ( ')' )
+            // InternalDomainmodel.g:2384:1: ( ( ')' ) )
+            // InternalDomainmodel.g:2385:1: ( ')' )
             {
-            // InternalDomainmodel.g:2280:1: ( ')' )
-            // InternalDomainmodel.g:2281:2: ')'
+            // InternalDomainmodel.g:2385:1: ( ')' )
+            // InternalDomainmodel.g:2386:2: ')'
             {
              before(grammarAccess.getBuildEnvironmentAccess().getRightParenthesisKeyword_3()); 
-            match(input,16,FOLLOW_2); 
+            match(input,18,FOLLOW_2); 
              after(grammarAccess.getBuildEnvironmentAccess().getRightParenthesisKeyword_3()); 
 
             }
@@ -6975,14 +7348,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_0__0"
-    // InternalDomainmodel.g:2291:1: rule__BuildEnvironment__Group_2_0__0 : rule__BuildEnvironment__Group_2_0__0__Impl rule__BuildEnvironment__Group_2_0__1 ;
+    // InternalDomainmodel.g:2396:1: rule__BuildEnvironment__Group_2_0__0 : rule__BuildEnvironment__Group_2_0__0__Impl rule__BuildEnvironment__Group_2_0__1 ;
     public final void rule__BuildEnvironment__Group_2_0__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2295:1: ( rule__BuildEnvironment__Group_2_0__0__Impl rule__BuildEnvironment__Group_2_0__1 )
-            // InternalDomainmodel.g:2296:2: rule__BuildEnvironment__Group_2_0__0__Impl rule__BuildEnvironment__Group_2_0__1
+            // InternalDomainmodel.g:2400:1: ( rule__BuildEnvironment__Group_2_0__0__Impl rule__BuildEnvironment__Group_2_0__1 )
+            // InternalDomainmodel.g:2401:2: rule__BuildEnvironment__Group_2_0__0__Impl rule__BuildEnvironment__Group_2_0__1
             {
             pushFollow(FOLLOW_17);
             rule__BuildEnvironment__Group_2_0__0__Impl();
@@ -7013,20 +7386,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_0__0__Impl"
-    // InternalDomainmodel.g:2303:1: rule__BuildEnvironment__Group_2_0__0__Impl : ( 'map' ) ;
+    // InternalDomainmodel.g:2408:1: rule__BuildEnvironment__Group_2_0__0__Impl : ( 'map' ) ;
     public final void rule__BuildEnvironment__Group_2_0__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2307:1: ( ( 'map' ) )
-            // InternalDomainmodel.g:2308:1: ( 'map' )
+            // InternalDomainmodel.g:2412:1: ( ( 'map' ) )
+            // InternalDomainmodel.g:2413:1: ( 'map' )
             {
-            // InternalDomainmodel.g:2308:1: ( 'map' )
-            // InternalDomainmodel.g:2309:2: 'map'
+            // InternalDomainmodel.g:2413:1: ( 'map' )
+            // InternalDomainmodel.g:2414:2: 'map'
             {
              before(grammarAccess.getBuildEnvironmentAccess().getMapKeyword_2_0_0()); 
-            match(input,33,FOLLOW_2); 
+            match(input,35,FOLLOW_2); 
              after(grammarAccess.getBuildEnvironmentAccess().getMapKeyword_2_0_0()); 
 
             }
@@ -7050,14 +7423,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_0__1"
-    // InternalDomainmodel.g:2318:1: rule__BuildEnvironment__Group_2_0__1 : rule__BuildEnvironment__Group_2_0__1__Impl rule__BuildEnvironment__Group_2_0__2 ;
+    // InternalDomainmodel.g:2423:1: rule__BuildEnvironment__Group_2_0__1 : rule__BuildEnvironment__Group_2_0__1__Impl rule__BuildEnvironment__Group_2_0__2 ;
     public final void rule__BuildEnvironment__Group_2_0__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2322:1: ( rule__BuildEnvironment__Group_2_0__1__Impl rule__BuildEnvironment__Group_2_0__2 )
-            // InternalDomainmodel.g:2323:2: rule__BuildEnvironment__Group_2_0__1__Impl rule__BuildEnvironment__Group_2_0__2
+            // InternalDomainmodel.g:2427:1: ( rule__BuildEnvironment__Group_2_0__1__Impl rule__BuildEnvironment__Group_2_0__2 )
+            // InternalDomainmodel.g:2428:2: rule__BuildEnvironment__Group_2_0__1__Impl rule__BuildEnvironment__Group_2_0__2
             {
             pushFollow(FOLLOW_6);
             rule__BuildEnvironment__Group_2_0__1__Impl();
@@ -7088,20 +7461,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_0__1__Impl"
-    // InternalDomainmodel.g:2330:1: rule__BuildEnvironment__Group_2_0__1__Impl : ( '=' ) ;
+    // InternalDomainmodel.g:2435:1: rule__BuildEnvironment__Group_2_0__1__Impl : ( '=' ) ;
     public final void rule__BuildEnvironment__Group_2_0__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2334:1: ( ( '=' ) )
-            // InternalDomainmodel.g:2335:1: ( '=' )
+            // InternalDomainmodel.g:2439:1: ( ( '=' ) )
+            // InternalDomainmodel.g:2440:1: ( '=' )
             {
-            // InternalDomainmodel.g:2335:1: ( '=' )
-            // InternalDomainmodel.g:2336:2: '='
+            // InternalDomainmodel.g:2440:1: ( '=' )
+            // InternalDomainmodel.g:2441:2: '='
             {
              before(grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_0_1()); 
-            match(input,34,FOLLOW_2); 
+            match(input,36,FOLLOW_2); 
              after(grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_0_1()); 
 
             }
@@ -7125,14 +7498,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_0__2"
-    // InternalDomainmodel.g:2345:1: rule__BuildEnvironment__Group_2_0__2 : rule__BuildEnvironment__Group_2_0__2__Impl ;
+    // InternalDomainmodel.g:2450:1: rule__BuildEnvironment__Group_2_0__2 : rule__BuildEnvironment__Group_2_0__2__Impl ;
     public final void rule__BuildEnvironment__Group_2_0__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2349:1: ( rule__BuildEnvironment__Group_2_0__2__Impl )
-            // InternalDomainmodel.g:2350:2: rule__BuildEnvironment__Group_2_0__2__Impl
+            // InternalDomainmodel.g:2454:1: ( rule__BuildEnvironment__Group_2_0__2__Impl )
+            // InternalDomainmodel.g:2455:2: rule__BuildEnvironment__Group_2_0__2__Impl
             {
             pushFollow(FOLLOW_2);
             rule__BuildEnvironment__Group_2_0__2__Impl();
@@ -7158,21 +7531,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_0__2__Impl"
-    // InternalDomainmodel.g:2356:1: rule__BuildEnvironment__Group_2_0__2__Impl : ( ( rule__BuildEnvironment__MapAssignment_2_0_2 ) ) ;
+    // InternalDomainmodel.g:2461:1: rule__BuildEnvironment__Group_2_0__2__Impl : ( ( rule__BuildEnvironment__MapAssignment_2_0_2 ) ) ;
     public final void rule__BuildEnvironment__Group_2_0__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2360:1: ( ( ( rule__BuildEnvironment__MapAssignment_2_0_2 ) ) )
-            // InternalDomainmodel.g:2361:1: ( ( rule__BuildEnvironment__MapAssignment_2_0_2 ) )
+            // InternalDomainmodel.g:2465:1: ( ( ( rule__BuildEnvironment__MapAssignment_2_0_2 ) ) )
+            // InternalDomainmodel.g:2466:1: ( ( rule__BuildEnvironment__MapAssignment_2_0_2 ) )
             {
-            // InternalDomainmodel.g:2361:1: ( ( rule__BuildEnvironment__MapAssignment_2_0_2 ) )
-            // InternalDomainmodel.g:2362:2: ( rule__BuildEnvironment__MapAssignment_2_0_2 )
+            // InternalDomainmodel.g:2466:1: ( ( rule__BuildEnvironment__MapAssignment_2_0_2 ) )
+            // InternalDomainmodel.g:2467:2: ( rule__BuildEnvironment__MapAssignment_2_0_2 )
             {
              before(grammarAccess.getBuildEnvironmentAccess().getMapAssignment_2_0_2()); 
-            // InternalDomainmodel.g:2363:2: ( rule__BuildEnvironment__MapAssignment_2_0_2 )
-            // InternalDomainmodel.g:2363:3: rule__BuildEnvironment__MapAssignment_2_0_2
+            // InternalDomainmodel.g:2468:2: ( rule__BuildEnvironment__MapAssignment_2_0_2 )
+            // InternalDomainmodel.g:2468:3: rule__BuildEnvironment__MapAssignment_2_0_2
             {
             pushFollow(FOLLOW_2);
             rule__BuildEnvironment__MapAssignment_2_0_2();
@@ -7205,14 +7578,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_1__0"
-    // InternalDomainmodel.g:2372:1: rule__BuildEnvironment__Group_2_1__0 : rule__BuildEnvironment__Group_2_1__0__Impl rule__BuildEnvironment__Group_2_1__1 ;
+    // InternalDomainmodel.g:2477:1: rule__BuildEnvironment__Group_2_1__0 : rule__BuildEnvironment__Group_2_1__0__Impl rule__BuildEnvironment__Group_2_1__1 ;
     public final void rule__BuildEnvironment__Group_2_1__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2376:1: ( rule__BuildEnvironment__Group_2_1__0__Impl rule__BuildEnvironment__Group_2_1__1 )
-            // InternalDomainmodel.g:2377:2: rule__BuildEnvironment__Group_2_1__0__Impl rule__BuildEnvironment__Group_2_1__1
+            // InternalDomainmodel.g:2481:1: ( rule__BuildEnvironment__Group_2_1__0__Impl rule__BuildEnvironment__Group_2_1__1 )
+            // InternalDomainmodel.g:2482:2: rule__BuildEnvironment__Group_2_1__0__Impl rule__BuildEnvironment__Group_2_1__1
             {
             pushFollow(FOLLOW_17);
             rule__BuildEnvironment__Group_2_1__0__Impl();
@@ -7243,20 +7616,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_1__0__Impl"
-    // InternalDomainmodel.g:2384:1: rule__BuildEnvironment__Group_2_1__0__Impl : ( 'obstacles' ) ;
+    // InternalDomainmodel.g:2489:1: rule__BuildEnvironment__Group_2_1__0__Impl : ( 'obstacles' ) ;
     public final void rule__BuildEnvironment__Group_2_1__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2388:1: ( ( 'obstacles' ) )
-            // InternalDomainmodel.g:2389:1: ( 'obstacles' )
+            // InternalDomainmodel.g:2493:1: ( ( 'obstacles' ) )
+            // InternalDomainmodel.g:2494:1: ( 'obstacles' )
             {
-            // InternalDomainmodel.g:2389:1: ( 'obstacles' )
-            // InternalDomainmodel.g:2390:2: 'obstacles'
+            // InternalDomainmodel.g:2494:1: ( 'obstacles' )
+            // InternalDomainmodel.g:2495:2: 'obstacles'
             {
              before(grammarAccess.getBuildEnvironmentAccess().getObstaclesKeyword_2_1_0()); 
-            match(input,35,FOLLOW_2); 
+            match(input,37,FOLLOW_2); 
              after(grammarAccess.getBuildEnvironmentAccess().getObstaclesKeyword_2_1_0()); 
 
             }
@@ -7280,14 +7653,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_1__1"
-    // InternalDomainmodel.g:2399:1: rule__BuildEnvironment__Group_2_1__1 : rule__BuildEnvironment__Group_2_1__1__Impl rule__BuildEnvironment__Group_2_1__2 ;
+    // InternalDomainmodel.g:2504:1: rule__BuildEnvironment__Group_2_1__1 : rule__BuildEnvironment__Group_2_1__1__Impl rule__BuildEnvironment__Group_2_1__2 ;
     public final void rule__BuildEnvironment__Group_2_1__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2403:1: ( rule__BuildEnvironment__Group_2_1__1__Impl rule__BuildEnvironment__Group_2_1__2 )
-            // InternalDomainmodel.g:2404:2: rule__BuildEnvironment__Group_2_1__1__Impl rule__BuildEnvironment__Group_2_1__2
+            // InternalDomainmodel.g:2508:1: ( rule__BuildEnvironment__Group_2_1__1__Impl rule__BuildEnvironment__Group_2_1__2 )
+            // InternalDomainmodel.g:2509:2: rule__BuildEnvironment__Group_2_1__1__Impl rule__BuildEnvironment__Group_2_1__2
             {
             pushFollow(FOLLOW_18);
             rule__BuildEnvironment__Group_2_1__1__Impl();
@@ -7318,20 +7691,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_1__1__Impl"
-    // InternalDomainmodel.g:2411:1: rule__BuildEnvironment__Group_2_1__1__Impl : ( '=' ) ;
+    // InternalDomainmodel.g:2516:1: rule__BuildEnvironment__Group_2_1__1__Impl : ( '=' ) ;
     public final void rule__BuildEnvironment__Group_2_1__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2415:1: ( ( '=' ) )
-            // InternalDomainmodel.g:2416:1: ( '=' )
+            // InternalDomainmodel.g:2520:1: ( ( '=' ) )
+            // InternalDomainmodel.g:2521:1: ( '=' )
             {
-            // InternalDomainmodel.g:2416:1: ( '=' )
-            // InternalDomainmodel.g:2417:2: '='
+            // InternalDomainmodel.g:2521:1: ( '=' )
+            // InternalDomainmodel.g:2522:2: '='
             {
              before(grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_1_1()); 
-            match(input,34,FOLLOW_2); 
+            match(input,36,FOLLOW_2); 
              after(grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_1_1()); 
 
             }
@@ -7355,14 +7728,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_1__2"
-    // InternalDomainmodel.g:2426:1: rule__BuildEnvironment__Group_2_1__2 : rule__BuildEnvironment__Group_2_1__2__Impl rule__BuildEnvironment__Group_2_1__3 ;
+    // InternalDomainmodel.g:2531:1: rule__BuildEnvironment__Group_2_1__2 : rule__BuildEnvironment__Group_2_1__2__Impl rule__BuildEnvironment__Group_2_1__3 ;
     public final void rule__BuildEnvironment__Group_2_1__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2430:1: ( rule__BuildEnvironment__Group_2_1__2__Impl rule__BuildEnvironment__Group_2_1__3 )
-            // InternalDomainmodel.g:2431:2: rule__BuildEnvironment__Group_2_1__2__Impl rule__BuildEnvironment__Group_2_1__3
+            // InternalDomainmodel.g:2535:1: ( rule__BuildEnvironment__Group_2_1__2__Impl rule__BuildEnvironment__Group_2_1__3 )
+            // InternalDomainmodel.g:2536:2: rule__BuildEnvironment__Group_2_1__2__Impl rule__BuildEnvironment__Group_2_1__3
             {
             pushFollow(FOLLOW_6);
             rule__BuildEnvironment__Group_2_1__2__Impl();
@@ -7393,20 +7766,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_1__2__Impl"
-    // InternalDomainmodel.g:2438:1: rule__BuildEnvironment__Group_2_1__2__Impl : ( '[' ) ;
+    // InternalDomainmodel.g:2543:1: rule__BuildEnvironment__Group_2_1__2__Impl : ( '[' ) ;
     public final void rule__BuildEnvironment__Group_2_1__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2442:1: ( ( '[' ) )
-            // InternalDomainmodel.g:2443:1: ( '[' )
+            // InternalDomainmodel.g:2547:1: ( ( '[' ) )
+            // InternalDomainmodel.g:2548:1: ( '[' )
             {
-            // InternalDomainmodel.g:2443:1: ( '[' )
-            // InternalDomainmodel.g:2444:2: '['
+            // InternalDomainmodel.g:2548:1: ( '[' )
+            // InternalDomainmodel.g:2549:2: '['
             {
              before(grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_1_2()); 
-            match(input,36,FOLLOW_2); 
+            match(input,38,FOLLOW_2); 
              after(grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_1_2()); 
 
             }
@@ -7430,14 +7803,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_1__3"
-    // InternalDomainmodel.g:2453:1: rule__BuildEnvironment__Group_2_1__3 : rule__BuildEnvironment__Group_2_1__3__Impl rule__BuildEnvironment__Group_2_1__4 ;
+    // InternalDomainmodel.g:2558:1: rule__BuildEnvironment__Group_2_1__3 : rule__BuildEnvironment__Group_2_1__3__Impl rule__BuildEnvironment__Group_2_1__4 ;
     public final void rule__BuildEnvironment__Group_2_1__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2457:1: ( rule__BuildEnvironment__Group_2_1__3__Impl rule__BuildEnvironment__Group_2_1__4 )
-            // InternalDomainmodel.g:2458:2: rule__BuildEnvironment__Group_2_1__3__Impl rule__BuildEnvironment__Group_2_1__4
+            // InternalDomainmodel.g:2562:1: ( rule__BuildEnvironment__Group_2_1__3__Impl rule__BuildEnvironment__Group_2_1__4 )
+            // InternalDomainmodel.g:2563:2: rule__BuildEnvironment__Group_2_1__3__Impl rule__BuildEnvironment__Group_2_1__4
             {
             pushFollow(FOLLOW_19);
             rule__BuildEnvironment__Group_2_1__3__Impl();
@@ -7468,21 +7841,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_1__3__Impl"
-    // InternalDomainmodel.g:2465:1: rule__BuildEnvironment__Group_2_1__3__Impl : ( ( rule__BuildEnvironment__ObstaclesAssignment_2_1_3 ) ) ;
+    // InternalDomainmodel.g:2570:1: rule__BuildEnvironment__Group_2_1__3__Impl : ( ( rule__BuildEnvironment__ObstaclesAssignment_2_1_3 ) ) ;
     public final void rule__BuildEnvironment__Group_2_1__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2469:1: ( ( ( rule__BuildEnvironment__ObstaclesAssignment_2_1_3 ) ) )
-            // InternalDomainmodel.g:2470:1: ( ( rule__BuildEnvironment__ObstaclesAssignment_2_1_3 ) )
+            // InternalDomainmodel.g:2574:1: ( ( ( rule__BuildEnvironment__ObstaclesAssignment_2_1_3 ) ) )
+            // InternalDomainmodel.g:2575:1: ( ( rule__BuildEnvironment__ObstaclesAssignment_2_1_3 ) )
             {
-            // InternalDomainmodel.g:2470:1: ( ( rule__BuildEnvironment__ObstaclesAssignment_2_1_3 ) )
-            // InternalDomainmodel.g:2471:2: ( rule__BuildEnvironment__ObstaclesAssignment_2_1_3 )
+            // InternalDomainmodel.g:2575:1: ( ( rule__BuildEnvironment__ObstaclesAssignment_2_1_3 ) )
+            // InternalDomainmodel.g:2576:2: ( rule__BuildEnvironment__ObstaclesAssignment_2_1_3 )
             {
              before(grammarAccess.getBuildEnvironmentAccess().getObstaclesAssignment_2_1_3()); 
-            // InternalDomainmodel.g:2472:2: ( rule__BuildEnvironment__ObstaclesAssignment_2_1_3 )
-            // InternalDomainmodel.g:2472:3: rule__BuildEnvironment__ObstaclesAssignment_2_1_3
+            // InternalDomainmodel.g:2577:2: ( rule__BuildEnvironment__ObstaclesAssignment_2_1_3 )
+            // InternalDomainmodel.g:2577:3: rule__BuildEnvironment__ObstaclesAssignment_2_1_3
             {
             pushFollow(FOLLOW_2);
             rule__BuildEnvironment__ObstaclesAssignment_2_1_3();
@@ -7515,14 +7888,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_1__4"
-    // InternalDomainmodel.g:2480:1: rule__BuildEnvironment__Group_2_1__4 : rule__BuildEnvironment__Group_2_1__4__Impl rule__BuildEnvironment__Group_2_1__5 ;
+    // InternalDomainmodel.g:2585:1: rule__BuildEnvironment__Group_2_1__4 : rule__BuildEnvironment__Group_2_1__4__Impl rule__BuildEnvironment__Group_2_1__5 ;
     public final void rule__BuildEnvironment__Group_2_1__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2484:1: ( rule__BuildEnvironment__Group_2_1__4__Impl rule__BuildEnvironment__Group_2_1__5 )
-            // InternalDomainmodel.g:2485:2: rule__BuildEnvironment__Group_2_1__4__Impl rule__BuildEnvironment__Group_2_1__5
+            // InternalDomainmodel.g:2589:1: ( rule__BuildEnvironment__Group_2_1__4__Impl rule__BuildEnvironment__Group_2_1__5 )
+            // InternalDomainmodel.g:2590:2: rule__BuildEnvironment__Group_2_1__4__Impl rule__BuildEnvironment__Group_2_1__5
             {
             pushFollow(FOLLOW_19);
             rule__BuildEnvironment__Group_2_1__4__Impl();
@@ -7553,33 +7926,33 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_1__4__Impl"
-    // InternalDomainmodel.g:2492:1: rule__BuildEnvironment__Group_2_1__4__Impl : ( ( rule__BuildEnvironment__Group_2_1_4__0 )* ) ;
+    // InternalDomainmodel.g:2597:1: rule__BuildEnvironment__Group_2_1__4__Impl : ( ( rule__BuildEnvironment__Group_2_1_4__0 )* ) ;
     public final void rule__BuildEnvironment__Group_2_1__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2496:1: ( ( ( rule__BuildEnvironment__Group_2_1_4__0 )* ) )
-            // InternalDomainmodel.g:2497:1: ( ( rule__BuildEnvironment__Group_2_1_4__0 )* )
+            // InternalDomainmodel.g:2601:1: ( ( ( rule__BuildEnvironment__Group_2_1_4__0 )* ) )
+            // InternalDomainmodel.g:2602:1: ( ( rule__BuildEnvironment__Group_2_1_4__0 )* )
             {
-            // InternalDomainmodel.g:2497:1: ( ( rule__BuildEnvironment__Group_2_1_4__0 )* )
-            // InternalDomainmodel.g:2498:2: ( rule__BuildEnvironment__Group_2_1_4__0 )*
+            // InternalDomainmodel.g:2602:1: ( ( rule__BuildEnvironment__Group_2_1_4__0 )* )
+            // InternalDomainmodel.g:2603:2: ( rule__BuildEnvironment__Group_2_1_4__0 )*
             {
              before(grammarAccess.getBuildEnvironmentAccess().getGroup_2_1_4()); 
-            // InternalDomainmodel.g:2499:2: ( rule__BuildEnvironment__Group_2_1_4__0 )*
-            loop16:
+            // InternalDomainmodel.g:2604:2: ( rule__BuildEnvironment__Group_2_1_4__0 )*
+            loop18:
             do {
-                int alt16=2;
-                int LA16_0 = input.LA(1);
+                int alt18=2;
+                int LA18_0 = input.LA(1);
 
-                if ( (LA16_0==38) ) {
-                    alt16=1;
+                if ( (LA18_0==40) ) {
+                    alt18=1;
                 }
 
 
-                switch (alt16) {
+                switch (alt18) {
             	case 1 :
-            	    // InternalDomainmodel.g:2499:3: rule__BuildEnvironment__Group_2_1_4__0
+            	    // InternalDomainmodel.g:2604:3: rule__BuildEnvironment__Group_2_1_4__0
             	    {
             	    pushFollow(FOLLOW_20);
             	    rule__BuildEnvironment__Group_2_1_4__0();
@@ -7591,7 +7964,7 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
             	    break;
 
             	default :
-            	    break loop16;
+            	    break loop18;
                 }
             } while (true);
 
@@ -7618,14 +7991,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_1__5"
-    // InternalDomainmodel.g:2507:1: rule__BuildEnvironment__Group_2_1__5 : rule__BuildEnvironment__Group_2_1__5__Impl ;
+    // InternalDomainmodel.g:2612:1: rule__BuildEnvironment__Group_2_1__5 : rule__BuildEnvironment__Group_2_1__5__Impl ;
     public final void rule__BuildEnvironment__Group_2_1__5() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2511:1: ( rule__BuildEnvironment__Group_2_1__5__Impl )
-            // InternalDomainmodel.g:2512:2: rule__BuildEnvironment__Group_2_1__5__Impl
+            // InternalDomainmodel.g:2616:1: ( rule__BuildEnvironment__Group_2_1__5__Impl )
+            // InternalDomainmodel.g:2617:2: rule__BuildEnvironment__Group_2_1__5__Impl
             {
             pushFollow(FOLLOW_2);
             rule__BuildEnvironment__Group_2_1__5__Impl();
@@ -7651,20 +8024,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_1__5__Impl"
-    // InternalDomainmodel.g:2518:1: rule__BuildEnvironment__Group_2_1__5__Impl : ( ']' ) ;
+    // InternalDomainmodel.g:2623:1: rule__BuildEnvironment__Group_2_1__5__Impl : ( ']' ) ;
     public final void rule__BuildEnvironment__Group_2_1__5__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2522:1: ( ( ']' ) )
-            // InternalDomainmodel.g:2523:1: ( ']' )
+            // InternalDomainmodel.g:2627:1: ( ( ']' ) )
+            // InternalDomainmodel.g:2628:1: ( ']' )
             {
-            // InternalDomainmodel.g:2523:1: ( ']' )
-            // InternalDomainmodel.g:2524:2: ']'
+            // InternalDomainmodel.g:2628:1: ( ']' )
+            // InternalDomainmodel.g:2629:2: ']'
             {
              before(grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_1_5()); 
-            match(input,37,FOLLOW_2); 
+            match(input,39,FOLLOW_2); 
              after(grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_1_5()); 
 
             }
@@ -7688,14 +8061,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_1_4__0"
-    // InternalDomainmodel.g:2534:1: rule__BuildEnvironment__Group_2_1_4__0 : rule__BuildEnvironment__Group_2_1_4__0__Impl rule__BuildEnvironment__Group_2_1_4__1 ;
+    // InternalDomainmodel.g:2639:1: rule__BuildEnvironment__Group_2_1_4__0 : rule__BuildEnvironment__Group_2_1_4__0__Impl rule__BuildEnvironment__Group_2_1_4__1 ;
     public final void rule__BuildEnvironment__Group_2_1_4__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2538:1: ( rule__BuildEnvironment__Group_2_1_4__0__Impl rule__BuildEnvironment__Group_2_1_4__1 )
-            // InternalDomainmodel.g:2539:2: rule__BuildEnvironment__Group_2_1_4__0__Impl rule__BuildEnvironment__Group_2_1_4__1
+            // InternalDomainmodel.g:2643:1: ( rule__BuildEnvironment__Group_2_1_4__0__Impl rule__BuildEnvironment__Group_2_1_4__1 )
+            // InternalDomainmodel.g:2644:2: rule__BuildEnvironment__Group_2_1_4__0__Impl rule__BuildEnvironment__Group_2_1_4__1
             {
             pushFollow(FOLLOW_6);
             rule__BuildEnvironment__Group_2_1_4__0__Impl();
@@ -7726,20 +8099,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_1_4__0__Impl"
-    // InternalDomainmodel.g:2546:1: rule__BuildEnvironment__Group_2_1_4__0__Impl : ( ',' ) ;
+    // InternalDomainmodel.g:2651:1: rule__BuildEnvironment__Group_2_1_4__0__Impl : ( ',' ) ;
     public final void rule__BuildEnvironment__Group_2_1_4__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2550:1: ( ( ',' ) )
-            // InternalDomainmodel.g:2551:1: ( ',' )
+            // InternalDomainmodel.g:2655:1: ( ( ',' ) )
+            // InternalDomainmodel.g:2656:1: ( ',' )
             {
-            // InternalDomainmodel.g:2551:1: ( ',' )
-            // InternalDomainmodel.g:2552:2: ','
+            // InternalDomainmodel.g:2656:1: ( ',' )
+            // InternalDomainmodel.g:2657:2: ','
             {
              before(grammarAccess.getBuildEnvironmentAccess().getCommaKeyword_2_1_4_0()); 
-            match(input,38,FOLLOW_2); 
+            match(input,40,FOLLOW_2); 
              after(grammarAccess.getBuildEnvironmentAccess().getCommaKeyword_2_1_4_0()); 
 
             }
@@ -7763,14 +8136,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_1_4__1"
-    // InternalDomainmodel.g:2561:1: rule__BuildEnvironment__Group_2_1_4__1 : rule__BuildEnvironment__Group_2_1_4__1__Impl ;
+    // InternalDomainmodel.g:2666:1: rule__BuildEnvironment__Group_2_1_4__1 : rule__BuildEnvironment__Group_2_1_4__1__Impl ;
     public final void rule__BuildEnvironment__Group_2_1_4__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2565:1: ( rule__BuildEnvironment__Group_2_1_4__1__Impl )
-            // InternalDomainmodel.g:2566:2: rule__BuildEnvironment__Group_2_1_4__1__Impl
+            // InternalDomainmodel.g:2670:1: ( rule__BuildEnvironment__Group_2_1_4__1__Impl )
+            // InternalDomainmodel.g:2671:2: rule__BuildEnvironment__Group_2_1_4__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__BuildEnvironment__Group_2_1_4__1__Impl();
@@ -7796,21 +8169,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_1_4__1__Impl"
-    // InternalDomainmodel.g:2572:1: rule__BuildEnvironment__Group_2_1_4__1__Impl : ( ( rule__BuildEnvironment__ObstaclesAssignment_2_1_4_1 ) ) ;
+    // InternalDomainmodel.g:2677:1: rule__BuildEnvironment__Group_2_1_4__1__Impl : ( ( rule__BuildEnvironment__ObstaclesAssignment_2_1_4_1 ) ) ;
     public final void rule__BuildEnvironment__Group_2_1_4__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2576:1: ( ( ( rule__BuildEnvironment__ObstaclesAssignment_2_1_4_1 ) ) )
-            // InternalDomainmodel.g:2577:1: ( ( rule__BuildEnvironment__ObstaclesAssignment_2_1_4_1 ) )
+            // InternalDomainmodel.g:2681:1: ( ( ( rule__BuildEnvironment__ObstaclesAssignment_2_1_4_1 ) ) )
+            // InternalDomainmodel.g:2682:1: ( ( rule__BuildEnvironment__ObstaclesAssignment_2_1_4_1 ) )
             {
-            // InternalDomainmodel.g:2577:1: ( ( rule__BuildEnvironment__ObstaclesAssignment_2_1_4_1 ) )
-            // InternalDomainmodel.g:2578:2: ( rule__BuildEnvironment__ObstaclesAssignment_2_1_4_1 )
+            // InternalDomainmodel.g:2682:1: ( ( rule__BuildEnvironment__ObstaclesAssignment_2_1_4_1 ) )
+            // InternalDomainmodel.g:2683:2: ( rule__BuildEnvironment__ObstaclesAssignment_2_1_4_1 )
             {
              before(grammarAccess.getBuildEnvironmentAccess().getObstaclesAssignment_2_1_4_1()); 
-            // InternalDomainmodel.g:2579:2: ( rule__BuildEnvironment__ObstaclesAssignment_2_1_4_1 )
-            // InternalDomainmodel.g:2579:3: rule__BuildEnvironment__ObstaclesAssignment_2_1_4_1
+            // InternalDomainmodel.g:2684:2: ( rule__BuildEnvironment__ObstaclesAssignment_2_1_4_1 )
+            // InternalDomainmodel.g:2684:3: rule__BuildEnvironment__ObstaclesAssignment_2_1_4_1
             {
             pushFollow(FOLLOW_2);
             rule__BuildEnvironment__ObstaclesAssignment_2_1_4_1();
@@ -7843,14 +8216,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_2__0"
-    // InternalDomainmodel.g:2588:1: rule__BuildEnvironment__Group_2_2__0 : rule__BuildEnvironment__Group_2_2__0__Impl rule__BuildEnvironment__Group_2_2__1 ;
+    // InternalDomainmodel.g:2693:1: rule__BuildEnvironment__Group_2_2__0 : rule__BuildEnvironment__Group_2_2__0__Impl rule__BuildEnvironment__Group_2_2__1 ;
     public final void rule__BuildEnvironment__Group_2_2__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2592:1: ( rule__BuildEnvironment__Group_2_2__0__Impl rule__BuildEnvironment__Group_2_2__1 )
-            // InternalDomainmodel.g:2593:2: rule__BuildEnvironment__Group_2_2__0__Impl rule__BuildEnvironment__Group_2_2__1
+            // InternalDomainmodel.g:2697:1: ( rule__BuildEnvironment__Group_2_2__0__Impl rule__BuildEnvironment__Group_2_2__1 )
+            // InternalDomainmodel.g:2698:2: rule__BuildEnvironment__Group_2_2__0__Impl rule__BuildEnvironment__Group_2_2__1
             {
             pushFollow(FOLLOW_17);
             rule__BuildEnvironment__Group_2_2__0__Impl();
@@ -7881,20 +8254,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_2__0__Impl"
-    // InternalDomainmodel.g:2600:1: rule__BuildEnvironment__Group_2_2__0__Impl : ( 'drones' ) ;
+    // InternalDomainmodel.g:2705:1: rule__BuildEnvironment__Group_2_2__0__Impl : ( 'drones' ) ;
     public final void rule__BuildEnvironment__Group_2_2__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2604:1: ( ( 'drones' ) )
-            // InternalDomainmodel.g:2605:1: ( 'drones' )
+            // InternalDomainmodel.g:2709:1: ( ( 'drones' ) )
+            // InternalDomainmodel.g:2710:1: ( 'drones' )
             {
-            // InternalDomainmodel.g:2605:1: ( 'drones' )
-            // InternalDomainmodel.g:2606:2: 'drones'
+            // InternalDomainmodel.g:2710:1: ( 'drones' )
+            // InternalDomainmodel.g:2711:2: 'drones'
             {
              before(grammarAccess.getBuildEnvironmentAccess().getDronesKeyword_2_2_0()); 
-            match(input,39,FOLLOW_2); 
+            match(input,41,FOLLOW_2); 
              after(grammarAccess.getBuildEnvironmentAccess().getDronesKeyword_2_2_0()); 
 
             }
@@ -7918,14 +8291,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_2__1"
-    // InternalDomainmodel.g:2615:1: rule__BuildEnvironment__Group_2_2__1 : rule__BuildEnvironment__Group_2_2__1__Impl rule__BuildEnvironment__Group_2_2__2 ;
+    // InternalDomainmodel.g:2720:1: rule__BuildEnvironment__Group_2_2__1 : rule__BuildEnvironment__Group_2_2__1__Impl rule__BuildEnvironment__Group_2_2__2 ;
     public final void rule__BuildEnvironment__Group_2_2__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2619:1: ( rule__BuildEnvironment__Group_2_2__1__Impl rule__BuildEnvironment__Group_2_2__2 )
-            // InternalDomainmodel.g:2620:2: rule__BuildEnvironment__Group_2_2__1__Impl rule__BuildEnvironment__Group_2_2__2
+            // InternalDomainmodel.g:2724:1: ( rule__BuildEnvironment__Group_2_2__1__Impl rule__BuildEnvironment__Group_2_2__2 )
+            // InternalDomainmodel.g:2725:2: rule__BuildEnvironment__Group_2_2__1__Impl rule__BuildEnvironment__Group_2_2__2
             {
             pushFollow(FOLLOW_18);
             rule__BuildEnvironment__Group_2_2__1__Impl();
@@ -7956,20 +8329,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_2__1__Impl"
-    // InternalDomainmodel.g:2627:1: rule__BuildEnvironment__Group_2_2__1__Impl : ( '=' ) ;
+    // InternalDomainmodel.g:2732:1: rule__BuildEnvironment__Group_2_2__1__Impl : ( '=' ) ;
     public final void rule__BuildEnvironment__Group_2_2__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2631:1: ( ( '=' ) )
-            // InternalDomainmodel.g:2632:1: ( '=' )
+            // InternalDomainmodel.g:2736:1: ( ( '=' ) )
+            // InternalDomainmodel.g:2737:1: ( '=' )
             {
-            // InternalDomainmodel.g:2632:1: ( '=' )
-            // InternalDomainmodel.g:2633:2: '='
+            // InternalDomainmodel.g:2737:1: ( '=' )
+            // InternalDomainmodel.g:2738:2: '='
             {
              before(grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_2_1()); 
-            match(input,34,FOLLOW_2); 
+            match(input,36,FOLLOW_2); 
              after(grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_2_1()); 
 
             }
@@ -7993,14 +8366,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_2__2"
-    // InternalDomainmodel.g:2642:1: rule__BuildEnvironment__Group_2_2__2 : rule__BuildEnvironment__Group_2_2__2__Impl rule__BuildEnvironment__Group_2_2__3 ;
+    // InternalDomainmodel.g:2747:1: rule__BuildEnvironment__Group_2_2__2 : rule__BuildEnvironment__Group_2_2__2__Impl rule__BuildEnvironment__Group_2_2__3 ;
     public final void rule__BuildEnvironment__Group_2_2__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2646:1: ( rule__BuildEnvironment__Group_2_2__2__Impl rule__BuildEnvironment__Group_2_2__3 )
-            // InternalDomainmodel.g:2647:2: rule__BuildEnvironment__Group_2_2__2__Impl rule__BuildEnvironment__Group_2_2__3
+            // InternalDomainmodel.g:2751:1: ( rule__BuildEnvironment__Group_2_2__2__Impl rule__BuildEnvironment__Group_2_2__3 )
+            // InternalDomainmodel.g:2752:2: rule__BuildEnvironment__Group_2_2__2__Impl rule__BuildEnvironment__Group_2_2__3
             {
             pushFollow(FOLLOW_6);
             rule__BuildEnvironment__Group_2_2__2__Impl();
@@ -8031,20 +8404,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_2__2__Impl"
-    // InternalDomainmodel.g:2654:1: rule__BuildEnvironment__Group_2_2__2__Impl : ( '[' ) ;
+    // InternalDomainmodel.g:2759:1: rule__BuildEnvironment__Group_2_2__2__Impl : ( '[' ) ;
     public final void rule__BuildEnvironment__Group_2_2__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2658:1: ( ( '[' ) )
-            // InternalDomainmodel.g:2659:1: ( '[' )
+            // InternalDomainmodel.g:2763:1: ( ( '[' ) )
+            // InternalDomainmodel.g:2764:1: ( '[' )
             {
-            // InternalDomainmodel.g:2659:1: ( '[' )
-            // InternalDomainmodel.g:2660:2: '['
+            // InternalDomainmodel.g:2764:1: ( '[' )
+            // InternalDomainmodel.g:2765:2: '['
             {
              before(grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_2_2()); 
-            match(input,36,FOLLOW_2); 
+            match(input,38,FOLLOW_2); 
              after(grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_2_2()); 
 
             }
@@ -8068,14 +8441,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_2__3"
-    // InternalDomainmodel.g:2669:1: rule__BuildEnvironment__Group_2_2__3 : rule__BuildEnvironment__Group_2_2__3__Impl rule__BuildEnvironment__Group_2_2__4 ;
+    // InternalDomainmodel.g:2774:1: rule__BuildEnvironment__Group_2_2__3 : rule__BuildEnvironment__Group_2_2__3__Impl rule__BuildEnvironment__Group_2_2__4 ;
     public final void rule__BuildEnvironment__Group_2_2__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2673:1: ( rule__BuildEnvironment__Group_2_2__3__Impl rule__BuildEnvironment__Group_2_2__4 )
-            // InternalDomainmodel.g:2674:2: rule__BuildEnvironment__Group_2_2__3__Impl rule__BuildEnvironment__Group_2_2__4
+            // InternalDomainmodel.g:2778:1: ( rule__BuildEnvironment__Group_2_2__3__Impl rule__BuildEnvironment__Group_2_2__4 )
+            // InternalDomainmodel.g:2779:2: rule__BuildEnvironment__Group_2_2__3__Impl rule__BuildEnvironment__Group_2_2__4
             {
             pushFollow(FOLLOW_19);
             rule__BuildEnvironment__Group_2_2__3__Impl();
@@ -8106,21 +8479,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_2__3__Impl"
-    // InternalDomainmodel.g:2681:1: rule__BuildEnvironment__Group_2_2__3__Impl : ( ( rule__BuildEnvironment__DronesAssignment_2_2_3 ) ) ;
+    // InternalDomainmodel.g:2786:1: rule__BuildEnvironment__Group_2_2__3__Impl : ( ( rule__BuildEnvironment__DronesAssignment_2_2_3 ) ) ;
     public final void rule__BuildEnvironment__Group_2_2__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2685:1: ( ( ( rule__BuildEnvironment__DronesAssignment_2_2_3 ) ) )
-            // InternalDomainmodel.g:2686:1: ( ( rule__BuildEnvironment__DronesAssignment_2_2_3 ) )
+            // InternalDomainmodel.g:2790:1: ( ( ( rule__BuildEnvironment__DronesAssignment_2_2_3 ) ) )
+            // InternalDomainmodel.g:2791:1: ( ( rule__BuildEnvironment__DronesAssignment_2_2_3 ) )
             {
-            // InternalDomainmodel.g:2686:1: ( ( rule__BuildEnvironment__DronesAssignment_2_2_3 ) )
-            // InternalDomainmodel.g:2687:2: ( rule__BuildEnvironment__DronesAssignment_2_2_3 )
+            // InternalDomainmodel.g:2791:1: ( ( rule__BuildEnvironment__DronesAssignment_2_2_3 ) )
+            // InternalDomainmodel.g:2792:2: ( rule__BuildEnvironment__DronesAssignment_2_2_3 )
             {
              before(grammarAccess.getBuildEnvironmentAccess().getDronesAssignment_2_2_3()); 
-            // InternalDomainmodel.g:2688:2: ( rule__BuildEnvironment__DronesAssignment_2_2_3 )
-            // InternalDomainmodel.g:2688:3: rule__BuildEnvironment__DronesAssignment_2_2_3
+            // InternalDomainmodel.g:2793:2: ( rule__BuildEnvironment__DronesAssignment_2_2_3 )
+            // InternalDomainmodel.g:2793:3: rule__BuildEnvironment__DronesAssignment_2_2_3
             {
             pushFollow(FOLLOW_2);
             rule__BuildEnvironment__DronesAssignment_2_2_3();
@@ -8153,14 +8526,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_2__4"
-    // InternalDomainmodel.g:2696:1: rule__BuildEnvironment__Group_2_2__4 : rule__BuildEnvironment__Group_2_2__4__Impl rule__BuildEnvironment__Group_2_2__5 ;
+    // InternalDomainmodel.g:2801:1: rule__BuildEnvironment__Group_2_2__4 : rule__BuildEnvironment__Group_2_2__4__Impl rule__BuildEnvironment__Group_2_2__5 ;
     public final void rule__BuildEnvironment__Group_2_2__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2700:1: ( rule__BuildEnvironment__Group_2_2__4__Impl rule__BuildEnvironment__Group_2_2__5 )
-            // InternalDomainmodel.g:2701:2: rule__BuildEnvironment__Group_2_2__4__Impl rule__BuildEnvironment__Group_2_2__5
+            // InternalDomainmodel.g:2805:1: ( rule__BuildEnvironment__Group_2_2__4__Impl rule__BuildEnvironment__Group_2_2__5 )
+            // InternalDomainmodel.g:2806:2: rule__BuildEnvironment__Group_2_2__4__Impl rule__BuildEnvironment__Group_2_2__5
             {
             pushFollow(FOLLOW_19);
             rule__BuildEnvironment__Group_2_2__4__Impl();
@@ -8191,33 +8564,33 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_2__4__Impl"
-    // InternalDomainmodel.g:2708:1: rule__BuildEnvironment__Group_2_2__4__Impl : ( ( rule__BuildEnvironment__Group_2_2_4__0 )* ) ;
+    // InternalDomainmodel.g:2813:1: rule__BuildEnvironment__Group_2_2__4__Impl : ( ( rule__BuildEnvironment__Group_2_2_4__0 )* ) ;
     public final void rule__BuildEnvironment__Group_2_2__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2712:1: ( ( ( rule__BuildEnvironment__Group_2_2_4__0 )* ) )
-            // InternalDomainmodel.g:2713:1: ( ( rule__BuildEnvironment__Group_2_2_4__0 )* )
+            // InternalDomainmodel.g:2817:1: ( ( ( rule__BuildEnvironment__Group_2_2_4__0 )* ) )
+            // InternalDomainmodel.g:2818:1: ( ( rule__BuildEnvironment__Group_2_2_4__0 )* )
             {
-            // InternalDomainmodel.g:2713:1: ( ( rule__BuildEnvironment__Group_2_2_4__0 )* )
-            // InternalDomainmodel.g:2714:2: ( rule__BuildEnvironment__Group_2_2_4__0 )*
+            // InternalDomainmodel.g:2818:1: ( ( rule__BuildEnvironment__Group_2_2_4__0 )* )
+            // InternalDomainmodel.g:2819:2: ( rule__BuildEnvironment__Group_2_2_4__0 )*
             {
              before(grammarAccess.getBuildEnvironmentAccess().getGroup_2_2_4()); 
-            // InternalDomainmodel.g:2715:2: ( rule__BuildEnvironment__Group_2_2_4__0 )*
-            loop17:
+            // InternalDomainmodel.g:2820:2: ( rule__BuildEnvironment__Group_2_2_4__0 )*
+            loop19:
             do {
-                int alt17=2;
-                int LA17_0 = input.LA(1);
+                int alt19=2;
+                int LA19_0 = input.LA(1);
 
-                if ( (LA17_0==38) ) {
-                    alt17=1;
+                if ( (LA19_0==40) ) {
+                    alt19=1;
                 }
 
 
-                switch (alt17) {
+                switch (alt19) {
             	case 1 :
-            	    // InternalDomainmodel.g:2715:3: rule__BuildEnvironment__Group_2_2_4__0
+            	    // InternalDomainmodel.g:2820:3: rule__BuildEnvironment__Group_2_2_4__0
             	    {
             	    pushFollow(FOLLOW_20);
             	    rule__BuildEnvironment__Group_2_2_4__0();
@@ -8229,7 +8602,7 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
             	    break;
 
             	default :
-            	    break loop17;
+            	    break loop19;
                 }
             } while (true);
 
@@ -8256,14 +8629,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_2__5"
-    // InternalDomainmodel.g:2723:1: rule__BuildEnvironment__Group_2_2__5 : rule__BuildEnvironment__Group_2_2__5__Impl ;
+    // InternalDomainmodel.g:2828:1: rule__BuildEnvironment__Group_2_2__5 : rule__BuildEnvironment__Group_2_2__5__Impl ;
     public final void rule__BuildEnvironment__Group_2_2__5() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2727:1: ( rule__BuildEnvironment__Group_2_2__5__Impl )
-            // InternalDomainmodel.g:2728:2: rule__BuildEnvironment__Group_2_2__5__Impl
+            // InternalDomainmodel.g:2832:1: ( rule__BuildEnvironment__Group_2_2__5__Impl )
+            // InternalDomainmodel.g:2833:2: rule__BuildEnvironment__Group_2_2__5__Impl
             {
             pushFollow(FOLLOW_2);
             rule__BuildEnvironment__Group_2_2__5__Impl();
@@ -8289,20 +8662,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_2__5__Impl"
-    // InternalDomainmodel.g:2734:1: rule__BuildEnvironment__Group_2_2__5__Impl : ( ']' ) ;
+    // InternalDomainmodel.g:2839:1: rule__BuildEnvironment__Group_2_2__5__Impl : ( ']' ) ;
     public final void rule__BuildEnvironment__Group_2_2__5__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2738:1: ( ( ']' ) )
-            // InternalDomainmodel.g:2739:1: ( ']' )
+            // InternalDomainmodel.g:2843:1: ( ( ']' ) )
+            // InternalDomainmodel.g:2844:1: ( ']' )
             {
-            // InternalDomainmodel.g:2739:1: ( ']' )
-            // InternalDomainmodel.g:2740:2: ']'
+            // InternalDomainmodel.g:2844:1: ( ']' )
+            // InternalDomainmodel.g:2845:2: ']'
             {
              before(grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_2_5()); 
-            match(input,37,FOLLOW_2); 
+            match(input,39,FOLLOW_2); 
              after(grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_2_5()); 
 
             }
@@ -8326,14 +8699,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_2_4__0"
-    // InternalDomainmodel.g:2750:1: rule__BuildEnvironment__Group_2_2_4__0 : rule__BuildEnvironment__Group_2_2_4__0__Impl rule__BuildEnvironment__Group_2_2_4__1 ;
+    // InternalDomainmodel.g:2855:1: rule__BuildEnvironment__Group_2_2_4__0 : rule__BuildEnvironment__Group_2_2_4__0__Impl rule__BuildEnvironment__Group_2_2_4__1 ;
     public final void rule__BuildEnvironment__Group_2_2_4__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2754:1: ( rule__BuildEnvironment__Group_2_2_4__0__Impl rule__BuildEnvironment__Group_2_2_4__1 )
-            // InternalDomainmodel.g:2755:2: rule__BuildEnvironment__Group_2_2_4__0__Impl rule__BuildEnvironment__Group_2_2_4__1
+            // InternalDomainmodel.g:2859:1: ( rule__BuildEnvironment__Group_2_2_4__0__Impl rule__BuildEnvironment__Group_2_2_4__1 )
+            // InternalDomainmodel.g:2860:2: rule__BuildEnvironment__Group_2_2_4__0__Impl rule__BuildEnvironment__Group_2_2_4__1
             {
             pushFollow(FOLLOW_6);
             rule__BuildEnvironment__Group_2_2_4__0__Impl();
@@ -8364,20 +8737,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_2_4__0__Impl"
-    // InternalDomainmodel.g:2762:1: rule__BuildEnvironment__Group_2_2_4__0__Impl : ( ',' ) ;
+    // InternalDomainmodel.g:2867:1: rule__BuildEnvironment__Group_2_2_4__0__Impl : ( ',' ) ;
     public final void rule__BuildEnvironment__Group_2_2_4__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2766:1: ( ( ',' ) )
-            // InternalDomainmodel.g:2767:1: ( ',' )
+            // InternalDomainmodel.g:2871:1: ( ( ',' ) )
+            // InternalDomainmodel.g:2872:1: ( ',' )
             {
-            // InternalDomainmodel.g:2767:1: ( ',' )
-            // InternalDomainmodel.g:2768:2: ','
+            // InternalDomainmodel.g:2872:1: ( ',' )
+            // InternalDomainmodel.g:2873:2: ','
             {
              before(grammarAccess.getBuildEnvironmentAccess().getCommaKeyword_2_2_4_0()); 
-            match(input,38,FOLLOW_2); 
+            match(input,40,FOLLOW_2); 
              after(grammarAccess.getBuildEnvironmentAccess().getCommaKeyword_2_2_4_0()); 
 
             }
@@ -8401,14 +8774,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_2_4__1"
-    // InternalDomainmodel.g:2777:1: rule__BuildEnvironment__Group_2_2_4__1 : rule__BuildEnvironment__Group_2_2_4__1__Impl ;
+    // InternalDomainmodel.g:2882:1: rule__BuildEnvironment__Group_2_2_4__1 : rule__BuildEnvironment__Group_2_2_4__1__Impl ;
     public final void rule__BuildEnvironment__Group_2_2_4__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2781:1: ( rule__BuildEnvironment__Group_2_2_4__1__Impl )
-            // InternalDomainmodel.g:2782:2: rule__BuildEnvironment__Group_2_2_4__1__Impl
+            // InternalDomainmodel.g:2886:1: ( rule__BuildEnvironment__Group_2_2_4__1__Impl )
+            // InternalDomainmodel.g:2887:2: rule__BuildEnvironment__Group_2_2_4__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__BuildEnvironment__Group_2_2_4__1__Impl();
@@ -8434,21 +8807,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_2_4__1__Impl"
-    // InternalDomainmodel.g:2788:1: rule__BuildEnvironment__Group_2_2_4__1__Impl : ( ( rule__BuildEnvironment__DronesAssignment_2_2_4_1 ) ) ;
+    // InternalDomainmodel.g:2893:1: rule__BuildEnvironment__Group_2_2_4__1__Impl : ( ( rule__BuildEnvironment__DronesAssignment_2_2_4_1 ) ) ;
     public final void rule__BuildEnvironment__Group_2_2_4__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2792:1: ( ( ( rule__BuildEnvironment__DronesAssignment_2_2_4_1 ) ) )
-            // InternalDomainmodel.g:2793:1: ( ( rule__BuildEnvironment__DronesAssignment_2_2_4_1 ) )
+            // InternalDomainmodel.g:2897:1: ( ( ( rule__BuildEnvironment__DronesAssignment_2_2_4_1 ) ) )
+            // InternalDomainmodel.g:2898:1: ( ( rule__BuildEnvironment__DronesAssignment_2_2_4_1 ) )
             {
-            // InternalDomainmodel.g:2793:1: ( ( rule__BuildEnvironment__DronesAssignment_2_2_4_1 ) )
-            // InternalDomainmodel.g:2794:2: ( rule__BuildEnvironment__DronesAssignment_2_2_4_1 )
+            // InternalDomainmodel.g:2898:1: ( ( rule__BuildEnvironment__DronesAssignment_2_2_4_1 ) )
+            // InternalDomainmodel.g:2899:2: ( rule__BuildEnvironment__DronesAssignment_2_2_4_1 )
             {
              before(grammarAccess.getBuildEnvironmentAccess().getDronesAssignment_2_2_4_1()); 
-            // InternalDomainmodel.g:2795:2: ( rule__BuildEnvironment__DronesAssignment_2_2_4_1 )
-            // InternalDomainmodel.g:2795:3: rule__BuildEnvironment__DronesAssignment_2_2_4_1
+            // InternalDomainmodel.g:2900:2: ( rule__BuildEnvironment__DronesAssignment_2_2_4_1 )
+            // InternalDomainmodel.g:2900:3: rule__BuildEnvironment__DronesAssignment_2_2_4_1
             {
             pushFollow(FOLLOW_2);
             rule__BuildEnvironment__DronesAssignment_2_2_4_1();
@@ -8481,14 +8854,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_3__0"
-    // InternalDomainmodel.g:2804:1: rule__BuildEnvironment__Group_2_3__0 : rule__BuildEnvironment__Group_2_3__0__Impl rule__BuildEnvironment__Group_2_3__1 ;
+    // InternalDomainmodel.g:2909:1: rule__BuildEnvironment__Group_2_3__0 : rule__BuildEnvironment__Group_2_3__0__Impl rule__BuildEnvironment__Group_2_3__1 ;
     public final void rule__BuildEnvironment__Group_2_3__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2808:1: ( rule__BuildEnvironment__Group_2_3__0__Impl rule__BuildEnvironment__Group_2_3__1 )
-            // InternalDomainmodel.g:2809:2: rule__BuildEnvironment__Group_2_3__0__Impl rule__BuildEnvironment__Group_2_3__1
+            // InternalDomainmodel.g:2913:1: ( rule__BuildEnvironment__Group_2_3__0__Impl rule__BuildEnvironment__Group_2_3__1 )
+            // InternalDomainmodel.g:2914:2: rule__BuildEnvironment__Group_2_3__0__Impl rule__BuildEnvironment__Group_2_3__1
             {
             pushFollow(FOLLOW_17);
             rule__BuildEnvironment__Group_2_3__0__Impl();
@@ -8519,20 +8892,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_3__0__Impl"
-    // InternalDomainmodel.g:2816:1: rule__BuildEnvironment__Group_2_3__0__Impl : ( 'stats' ) ;
+    // InternalDomainmodel.g:2921:1: rule__BuildEnvironment__Group_2_3__0__Impl : ( 'stats' ) ;
     public final void rule__BuildEnvironment__Group_2_3__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2820:1: ( ( 'stats' ) )
-            // InternalDomainmodel.g:2821:1: ( 'stats' )
+            // InternalDomainmodel.g:2925:1: ( ( 'stats' ) )
+            // InternalDomainmodel.g:2926:1: ( 'stats' )
             {
-            // InternalDomainmodel.g:2821:1: ( 'stats' )
-            // InternalDomainmodel.g:2822:2: 'stats'
+            // InternalDomainmodel.g:2926:1: ( 'stats' )
+            // InternalDomainmodel.g:2927:2: 'stats'
             {
              before(grammarAccess.getBuildEnvironmentAccess().getStatsKeyword_2_3_0()); 
-            match(input,40,FOLLOW_2); 
+            match(input,42,FOLLOW_2); 
              after(grammarAccess.getBuildEnvironmentAccess().getStatsKeyword_2_3_0()); 
 
             }
@@ -8556,14 +8929,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_3__1"
-    // InternalDomainmodel.g:2831:1: rule__BuildEnvironment__Group_2_3__1 : rule__BuildEnvironment__Group_2_3__1__Impl rule__BuildEnvironment__Group_2_3__2 ;
+    // InternalDomainmodel.g:2936:1: rule__BuildEnvironment__Group_2_3__1 : rule__BuildEnvironment__Group_2_3__1__Impl rule__BuildEnvironment__Group_2_3__2 ;
     public final void rule__BuildEnvironment__Group_2_3__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2835:1: ( rule__BuildEnvironment__Group_2_3__1__Impl rule__BuildEnvironment__Group_2_3__2 )
-            // InternalDomainmodel.g:2836:2: rule__BuildEnvironment__Group_2_3__1__Impl rule__BuildEnvironment__Group_2_3__2
+            // InternalDomainmodel.g:2940:1: ( rule__BuildEnvironment__Group_2_3__1__Impl rule__BuildEnvironment__Group_2_3__2 )
+            // InternalDomainmodel.g:2941:2: rule__BuildEnvironment__Group_2_3__1__Impl rule__BuildEnvironment__Group_2_3__2
             {
             pushFollow(FOLLOW_21);
             rule__BuildEnvironment__Group_2_3__1__Impl();
@@ -8594,20 +8967,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_3__1__Impl"
-    // InternalDomainmodel.g:2843:1: rule__BuildEnvironment__Group_2_3__1__Impl : ( '=' ) ;
+    // InternalDomainmodel.g:2948:1: rule__BuildEnvironment__Group_2_3__1__Impl : ( '=' ) ;
     public final void rule__BuildEnvironment__Group_2_3__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2847:1: ( ( '=' ) )
-            // InternalDomainmodel.g:2848:1: ( '=' )
+            // InternalDomainmodel.g:2952:1: ( ( '=' ) )
+            // InternalDomainmodel.g:2953:1: ( '=' )
             {
-            // InternalDomainmodel.g:2848:1: ( '=' )
-            // InternalDomainmodel.g:2849:2: '='
+            // InternalDomainmodel.g:2953:1: ( '=' )
+            // InternalDomainmodel.g:2954:2: '='
             {
              before(grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_3_1()); 
-            match(input,34,FOLLOW_2); 
+            match(input,36,FOLLOW_2); 
              after(grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_3_1()); 
 
             }
@@ -8631,14 +9004,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_3__2"
-    // InternalDomainmodel.g:2858:1: rule__BuildEnvironment__Group_2_3__2 : rule__BuildEnvironment__Group_2_3__2__Impl ;
+    // InternalDomainmodel.g:2963:1: rule__BuildEnvironment__Group_2_3__2 : rule__BuildEnvironment__Group_2_3__2__Impl ;
     public final void rule__BuildEnvironment__Group_2_3__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2862:1: ( rule__BuildEnvironment__Group_2_3__2__Impl )
-            // InternalDomainmodel.g:2863:2: rule__BuildEnvironment__Group_2_3__2__Impl
+            // InternalDomainmodel.g:2967:1: ( rule__BuildEnvironment__Group_2_3__2__Impl )
+            // InternalDomainmodel.g:2968:2: rule__BuildEnvironment__Group_2_3__2__Impl
             {
             pushFollow(FOLLOW_2);
             rule__BuildEnvironment__Group_2_3__2__Impl();
@@ -8664,21 +9037,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__Group_2_3__2__Impl"
-    // InternalDomainmodel.g:2869:1: rule__BuildEnvironment__Group_2_3__2__Impl : ( ( rule__BuildEnvironment__StatsAssignment_2_3_2 ) ) ;
+    // InternalDomainmodel.g:2974:1: rule__BuildEnvironment__Group_2_3__2__Impl : ( ( rule__BuildEnvironment__StatsAssignment_2_3_2 ) ) ;
     public final void rule__BuildEnvironment__Group_2_3__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2873:1: ( ( ( rule__BuildEnvironment__StatsAssignment_2_3_2 ) ) )
-            // InternalDomainmodel.g:2874:1: ( ( rule__BuildEnvironment__StatsAssignment_2_3_2 ) )
+            // InternalDomainmodel.g:2978:1: ( ( ( rule__BuildEnvironment__StatsAssignment_2_3_2 ) ) )
+            // InternalDomainmodel.g:2979:1: ( ( rule__BuildEnvironment__StatsAssignment_2_3_2 ) )
             {
-            // InternalDomainmodel.g:2874:1: ( ( rule__BuildEnvironment__StatsAssignment_2_3_2 ) )
-            // InternalDomainmodel.g:2875:2: ( rule__BuildEnvironment__StatsAssignment_2_3_2 )
+            // InternalDomainmodel.g:2979:1: ( ( rule__BuildEnvironment__StatsAssignment_2_3_2 ) )
+            // InternalDomainmodel.g:2980:2: ( rule__BuildEnvironment__StatsAssignment_2_3_2 )
             {
              before(grammarAccess.getBuildEnvironmentAccess().getStatsAssignment_2_3_2()); 
-            // InternalDomainmodel.g:2876:2: ( rule__BuildEnvironment__StatsAssignment_2_3_2 )
-            // InternalDomainmodel.g:2876:3: rule__BuildEnvironment__StatsAssignment_2_3_2
+            // InternalDomainmodel.g:2981:2: ( rule__BuildEnvironment__StatsAssignment_2_3_2 )
+            // InternalDomainmodel.g:2981:3: rule__BuildEnvironment__StatsAssignment_2_3_2
             {
             pushFollow(FOLLOW_2);
             rule__BuildEnvironment__StatsAssignment_2_3_2();
@@ -8710,15 +9083,578 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
     // $ANTLR end "rule__BuildEnvironment__Group_2_3__2__Impl"
 
 
+    // $ANTLR start "rule__PrintStatsCommand__Group__0"
+    // InternalDomainmodel.g:2990:1: rule__PrintStatsCommand__Group__0 : rule__PrintStatsCommand__Group__0__Impl rule__PrintStatsCommand__Group__1 ;
+    public final void rule__PrintStatsCommand__Group__0() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalDomainmodel.g:2994:1: ( rule__PrintStatsCommand__Group__0__Impl rule__PrintStatsCommand__Group__1 )
+            // InternalDomainmodel.g:2995:2: rule__PrintStatsCommand__Group__0__Impl rule__PrintStatsCommand__Group__1
+            {
+            pushFollow(FOLLOW_18);
+            rule__PrintStatsCommand__Group__0__Impl();
+
+            state._fsp--;
+
+            pushFollow(FOLLOW_2);
+            rule__PrintStatsCommand__Group__1();
+
+            state._fsp--;
+
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "rule__PrintStatsCommand__Group__0"
+
+
+    // $ANTLR start "rule__PrintStatsCommand__Group__0__Impl"
+    // InternalDomainmodel.g:3002:1: rule__PrintStatsCommand__Group__0__Impl : ( 'print stats for drones' ) ;
+    public final void rule__PrintStatsCommand__Group__0__Impl() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalDomainmodel.g:3006:1: ( ( 'print stats for drones' ) )
+            // InternalDomainmodel.g:3007:1: ( 'print stats for drones' )
+            {
+            // InternalDomainmodel.g:3007:1: ( 'print stats for drones' )
+            // InternalDomainmodel.g:3008:2: 'print stats for drones'
+            {
+             before(grammarAccess.getPrintStatsCommandAccess().getPrintStatsForDronesKeyword_0()); 
+            match(input,43,FOLLOW_2); 
+             after(grammarAccess.getPrintStatsCommandAccess().getPrintStatsForDronesKeyword_0()); 
+
+            }
+
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "rule__PrintStatsCommand__Group__0__Impl"
+
+
+    // $ANTLR start "rule__PrintStatsCommand__Group__1"
+    // InternalDomainmodel.g:3017:1: rule__PrintStatsCommand__Group__1 : rule__PrintStatsCommand__Group__1__Impl rule__PrintStatsCommand__Group__2 ;
+    public final void rule__PrintStatsCommand__Group__1() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalDomainmodel.g:3021:1: ( rule__PrintStatsCommand__Group__1__Impl rule__PrintStatsCommand__Group__2 )
+            // InternalDomainmodel.g:3022:2: rule__PrintStatsCommand__Group__1__Impl rule__PrintStatsCommand__Group__2
+            {
+            pushFollow(FOLLOW_6);
+            rule__PrintStatsCommand__Group__1__Impl();
+
+            state._fsp--;
+
+            pushFollow(FOLLOW_2);
+            rule__PrintStatsCommand__Group__2();
+
+            state._fsp--;
+
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "rule__PrintStatsCommand__Group__1"
+
+
+    // $ANTLR start "rule__PrintStatsCommand__Group__1__Impl"
+    // InternalDomainmodel.g:3029:1: rule__PrintStatsCommand__Group__1__Impl : ( '[' ) ;
+    public final void rule__PrintStatsCommand__Group__1__Impl() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalDomainmodel.g:3033:1: ( ( '[' ) )
+            // InternalDomainmodel.g:3034:1: ( '[' )
+            {
+            // InternalDomainmodel.g:3034:1: ( '[' )
+            // InternalDomainmodel.g:3035:2: '['
+            {
+             before(grammarAccess.getPrintStatsCommandAccess().getLeftSquareBracketKeyword_1()); 
+            match(input,38,FOLLOW_2); 
+             after(grammarAccess.getPrintStatsCommandAccess().getLeftSquareBracketKeyword_1()); 
+
+            }
+
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "rule__PrintStatsCommand__Group__1__Impl"
+
+
+    // $ANTLR start "rule__PrintStatsCommand__Group__2"
+    // InternalDomainmodel.g:3044:1: rule__PrintStatsCommand__Group__2 : rule__PrintStatsCommand__Group__2__Impl rule__PrintStatsCommand__Group__3 ;
+    public final void rule__PrintStatsCommand__Group__2() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalDomainmodel.g:3048:1: ( rule__PrintStatsCommand__Group__2__Impl rule__PrintStatsCommand__Group__3 )
+            // InternalDomainmodel.g:3049:2: rule__PrintStatsCommand__Group__2__Impl rule__PrintStatsCommand__Group__3
+            {
+            pushFollow(FOLLOW_19);
+            rule__PrintStatsCommand__Group__2__Impl();
+
+            state._fsp--;
+
+            pushFollow(FOLLOW_2);
+            rule__PrintStatsCommand__Group__3();
+
+            state._fsp--;
+
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "rule__PrintStatsCommand__Group__2"
+
+
+    // $ANTLR start "rule__PrintStatsCommand__Group__2__Impl"
+    // InternalDomainmodel.g:3056:1: rule__PrintStatsCommand__Group__2__Impl : ( ( rule__PrintStatsCommand__DronesAssignment_2 ) ) ;
+    public final void rule__PrintStatsCommand__Group__2__Impl() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalDomainmodel.g:3060:1: ( ( ( rule__PrintStatsCommand__DronesAssignment_2 ) ) )
+            // InternalDomainmodel.g:3061:1: ( ( rule__PrintStatsCommand__DronesAssignment_2 ) )
+            {
+            // InternalDomainmodel.g:3061:1: ( ( rule__PrintStatsCommand__DronesAssignment_2 ) )
+            // InternalDomainmodel.g:3062:2: ( rule__PrintStatsCommand__DronesAssignment_2 )
+            {
+             before(grammarAccess.getPrintStatsCommandAccess().getDronesAssignment_2()); 
+            // InternalDomainmodel.g:3063:2: ( rule__PrintStatsCommand__DronesAssignment_2 )
+            // InternalDomainmodel.g:3063:3: rule__PrintStatsCommand__DronesAssignment_2
+            {
+            pushFollow(FOLLOW_2);
+            rule__PrintStatsCommand__DronesAssignment_2();
+
+            state._fsp--;
+
+
+            }
+
+             after(grammarAccess.getPrintStatsCommandAccess().getDronesAssignment_2()); 
+
+            }
+
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "rule__PrintStatsCommand__Group__2__Impl"
+
+
+    // $ANTLR start "rule__PrintStatsCommand__Group__3"
+    // InternalDomainmodel.g:3071:1: rule__PrintStatsCommand__Group__3 : rule__PrintStatsCommand__Group__3__Impl rule__PrintStatsCommand__Group__4 ;
+    public final void rule__PrintStatsCommand__Group__3() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalDomainmodel.g:3075:1: ( rule__PrintStatsCommand__Group__3__Impl rule__PrintStatsCommand__Group__4 )
+            // InternalDomainmodel.g:3076:2: rule__PrintStatsCommand__Group__3__Impl rule__PrintStatsCommand__Group__4
+            {
+            pushFollow(FOLLOW_19);
+            rule__PrintStatsCommand__Group__3__Impl();
+
+            state._fsp--;
+
+            pushFollow(FOLLOW_2);
+            rule__PrintStatsCommand__Group__4();
+
+            state._fsp--;
+
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "rule__PrintStatsCommand__Group__3"
+
+
+    // $ANTLR start "rule__PrintStatsCommand__Group__3__Impl"
+    // InternalDomainmodel.g:3083:1: rule__PrintStatsCommand__Group__3__Impl : ( ( rule__PrintStatsCommand__Group_3__0 )* ) ;
+    public final void rule__PrintStatsCommand__Group__3__Impl() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalDomainmodel.g:3087:1: ( ( ( rule__PrintStatsCommand__Group_3__0 )* ) )
+            // InternalDomainmodel.g:3088:1: ( ( rule__PrintStatsCommand__Group_3__0 )* )
+            {
+            // InternalDomainmodel.g:3088:1: ( ( rule__PrintStatsCommand__Group_3__0 )* )
+            // InternalDomainmodel.g:3089:2: ( rule__PrintStatsCommand__Group_3__0 )*
+            {
+             before(grammarAccess.getPrintStatsCommandAccess().getGroup_3()); 
+            // InternalDomainmodel.g:3090:2: ( rule__PrintStatsCommand__Group_3__0 )*
+            loop20:
+            do {
+                int alt20=2;
+                int LA20_0 = input.LA(1);
+
+                if ( (LA20_0==40) ) {
+                    alt20=1;
+                }
+
+
+                switch (alt20) {
+            	case 1 :
+            	    // InternalDomainmodel.g:3090:3: rule__PrintStatsCommand__Group_3__0
+            	    {
+            	    pushFollow(FOLLOW_20);
+            	    rule__PrintStatsCommand__Group_3__0();
+
+            	    state._fsp--;
+
+
+            	    }
+            	    break;
+
+            	default :
+            	    break loop20;
+                }
+            } while (true);
+
+             after(grammarAccess.getPrintStatsCommandAccess().getGroup_3()); 
+
+            }
+
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "rule__PrintStatsCommand__Group__3__Impl"
+
+
+    // $ANTLR start "rule__PrintStatsCommand__Group__4"
+    // InternalDomainmodel.g:3098:1: rule__PrintStatsCommand__Group__4 : rule__PrintStatsCommand__Group__4__Impl ;
+    public final void rule__PrintStatsCommand__Group__4() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalDomainmodel.g:3102:1: ( rule__PrintStatsCommand__Group__4__Impl )
+            // InternalDomainmodel.g:3103:2: rule__PrintStatsCommand__Group__4__Impl
+            {
+            pushFollow(FOLLOW_2);
+            rule__PrintStatsCommand__Group__4__Impl();
+
+            state._fsp--;
+
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "rule__PrintStatsCommand__Group__4"
+
+
+    // $ANTLR start "rule__PrintStatsCommand__Group__4__Impl"
+    // InternalDomainmodel.g:3109:1: rule__PrintStatsCommand__Group__4__Impl : ( ']' ) ;
+    public final void rule__PrintStatsCommand__Group__4__Impl() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalDomainmodel.g:3113:1: ( ( ']' ) )
+            // InternalDomainmodel.g:3114:1: ( ']' )
+            {
+            // InternalDomainmodel.g:3114:1: ( ']' )
+            // InternalDomainmodel.g:3115:2: ']'
+            {
+             before(grammarAccess.getPrintStatsCommandAccess().getRightSquareBracketKeyword_4()); 
+            match(input,39,FOLLOW_2); 
+             after(grammarAccess.getPrintStatsCommandAccess().getRightSquareBracketKeyword_4()); 
+
+            }
+
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "rule__PrintStatsCommand__Group__4__Impl"
+
+
+    // $ANTLR start "rule__PrintStatsCommand__Group_3__0"
+    // InternalDomainmodel.g:3125:1: rule__PrintStatsCommand__Group_3__0 : rule__PrintStatsCommand__Group_3__0__Impl rule__PrintStatsCommand__Group_3__1 ;
+    public final void rule__PrintStatsCommand__Group_3__0() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalDomainmodel.g:3129:1: ( rule__PrintStatsCommand__Group_3__0__Impl rule__PrintStatsCommand__Group_3__1 )
+            // InternalDomainmodel.g:3130:2: rule__PrintStatsCommand__Group_3__0__Impl rule__PrintStatsCommand__Group_3__1
+            {
+            pushFollow(FOLLOW_6);
+            rule__PrintStatsCommand__Group_3__0__Impl();
+
+            state._fsp--;
+
+            pushFollow(FOLLOW_2);
+            rule__PrintStatsCommand__Group_3__1();
+
+            state._fsp--;
+
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "rule__PrintStatsCommand__Group_3__0"
+
+
+    // $ANTLR start "rule__PrintStatsCommand__Group_3__0__Impl"
+    // InternalDomainmodel.g:3137:1: rule__PrintStatsCommand__Group_3__0__Impl : ( ',' ) ;
+    public final void rule__PrintStatsCommand__Group_3__0__Impl() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalDomainmodel.g:3141:1: ( ( ',' ) )
+            // InternalDomainmodel.g:3142:1: ( ',' )
+            {
+            // InternalDomainmodel.g:3142:1: ( ',' )
+            // InternalDomainmodel.g:3143:2: ','
+            {
+             before(grammarAccess.getPrintStatsCommandAccess().getCommaKeyword_3_0()); 
+            match(input,40,FOLLOW_2); 
+             after(grammarAccess.getPrintStatsCommandAccess().getCommaKeyword_3_0()); 
+
+            }
+
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "rule__PrintStatsCommand__Group_3__0__Impl"
+
+
+    // $ANTLR start "rule__PrintStatsCommand__Group_3__1"
+    // InternalDomainmodel.g:3152:1: rule__PrintStatsCommand__Group_3__1 : rule__PrintStatsCommand__Group_3__1__Impl ;
+    public final void rule__PrintStatsCommand__Group_3__1() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalDomainmodel.g:3156:1: ( rule__PrintStatsCommand__Group_3__1__Impl )
+            // InternalDomainmodel.g:3157:2: rule__PrintStatsCommand__Group_3__1__Impl
+            {
+            pushFollow(FOLLOW_2);
+            rule__PrintStatsCommand__Group_3__1__Impl();
+
+            state._fsp--;
+
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "rule__PrintStatsCommand__Group_3__1"
+
+
+    // $ANTLR start "rule__PrintStatsCommand__Group_3__1__Impl"
+    // InternalDomainmodel.g:3163:1: rule__PrintStatsCommand__Group_3__1__Impl : ( ( rule__PrintStatsCommand__DronesAssignment_3_1 ) ) ;
+    public final void rule__PrintStatsCommand__Group_3__1__Impl() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalDomainmodel.g:3167:1: ( ( ( rule__PrintStatsCommand__DronesAssignment_3_1 ) ) )
+            // InternalDomainmodel.g:3168:1: ( ( rule__PrintStatsCommand__DronesAssignment_3_1 ) )
+            {
+            // InternalDomainmodel.g:3168:1: ( ( rule__PrintStatsCommand__DronesAssignment_3_1 ) )
+            // InternalDomainmodel.g:3169:2: ( rule__PrintStatsCommand__DronesAssignment_3_1 )
+            {
+             before(grammarAccess.getPrintStatsCommandAccess().getDronesAssignment_3_1()); 
+            // InternalDomainmodel.g:3170:2: ( rule__PrintStatsCommand__DronesAssignment_3_1 )
+            // InternalDomainmodel.g:3170:3: rule__PrintStatsCommand__DronesAssignment_3_1
+            {
+            pushFollow(FOLLOW_2);
+            rule__PrintStatsCommand__DronesAssignment_3_1();
+
+            state._fsp--;
+
+
+            }
+
+             after(grammarAccess.getPrintStatsCommandAccess().getDronesAssignment_3_1()); 
+
+            }
+
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "rule__PrintStatsCommand__Group_3__1__Impl"
+
+
     // $ANTLR start "rule__FLOAT__Group__0"
-    // InternalDomainmodel.g:2885:1: rule__FLOAT__Group__0 : rule__FLOAT__Group__0__Impl rule__FLOAT__Group__1 ;
+    // InternalDomainmodel.g:3179:1: rule__FLOAT__Group__0 : rule__FLOAT__Group__0__Impl rule__FLOAT__Group__1 ;
     public final void rule__FLOAT__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2889:1: ( rule__FLOAT__Group__0__Impl rule__FLOAT__Group__1 )
-            // InternalDomainmodel.g:2890:2: rule__FLOAT__Group__0__Impl rule__FLOAT__Group__1
+            // InternalDomainmodel.g:3183:1: ( rule__FLOAT__Group__0__Impl rule__FLOAT__Group__1 )
+            // InternalDomainmodel.g:3184:2: rule__FLOAT__Group__0__Impl rule__FLOAT__Group__1
             {
             pushFollow(FOLLOW_22);
             rule__FLOAT__Group__0__Impl();
@@ -8749,17 +9685,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__FLOAT__Group__0__Impl"
-    // InternalDomainmodel.g:2897:1: rule__FLOAT__Group__0__Impl : ( RULE_INT ) ;
+    // InternalDomainmodel.g:3191:1: rule__FLOAT__Group__0__Impl : ( RULE_INT ) ;
     public final void rule__FLOAT__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2901:1: ( ( RULE_INT ) )
-            // InternalDomainmodel.g:2902:1: ( RULE_INT )
+            // InternalDomainmodel.g:3195:1: ( ( RULE_INT ) )
+            // InternalDomainmodel.g:3196:1: ( RULE_INT )
             {
-            // InternalDomainmodel.g:2902:1: ( RULE_INT )
-            // InternalDomainmodel.g:2903:2: RULE_INT
+            // InternalDomainmodel.g:3196:1: ( RULE_INT )
+            // InternalDomainmodel.g:3197:2: RULE_INT
             {
              before(grammarAccess.getFLOATAccess().getINTTerminalRuleCall_0()); 
             match(input,RULE_INT,FOLLOW_2); 
@@ -8786,14 +9722,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__FLOAT__Group__1"
-    // InternalDomainmodel.g:2912:1: rule__FLOAT__Group__1 : rule__FLOAT__Group__1__Impl ;
+    // InternalDomainmodel.g:3206:1: rule__FLOAT__Group__1 : rule__FLOAT__Group__1__Impl ;
     public final void rule__FLOAT__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2916:1: ( rule__FLOAT__Group__1__Impl )
-            // InternalDomainmodel.g:2917:2: rule__FLOAT__Group__1__Impl
+            // InternalDomainmodel.g:3210:1: ( rule__FLOAT__Group__1__Impl )
+            // InternalDomainmodel.g:3211:2: rule__FLOAT__Group__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__FLOAT__Group__1__Impl();
@@ -8819,29 +9755,29 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__FLOAT__Group__1__Impl"
-    // InternalDomainmodel.g:2923:1: rule__FLOAT__Group__1__Impl : ( ( rule__FLOAT__Group_1__0 )? ) ;
+    // InternalDomainmodel.g:3217:1: rule__FLOAT__Group__1__Impl : ( ( rule__FLOAT__Group_1__0 )? ) ;
     public final void rule__FLOAT__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2927:1: ( ( ( rule__FLOAT__Group_1__0 )? ) )
-            // InternalDomainmodel.g:2928:1: ( ( rule__FLOAT__Group_1__0 )? )
+            // InternalDomainmodel.g:3221:1: ( ( ( rule__FLOAT__Group_1__0 )? ) )
+            // InternalDomainmodel.g:3222:1: ( ( rule__FLOAT__Group_1__0 )? )
             {
-            // InternalDomainmodel.g:2928:1: ( ( rule__FLOAT__Group_1__0 )? )
-            // InternalDomainmodel.g:2929:2: ( rule__FLOAT__Group_1__0 )?
+            // InternalDomainmodel.g:3222:1: ( ( rule__FLOAT__Group_1__0 )? )
+            // InternalDomainmodel.g:3223:2: ( rule__FLOAT__Group_1__0 )?
             {
              before(grammarAccess.getFLOATAccess().getGroup_1()); 
-            // InternalDomainmodel.g:2930:2: ( rule__FLOAT__Group_1__0 )?
-            int alt18=2;
-            int LA18_0 = input.LA(1);
+            // InternalDomainmodel.g:3224:2: ( rule__FLOAT__Group_1__0 )?
+            int alt21=2;
+            int LA21_0 = input.LA(1);
 
-            if ( (LA18_0==41) ) {
-                alt18=1;
+            if ( (LA21_0==44) ) {
+                alt21=1;
             }
-            switch (alt18) {
+            switch (alt21) {
                 case 1 :
-                    // InternalDomainmodel.g:2930:3: rule__FLOAT__Group_1__0
+                    // InternalDomainmodel.g:3224:3: rule__FLOAT__Group_1__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__FLOAT__Group_1__0();
@@ -8877,14 +9813,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__FLOAT__Group_1__0"
-    // InternalDomainmodel.g:2939:1: rule__FLOAT__Group_1__0 : rule__FLOAT__Group_1__0__Impl rule__FLOAT__Group_1__1 ;
+    // InternalDomainmodel.g:3233:1: rule__FLOAT__Group_1__0 : rule__FLOAT__Group_1__0__Impl rule__FLOAT__Group_1__1 ;
     public final void rule__FLOAT__Group_1__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2943:1: ( rule__FLOAT__Group_1__0__Impl rule__FLOAT__Group_1__1 )
-            // InternalDomainmodel.g:2944:2: rule__FLOAT__Group_1__0__Impl rule__FLOAT__Group_1__1
+            // InternalDomainmodel.g:3237:1: ( rule__FLOAT__Group_1__0__Impl rule__FLOAT__Group_1__1 )
+            // InternalDomainmodel.g:3238:2: rule__FLOAT__Group_1__0__Impl rule__FLOAT__Group_1__1
             {
             pushFollow(FOLLOW_4);
             rule__FLOAT__Group_1__0__Impl();
@@ -8915,20 +9851,20 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__FLOAT__Group_1__0__Impl"
-    // InternalDomainmodel.g:2951:1: rule__FLOAT__Group_1__0__Impl : ( '.' ) ;
+    // InternalDomainmodel.g:3245:1: rule__FLOAT__Group_1__0__Impl : ( '.' ) ;
     public final void rule__FLOAT__Group_1__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2955:1: ( ( '.' ) )
-            // InternalDomainmodel.g:2956:1: ( '.' )
+            // InternalDomainmodel.g:3249:1: ( ( '.' ) )
+            // InternalDomainmodel.g:3250:1: ( '.' )
             {
-            // InternalDomainmodel.g:2956:1: ( '.' )
-            // InternalDomainmodel.g:2957:2: '.'
+            // InternalDomainmodel.g:3250:1: ( '.' )
+            // InternalDomainmodel.g:3251:2: '.'
             {
              before(grammarAccess.getFLOATAccess().getFullStopKeyword_1_0()); 
-            match(input,41,FOLLOW_2); 
+            match(input,44,FOLLOW_2); 
              after(grammarAccess.getFLOATAccess().getFullStopKeyword_1_0()); 
 
             }
@@ -8952,14 +9888,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__FLOAT__Group_1__1"
-    // InternalDomainmodel.g:2966:1: rule__FLOAT__Group_1__1 : rule__FLOAT__Group_1__1__Impl ;
+    // InternalDomainmodel.g:3260:1: rule__FLOAT__Group_1__1 : rule__FLOAT__Group_1__1__Impl ;
     public final void rule__FLOAT__Group_1__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2970:1: ( rule__FLOAT__Group_1__1__Impl )
-            // InternalDomainmodel.g:2971:2: rule__FLOAT__Group_1__1__Impl
+            // InternalDomainmodel.g:3264:1: ( rule__FLOAT__Group_1__1__Impl )
+            // InternalDomainmodel.g:3265:2: rule__FLOAT__Group_1__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__FLOAT__Group_1__1__Impl();
@@ -8985,29 +9921,29 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__FLOAT__Group_1__1__Impl"
-    // InternalDomainmodel.g:2977:1: rule__FLOAT__Group_1__1__Impl : ( ( RULE_INT )? ) ;
+    // InternalDomainmodel.g:3271:1: rule__FLOAT__Group_1__1__Impl : ( ( RULE_INT )? ) ;
     public final void rule__FLOAT__Group_1__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:2981:1: ( ( ( RULE_INT )? ) )
-            // InternalDomainmodel.g:2982:1: ( ( RULE_INT )? )
+            // InternalDomainmodel.g:3275:1: ( ( ( RULE_INT )? ) )
+            // InternalDomainmodel.g:3276:1: ( ( RULE_INT )? )
             {
-            // InternalDomainmodel.g:2982:1: ( ( RULE_INT )? )
-            // InternalDomainmodel.g:2983:2: ( RULE_INT )?
+            // InternalDomainmodel.g:3276:1: ( ( RULE_INT )? )
+            // InternalDomainmodel.g:3277:2: ( RULE_INT )?
             {
              before(grammarAccess.getFLOATAccess().getINTTerminalRuleCall_1_1()); 
-            // InternalDomainmodel.g:2984:2: ( RULE_INT )?
-            int alt19=2;
-            int LA19_0 = input.LA(1);
+            // InternalDomainmodel.g:3278:2: ( RULE_INT )?
+            int alt22=2;
+            int LA22_0 = input.LA(1);
 
-            if ( (LA19_0==RULE_INT) ) {
-                alt19=1;
+            if ( (LA22_0==RULE_INT) ) {
+                alt22=1;
             }
-            switch (alt19) {
+            switch (alt22) {
                 case 1 :
-                    // InternalDomainmodel.g:2984:3: RULE_INT
+                    // InternalDomainmodel.g:3278:3: RULE_INT
                     {
                     match(input,RULE_INT,FOLLOW_2); 
 
@@ -9039,15 +9975,15 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__UnorderedGroup_2"
-    // InternalDomainmodel.g:2993:1: rule__BuildEnvironment__UnorderedGroup_2 : rule__BuildEnvironment__UnorderedGroup_2__0 {...}?;
+    // InternalDomainmodel.g:3287:1: rule__BuildEnvironment__UnorderedGroup_2 : rule__BuildEnvironment__UnorderedGroup_2__0 {...}?;
     public final void rule__BuildEnvironment__UnorderedGroup_2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         		getUnorderedGroupHelper().enter(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2());
         	
         try {
-            // InternalDomainmodel.g:2998:1: ( rule__BuildEnvironment__UnorderedGroup_2__0 {...}?)
-            // InternalDomainmodel.g:2999:2: rule__BuildEnvironment__UnorderedGroup_2__0 {...}?
+            // InternalDomainmodel.g:3292:1: ( rule__BuildEnvironment__UnorderedGroup_2__0 {...}?)
+            // InternalDomainmodel.g:3293:2: rule__BuildEnvironment__UnorderedGroup_2__0 {...}?
             {
             pushFollow(FOLLOW_2);
             rule__BuildEnvironment__UnorderedGroup_2__0();
@@ -9077,50 +10013,50 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__UnorderedGroup_2__Impl"
-    // InternalDomainmodel.g:3007:1: rule__BuildEnvironment__UnorderedGroup_2__Impl : ( ({...}? => ( ( ( rule__BuildEnvironment__Group_2_0__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_1__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_2__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_3__0 ) ) ) ) ) ;
+    // InternalDomainmodel.g:3301:1: rule__BuildEnvironment__UnorderedGroup_2__Impl : ( ({...}? => ( ( ( rule__BuildEnvironment__Group_2_0__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_1__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_2__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_3__0 ) ) ) ) ) ;
     public final void rule__BuildEnvironment__UnorderedGroup_2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         		boolean selected = false;
         	
         try {
-            // InternalDomainmodel.g:3012:1: ( ( ({...}? => ( ( ( rule__BuildEnvironment__Group_2_0__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_1__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_2__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_3__0 ) ) ) ) ) )
-            // InternalDomainmodel.g:3013:3: ( ({...}? => ( ( ( rule__BuildEnvironment__Group_2_0__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_1__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_2__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_3__0 ) ) ) ) )
+            // InternalDomainmodel.g:3306:1: ( ( ({...}? => ( ( ( rule__BuildEnvironment__Group_2_0__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_1__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_2__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_3__0 ) ) ) ) ) )
+            // InternalDomainmodel.g:3307:3: ( ({...}? => ( ( ( rule__BuildEnvironment__Group_2_0__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_1__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_2__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_3__0 ) ) ) ) )
             {
-            // InternalDomainmodel.g:3013:3: ( ({...}? => ( ( ( rule__BuildEnvironment__Group_2_0__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_1__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_2__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_3__0 ) ) ) ) )
-            int alt20=4;
-            int LA20_0 = input.LA(1);
+            // InternalDomainmodel.g:3307:3: ( ({...}? => ( ( ( rule__BuildEnvironment__Group_2_0__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_1__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_2__0 ) ) ) ) | ({...}? => ( ( ( rule__BuildEnvironment__Group_2_3__0 ) ) ) ) )
+            int alt23=4;
+            int LA23_0 = input.LA(1);
 
-            if ( LA20_0 == 33 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 0) ) {
-                alt20=1;
+            if ( LA23_0 == 35 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 0) ) {
+                alt23=1;
             }
-            else if ( LA20_0 == 35 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 1) ) {
-                alt20=2;
+            else if ( LA23_0 == 37 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 1) ) {
+                alt23=2;
             }
-            else if ( LA20_0 == 39 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 2) ) {
-                alt20=3;
+            else if ( LA23_0 == 41 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 2) ) {
+                alt23=3;
             }
-            else if ( LA20_0 == 40 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 3) ) {
-                alt20=4;
+            else if ( LA23_0 == 42 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 3) ) {
+                alt23=4;
             }
             else {
                 NoViableAltException nvae =
-                    new NoViableAltException("", 20, 0, input);
+                    new NoViableAltException("", 23, 0, input);
 
                 throw nvae;
             }
-            switch (alt20) {
+            switch (alt23) {
                 case 1 :
-                    // InternalDomainmodel.g:3014:3: ({...}? => ( ( ( rule__BuildEnvironment__Group_2_0__0 ) ) ) )
+                    // InternalDomainmodel.g:3308:3: ({...}? => ( ( ( rule__BuildEnvironment__Group_2_0__0 ) ) ) )
                     {
-                    // InternalDomainmodel.g:3014:3: ({...}? => ( ( ( rule__BuildEnvironment__Group_2_0__0 ) ) ) )
-                    // InternalDomainmodel.g:3015:4: {...}? => ( ( ( rule__BuildEnvironment__Group_2_0__0 ) ) )
+                    // InternalDomainmodel.g:3308:3: ({...}? => ( ( ( rule__BuildEnvironment__Group_2_0__0 ) ) ) )
+                    // InternalDomainmodel.g:3309:4: {...}? => ( ( ( rule__BuildEnvironment__Group_2_0__0 ) ) )
                     {
                     if ( ! getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 0) ) {
                         throw new FailedPredicateException(input, "rule__BuildEnvironment__UnorderedGroup_2__Impl", "getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 0)");
                     }
-                    // InternalDomainmodel.g:3015:112: ( ( ( rule__BuildEnvironment__Group_2_0__0 ) ) )
-                    // InternalDomainmodel.g:3016:5: ( ( rule__BuildEnvironment__Group_2_0__0 ) )
+                    // InternalDomainmodel.g:3309:112: ( ( ( rule__BuildEnvironment__Group_2_0__0 ) ) )
+                    // InternalDomainmodel.g:3310:5: ( ( rule__BuildEnvironment__Group_2_0__0 ) )
                     {
 
                     					getUnorderedGroupHelper().select(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 0);
@@ -9128,12 +10064,12 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
                     					selected = true;
                     				
-                    // InternalDomainmodel.g:3022:5: ( ( rule__BuildEnvironment__Group_2_0__0 ) )
-                    // InternalDomainmodel.g:3023:6: ( rule__BuildEnvironment__Group_2_0__0 )
+                    // InternalDomainmodel.g:3316:5: ( ( rule__BuildEnvironment__Group_2_0__0 ) )
+                    // InternalDomainmodel.g:3317:6: ( rule__BuildEnvironment__Group_2_0__0 )
                     {
                      before(grammarAccess.getBuildEnvironmentAccess().getGroup_2_0()); 
-                    // InternalDomainmodel.g:3024:6: ( rule__BuildEnvironment__Group_2_0__0 )
-                    // InternalDomainmodel.g:3024:7: rule__BuildEnvironment__Group_2_0__0
+                    // InternalDomainmodel.g:3318:6: ( rule__BuildEnvironment__Group_2_0__0 )
+                    // InternalDomainmodel.g:3318:7: rule__BuildEnvironment__Group_2_0__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__BuildEnvironment__Group_2_0__0();
@@ -9157,16 +10093,16 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
                     }
                     break;
                 case 2 :
-                    // InternalDomainmodel.g:3029:3: ({...}? => ( ( ( rule__BuildEnvironment__Group_2_1__0 ) ) ) )
+                    // InternalDomainmodel.g:3323:3: ({...}? => ( ( ( rule__BuildEnvironment__Group_2_1__0 ) ) ) )
                     {
-                    // InternalDomainmodel.g:3029:3: ({...}? => ( ( ( rule__BuildEnvironment__Group_2_1__0 ) ) ) )
-                    // InternalDomainmodel.g:3030:4: {...}? => ( ( ( rule__BuildEnvironment__Group_2_1__0 ) ) )
+                    // InternalDomainmodel.g:3323:3: ({...}? => ( ( ( rule__BuildEnvironment__Group_2_1__0 ) ) ) )
+                    // InternalDomainmodel.g:3324:4: {...}? => ( ( ( rule__BuildEnvironment__Group_2_1__0 ) ) )
                     {
                     if ( ! getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 1) ) {
                         throw new FailedPredicateException(input, "rule__BuildEnvironment__UnorderedGroup_2__Impl", "getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 1)");
                     }
-                    // InternalDomainmodel.g:3030:112: ( ( ( rule__BuildEnvironment__Group_2_1__0 ) ) )
-                    // InternalDomainmodel.g:3031:5: ( ( rule__BuildEnvironment__Group_2_1__0 ) )
+                    // InternalDomainmodel.g:3324:112: ( ( ( rule__BuildEnvironment__Group_2_1__0 ) ) )
+                    // InternalDomainmodel.g:3325:5: ( ( rule__BuildEnvironment__Group_2_1__0 ) )
                     {
 
                     					getUnorderedGroupHelper().select(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 1);
@@ -9174,12 +10110,12 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
                     					selected = true;
                     				
-                    // InternalDomainmodel.g:3037:5: ( ( rule__BuildEnvironment__Group_2_1__0 ) )
-                    // InternalDomainmodel.g:3038:6: ( rule__BuildEnvironment__Group_2_1__0 )
+                    // InternalDomainmodel.g:3331:5: ( ( rule__BuildEnvironment__Group_2_1__0 ) )
+                    // InternalDomainmodel.g:3332:6: ( rule__BuildEnvironment__Group_2_1__0 )
                     {
                      before(grammarAccess.getBuildEnvironmentAccess().getGroup_2_1()); 
-                    // InternalDomainmodel.g:3039:6: ( rule__BuildEnvironment__Group_2_1__0 )
-                    // InternalDomainmodel.g:3039:7: rule__BuildEnvironment__Group_2_1__0
+                    // InternalDomainmodel.g:3333:6: ( rule__BuildEnvironment__Group_2_1__0 )
+                    // InternalDomainmodel.g:3333:7: rule__BuildEnvironment__Group_2_1__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__BuildEnvironment__Group_2_1__0();
@@ -9203,16 +10139,16 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
                     }
                     break;
                 case 3 :
-                    // InternalDomainmodel.g:3044:3: ({...}? => ( ( ( rule__BuildEnvironment__Group_2_2__0 ) ) ) )
+                    // InternalDomainmodel.g:3338:3: ({...}? => ( ( ( rule__BuildEnvironment__Group_2_2__0 ) ) ) )
                     {
-                    // InternalDomainmodel.g:3044:3: ({...}? => ( ( ( rule__BuildEnvironment__Group_2_2__0 ) ) ) )
-                    // InternalDomainmodel.g:3045:4: {...}? => ( ( ( rule__BuildEnvironment__Group_2_2__0 ) ) )
+                    // InternalDomainmodel.g:3338:3: ({...}? => ( ( ( rule__BuildEnvironment__Group_2_2__0 ) ) ) )
+                    // InternalDomainmodel.g:3339:4: {...}? => ( ( ( rule__BuildEnvironment__Group_2_2__0 ) ) )
                     {
                     if ( ! getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 2) ) {
                         throw new FailedPredicateException(input, "rule__BuildEnvironment__UnorderedGroup_2__Impl", "getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 2)");
                     }
-                    // InternalDomainmodel.g:3045:112: ( ( ( rule__BuildEnvironment__Group_2_2__0 ) ) )
-                    // InternalDomainmodel.g:3046:5: ( ( rule__BuildEnvironment__Group_2_2__0 ) )
+                    // InternalDomainmodel.g:3339:112: ( ( ( rule__BuildEnvironment__Group_2_2__0 ) ) )
+                    // InternalDomainmodel.g:3340:5: ( ( rule__BuildEnvironment__Group_2_2__0 ) )
                     {
 
                     					getUnorderedGroupHelper().select(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 2);
@@ -9220,12 +10156,12 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
                     					selected = true;
                     				
-                    // InternalDomainmodel.g:3052:5: ( ( rule__BuildEnvironment__Group_2_2__0 ) )
-                    // InternalDomainmodel.g:3053:6: ( rule__BuildEnvironment__Group_2_2__0 )
+                    // InternalDomainmodel.g:3346:5: ( ( rule__BuildEnvironment__Group_2_2__0 ) )
+                    // InternalDomainmodel.g:3347:6: ( rule__BuildEnvironment__Group_2_2__0 )
                     {
                      before(grammarAccess.getBuildEnvironmentAccess().getGroup_2_2()); 
-                    // InternalDomainmodel.g:3054:6: ( rule__BuildEnvironment__Group_2_2__0 )
-                    // InternalDomainmodel.g:3054:7: rule__BuildEnvironment__Group_2_2__0
+                    // InternalDomainmodel.g:3348:6: ( rule__BuildEnvironment__Group_2_2__0 )
+                    // InternalDomainmodel.g:3348:7: rule__BuildEnvironment__Group_2_2__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__BuildEnvironment__Group_2_2__0();
@@ -9249,16 +10185,16 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
                     }
                     break;
                 case 4 :
-                    // InternalDomainmodel.g:3059:3: ({...}? => ( ( ( rule__BuildEnvironment__Group_2_3__0 ) ) ) )
+                    // InternalDomainmodel.g:3353:3: ({...}? => ( ( ( rule__BuildEnvironment__Group_2_3__0 ) ) ) )
                     {
-                    // InternalDomainmodel.g:3059:3: ({...}? => ( ( ( rule__BuildEnvironment__Group_2_3__0 ) ) ) )
-                    // InternalDomainmodel.g:3060:4: {...}? => ( ( ( rule__BuildEnvironment__Group_2_3__0 ) ) )
+                    // InternalDomainmodel.g:3353:3: ({...}? => ( ( ( rule__BuildEnvironment__Group_2_3__0 ) ) ) )
+                    // InternalDomainmodel.g:3354:4: {...}? => ( ( ( rule__BuildEnvironment__Group_2_3__0 ) ) )
                     {
                     if ( ! getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 3) ) {
                         throw new FailedPredicateException(input, "rule__BuildEnvironment__UnorderedGroup_2__Impl", "getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 3)");
                     }
-                    // InternalDomainmodel.g:3060:112: ( ( ( rule__BuildEnvironment__Group_2_3__0 ) ) )
-                    // InternalDomainmodel.g:3061:5: ( ( rule__BuildEnvironment__Group_2_3__0 ) )
+                    // InternalDomainmodel.g:3354:112: ( ( ( rule__BuildEnvironment__Group_2_3__0 ) ) )
+                    // InternalDomainmodel.g:3355:5: ( ( rule__BuildEnvironment__Group_2_3__0 ) )
                     {
 
                     					getUnorderedGroupHelper().select(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 3);
@@ -9266,12 +10202,12 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
                     					selected = true;
                     				
-                    // InternalDomainmodel.g:3067:5: ( ( rule__BuildEnvironment__Group_2_3__0 ) )
-                    // InternalDomainmodel.g:3068:6: ( rule__BuildEnvironment__Group_2_3__0 )
+                    // InternalDomainmodel.g:3361:5: ( ( rule__BuildEnvironment__Group_2_3__0 ) )
+                    // InternalDomainmodel.g:3362:6: ( rule__BuildEnvironment__Group_2_3__0 )
                     {
                      before(grammarAccess.getBuildEnvironmentAccess().getGroup_2_3()); 
-                    // InternalDomainmodel.g:3069:6: ( rule__BuildEnvironment__Group_2_3__0 )
-                    // InternalDomainmodel.g:3069:7: rule__BuildEnvironment__Group_2_3__0
+                    // InternalDomainmodel.g:3363:6: ( rule__BuildEnvironment__Group_2_3__0 )
+                    // InternalDomainmodel.g:3363:7: rule__BuildEnvironment__Group_2_3__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__BuildEnvironment__Group_2_3__0();
@@ -9318,39 +10254,39 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__UnorderedGroup_2__0"
-    // InternalDomainmodel.g:3082:1: rule__BuildEnvironment__UnorderedGroup_2__0 : rule__BuildEnvironment__UnorderedGroup_2__Impl ( rule__BuildEnvironment__UnorderedGroup_2__1 )? ;
+    // InternalDomainmodel.g:3376:1: rule__BuildEnvironment__UnorderedGroup_2__0 : rule__BuildEnvironment__UnorderedGroup_2__Impl ( rule__BuildEnvironment__UnorderedGroup_2__1 )? ;
     public final void rule__BuildEnvironment__UnorderedGroup_2__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3086:1: ( rule__BuildEnvironment__UnorderedGroup_2__Impl ( rule__BuildEnvironment__UnorderedGroup_2__1 )? )
-            // InternalDomainmodel.g:3087:2: rule__BuildEnvironment__UnorderedGroup_2__Impl ( rule__BuildEnvironment__UnorderedGroup_2__1 )?
+            // InternalDomainmodel.g:3380:1: ( rule__BuildEnvironment__UnorderedGroup_2__Impl ( rule__BuildEnvironment__UnorderedGroup_2__1 )? )
+            // InternalDomainmodel.g:3381:2: rule__BuildEnvironment__UnorderedGroup_2__Impl ( rule__BuildEnvironment__UnorderedGroup_2__1 )?
             {
             pushFollow(FOLLOW_23);
             rule__BuildEnvironment__UnorderedGroup_2__Impl();
 
             state._fsp--;
 
-            // InternalDomainmodel.g:3088:2: ( rule__BuildEnvironment__UnorderedGroup_2__1 )?
-            int alt21=2;
-            int LA21_0 = input.LA(1);
+            // InternalDomainmodel.g:3382:2: ( rule__BuildEnvironment__UnorderedGroup_2__1 )?
+            int alt24=2;
+            int LA24_0 = input.LA(1);
 
-            if ( LA21_0 == 33 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 0) ) {
-                alt21=1;
+            if ( LA24_0 == 35 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 0) ) {
+                alt24=1;
             }
-            else if ( LA21_0 == 35 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 1) ) {
-                alt21=1;
+            else if ( LA24_0 == 37 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 1) ) {
+                alt24=1;
             }
-            else if ( LA21_0 == 39 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 2) ) {
-                alt21=1;
+            else if ( LA24_0 == 41 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 2) ) {
+                alt24=1;
             }
-            else if ( LA21_0 == 40 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 3) ) {
-                alt21=1;
+            else if ( LA24_0 == 42 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 3) ) {
+                alt24=1;
             }
-            switch (alt21) {
+            switch (alt24) {
                 case 1 :
-                    // InternalDomainmodel.g:3088:2: rule__BuildEnvironment__UnorderedGroup_2__1
+                    // InternalDomainmodel.g:3382:2: rule__BuildEnvironment__UnorderedGroup_2__1
                     {
                     pushFollow(FOLLOW_2);
                     rule__BuildEnvironment__UnorderedGroup_2__1();
@@ -9382,39 +10318,39 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__UnorderedGroup_2__1"
-    // InternalDomainmodel.g:3094:1: rule__BuildEnvironment__UnorderedGroup_2__1 : rule__BuildEnvironment__UnorderedGroup_2__Impl ( rule__BuildEnvironment__UnorderedGroup_2__2 )? ;
+    // InternalDomainmodel.g:3388:1: rule__BuildEnvironment__UnorderedGroup_2__1 : rule__BuildEnvironment__UnorderedGroup_2__Impl ( rule__BuildEnvironment__UnorderedGroup_2__2 )? ;
     public final void rule__BuildEnvironment__UnorderedGroup_2__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3098:1: ( rule__BuildEnvironment__UnorderedGroup_2__Impl ( rule__BuildEnvironment__UnorderedGroup_2__2 )? )
-            // InternalDomainmodel.g:3099:2: rule__BuildEnvironment__UnorderedGroup_2__Impl ( rule__BuildEnvironment__UnorderedGroup_2__2 )?
+            // InternalDomainmodel.g:3392:1: ( rule__BuildEnvironment__UnorderedGroup_2__Impl ( rule__BuildEnvironment__UnorderedGroup_2__2 )? )
+            // InternalDomainmodel.g:3393:2: rule__BuildEnvironment__UnorderedGroup_2__Impl ( rule__BuildEnvironment__UnorderedGroup_2__2 )?
             {
             pushFollow(FOLLOW_23);
             rule__BuildEnvironment__UnorderedGroup_2__Impl();
 
             state._fsp--;
 
-            // InternalDomainmodel.g:3100:2: ( rule__BuildEnvironment__UnorderedGroup_2__2 )?
-            int alt22=2;
-            int LA22_0 = input.LA(1);
+            // InternalDomainmodel.g:3394:2: ( rule__BuildEnvironment__UnorderedGroup_2__2 )?
+            int alt25=2;
+            int LA25_0 = input.LA(1);
 
-            if ( LA22_0 == 33 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 0) ) {
-                alt22=1;
+            if ( LA25_0 == 35 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 0) ) {
+                alt25=1;
             }
-            else if ( LA22_0 == 35 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 1) ) {
-                alt22=1;
+            else if ( LA25_0 == 37 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 1) ) {
+                alt25=1;
             }
-            else if ( LA22_0 == 39 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 2) ) {
-                alt22=1;
+            else if ( LA25_0 == 41 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 2) ) {
+                alt25=1;
             }
-            else if ( LA22_0 == 40 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 3) ) {
-                alt22=1;
+            else if ( LA25_0 == 42 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 3) ) {
+                alt25=1;
             }
-            switch (alt22) {
+            switch (alt25) {
                 case 1 :
-                    // InternalDomainmodel.g:3100:2: rule__BuildEnvironment__UnorderedGroup_2__2
+                    // InternalDomainmodel.g:3394:2: rule__BuildEnvironment__UnorderedGroup_2__2
                     {
                     pushFollow(FOLLOW_2);
                     rule__BuildEnvironment__UnorderedGroup_2__2();
@@ -9446,39 +10382,39 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__UnorderedGroup_2__2"
-    // InternalDomainmodel.g:3106:1: rule__BuildEnvironment__UnorderedGroup_2__2 : rule__BuildEnvironment__UnorderedGroup_2__Impl ( rule__BuildEnvironment__UnorderedGroup_2__3 )? ;
+    // InternalDomainmodel.g:3400:1: rule__BuildEnvironment__UnorderedGroup_2__2 : rule__BuildEnvironment__UnorderedGroup_2__Impl ( rule__BuildEnvironment__UnorderedGroup_2__3 )? ;
     public final void rule__BuildEnvironment__UnorderedGroup_2__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3110:1: ( rule__BuildEnvironment__UnorderedGroup_2__Impl ( rule__BuildEnvironment__UnorderedGroup_2__3 )? )
-            // InternalDomainmodel.g:3111:2: rule__BuildEnvironment__UnorderedGroup_2__Impl ( rule__BuildEnvironment__UnorderedGroup_2__3 )?
+            // InternalDomainmodel.g:3404:1: ( rule__BuildEnvironment__UnorderedGroup_2__Impl ( rule__BuildEnvironment__UnorderedGroup_2__3 )? )
+            // InternalDomainmodel.g:3405:2: rule__BuildEnvironment__UnorderedGroup_2__Impl ( rule__BuildEnvironment__UnorderedGroup_2__3 )?
             {
             pushFollow(FOLLOW_23);
             rule__BuildEnvironment__UnorderedGroup_2__Impl();
 
             state._fsp--;
 
-            // InternalDomainmodel.g:3112:2: ( rule__BuildEnvironment__UnorderedGroup_2__3 )?
-            int alt23=2;
-            int LA23_0 = input.LA(1);
+            // InternalDomainmodel.g:3406:2: ( rule__BuildEnvironment__UnorderedGroup_2__3 )?
+            int alt26=2;
+            int LA26_0 = input.LA(1);
 
-            if ( LA23_0 == 33 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 0) ) {
-                alt23=1;
+            if ( LA26_0 == 35 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 0) ) {
+                alt26=1;
             }
-            else if ( LA23_0 == 35 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 1) ) {
-                alt23=1;
+            else if ( LA26_0 == 37 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 1) ) {
+                alt26=1;
             }
-            else if ( LA23_0 == 39 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 2) ) {
-                alt23=1;
+            else if ( LA26_0 == 41 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 2) ) {
+                alt26=1;
             }
-            else if ( LA23_0 == 40 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 3) ) {
-                alt23=1;
+            else if ( LA26_0 == 42 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 3) ) {
+                alt26=1;
             }
-            switch (alt23) {
+            switch (alt26) {
                 case 1 :
-                    // InternalDomainmodel.g:3112:2: rule__BuildEnvironment__UnorderedGroup_2__3
+                    // InternalDomainmodel.g:3406:2: rule__BuildEnvironment__UnorderedGroup_2__3
                     {
                     pushFollow(FOLLOW_2);
                     rule__BuildEnvironment__UnorderedGroup_2__3();
@@ -9510,14 +10446,14 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__UnorderedGroup_2__3"
-    // InternalDomainmodel.g:3118:1: rule__BuildEnvironment__UnorderedGroup_2__3 : rule__BuildEnvironment__UnorderedGroup_2__Impl ;
+    // InternalDomainmodel.g:3412:1: rule__BuildEnvironment__UnorderedGroup_2__3 : rule__BuildEnvironment__UnorderedGroup_2__Impl ;
     public final void rule__BuildEnvironment__UnorderedGroup_2__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3122:1: ( rule__BuildEnvironment__UnorderedGroup_2__Impl )
-            // InternalDomainmodel.g:3123:2: rule__BuildEnvironment__UnorderedGroup_2__Impl
+            // InternalDomainmodel.g:3416:1: ( rule__BuildEnvironment__UnorderedGroup_2__Impl )
+            // InternalDomainmodel.g:3417:2: rule__BuildEnvironment__UnorderedGroup_2__Impl
             {
             pushFollow(FOLLOW_2);
             rule__BuildEnvironment__UnorderedGroup_2__Impl();
@@ -9543,17 +10479,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__DroneProgram__ElementsAssignment"
-    // InternalDomainmodel.g:3130:1: rule__DroneProgram__ElementsAssignment : ( ruleElement ) ;
+    // InternalDomainmodel.g:3424:1: rule__DroneProgram__ElementsAssignment : ( ruleElement ) ;
     public final void rule__DroneProgram__ElementsAssignment() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3134:1: ( ( ruleElement ) )
-            // InternalDomainmodel.g:3135:2: ( ruleElement )
+            // InternalDomainmodel.g:3428:1: ( ( ruleElement ) )
+            // InternalDomainmodel.g:3429:2: ( ruleElement )
             {
-            // InternalDomainmodel.g:3135:2: ( ruleElement )
-            // InternalDomainmodel.g:3136:3: ruleElement
+            // InternalDomainmodel.g:3429:2: ( ruleElement )
+            // InternalDomainmodel.g:3430:3: ruleElement
             {
              before(grammarAccess.getDroneProgramAccess().getElementsElementParserRuleCall_0()); 
             pushFollow(FOLLOW_2);
@@ -9584,17 +10520,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__Coordinates2D__XAssignment_1"
-    // InternalDomainmodel.g:3145:1: rule__Coordinates2D__XAssignment_1 : ( RULE_INT ) ;
+    // InternalDomainmodel.g:3439:1: rule__Coordinates2D__XAssignment_1 : ( RULE_INT ) ;
     public final void rule__Coordinates2D__XAssignment_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3149:1: ( ( RULE_INT ) )
-            // InternalDomainmodel.g:3150:2: ( RULE_INT )
+            // InternalDomainmodel.g:3443:1: ( ( RULE_INT ) )
+            // InternalDomainmodel.g:3444:2: ( RULE_INT )
             {
-            // InternalDomainmodel.g:3150:2: ( RULE_INT )
-            // InternalDomainmodel.g:3151:3: RULE_INT
+            // InternalDomainmodel.g:3444:2: ( RULE_INT )
+            // InternalDomainmodel.g:3445:3: RULE_INT
             {
              before(grammarAccess.getCoordinates2DAccess().getXINTTerminalRuleCall_1_0()); 
             match(input,RULE_INT,FOLLOW_2); 
@@ -9621,17 +10557,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__Coordinates2D__YAssignment_2"
-    // InternalDomainmodel.g:3160:1: rule__Coordinates2D__YAssignment_2 : ( RULE_INT ) ;
+    // InternalDomainmodel.g:3454:1: rule__Coordinates2D__YAssignment_2 : ( RULE_INT ) ;
     public final void rule__Coordinates2D__YAssignment_2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3164:1: ( ( RULE_INT ) )
-            // InternalDomainmodel.g:3165:2: ( RULE_INT )
+            // InternalDomainmodel.g:3458:1: ( ( RULE_INT ) )
+            // InternalDomainmodel.g:3459:2: ( RULE_INT )
             {
-            // InternalDomainmodel.g:3165:2: ( RULE_INT )
-            // InternalDomainmodel.g:3166:3: RULE_INT
+            // InternalDomainmodel.g:3459:2: ( RULE_INT )
+            // InternalDomainmodel.g:3460:3: RULE_INT
             {
              before(grammarAccess.getCoordinates2DAccess().getYINTTerminalRuleCall_2_0()); 
             match(input,RULE_INT,FOLLOW_2); 
@@ -9658,17 +10594,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__Coordinates3D__XAssignment_1"
-    // InternalDomainmodel.g:3175:1: rule__Coordinates3D__XAssignment_1 : ( RULE_INT ) ;
+    // InternalDomainmodel.g:3469:1: rule__Coordinates3D__XAssignment_1 : ( RULE_INT ) ;
     public final void rule__Coordinates3D__XAssignment_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3179:1: ( ( RULE_INT ) )
-            // InternalDomainmodel.g:3180:2: ( RULE_INT )
+            // InternalDomainmodel.g:3473:1: ( ( RULE_INT ) )
+            // InternalDomainmodel.g:3474:2: ( RULE_INT )
             {
-            // InternalDomainmodel.g:3180:2: ( RULE_INT )
-            // InternalDomainmodel.g:3181:3: RULE_INT
+            // InternalDomainmodel.g:3474:2: ( RULE_INT )
+            // InternalDomainmodel.g:3475:3: RULE_INT
             {
              before(grammarAccess.getCoordinates3DAccess().getXINTTerminalRuleCall_1_0()); 
             match(input,RULE_INT,FOLLOW_2); 
@@ -9695,17 +10631,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__Coordinates3D__YAssignment_2"
-    // InternalDomainmodel.g:3190:1: rule__Coordinates3D__YAssignment_2 : ( RULE_INT ) ;
+    // InternalDomainmodel.g:3484:1: rule__Coordinates3D__YAssignment_2 : ( RULE_INT ) ;
     public final void rule__Coordinates3D__YAssignment_2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3194:1: ( ( RULE_INT ) )
-            // InternalDomainmodel.g:3195:2: ( RULE_INT )
+            // InternalDomainmodel.g:3488:1: ( ( RULE_INT ) )
+            // InternalDomainmodel.g:3489:2: ( RULE_INT )
             {
-            // InternalDomainmodel.g:3195:2: ( RULE_INT )
-            // InternalDomainmodel.g:3196:3: RULE_INT
+            // InternalDomainmodel.g:3489:2: ( RULE_INT )
+            // InternalDomainmodel.g:3490:3: RULE_INT
             {
              before(grammarAccess.getCoordinates3DAccess().getYINTTerminalRuleCall_2_0()); 
             match(input,RULE_INT,FOLLOW_2); 
@@ -9732,17 +10668,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__Coordinates3D__ZAssignment_3"
-    // InternalDomainmodel.g:3205:1: rule__Coordinates3D__ZAssignment_3 : ( RULE_INT ) ;
+    // InternalDomainmodel.g:3499:1: rule__Coordinates3D__ZAssignment_3 : ( RULE_INT ) ;
     public final void rule__Coordinates3D__ZAssignment_3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3209:1: ( ( RULE_INT ) )
-            // InternalDomainmodel.g:3210:2: ( RULE_INT )
+            // InternalDomainmodel.g:3503:1: ( ( RULE_INT ) )
+            // InternalDomainmodel.g:3504:2: ( RULE_INT )
             {
-            // InternalDomainmodel.g:3210:2: ( RULE_INT )
-            // InternalDomainmodel.g:3211:3: RULE_INT
+            // InternalDomainmodel.g:3504:2: ( RULE_INT )
+            // InternalDomainmodel.g:3505:3: RULE_INT
             {
              before(grammarAccess.getCoordinates3DAccess().getZINTTerminalRuleCall_3_0()); 
             match(input,RULE_INT,FOLLOW_2); 
@@ -9769,17 +10705,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateMap__NameAssignment_1"
-    // InternalDomainmodel.g:3220:1: rule__CreateMap__NameAssignment_1 : ( RULE_ID ) ;
+    // InternalDomainmodel.g:3514:1: rule__CreateMap__NameAssignment_1 : ( RULE_ID ) ;
     public final void rule__CreateMap__NameAssignment_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3224:1: ( ( RULE_ID ) )
-            // InternalDomainmodel.g:3225:2: ( RULE_ID )
+            // InternalDomainmodel.g:3518:1: ( ( RULE_ID ) )
+            // InternalDomainmodel.g:3519:2: ( RULE_ID )
             {
-            // InternalDomainmodel.g:3225:2: ( RULE_ID )
-            // InternalDomainmodel.g:3226:3: RULE_ID
+            // InternalDomainmodel.g:3519:2: ( RULE_ID )
+            // InternalDomainmodel.g:3520:3: RULE_ID
             {
              before(grammarAccess.getCreateMapAccess().getNameIDTerminalRuleCall_1_0()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -9806,17 +10742,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateMap__AreaAssignment_4"
-    // InternalDomainmodel.g:3235:1: rule__CreateMap__AreaAssignment_4 : ( ruleCoordinates ) ;
+    // InternalDomainmodel.g:3529:1: rule__CreateMap__AreaAssignment_4 : ( ruleCoordinates ) ;
     public final void rule__CreateMap__AreaAssignment_4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3239:1: ( ( ruleCoordinates ) )
-            // InternalDomainmodel.g:3240:2: ( ruleCoordinates )
+            // InternalDomainmodel.g:3533:1: ( ( ruleCoordinates ) )
+            // InternalDomainmodel.g:3534:2: ( ruleCoordinates )
             {
-            // InternalDomainmodel.g:3240:2: ( ruleCoordinates )
-            // InternalDomainmodel.g:3241:3: ruleCoordinates
+            // InternalDomainmodel.g:3534:2: ( ruleCoordinates )
+            // InternalDomainmodel.g:3535:3: ruleCoordinates
             {
              before(grammarAccess.getCreateMapAccess().getAreaCoordinatesParserRuleCall_4_0()); 
             pushFollow(FOLLOW_2);
@@ -9847,17 +10783,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreatePayload__NameAssignment_1"
-    // InternalDomainmodel.g:3250:1: rule__CreatePayload__NameAssignment_1 : ( RULE_ID ) ;
+    // InternalDomainmodel.g:3544:1: rule__CreatePayload__NameAssignment_1 : ( RULE_ID ) ;
     public final void rule__CreatePayload__NameAssignment_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3254:1: ( ( RULE_ID ) )
-            // InternalDomainmodel.g:3255:2: ( RULE_ID )
+            // InternalDomainmodel.g:3548:1: ( ( RULE_ID ) )
+            // InternalDomainmodel.g:3549:2: ( RULE_ID )
             {
-            // InternalDomainmodel.g:3255:2: ( RULE_ID )
-            // InternalDomainmodel.g:3256:3: RULE_ID
+            // InternalDomainmodel.g:3549:2: ( RULE_ID )
+            // InternalDomainmodel.g:3550:3: RULE_ID
             {
              before(grammarAccess.getCreatePayloadAccess().getNameIDTerminalRuleCall_1_0()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -9884,17 +10820,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreatePayload__MassAssignment_3_1"
-    // InternalDomainmodel.g:3265:1: rule__CreatePayload__MassAssignment_3_1 : ( ruleFLOAT ) ;
+    // InternalDomainmodel.g:3559:1: rule__CreatePayload__MassAssignment_3_1 : ( ruleFLOAT ) ;
     public final void rule__CreatePayload__MassAssignment_3_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3269:1: ( ( ruleFLOAT ) )
-            // InternalDomainmodel.g:3270:2: ( ruleFLOAT )
+            // InternalDomainmodel.g:3563:1: ( ( ruleFLOAT ) )
+            // InternalDomainmodel.g:3564:2: ( ruleFLOAT )
             {
-            // InternalDomainmodel.g:3270:2: ( ruleFLOAT )
-            // InternalDomainmodel.g:3271:3: ruleFLOAT
+            // InternalDomainmodel.g:3564:2: ( ruleFLOAT )
+            // InternalDomainmodel.g:3565:3: ruleFLOAT
             {
              before(grammarAccess.getCreatePayloadAccess().getMassFLOATParserRuleCall_3_1_0()); 
             pushFollow(FOLLOW_2);
@@ -9925,17 +10861,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__NameAssignment_1"
-    // InternalDomainmodel.g:3280:1: rule__CreateDrone__NameAssignment_1 : ( RULE_ID ) ;
+    // InternalDomainmodel.g:3574:1: rule__CreateDrone__NameAssignment_1 : ( RULE_ID ) ;
     public final void rule__CreateDrone__NameAssignment_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3284:1: ( ( RULE_ID ) )
-            // InternalDomainmodel.g:3285:2: ( RULE_ID )
+            // InternalDomainmodel.g:3578:1: ( ( RULE_ID ) )
+            // InternalDomainmodel.g:3579:2: ( RULE_ID )
             {
-            // InternalDomainmodel.g:3285:2: ( RULE_ID )
-            // InternalDomainmodel.g:3286:3: RULE_ID
+            // InternalDomainmodel.g:3579:2: ( RULE_ID )
+            // InternalDomainmodel.g:3580:3: RULE_ID
             {
              before(grammarAccess.getCreateDroneAccess().getNameIDTerminalRuleCall_1_0()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -9962,17 +10898,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__DroneNameAssignment_3_1"
-    // InternalDomainmodel.g:3295:1: rule__CreateDrone__DroneNameAssignment_3_1 : ( RULE_STRING ) ;
+    // InternalDomainmodel.g:3589:1: rule__CreateDrone__DroneNameAssignment_3_1 : ( RULE_STRING ) ;
     public final void rule__CreateDrone__DroneNameAssignment_3_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3299:1: ( ( RULE_STRING ) )
-            // InternalDomainmodel.g:3300:2: ( RULE_STRING )
+            // InternalDomainmodel.g:3593:1: ( ( RULE_STRING ) )
+            // InternalDomainmodel.g:3594:2: ( RULE_STRING )
             {
-            // InternalDomainmodel.g:3300:2: ( RULE_STRING )
-            // InternalDomainmodel.g:3301:3: RULE_STRING
+            // InternalDomainmodel.g:3594:2: ( RULE_STRING )
+            // InternalDomainmodel.g:3595:3: RULE_STRING
             {
              before(grammarAccess.getCreateDroneAccess().getDroneNameSTRINGTerminalRuleCall_3_1_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -9999,17 +10935,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__MassAssignment_4_1"
-    // InternalDomainmodel.g:3310:1: rule__CreateDrone__MassAssignment_4_1 : ( ruleFLOAT ) ;
+    // InternalDomainmodel.g:3604:1: rule__CreateDrone__MassAssignment_4_1 : ( ruleFLOAT ) ;
     public final void rule__CreateDrone__MassAssignment_4_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3314:1: ( ( ruleFLOAT ) )
-            // InternalDomainmodel.g:3315:2: ( ruleFLOAT )
+            // InternalDomainmodel.g:3608:1: ( ( ruleFLOAT ) )
+            // InternalDomainmodel.g:3609:2: ( ruleFLOAT )
             {
-            // InternalDomainmodel.g:3315:2: ( ruleFLOAT )
-            // InternalDomainmodel.g:3316:3: ruleFLOAT
+            // InternalDomainmodel.g:3609:2: ( ruleFLOAT )
+            // InternalDomainmodel.g:3610:3: ruleFLOAT
             {
              before(grammarAccess.getCreateDroneAccess().getMassFLOATParserRuleCall_4_1_0()); 
             pushFollow(FOLLOW_2);
@@ -10040,17 +10976,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__SpeedAssignment_5_1"
-    // InternalDomainmodel.g:3325:1: rule__CreateDrone__SpeedAssignment_5_1 : ( ruleFLOAT ) ;
+    // InternalDomainmodel.g:3619:1: rule__CreateDrone__SpeedAssignment_5_1 : ( ruleFLOAT ) ;
     public final void rule__CreateDrone__SpeedAssignment_5_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3329:1: ( ( ruleFLOAT ) )
-            // InternalDomainmodel.g:3330:2: ( ruleFLOAT )
+            // InternalDomainmodel.g:3623:1: ( ( ruleFLOAT ) )
+            // InternalDomainmodel.g:3624:2: ( ruleFLOAT )
             {
-            // InternalDomainmodel.g:3330:2: ( ruleFLOAT )
-            // InternalDomainmodel.g:3331:3: ruleFLOAT
+            // InternalDomainmodel.g:3624:2: ( ruleFLOAT )
+            // InternalDomainmodel.g:3625:3: ruleFLOAT
             {
              before(grammarAccess.getCreateDroneAccess().getSpeedFLOATParserRuleCall_5_1_0()); 
             pushFollow(FOLLOW_2);
@@ -10081,17 +11017,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__EnergyAssignment_6_1"
-    // InternalDomainmodel.g:3340:1: rule__CreateDrone__EnergyAssignment_6_1 : ( ruleFLOAT ) ;
+    // InternalDomainmodel.g:3634:1: rule__CreateDrone__EnergyAssignment_6_1 : ( ruleFLOAT ) ;
     public final void rule__CreateDrone__EnergyAssignment_6_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3344:1: ( ( ruleFLOAT ) )
-            // InternalDomainmodel.g:3345:2: ( ruleFLOAT )
+            // InternalDomainmodel.g:3638:1: ( ( ruleFLOAT ) )
+            // InternalDomainmodel.g:3639:2: ( ruleFLOAT )
             {
-            // InternalDomainmodel.g:3345:2: ( ruleFLOAT )
-            // InternalDomainmodel.g:3346:3: ruleFLOAT
+            // InternalDomainmodel.g:3639:2: ( ruleFLOAT )
+            // InternalDomainmodel.g:3640:3: ruleFLOAT
             {
              before(grammarAccess.getCreateDroneAccess().getEnergyFLOATParserRuleCall_6_1_0()); 
             pushFollow(FOLLOW_2);
@@ -10122,17 +11058,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__StartAssignment_7_1"
-    // InternalDomainmodel.g:3355:1: rule__CreateDrone__StartAssignment_7_1 : ( ruleCoordinates ) ;
+    // InternalDomainmodel.g:3649:1: rule__CreateDrone__StartAssignment_7_1 : ( ruleCoordinates ) ;
     public final void rule__CreateDrone__StartAssignment_7_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3359:1: ( ( ruleCoordinates ) )
-            // InternalDomainmodel.g:3360:2: ( ruleCoordinates )
+            // InternalDomainmodel.g:3653:1: ( ( ruleCoordinates ) )
+            // InternalDomainmodel.g:3654:2: ( ruleCoordinates )
             {
-            // InternalDomainmodel.g:3360:2: ( ruleCoordinates )
-            // InternalDomainmodel.g:3361:3: ruleCoordinates
+            // InternalDomainmodel.g:3654:2: ( ruleCoordinates )
+            // InternalDomainmodel.g:3655:3: ruleCoordinates
             {
              before(grammarAccess.getCreateDroneAccess().getStartCoordinatesParserRuleCall_7_1_0()); 
             pushFollow(FOLLOW_2);
@@ -10163,17 +11099,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__EndAssignment_8_1"
-    // InternalDomainmodel.g:3370:1: rule__CreateDrone__EndAssignment_8_1 : ( ruleCoordinates ) ;
+    // InternalDomainmodel.g:3664:1: rule__CreateDrone__EndAssignment_8_1 : ( ruleCoordinates ) ;
     public final void rule__CreateDrone__EndAssignment_8_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3374:1: ( ( ruleCoordinates ) )
-            // InternalDomainmodel.g:3375:2: ( ruleCoordinates )
+            // InternalDomainmodel.g:3668:1: ( ( ruleCoordinates ) )
+            // InternalDomainmodel.g:3669:2: ( ruleCoordinates )
             {
-            // InternalDomainmodel.g:3375:2: ( ruleCoordinates )
-            // InternalDomainmodel.g:3376:3: ruleCoordinates
+            // InternalDomainmodel.g:3669:2: ( ruleCoordinates )
+            // InternalDomainmodel.g:3670:3: ruleCoordinates
             {
              before(grammarAccess.getCreateDroneAccess().getEndCoordinatesParserRuleCall_8_1_0()); 
             pushFollow(FOLLOW_2);
@@ -10204,21 +11140,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateDrone__PayloadAssignment_9_1"
-    // InternalDomainmodel.g:3385:1: rule__CreateDrone__PayloadAssignment_9_1 : ( ( RULE_ID ) ) ;
+    // InternalDomainmodel.g:3679:1: rule__CreateDrone__PayloadAssignment_9_1 : ( ( RULE_ID ) ) ;
     public final void rule__CreateDrone__PayloadAssignment_9_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3389:1: ( ( ( RULE_ID ) ) )
-            // InternalDomainmodel.g:3390:2: ( ( RULE_ID ) )
+            // InternalDomainmodel.g:3683:1: ( ( ( RULE_ID ) ) )
+            // InternalDomainmodel.g:3684:2: ( ( RULE_ID ) )
             {
-            // InternalDomainmodel.g:3390:2: ( ( RULE_ID ) )
-            // InternalDomainmodel.g:3391:3: ( RULE_ID )
+            // InternalDomainmodel.g:3684:2: ( ( RULE_ID ) )
+            // InternalDomainmodel.g:3685:3: ( RULE_ID )
             {
              before(grammarAccess.getCreateDroneAccess().getPayloadCreatePayloadCrossReference_9_1_0()); 
-            // InternalDomainmodel.g:3392:3: ( RULE_ID )
-            // InternalDomainmodel.g:3393:4: RULE_ID
+            // InternalDomainmodel.g:3686:3: ( RULE_ID )
+            // InternalDomainmodel.g:3687:4: RULE_ID
             {
              before(grammarAccess.getCreateDroneAccess().getPayloadCreatePayloadIDTerminalRuleCall_9_1_0_1()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -10248,26 +11184,26 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
     // $ANTLR end "rule__CreateDrone__PayloadAssignment_9_1"
 
 
-    // $ANTLR start "rule__ConfigCommand__DimensionCommandAssignment_1"
-    // InternalDomainmodel.g:3404:1: rule__ConfigCommand__DimensionCommandAssignment_1 : ( ruleDimensionCommand ) ;
-    public final void rule__ConfigCommand__DimensionCommandAssignment_1() throws RecognitionException {
+    // $ANTLR start "rule__SetupCommand__SetupTypeAssignment_1"
+    // InternalDomainmodel.g:3698:1: rule__SetupCommand__SetupTypeAssignment_1 : ( ruleSetupType ) ;
+    public final void rule__SetupCommand__SetupTypeAssignment_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3408:1: ( ( ruleDimensionCommand ) )
-            // InternalDomainmodel.g:3409:2: ( ruleDimensionCommand )
+            // InternalDomainmodel.g:3702:1: ( ( ruleSetupType ) )
+            // InternalDomainmodel.g:3703:2: ( ruleSetupType )
             {
-            // InternalDomainmodel.g:3409:2: ( ruleDimensionCommand )
-            // InternalDomainmodel.g:3410:3: ruleDimensionCommand
+            // InternalDomainmodel.g:3703:2: ( ruleSetupType )
+            // InternalDomainmodel.g:3704:3: ruleSetupType
             {
-             before(grammarAccess.getConfigCommandAccess().getDimensionCommandDimensionCommandParserRuleCall_1_0()); 
+             before(grammarAccess.getSetupCommandAccess().getSetupTypeSetupTypeEnumRuleCall_1_0()); 
             pushFollow(FOLLOW_2);
-            ruleDimensionCommand();
+            ruleSetupType();
 
             state._fsp--;
 
-             after(grammarAccess.getConfigCommandAccess().getDimensionCommandDimensionCommandParserRuleCall_1_0()); 
+             after(grammarAccess.getSetupCommandAccess().getSetupTypeSetupTypeEnumRuleCall_1_0()); 
 
             }
 
@@ -10286,29 +11222,29 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
         }
         return ;
     }
-    // $ANTLR end "rule__ConfigCommand__DimensionCommandAssignment_1"
+    // $ANTLR end "rule__SetupCommand__SetupTypeAssignment_1"
 
 
     // $ANTLR start "rule__DimensionCommand__DimensionAssignment_1"
-    // InternalDomainmodel.g:3419:1: rule__DimensionCommand__DimensionAssignment_1 : ( ruleEnvironmentDimension ) ;
+    // InternalDomainmodel.g:3713:1: rule__DimensionCommand__DimensionAssignment_1 : ( ruleDimensionType ) ;
     public final void rule__DimensionCommand__DimensionAssignment_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3423:1: ( ( ruleEnvironmentDimension ) )
-            // InternalDomainmodel.g:3424:2: ( ruleEnvironmentDimension )
+            // InternalDomainmodel.g:3717:1: ( ( ruleDimensionType ) )
+            // InternalDomainmodel.g:3718:2: ( ruleDimensionType )
             {
-            // InternalDomainmodel.g:3424:2: ( ruleEnvironmentDimension )
-            // InternalDomainmodel.g:3425:3: ruleEnvironmentDimension
+            // InternalDomainmodel.g:3718:2: ( ruleDimensionType )
+            // InternalDomainmodel.g:3719:3: ruleDimensionType
             {
-             before(grammarAccess.getDimensionCommandAccess().getDimensionEnvironmentDimensionParserRuleCall_1_0()); 
+             before(grammarAccess.getDimensionCommandAccess().getDimensionDimensionTypeEnumRuleCall_1_0()); 
             pushFollow(FOLLOW_2);
-            ruleEnvironmentDimension();
+            ruleDimensionType();
 
             state._fsp--;
 
-             after(grammarAccess.getDimensionCommandAccess().getDimensionEnvironmentDimensionParserRuleCall_1_0()); 
+             after(grammarAccess.getDimensionCommandAccess().getDimensionDimensionTypeEnumRuleCall_1_0()); 
 
             }
 
@@ -10331,17 +11267,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateObstacle__NameAssignment_0_1"
-    // InternalDomainmodel.g:3434:1: rule__CreateObstacle__NameAssignment_0_1 : ( RULE_ID ) ;
+    // InternalDomainmodel.g:3728:1: rule__CreateObstacle__NameAssignment_0_1 : ( RULE_ID ) ;
     public final void rule__CreateObstacle__NameAssignment_0_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3438:1: ( ( RULE_ID ) )
-            // InternalDomainmodel.g:3439:2: ( RULE_ID )
+            // InternalDomainmodel.g:3732:1: ( ( RULE_ID ) )
+            // InternalDomainmodel.g:3733:2: ( RULE_ID )
             {
-            // InternalDomainmodel.g:3439:2: ( RULE_ID )
-            // InternalDomainmodel.g:3440:3: RULE_ID
+            // InternalDomainmodel.g:3733:2: ( RULE_ID )
+            // InternalDomainmodel.g:3734:3: RULE_ID
             {
              before(grammarAccess.getCreateObstacleAccess().getNameIDTerminalRuleCall_0_1_0()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -10368,17 +11304,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateObstacle__CoordinatesAssignment_0_3"
-    // InternalDomainmodel.g:3449:1: rule__CreateObstacle__CoordinatesAssignment_0_3 : ( ruleCoordinates ) ;
+    // InternalDomainmodel.g:3743:1: rule__CreateObstacle__CoordinatesAssignment_0_3 : ( ruleCoordinates ) ;
     public final void rule__CreateObstacle__CoordinatesAssignment_0_3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3453:1: ( ( ruleCoordinates ) )
-            // InternalDomainmodel.g:3454:2: ( ruleCoordinates )
+            // InternalDomainmodel.g:3747:1: ( ( ruleCoordinates ) )
+            // InternalDomainmodel.g:3748:2: ( ruleCoordinates )
             {
-            // InternalDomainmodel.g:3454:2: ( ruleCoordinates )
-            // InternalDomainmodel.g:3455:3: ruleCoordinates
+            // InternalDomainmodel.g:3748:2: ( ruleCoordinates )
+            // InternalDomainmodel.g:3749:3: ruleCoordinates
             {
              before(grammarAccess.getCreateObstacleAccess().getCoordinatesCoordinatesParserRuleCall_0_3_0()); 
             pushFollow(FOLLOW_2);
@@ -10409,17 +11345,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateObstacle__NameAssignment_1_1"
-    // InternalDomainmodel.g:3464:1: rule__CreateObstacle__NameAssignment_1_1 : ( RULE_ID ) ;
+    // InternalDomainmodel.g:3758:1: rule__CreateObstacle__NameAssignment_1_1 : ( RULE_ID ) ;
     public final void rule__CreateObstacle__NameAssignment_1_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3468:1: ( ( RULE_ID ) )
-            // InternalDomainmodel.g:3469:2: ( RULE_ID )
+            // InternalDomainmodel.g:3762:1: ( ( RULE_ID ) )
+            // InternalDomainmodel.g:3763:2: ( RULE_ID )
             {
-            // InternalDomainmodel.g:3469:2: ( RULE_ID )
-            // InternalDomainmodel.g:3470:3: RULE_ID
+            // InternalDomainmodel.g:3763:2: ( RULE_ID )
+            // InternalDomainmodel.g:3764:3: RULE_ID
             {
              before(grammarAccess.getCreateObstacleAccess().getNameIDTerminalRuleCall_1_1_0()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -10446,17 +11382,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__CreateObstacle__PathAssignment_1_3"
-    // InternalDomainmodel.g:3479:1: rule__CreateObstacle__PathAssignment_1_3 : ( RULE_STRING ) ;
+    // InternalDomainmodel.g:3773:1: rule__CreateObstacle__PathAssignment_1_3 : ( RULE_STRING ) ;
     public final void rule__CreateObstacle__PathAssignment_1_3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3483:1: ( ( RULE_STRING ) )
-            // InternalDomainmodel.g:3484:2: ( RULE_STRING )
+            // InternalDomainmodel.g:3777:1: ( ( RULE_STRING ) )
+            // InternalDomainmodel.g:3778:2: ( RULE_STRING )
             {
-            // InternalDomainmodel.g:3484:2: ( RULE_STRING )
-            // InternalDomainmodel.g:3485:3: RULE_STRING
+            // InternalDomainmodel.g:3778:2: ( RULE_STRING )
+            // InternalDomainmodel.g:3779:3: RULE_STRING
             {
              before(grammarAccess.getCreateObstacleAccess().getPathSTRINGTerminalRuleCall_1_3_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -10483,21 +11419,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__MapAssignment_2_0_2"
-    // InternalDomainmodel.g:3494:1: rule__BuildEnvironment__MapAssignment_2_0_2 : ( ( RULE_ID ) ) ;
+    // InternalDomainmodel.g:3788:1: rule__BuildEnvironment__MapAssignment_2_0_2 : ( ( RULE_ID ) ) ;
     public final void rule__BuildEnvironment__MapAssignment_2_0_2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3498:1: ( ( ( RULE_ID ) ) )
-            // InternalDomainmodel.g:3499:2: ( ( RULE_ID ) )
+            // InternalDomainmodel.g:3792:1: ( ( ( RULE_ID ) ) )
+            // InternalDomainmodel.g:3793:2: ( ( RULE_ID ) )
             {
-            // InternalDomainmodel.g:3499:2: ( ( RULE_ID ) )
-            // InternalDomainmodel.g:3500:3: ( RULE_ID )
+            // InternalDomainmodel.g:3793:2: ( ( RULE_ID ) )
+            // InternalDomainmodel.g:3794:3: ( RULE_ID )
             {
              before(grammarAccess.getBuildEnvironmentAccess().getMapCreateMapCrossReference_2_0_2_0()); 
-            // InternalDomainmodel.g:3501:3: ( RULE_ID )
-            // InternalDomainmodel.g:3502:4: RULE_ID
+            // InternalDomainmodel.g:3795:3: ( RULE_ID )
+            // InternalDomainmodel.g:3796:4: RULE_ID
             {
              before(grammarAccess.getBuildEnvironmentAccess().getMapCreateMapIDTerminalRuleCall_2_0_2_0_1()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -10528,21 +11464,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__ObstaclesAssignment_2_1_3"
-    // InternalDomainmodel.g:3513:1: rule__BuildEnvironment__ObstaclesAssignment_2_1_3 : ( ( RULE_ID ) ) ;
+    // InternalDomainmodel.g:3807:1: rule__BuildEnvironment__ObstaclesAssignment_2_1_3 : ( ( RULE_ID ) ) ;
     public final void rule__BuildEnvironment__ObstaclesAssignment_2_1_3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3517:1: ( ( ( RULE_ID ) ) )
-            // InternalDomainmodel.g:3518:2: ( ( RULE_ID ) )
+            // InternalDomainmodel.g:3811:1: ( ( ( RULE_ID ) ) )
+            // InternalDomainmodel.g:3812:2: ( ( RULE_ID ) )
             {
-            // InternalDomainmodel.g:3518:2: ( ( RULE_ID ) )
-            // InternalDomainmodel.g:3519:3: ( RULE_ID )
+            // InternalDomainmodel.g:3812:2: ( ( RULE_ID ) )
+            // InternalDomainmodel.g:3813:3: ( RULE_ID )
             {
              before(grammarAccess.getBuildEnvironmentAccess().getObstaclesCreateObstacleCrossReference_2_1_3_0()); 
-            // InternalDomainmodel.g:3520:3: ( RULE_ID )
-            // InternalDomainmodel.g:3521:4: RULE_ID
+            // InternalDomainmodel.g:3814:3: ( RULE_ID )
+            // InternalDomainmodel.g:3815:4: RULE_ID
             {
              before(grammarAccess.getBuildEnvironmentAccess().getObstaclesCreateObstacleIDTerminalRuleCall_2_1_3_0_1()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -10573,21 +11509,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__ObstaclesAssignment_2_1_4_1"
-    // InternalDomainmodel.g:3532:1: rule__BuildEnvironment__ObstaclesAssignment_2_1_4_1 : ( ( RULE_ID ) ) ;
+    // InternalDomainmodel.g:3826:1: rule__BuildEnvironment__ObstaclesAssignment_2_1_4_1 : ( ( RULE_ID ) ) ;
     public final void rule__BuildEnvironment__ObstaclesAssignment_2_1_4_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3536:1: ( ( ( RULE_ID ) ) )
-            // InternalDomainmodel.g:3537:2: ( ( RULE_ID ) )
+            // InternalDomainmodel.g:3830:1: ( ( ( RULE_ID ) ) )
+            // InternalDomainmodel.g:3831:2: ( ( RULE_ID ) )
             {
-            // InternalDomainmodel.g:3537:2: ( ( RULE_ID ) )
-            // InternalDomainmodel.g:3538:3: ( RULE_ID )
+            // InternalDomainmodel.g:3831:2: ( ( RULE_ID ) )
+            // InternalDomainmodel.g:3832:3: ( RULE_ID )
             {
              before(grammarAccess.getBuildEnvironmentAccess().getObstaclesCreateObstacleCrossReference_2_1_4_1_0()); 
-            // InternalDomainmodel.g:3539:3: ( RULE_ID )
-            // InternalDomainmodel.g:3540:4: RULE_ID
+            // InternalDomainmodel.g:3833:3: ( RULE_ID )
+            // InternalDomainmodel.g:3834:4: RULE_ID
             {
              before(grammarAccess.getBuildEnvironmentAccess().getObstaclesCreateObstacleIDTerminalRuleCall_2_1_4_1_0_1()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -10618,21 +11554,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__DronesAssignment_2_2_3"
-    // InternalDomainmodel.g:3551:1: rule__BuildEnvironment__DronesAssignment_2_2_3 : ( ( RULE_ID ) ) ;
+    // InternalDomainmodel.g:3845:1: rule__BuildEnvironment__DronesAssignment_2_2_3 : ( ( RULE_ID ) ) ;
     public final void rule__BuildEnvironment__DronesAssignment_2_2_3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3555:1: ( ( ( RULE_ID ) ) )
-            // InternalDomainmodel.g:3556:2: ( ( RULE_ID ) )
+            // InternalDomainmodel.g:3849:1: ( ( ( RULE_ID ) ) )
+            // InternalDomainmodel.g:3850:2: ( ( RULE_ID ) )
             {
-            // InternalDomainmodel.g:3556:2: ( ( RULE_ID ) )
-            // InternalDomainmodel.g:3557:3: ( RULE_ID )
+            // InternalDomainmodel.g:3850:2: ( ( RULE_ID ) )
+            // InternalDomainmodel.g:3851:3: ( RULE_ID )
             {
              before(grammarAccess.getBuildEnvironmentAccess().getDronesCreateDroneCrossReference_2_2_3_0()); 
-            // InternalDomainmodel.g:3558:3: ( RULE_ID )
-            // InternalDomainmodel.g:3559:4: RULE_ID
+            // InternalDomainmodel.g:3852:3: ( RULE_ID )
+            // InternalDomainmodel.g:3853:4: RULE_ID
             {
              before(grammarAccess.getBuildEnvironmentAccess().getDronesCreateDroneIDTerminalRuleCall_2_2_3_0_1()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -10663,21 +11599,21 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__DronesAssignment_2_2_4_1"
-    // InternalDomainmodel.g:3570:1: rule__BuildEnvironment__DronesAssignment_2_2_4_1 : ( ( RULE_ID ) ) ;
+    // InternalDomainmodel.g:3864:1: rule__BuildEnvironment__DronesAssignment_2_2_4_1 : ( ( RULE_ID ) ) ;
     public final void rule__BuildEnvironment__DronesAssignment_2_2_4_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3574:1: ( ( ( RULE_ID ) ) )
-            // InternalDomainmodel.g:3575:2: ( ( RULE_ID ) )
+            // InternalDomainmodel.g:3868:1: ( ( ( RULE_ID ) ) )
+            // InternalDomainmodel.g:3869:2: ( ( RULE_ID ) )
             {
-            // InternalDomainmodel.g:3575:2: ( ( RULE_ID ) )
-            // InternalDomainmodel.g:3576:3: ( RULE_ID )
+            // InternalDomainmodel.g:3869:2: ( ( RULE_ID ) )
+            // InternalDomainmodel.g:3870:3: ( RULE_ID )
             {
              before(grammarAccess.getBuildEnvironmentAccess().getDronesCreateDroneCrossReference_2_2_4_1_0()); 
-            // InternalDomainmodel.g:3577:3: ( RULE_ID )
-            // InternalDomainmodel.g:3578:4: RULE_ID
+            // InternalDomainmodel.g:3871:3: ( RULE_ID )
+            // InternalDomainmodel.g:3872:4: RULE_ID
             {
              before(grammarAccess.getBuildEnvironmentAccess().getDronesCreateDroneIDTerminalRuleCall_2_2_4_1_0_1()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -10708,17 +11644,17 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
 
     // $ANTLR start "rule__BuildEnvironment__StatsAssignment_2_3_2"
-    // InternalDomainmodel.g:3589:1: rule__BuildEnvironment__StatsAssignment_2_3_2 : ( ruleBOOL ) ;
+    // InternalDomainmodel.g:3883:1: rule__BuildEnvironment__StatsAssignment_2_3_2 : ( ruleBOOL ) ;
     public final void rule__BuildEnvironment__StatsAssignment_2_3_2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalDomainmodel.g:3593:1: ( ( ruleBOOL ) )
-            // InternalDomainmodel.g:3594:2: ( ruleBOOL )
+            // InternalDomainmodel.g:3887:1: ( ( ruleBOOL ) )
+            // InternalDomainmodel.g:3888:2: ( ruleBOOL )
             {
-            // InternalDomainmodel.g:3594:2: ( ruleBOOL )
-            // InternalDomainmodel.g:3595:3: ruleBOOL
+            // InternalDomainmodel.g:3888:2: ( ruleBOOL )
+            // InternalDomainmodel.g:3889:3: ruleBOOL
             {
              before(grammarAccess.getBuildEnvironmentAccess().getStatsBOOLParserRuleCall_2_3_2_0()); 
             pushFollow(FOLLOW_2);
@@ -10747,6 +11683,96 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
     }
     // $ANTLR end "rule__BuildEnvironment__StatsAssignment_2_3_2"
 
+
+    // $ANTLR start "rule__PrintStatsCommand__DronesAssignment_2"
+    // InternalDomainmodel.g:3898:1: rule__PrintStatsCommand__DronesAssignment_2 : ( ( RULE_ID ) ) ;
+    public final void rule__PrintStatsCommand__DronesAssignment_2() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalDomainmodel.g:3902:1: ( ( ( RULE_ID ) ) )
+            // InternalDomainmodel.g:3903:2: ( ( RULE_ID ) )
+            {
+            // InternalDomainmodel.g:3903:2: ( ( RULE_ID ) )
+            // InternalDomainmodel.g:3904:3: ( RULE_ID )
+            {
+             before(grammarAccess.getPrintStatsCommandAccess().getDronesCreateDroneCrossReference_2_0()); 
+            // InternalDomainmodel.g:3905:3: ( RULE_ID )
+            // InternalDomainmodel.g:3906:4: RULE_ID
+            {
+             before(grammarAccess.getPrintStatsCommandAccess().getDronesCreateDroneIDTerminalRuleCall_2_0_1()); 
+            match(input,RULE_ID,FOLLOW_2); 
+             after(grammarAccess.getPrintStatsCommandAccess().getDronesCreateDroneIDTerminalRuleCall_2_0_1()); 
+
+            }
+
+             after(grammarAccess.getPrintStatsCommandAccess().getDronesCreateDroneCrossReference_2_0()); 
+
+            }
+
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "rule__PrintStatsCommand__DronesAssignment_2"
+
+
+    // $ANTLR start "rule__PrintStatsCommand__DronesAssignment_3_1"
+    // InternalDomainmodel.g:3917:1: rule__PrintStatsCommand__DronesAssignment_3_1 : ( ( RULE_ID ) ) ;
+    public final void rule__PrintStatsCommand__DronesAssignment_3_1() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalDomainmodel.g:3921:1: ( ( ( RULE_ID ) ) )
+            // InternalDomainmodel.g:3922:2: ( ( RULE_ID ) )
+            {
+            // InternalDomainmodel.g:3922:2: ( ( RULE_ID ) )
+            // InternalDomainmodel.g:3923:3: ( RULE_ID )
+            {
+             before(grammarAccess.getPrintStatsCommandAccess().getDronesCreateDroneCrossReference_3_1_0()); 
+            // InternalDomainmodel.g:3924:3: ( RULE_ID )
+            // InternalDomainmodel.g:3925:4: RULE_ID
+            {
+             before(grammarAccess.getPrintStatsCommandAccess().getDronesCreateDroneIDTerminalRuleCall_3_1_0_1()); 
+            match(input,RULE_ID,FOLLOW_2); 
+             after(grammarAccess.getPrintStatsCommandAccess().getDronesCreateDroneIDTerminalRuleCall_3_1_0_1()); 
+
+            }
+
+             after(grammarAccess.getPrintStatsCommandAccess().getDronesCreateDroneCrossReference_3_1_0()); 
+
+            }
+
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "rule__PrintStatsCommand__DronesAssignment_3_1"
+
     // Delegated rules
 
 
@@ -10754,26 +11780,26 @@ public class InternalDomainmodelParser extends AbstractInternalContentAssistPars
 
     public static final BitSet FOLLOW_1 = new BitSet(new long[]{0x0000000000000000L});
     public static final BitSet FOLLOW_2 = new BitSet(new long[]{0x0000000000000002L});
-    public static final BitSet FOLLOW_3 = new BitSet(new long[]{0x00000001502A0002L});
+    public static final BitSet FOLLOW_3 = new BitSet(new long[]{0x00000805C0A80002L});
     public static final BitSet FOLLOW_4 = new BitSet(new long[]{0x0000000000000010L});
-    public static final BitSet FOLLOW_5 = new BitSet(new long[]{0x0000000000010000L});
+    public static final BitSet FOLLOW_5 = new BitSet(new long[]{0x0000000000040000L});
     public static final BitSet FOLLOW_6 = new BitSet(new long[]{0x0000000000000020L});
-    public static final BitSet FOLLOW_7 = new BitSet(new long[]{0x0000000000008000L});
-    public static final BitSet FOLLOW_8 = new BitSet(new long[]{0x0000000000040000L});
-    public static final BitSet FOLLOW_9 = new BitSet(new long[]{0x0000000000110000L});
-    public static final BitSet FOLLOW_10 = new BitSet(new long[]{0x000000000FD10000L});
+    public static final BitSet FOLLOW_7 = new BitSet(new long[]{0x0000000000020000L});
+    public static final BitSet FOLLOW_8 = new BitSet(new long[]{0x0000000000100000L});
+    public static final BitSet FOLLOW_9 = new BitSet(new long[]{0x0000000000440000L});
+    public static final BitSet FOLLOW_10 = new BitSet(new long[]{0x000000003F440000L});
     public static final BitSet FOLLOW_11 = new BitSet(new long[]{0x0000000000000040L});
-    public static final BitSet FOLLOW_12 = new BitSet(new long[]{0x0000000020000000L});
-    public static final BitSet FOLLOW_13 = new BitSet(new long[]{0x0000000000001800L});
-    public static final BitSet FOLLOW_14 = new BitSet(new long[]{0x0000000000008002L});
-    public static final BitSet FOLLOW_15 = new BitSet(new long[]{0x0000000080000000L});
-    public static final BitSet FOLLOW_16 = new BitSet(new long[]{0x0000018A00000000L});
-    public static final BitSet FOLLOW_17 = new BitSet(new long[]{0x0000000400000000L});
-    public static final BitSet FOLLOW_18 = new BitSet(new long[]{0x0000001000000000L});
-    public static final BitSet FOLLOW_19 = new BitSet(new long[]{0x0000006000000000L});
-    public static final BitSet FOLLOW_20 = new BitSet(new long[]{0x0000004000000002L});
-    public static final BitSet FOLLOW_21 = new BitSet(new long[]{0x0000000000006000L});
-    public static final BitSet FOLLOW_22 = new BitSet(new long[]{0x0000020000000000L});
-    public static final BitSet FOLLOW_23 = new BitSet(new long[]{0x0000018A00000002L});
+    public static final BitSet FOLLOW_12 = new BitSet(new long[]{0x0000000000006000L});
+    public static final BitSet FOLLOW_13 = new BitSet(new long[]{0x0000000000018000L});
+    public static final BitSet FOLLOW_14 = new BitSet(new long[]{0x0000000000020002L});
+    public static final BitSet FOLLOW_15 = new BitSet(new long[]{0x0000000200000000L});
+    public static final BitSet FOLLOW_16 = new BitSet(new long[]{0x0000062800000000L});
+    public static final BitSet FOLLOW_17 = new BitSet(new long[]{0x0000001000000000L});
+    public static final BitSet FOLLOW_18 = new BitSet(new long[]{0x0000004000000000L});
+    public static final BitSet FOLLOW_19 = new BitSet(new long[]{0x0000018000000000L});
+    public static final BitSet FOLLOW_20 = new BitSet(new long[]{0x0000010000000002L});
+    public static final BitSet FOLLOW_21 = new BitSet(new long[]{0x0000000000001800L});
+    public static final BitSet FOLLOW_22 = new BitSet(new long[]{0x0000100000000000L});
+    public static final BitSet FOLLOW_23 = new BitSet(new long[]{0x0000062800000002L});
 
 }

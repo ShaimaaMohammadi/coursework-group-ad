@@ -5,6 +5,7 @@ package mde.coursework.group_ad.domainmodel;
 
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EEnum;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
@@ -400,22 +401,41 @@ public interface DomainmodelPackage extends EPackage
   int CONFIG_COMMAND = 8;
 
   /**
-   * The feature id for the '<em><b>Dimension Command</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CONFIG_COMMAND__DIMENSION_COMMAND = ELEMENT_FEATURE_COUNT + 0;
-
-  /**
    * The number of structural features of the '<em>Config Command</em>' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int CONFIG_COMMAND_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 1;
+  int CONFIG_COMMAND_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 0;
+
+  /**
+   * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.impl.SetupCommandImpl <em>Setup Command</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see mde.coursework.group_ad.domainmodel.impl.SetupCommandImpl
+   * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getSetupCommand()
+   * @generated
+   */
+  int SETUP_COMMAND = 9;
+
+  /**
+   * The feature id for the '<em><b>Setup Type</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SETUP_COMMAND__SETUP_TYPE = CONFIG_COMMAND_FEATURE_COUNT + 0;
+
+  /**
+   * The number of structural features of the '<em>Setup Command</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SETUP_COMMAND_FEATURE_COUNT = CONFIG_COMMAND_FEATURE_COUNT + 1;
 
   /**
    * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.impl.DimensionCommandImpl <em>Dimension Command</em>}' class.
@@ -425,7 +445,7 @@ public interface DomainmodelPackage extends EPackage
    * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getDimensionCommand()
    * @generated
    */
-  int DIMENSION_COMMAND = 9;
+  int DIMENSION_COMMAND = 10;
 
   /**
    * The feature id for the '<em><b>Dimension</b></em>' attribute.
@@ -434,7 +454,7 @@ public interface DomainmodelPackage extends EPackage
    * @generated
    * @ordered
    */
-  int DIMENSION_COMMAND__DIMENSION = 0;
+  int DIMENSION_COMMAND__DIMENSION = CONFIG_COMMAND_FEATURE_COUNT + 0;
 
   /**
    * The number of structural features of the '<em>Dimension Command</em>' class.
@@ -443,7 +463,7 @@ public interface DomainmodelPackage extends EPackage
    * @generated
    * @ordered
    */
-  int DIMENSION_COMMAND_FEATURE_COUNT = 1;
+  int DIMENSION_COMMAND_FEATURE_COUNT = CONFIG_COMMAND_FEATURE_COUNT + 1;
 
   /**
    * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.impl.CreateObstacleImpl <em>Create Obstacle</em>}' class.
@@ -453,7 +473,7 @@ public interface DomainmodelPackage extends EPackage
    * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getCreateObstacle()
    * @generated
    */
-  int CREATE_OBSTACLE = 10;
+  int CREATE_OBSTACLE = 11;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -499,7 +519,7 @@ public interface DomainmodelPackage extends EPackage
    * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getBuildEnvironment()
    * @generated
    */
-  int BUILD_ENVIRONMENT = 11;
+  int BUILD_ENVIRONMENT = 12;
 
   /**
    * The feature id for the '<em><b>Map</b></em>' reference.
@@ -545,6 +565,54 @@ public interface DomainmodelPackage extends EPackage
    * @ordered
    */
   int BUILD_ENVIRONMENT_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 4;
+
+  /**
+   * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.impl.PrintStatsCommandImpl <em>Print Stats Command</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see mde.coursework.group_ad.domainmodel.impl.PrintStatsCommandImpl
+   * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getPrintStatsCommand()
+   * @generated
+   */
+  int PRINT_STATS_COMMAND = 13;
+
+  /**
+   * The feature id for the '<em><b>Drones</b></em>' reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int PRINT_STATS_COMMAND__DRONES = ELEMENT_FEATURE_COUNT + 0;
+
+  /**
+   * The number of structural features of the '<em>Print Stats Command</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int PRINT_STATS_COMMAND_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 1;
+
+  /**
+   * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.SetupType <em>Setup Type</em>}' enum.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see mde.coursework.group_ad.domainmodel.SetupType
+   * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getSetupType()
+   * @generated
+   */
+  int SETUP_TYPE = 14;
+
+  /**
+   * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.DimensionType <em>Dimension Type</em>}' enum.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see mde.coursework.group_ad.domainmodel.DimensionType
+   * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getDimensionType()
+   * @generated
+   */
+  int DIMENSION_TYPE = 15;
 
 
   /**
@@ -814,15 +882,25 @@ public interface DomainmodelPackage extends EPackage
   EClass getConfigCommand();
 
   /**
-   * Returns the meta object for the containment reference '{@link mde.coursework.group_ad.domainmodel.ConfigCommand#getDimensionCommand <em>Dimension Command</em>}'.
+   * Returns the meta object for class '{@link mde.coursework.group_ad.domainmodel.SetupCommand <em>Setup Command</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Dimension Command</em>'.
-   * @see mde.coursework.group_ad.domainmodel.ConfigCommand#getDimensionCommand()
-   * @see #getConfigCommand()
+   * @return the meta object for class '<em>Setup Command</em>'.
+   * @see mde.coursework.group_ad.domainmodel.SetupCommand
    * @generated
    */
-  EReference getConfigCommand_DimensionCommand();
+  EClass getSetupCommand();
+
+  /**
+   * Returns the meta object for the attribute '{@link mde.coursework.group_ad.domainmodel.SetupCommand#getSetupType <em>Setup Type</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Setup Type</em>'.
+   * @see mde.coursework.group_ad.domainmodel.SetupCommand#getSetupType()
+   * @see #getSetupCommand()
+   * @generated
+   */
+  EAttribute getSetupCommand_SetupType();
 
   /**
    * Returns the meta object for class '{@link mde.coursework.group_ad.domainmodel.DimensionCommand <em>Dimension Command</em>}'.
@@ -941,6 +1019,47 @@ public interface DomainmodelPackage extends EPackage
    * @generated
    */
   EAttribute getBuildEnvironment_Stats();
+
+  /**
+   * Returns the meta object for class '{@link mde.coursework.group_ad.domainmodel.PrintStatsCommand <em>Print Stats Command</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Print Stats Command</em>'.
+   * @see mde.coursework.group_ad.domainmodel.PrintStatsCommand
+   * @generated
+   */
+  EClass getPrintStatsCommand();
+
+  /**
+   * Returns the meta object for the reference list '{@link mde.coursework.group_ad.domainmodel.PrintStatsCommand#getDrones <em>Drones</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the reference list '<em>Drones</em>'.
+   * @see mde.coursework.group_ad.domainmodel.PrintStatsCommand#getDrones()
+   * @see #getPrintStatsCommand()
+   * @generated
+   */
+  EReference getPrintStatsCommand_Drones();
+
+  /**
+   * Returns the meta object for enum '{@link mde.coursework.group_ad.domainmodel.SetupType <em>Setup Type</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for enum '<em>Setup Type</em>'.
+   * @see mde.coursework.group_ad.domainmodel.SetupType
+   * @generated
+   */
+  EEnum getSetupType();
+
+  /**
+   * Returns the meta object for enum '{@link mde.coursework.group_ad.domainmodel.DimensionType <em>Dimension Type</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for enum '<em>Dimension Type</em>'.
+   * @see mde.coursework.group_ad.domainmodel.DimensionType
+   * @generated
+   */
+  EEnum getDimensionType();
 
   /**
    * Returns the factory that creates the instances of the model.
@@ -1184,12 +1303,22 @@ public interface DomainmodelPackage extends EPackage
     EClass CONFIG_COMMAND = eINSTANCE.getConfigCommand();
 
     /**
-     * The meta object literal for the '<em><b>Dimension Command</b></em>' containment reference feature.
+     * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.impl.SetupCommandImpl <em>Setup Command</em>}' class.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @see mde.coursework.group_ad.domainmodel.impl.SetupCommandImpl
+     * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getSetupCommand()
+     * @generated
+     */
+    EClass SETUP_COMMAND = eINSTANCE.getSetupCommand();
+
+    /**
+     * The meta object literal for the '<em><b>Setup Type</b></em>' attribute feature.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
      * @generated
      */
-    EReference CONFIG_COMMAND__DIMENSION_COMMAND = eINSTANCE.getConfigCommand_DimensionCommand();
+    EAttribute SETUP_COMMAND__SETUP_TYPE = eINSTANCE.getSetupCommand_SetupType();
 
     /**
      * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.impl.DimensionCommandImpl <em>Dimension Command</em>}' class.
@@ -1284,6 +1413,44 @@ public interface DomainmodelPackage extends EPackage
      * @generated
      */
     EAttribute BUILD_ENVIRONMENT__STATS = eINSTANCE.getBuildEnvironment_Stats();
+
+    /**
+     * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.impl.PrintStatsCommandImpl <em>Print Stats Command</em>}' class.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @see mde.coursework.group_ad.domainmodel.impl.PrintStatsCommandImpl
+     * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getPrintStatsCommand()
+     * @generated
+     */
+    EClass PRINT_STATS_COMMAND = eINSTANCE.getPrintStatsCommand();
+
+    /**
+     * The meta object literal for the '<em><b>Drones</b></em>' reference list feature.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @generated
+     */
+    EReference PRINT_STATS_COMMAND__DRONES = eINSTANCE.getPrintStatsCommand_Drones();
+
+    /**
+     * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.SetupType <em>Setup Type</em>}' enum.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @see mde.coursework.group_ad.domainmodel.SetupType
+     * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getSetupType()
+     * @generated
+     */
+    EEnum SETUP_TYPE = eINSTANCE.getSetupType();
+
+    /**
+     * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.DimensionType <em>Dimension Type</em>}' enum.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @see mde.coursework.group_ad.domainmodel.DimensionType
+     * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getDimensionType()
+     * @generated
+     */
+    EEnum DIMENSION_TYPE = eINSTANCE.getDimensionType();
 
   }
 

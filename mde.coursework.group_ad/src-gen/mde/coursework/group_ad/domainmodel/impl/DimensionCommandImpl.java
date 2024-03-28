@@ -4,6 +4,7 @@
 package mde.coursework.group_ad.domainmodel.impl;
 
 import mde.coursework.group_ad.domainmodel.DimensionCommand;
+import mde.coursework.group_ad.domainmodel.DimensionType;
 import mde.coursework.group_ad.domainmodel.DomainmodelPackage;
 
 import org.eclipse.emf.common.notify.Notification;
@@ -11,7 +12,6 @@ import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.ecore.EClass;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
 
 /**
  * <!-- begin-user-doc -->
@@ -26,7 +26,7 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
  *
  * @generated
  */
-public class DimensionCommandImpl extends MinimalEObjectImpl.Container implements DimensionCommand
+public class DimensionCommandImpl extends ConfigCommandImpl implements DimensionCommand
 {
   /**
    * The default value of the '{@link #getDimension() <em>Dimension</em>}' attribute.
@@ -36,7 +36,7 @@ public class DimensionCommandImpl extends MinimalEObjectImpl.Container implement
    * @generated
    * @ordered
    */
-  protected static final String DIMENSION_EDEFAULT = null;
+  protected static final DimensionType DIMENSION_EDEFAULT = DimensionType._2D;
 
   /**
    * The cached value of the '{@link #getDimension() <em>Dimension</em>}' attribute.
@@ -46,7 +46,7 @@ public class DimensionCommandImpl extends MinimalEObjectImpl.Container implement
    * @generated
    * @ordered
    */
-  protected String dimension = DIMENSION_EDEFAULT;
+  protected DimensionType dimension = DIMENSION_EDEFAULT;
 
   /**
    * <!-- begin-user-doc -->
@@ -75,7 +75,7 @@ public class DimensionCommandImpl extends MinimalEObjectImpl.Container implement
    * @generated
    */
   @Override
-  public String getDimension()
+  public DimensionType getDimension()
   {
     return dimension;
   }
@@ -86,10 +86,10 @@ public class DimensionCommandImpl extends MinimalEObjectImpl.Container implement
    * @generated
    */
   @Override
-  public void setDimension(String newDimension)
+  public void setDimension(DimensionType newDimension)
   {
-    String oldDimension = dimension;
-    dimension = newDimension;
+    DimensionType oldDimension = dimension;
+    dimension = newDimension == null ? DIMENSION_EDEFAULT : newDimension;
     if (eNotificationRequired())
       eNotify(new ENotificationImpl(this, Notification.SET, DomainmodelPackage.DIMENSION_COMMAND__DIMENSION, oldDimension, dimension));
   }
@@ -121,7 +121,7 @@ public class DimensionCommandImpl extends MinimalEObjectImpl.Container implement
     switch (featureID)
     {
       case DomainmodelPackage.DIMENSION_COMMAND__DIMENSION:
-        setDimension((String)newValue);
+        setDimension((DimensionType)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -155,7 +155,7 @@ public class DimensionCommandImpl extends MinimalEObjectImpl.Container implement
     switch (featureID)
     {
       case DomainmodelPackage.DIMENSION_COMMAND__DIMENSION:
-        return DIMENSION_EDEFAULT == null ? dimension != null : !DIMENSION_EDEFAULT.equals(dimension);
+        return dimension != DIMENSION_EDEFAULT;
     }
     return super.eIsSet(featureID);
   }
