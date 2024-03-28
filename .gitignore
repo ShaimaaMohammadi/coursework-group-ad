@@ -6,3 +6,4 @@
 /.vs
 /templates/.idea
 templates/test.py
+/templates/.vs
