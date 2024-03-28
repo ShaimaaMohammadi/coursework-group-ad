@@ -4,6 +4,11 @@
 package mde.coursework.group_ad.generator;
 
 import com.google.common.collect.Iterables;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
 import mde.coursework.group_ad.domainmodel.BuildEnvironment;
@@ -25,6 +30,7 @@ import org.eclipse.xtext.generator.AbstractGenerator;
 import org.eclipse.xtext.generator.IFileSystemAccess2;
 import org.eclipse.xtext.generator.IGeneratorContext;
 import org.eclipse.xtext.xbase.lib.CollectionLiterals;
+import org.eclipse.xtext.xbase.lib.Exceptions;
 import org.eclipse.xtext.xbase.lib.Functions.Function1;
 import org.eclipse.xtext.xbase.lib.IterableExtensions;
 import org.eclipse.xtext.xbase.lib.IteratorExtensions;
@@ -37,6 +43,30 @@ import org.eclipse.xtext.xbase.lib.ListExtensions;
  */
 @SuppressWarnings("all")
 public class DomainmodelGenerator extends AbstractGenerator {
+  private static final String VAR_GRID = "grid_size";
+
+  private static final String VAR_START = "start";
+
+  private static final String VAR_GOAL = "goal";
+
+  private static final String VAR_ENV = "env";
+
+  private static final String VAR_PATH = "paths";
+
+  private static final String VAR_OBSTACLE = "obstacles";
+
+  private static final String FN_SET_ENVIRONMENT = "set_environment";
+
+  private static final String FN_CALCULATE_MANY_PATHS = "calculate_many_paths";
+
+  private static final String FN_VISUALIZE_MULTIPLE = "visualize_multiple";
+
+  private static final String FN_A_STAR = "a_star";
+
+  private static final String FN_VISUALISE_ENVIRONMENT = "visualise_env";
+
+  private static final String FN_VISUALISE_ROUTE = "visualise_route";
+
   /**
    * The main entry point for code generation. This method is called automatically
    * when the model is saved, and it orchestrates the generation process.
@@ -60,6 +90,10 @@ public class DomainmodelGenerator extends AbstractGenerator {
     this.createVisualisation(model, stringBuilder);
     this.createImports(model, stringBuilder, imports);
     fsa.generateFile("GeneratedCode.py", stringBuilder.toString());
+    fsa.generateFile("grid_utilities.py", RunPythonScript.grid_utilities);
+    fsa.generateFile("astar.py", RunPythonScript.astar);
+    fsa.generateFile("statistics.py", RunPythonScript.statistics);
+    fsa.generateFile("visualization.py", RunPythonScript.visualization);
   }
 
   /**
@@ -87,29 +121,59 @@ public class DomainmodelGenerator extends AbstractGenerator {
     StringBuilder _xblockexpression = null;
     {
       final String source = stringBuilder.toString();
-      boolean _contains = source.contains("set_environment");
+      StringConcatenation _builder = new StringConcatenation();
+      _builder.append(DomainmodelGenerator.FN_SET_ENVIRONMENT);
+      boolean _contains = source.contains(_builder);
       if (_contains) {
-        imports.add("from grid_utilities import set_environment");
+        StringConcatenation _builder_1 = new StringConcatenation();
+        _builder_1.append("from grid_utilities import ");
+        _builder_1.append(DomainmodelGenerator.FN_SET_ENVIRONMENT);
+        imports.add(_builder_1.toString());
       }
-      boolean _contains_1 = source.contains("calculate_many_paths");
+      StringConcatenation _builder_2 = new StringConcatenation();
+      _builder_2.append(DomainmodelGenerator.FN_CALCULATE_MANY_PATHS);
+      boolean _contains_1 = source.contains(_builder_2);
       if (_contains_1) {
-        imports.add("from astar import calculate_many_paths");
+        StringConcatenation _builder_3 = new StringConcatenation();
+        _builder_3.append("from astar import ");
+        _builder_3.append(DomainmodelGenerator.FN_CALCULATE_MANY_PATHS);
+        imports.add(_builder_3.toString());
       }
-      boolean _contains_2 = source.contains("visualize_multiple");
+      StringConcatenation _builder_4 = new StringConcatenation();
+      _builder_4.append(DomainmodelGenerator.FN_VISUALIZE_MULTIPLE);
+      boolean _contains_2 = source.contains(_builder_4);
       if (_contains_2) {
-        imports.add("from visualization import visualize_multiple");
+        StringConcatenation _builder_5 = new StringConcatenation();
+        _builder_5.append("from visualization import ");
+        _builder_5.append(DomainmodelGenerator.FN_VISUALIZE_MULTIPLE);
+        imports.add(_builder_5.toString());
       }
-      boolean _contains_3 = source.contains("a_star");
+      StringConcatenation _builder_6 = new StringConcatenation();
+      _builder_6.append(DomainmodelGenerator.FN_A_STAR);
+      boolean _contains_3 = source.contains(_builder_6);
       if (_contains_3) {
-        imports.add("from astar import a_star");
+        StringConcatenation _builder_7 = new StringConcatenation();
+        _builder_7.append("from astar import ");
+        _builder_7.append(DomainmodelGenerator.FN_A_STAR);
+        imports.add(_builder_7.toString());
       }
-      boolean _contains_4 = source.contains("visualise_env");
+      StringConcatenation _builder_8 = new StringConcatenation();
+      _builder_8.append(DomainmodelGenerator.FN_VISUALISE_ENVIRONMENT);
+      boolean _contains_4 = source.contains(_builder_8);
       if (_contains_4) {
-        imports.add("from visualization import visualise_env");
+        StringConcatenation _builder_9 = new StringConcatenation();
+        _builder_9.append("from visualization import ");
+        _builder_9.append(DomainmodelGenerator.FN_VISUALISE_ENVIRONMENT);
+        imports.add(_builder_9.toString());
       }
-      boolean _contains_5 = source.contains("visualise_route");
+      StringConcatenation _builder_10 = new StringConcatenation();
+      _builder_10.append(DomainmodelGenerator.FN_VISUALISE_ROUTE);
+      boolean _contains_5 = source.contains(_builder_10);
       if (_contains_5) {
-        imports.add("from visualization import visualise_route");
+        StringConcatenation _builder_11 = new StringConcatenation();
+        _builder_11.append("from visualization import ");
+        _builder_11.append(DomainmodelGenerator.FN_VISUALISE_ROUTE);
+        imports.add(_builder_11.toString());
       }
       int _size = imports.size();
       boolean _greaterThan = (_size > 1);
@@ -134,20 +198,33 @@ public class DomainmodelGenerator extends AbstractGenerator {
     this.createMapCommand(program, environment.getMap(), stringBuilder);
     this.createDroneCommand(program, environment.getDrones(), stringBuilder);
     this.createObstacle(program, environment.getObstacles(), stringBuilder);
-    StringConcatenation _builder = new StringConcatenation();
-    _builder.append("                ");
-    _builder.newLine();
-    _builder.append("env = set_environment(grid_sizes, obstacles)");
-    _builder.newLine();
-    stringBuilder.append(_builder);
+    this.createEnvironment(stringBuilder);
     this.createPath(program, stringBuilder);
     boolean _isStats = environment.isStats();
     if (_isStats) {
-      this.createStat2(program, environment.getDrones(), stringBuilder, imports);
+      this.createStat(program, environment.getDrones(), stringBuilder, imports);
     }
   }
 
+  private StringBuilder createEnvironment(final StringBuilder stringBuilder) {
+    StringBuilder _xblockexpression = null;
+    {
+      final String HINT_ENVIRONMENT = "set environment size and add obstacles";
+      StringBuilder _append = stringBuilder.append("\n\n").append(this.getComment(HINT_ENVIRONMENT));
+      StringConcatenation _builder = new StringConcatenation();
+      _builder.append(DomainmodelGenerator.VAR_ENV);
+      _builder.append(" = set_environment(");
+      _builder.append(DomainmodelGenerator.VAR_GRID);
+      _builder.append(", ");
+      _builder.append(DomainmodelGenerator.VAR_OBSTACLE);
+      _builder.append(")");
+      _xblockexpression = _append.append(_builder);
+    }
+    return _xblockexpression;
+  }
+
   private void createPath(final DroneProgram program, final StringBuilder stringBuilder) {
+    final String HINT_PATH = "generate drone simulation path";
     boolean _hasDrones = this.hasDrones(program);
     boolean _not = (!_hasDrones);
     if (_not) {
@@ -157,30 +234,48 @@ public class DomainmodelGenerator extends AbstractGenerator {
     boolean _hasMultipleDrones = this.hasMultipleDrones(program);
     if (_hasMultipleDrones) {
       StringConcatenation _builder = new StringConcatenation();
-      _builder.append("paths = calculate_many_paths(starts, goals, env, grid_sizes)");
+      _builder.append(DomainmodelGenerator.VAR_PATH);
+      _builder.append(" = ");
+      _builder.append(DomainmodelGenerator.FN_CALCULATE_MANY_PATHS);
+      _builder.append("(");
+      _builder.append(DomainmodelGenerator.VAR_START);
+      _builder.append(", ");
+      _builder.append(DomainmodelGenerator.VAR_GOAL);
+      _builder.append(", ");
+      _builder.append(DomainmodelGenerator.VAR_ENV);
+      _builder.append(", ");
+      _builder.append(DomainmodelGenerator.VAR_GRID);
+      _builder.append(")");
       _xifexpression = _builder.toString();
     } else {
       StringConcatenation _builder_1 = new StringConcatenation();
-      _builder_1.append("path = a_star(start, goal, env, grid_sizes)");
+      _builder_1.append(DomainmodelGenerator.VAR_PATH);
+      _builder_1.append(" = ");
+      _builder_1.append(DomainmodelGenerator.FN_A_STAR);
+      _builder_1.append("(");
+      _builder_1.append(DomainmodelGenerator.VAR_START);
+      _builder_1.append(", ");
+      _builder_1.append(DomainmodelGenerator.VAR_GOAL);
+      _builder_1.append(", ");
+      _builder_1.append(DomainmodelGenerator.VAR_ENV);
+      _builder_1.append(", ");
+      _builder_1.append(DomainmodelGenerator.VAR_GRID);
+      _builder_1.append(")");
       _xifexpression = _builder_1.toString();
     }
     final String pathOutput = _xifexpression;
-    stringBuilder.append("\n").append(pathOutput);
+    stringBuilder.append("\n").append(this.getComment(HINT_PATH)).append(pathOutput);
   }
 
   /**
    * Generates statistical analysis commands for drones, based on their attributes.
-   * This function is designed to handle situations where drone statistics need to be calculated and presented.
-   * It conditionally adds an import statement for the statistics module if it hasn't been added already.
-   * Then, it compiles lists of formatted drone attribute statements and drone names for statistical analysis.
-   * These lists are used to build a Python code block that calls a statistics function with the compiled data.
    * 
    * @param program The DroneProgram instance containing all the drone information.
    * @param drones The list of CreateDrone instances for which statistics will be generated.
    * @param stringBuilder The StringBuilder instance used to accumulate the generated Python code.
    * @param imports A list of import statements accumulated so far. This function may add to it if necessary.
    */
-  private void createStat2(final DroneProgram program, final EList<CreateDrone> drones, final StringBuilder stringBuilder, final List<String> imports) {
+  private void createStat(final DroneProgram program, final EList<CreateDrone> drones, final StringBuilder stringBuilder, final List<String> imports) {
     if (((!this.hasMultipleDrones(program)) && drones.isEmpty())) {
       return;
     }
@@ -244,41 +339,65 @@ public class DomainmodelGenerator extends AbstractGenerator {
   }
 
   /**
-   * Generates the visualization command based on the drone presence and count.
+   * Generates the visualisation command based on the drone presence and count.
    * 
-   * If no drones are present, it visualizes the environment only.
-   * With multiple drones, it visualizes multiple routes and obstacles.
-   * With a single drone, it visualizes the route for that drone.
+   * If no drones are present, it visualises the environment only.
+   * With multiple drones, it visualises multiple routes and obstacles.
+   * With a single drone, it visualises the route for that drone.
    * 
    * @param program The entire drone program being processed.
-   * @param stringBuilder The StringBuilder to append the visualization command.
+   * @param stringBuilder The StringBuilder to append the visualisation command.
    */
   private StringBuilder createVisualisation(final DroneProgram program, final StringBuilder stringBuilder) {
     StringBuilder _xblockexpression = null;
     {
+      final String HINT_VISUALISATION = "visualise environment";
       String _xifexpression = null;
       boolean _hasDrones = this.hasDrones(program);
       boolean _not = (!_hasDrones);
       if (_not) {
         StringConcatenation _builder = new StringConcatenation();
-        _builder.append("visualise_env(env)");
+        _builder.append(DomainmodelGenerator.FN_VISUALISE_ENVIRONMENT);
+        _builder.append("(");
+        _builder.append(DomainmodelGenerator.VAR_ENV);
+        _builder.append(")");
         _xifexpression = _builder.toString();
       } else {
         String _xifexpression_1 = null;
         boolean _hasMultipleDrones = this.hasMultipleDrones(program);
         if (_hasMultipleDrones) {
           StringConcatenation _builder_1 = new StringConcatenation();
-          _builder_1.append("visualize_multiple(grid_sizes, obstacles, starts, goals, paths)");
+          _builder_1.append(DomainmodelGenerator.FN_VISUALIZE_MULTIPLE);
+          _builder_1.append("(");
+          _builder_1.append(DomainmodelGenerator.VAR_GRID);
+          _builder_1.append(", ");
+          _builder_1.append(DomainmodelGenerator.VAR_OBSTACLE);
+          _builder_1.append(", ");
+          _builder_1.append(DomainmodelGenerator.VAR_START);
+          _builder_1.append(", ");
+          _builder_1.append(DomainmodelGenerator.VAR_GOAL);
+          _builder_1.append(", ");
+          _builder_1.append(DomainmodelGenerator.VAR_PATH);
+          _builder_1.append(")");
           _xifexpression_1 = _builder_1.toString();
         } else {
           StringConcatenation _builder_2 = new StringConcatenation();
-          _builder_2.append("visualise_route(env, start, goal, path)");
+          _builder_2.append(DomainmodelGenerator.FN_VISUALISE_ROUTE);
+          _builder_2.append("(");
+          _builder_2.append(DomainmodelGenerator.VAR_ENV);
+          _builder_2.append(", ");
+          _builder_2.append(DomainmodelGenerator.VAR_START);
+          _builder_2.append(", ");
+          _builder_2.append(DomainmodelGenerator.VAR_GOAL);
+          _builder_2.append(", ");
+          _builder_2.append(DomainmodelGenerator.VAR_PATH);
+          _builder_2.append(")");
           _xifexpression_1 = _builder_2.toString();
         }
         _xifexpression = _xifexpression_1;
       }
       final String visualisationOutput = _xifexpression;
-      _xblockexpression = stringBuilder.append("\n").append(visualisationOutput);
+      _xblockexpression = stringBuilder.append("\n").append(this.getComment(HINT_VISUALISATION)).append(visualisationOutput);
     }
     return _xblockexpression;
   }
@@ -295,7 +414,7 @@ public class DomainmodelGenerator extends AbstractGenerator {
   private StringBuilder createObstacle(final DroneProgram program, final EList<CreateObstacle> obstacles, final StringBuilder stringBuilder) {
     StringBuilder _xblockexpression = null;
     {
-      StringBuilder sb = new StringBuilder();
+      final String HINT_OBSTACLE = "define obstacle coordinates";
       List<String> obstacleCoordinates = CollectionLiterals.<String>newArrayList();
       for (final CreateObstacle obstacle : obstacles) {
         String _path = obstacle.getPath();
@@ -305,9 +424,10 @@ public class DomainmodelGenerator extends AbstractGenerator {
           this.processCoordinatesBasedObstacle(program, obstacle, obstacleCoordinates);
         }
       }
-      StringBuilder _append = stringBuilder.append("\n");
+      StringBuilder _append = stringBuilder.append("\n").append(this.getComment(HINT_OBSTACLE));
       StringConcatenation _builder = new StringConcatenation();
-      _builder.append("obstacles = [");
+      _builder.append(DomainmodelGenerator.VAR_OBSTACLE);
+      _builder.append(" = [");
       String _join = IterableExtensions.join(obstacleCoordinates, ",");
       _builder.append(_join);
       _builder.append("]");
@@ -334,10 +454,12 @@ public class DomainmodelGenerator extends AbstractGenerator {
   private StringBuilder createMapCommand(final DroneProgram program, final CreateMap map, final StringBuilder stringBuilder) {
     StringBuilder _xblockexpression = null;
     {
+      final String HINT_MAP = "define grid size";
       final String mapArea = this.getCoordinate(map.getArea());
-      StringBuilder _append = stringBuilder.append("\n");
+      StringBuilder _append = stringBuilder.append("\n").append(this.getComment(HINT_MAP));
       StringConcatenation _builder = new StringConcatenation();
-      _builder.append("grid_sizes = ");
+      _builder.append(DomainmodelGenerator.VAR_GRID);
+      _builder.append(" = ");
       _builder.append(mapArea);
       _xblockexpression = _append.append(_builder);
     }
@@ -358,6 +480,8 @@ public class DomainmodelGenerator extends AbstractGenerator {
     if (_isEmpty) {
       return;
     }
+    final String HINT_START = "define drone start coordinates";
+    final String HINT_GOAL = "define drone goal coordinates";
     final Function1<CreateDrone, String> _function = (CreateDrone it) -> {
       return this.getCoordinate(it.getStart());
     };
@@ -370,31 +494,37 @@ public class DomainmodelGenerator extends AbstractGenerator {
     final boolean isMultipleDrones = (_size > 1);
     String _xifexpression = null;
     if (isMultipleDrones) {
-      _xifexpression = "starts";
+      StringConcatenation _builder = new StringConcatenation();
+      _builder.append("[");
+      _builder.append(droneStartCoordinates);
+      _builder.append("]");
+      _xifexpression = _builder.toString();
     } else {
-      _xifexpression = "start";
+      _xifexpression = droneStartCoordinates;
     }
-    final String startsLabel = _xifexpression;
+    final String startCoordsFormatted = _xifexpression;
     String _xifexpression_1 = null;
     if (isMultipleDrones) {
-      _xifexpression_1 = "goals";
+      StringConcatenation _builder_1 = new StringConcatenation();
+      _builder_1.append("[");
+      _builder_1.append(droneEndCoordinates);
+      _builder_1.append("]");
+      _xifexpression_1 = _builder_1.toString();
     } else {
-      _xifexpression_1 = "goal";
+      _xifexpression_1 = droneEndCoordinates;
     }
-    final String goalsLabel = _xifexpression_1;
-    StringBuilder _append = stringBuilder.append("\n");
-    StringConcatenation _builder = new StringConcatenation();
-    _builder.append(startsLabel);
-    _builder.append(" = [");
-    _builder.append(droneStartCoordinates);
-    _builder.append("]");
-    StringBuilder _append_1 = _append.append(_builder).append("\n");
-    StringConcatenation _builder_1 = new StringConcatenation();
-    _builder_1.append(goalsLabel);
-    _builder_1.append(" = [");
-    _builder_1.append(droneEndCoordinates);
-    _builder_1.append("]");
-    _append_1.append(_builder_1);
+    final String endCoordsFormatted = _xifexpression_1;
+    StringBuilder _append = stringBuilder.append("\n").append(this.getComment(HINT_START));
+    StringConcatenation _builder_2 = new StringConcatenation();
+    _builder_2.append(DomainmodelGenerator.VAR_START);
+    _builder_2.append(" = ");
+    _builder_2.append(startCoordsFormatted);
+    StringBuilder _append_1 = _append.append(_builder_2).append("\n").append(this.getComment(HINT_GOAL));
+    StringConcatenation _builder_3 = new StringConcatenation();
+    _builder_3.append(DomainmodelGenerator.VAR_GOAL);
+    _builder_3.append(" = ");
+    _builder_3.append(endCoordsFormatted);
+    _append_1.append(_builder_3);
   }
 
   /**
@@ -454,6 +584,10 @@ public class DomainmodelGenerator extends AbstractGenerator {
     return (_size > 0);
   }
 
+  private String getComment(final String message) {
+    return String.format("\n# %s\n", message);
+  }
+
   /**
    * Returns the total mass of the drone, including the mass of its payload if it has any.
    * 
@@ -470,6 +604,31 @@ public class DomainmodelGenerator extends AbstractGenerator {
       totalMass = (_talMass + _mass);
     }
     return totalMass;
+  }
+
+  public static void copyAdditionalFiles() {
+    final String destinationDirectory = "";
+    final List<String> sourceFilePaths = List.<String>of(
+      "/templates/astar.py", 
+      "/templates/grid_utilities.py", 
+      "/templates/statistics.py", 
+      "/templates/visualization.py");
+    for (final String sourceFilePath : sourceFilePaths) {
+      {
+        final Path sourcePath = Paths.get(sourceFilePath);
+        final Path destinationPath = Paths.get(destinationDirectory, sourcePath.getFileName().toString());
+        try {
+          Files.copy(sourcePath, destinationPath, StandardCopyOption.REPLACE_EXISTING);
+        } catch (final Throwable _t) {
+          if (_t instanceof IOException) {
+            final IOException e = (IOException)_t;
+            e.printStackTrace();
+          } else {
+            throw Exceptions.sneakyThrow(_t);
+          }
+        }
+      }
+    }
   }
 
   public void handleElement(final BuildEnvironment element, final DroneProgram program, final StringBuilder stringBuilder, final List<String> imports) {
