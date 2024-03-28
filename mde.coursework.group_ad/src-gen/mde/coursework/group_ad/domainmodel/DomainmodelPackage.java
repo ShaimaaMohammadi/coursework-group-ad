@@ -438,34 +438,6 @@ public interface DomainmodelPackage extends EPackage
   int SETUP_COMMAND_FEATURE_COUNT = CONFIG_COMMAND_FEATURE_COUNT + 1;
 
   /**
-   * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.impl.DimensionCommandImpl <em>Dimension Command</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see mde.coursework.group_ad.domainmodel.impl.DimensionCommandImpl
-   * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getDimensionCommand()
-   * @generated
-   */
-  int DIMENSION_COMMAND = 10;
-
-  /**
-   * The feature id for the '<em><b>Dimension</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int DIMENSION_COMMAND__DIMENSION = CONFIG_COMMAND_FEATURE_COUNT + 0;
-
-  /**
-   * The number of structural features of the '<em>Dimension Command</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int DIMENSION_COMMAND_FEATURE_COUNT = CONFIG_COMMAND_FEATURE_COUNT + 1;
-
-  /**
    * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.impl.CreateObstacleImpl <em>Create Obstacle</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -473,7 +445,7 @@ public interface DomainmodelPackage extends EPackage
    * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getCreateObstacle()
    * @generated
    */
-  int CREATE_OBSTACLE = 11;
+  int CREATE_OBSTACLE = 10;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -519,7 +491,7 @@ public interface DomainmodelPackage extends EPackage
    * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getBuildEnvironment()
    * @generated
    */
-  int BUILD_ENVIRONMENT = 12;
+  int BUILD_ENVIRONMENT = 11;
 
   /**
    * The feature id for the '<em><b>Map</b></em>' reference.
@@ -574,7 +546,7 @@ public interface DomainmodelPackage extends EPackage
    * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getPrintStatsCommand()
    * @generated
    */
-  int PRINT_STATS_COMMAND = 13;
+  int PRINT_STATS_COMMAND = 12;
 
   /**
    * The feature id for the '<em><b>Drones</b></em>' reference list.
@@ -602,17 +574,7 @@ public interface DomainmodelPackage extends EPackage
    * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getSetupType()
    * @generated
    */
-  int SETUP_TYPE = 14;
-
-  /**
-   * The meta object id for the '{@link mde.coursework.group_ad.domainmodel.DimensionType <em>Dimension Type</em>}' enum.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see mde.coursework.group_ad.domainmodel.DimensionType
-   * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getDimensionType()
-   * @generated
-   */
-  int DIMENSION_TYPE = 15;
+  int SETUP_TYPE = 13;
 
 
   /**
@@ -903,27 +865,6 @@ public interface DomainmodelPackage extends EPackage
   EAttribute getSetupCommand_SetupType();
 
   /**
-   * Returns the meta object for class '{@link mde.coursework.group_ad.domainmodel.DimensionCommand <em>Dimension Command</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Dimension Command</em>'.
-   * @see mde.coursework.group_ad.domainmodel.DimensionCommand
-   * @generated
-   */
-  EClass getDimensionCommand();
-
-  /**
-   * Returns the meta object for the attribute '{@link mde.coursework.group_ad.domainmodel.DimensionCommand#getDimension <em>Dimension</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Dimension</em>'.
-   * @see mde.coursework.group_ad.domainmodel.DimensionCommand#getDimension()
-   * @see #getDimensionCommand()
-   * @generated
-   */
-  EAttribute getDimensionCommand_Dimension();
-
-  /**
    * Returns the meta object for class '{@link mde.coursework.group_ad.domainmodel.CreateObstacle <em>Create Obstacle</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -1050,16 +991,6 @@ public interface DomainmodelPackage extends EPackage
    * @generated
    */
   EEnum getSetupType();
-
-  /**
-   * Returns the meta object for enum '{@link mde.coursework.group_ad.domainmodel.DimensionType <em>Dimension Type</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for enum '<em>Dimension Type</em>'.
-   * @see mde.coursework.group_ad.domainmodel.DimensionType
-   * @generated
-   */
-  EEnum getDimensionType();
 
   /**
    * Returns the factory that creates the instances of the model.
@@ -1321,24 +1252,6 @@ public interface DomainmodelPackage extends EPackage
     EAttribute SETUP_COMMAND__SETUP_TYPE = eINSTANCE.getSetupCommand_SetupType();
 
     /**
-     * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.impl.DimensionCommandImpl <em>Dimension Command</em>}' class.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @see mde.coursework.group_ad.domainmodel.impl.DimensionCommandImpl
-     * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getDimensionCommand()
-     * @generated
-     */
-    EClass DIMENSION_COMMAND = eINSTANCE.getDimensionCommand();
-
-    /**
-     * The meta object literal for the '<em><b>Dimension</b></em>' attribute feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EAttribute DIMENSION_COMMAND__DIMENSION = eINSTANCE.getDimensionCommand_Dimension();
-
-    /**
      * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.impl.CreateObstacleImpl <em>Create Obstacle</em>}' class.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
@@ -1441,16 +1354,6 @@ public interface DomainmodelPackage extends EPackage
      * @generated
      */
     EEnum SETUP_TYPE = eINSTANCE.getSetupType();
-
-    /**
-     * The meta object literal for the '{@link mde.coursework.group_ad.domainmodel.DimensionType <em>Dimension Type</em>}' enum.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @see mde.coursework.group_ad.domainmodel.DimensionType
-     * @see mde.coursework.group_ad.domainmodel.impl.DomainmodelPackageImpl#getDimensionType()
-     * @generated
-     */
-    EEnum DIMENSION_TYPE = eINSTANCE.getDimensionType();
 
   }
 

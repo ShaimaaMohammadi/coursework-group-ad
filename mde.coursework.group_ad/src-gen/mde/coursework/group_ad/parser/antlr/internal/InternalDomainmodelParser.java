@@ -22,18 +22,33 @@ import java.util.ArrayList;
 @SuppressWarnings("all")
 public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
     public static final String[] tokenNames = new String[] {
-        "<invalid>", "<EOR>", "<DOWN>", "<UP>", "RULE_INT", "RULE_ID", "RULE_STRING", "RULE_ML_COMMENT", "RULE_SL_COMMENT", "RULE_WS", "RULE_ANY_OTHER", "'('", "')'", "'create map'", "'area ='", "'create payload'", "'mass ='", "'create drone'", "'name ='", "'speed ='", "'energy ='", "'start ='", "'end ='", "'payload ='", "'config setup'", "'config dimension'", "'create obstacle'", "'from'", "'run environment'", "'map'", "'='", "'obstacles'", "'['", "','", "']'", "'drones'", "'stats'", "'print stats for drones'", "'true'", "'false'", "'.'", "'automatic'", "'manual'", "'2D'", "'3D'"
+        "<invalid>", "<EOR>", "<DOWN>", "<UP>", "RULE_INT", "RULE_ID", "RULE_STRING", "RULE_ML_COMMENT", "RULE_SL_COMMENT", "RULE_WS", "RULE_ANY_OTHER", "'('", "')'", "'create map'", "'area ='", "'create payload'", "'mass ='", "'create drone'", "'name ='", "'speed ='", "'energy ='", "'start ='", "'end ='", "'payload ='", "'config setup'", "'create obstacle'", "'from'", "'run environment'", "'map'", "'='", "'obstacles'", "'['", "','", "']'", "'drones'", "'stats'", "'print stats for drones'", "'true'", "'false'", "'.'", "'automatic'", "'manual'"
     };
+    public static final int RULE_STRING=6;
+    public static final int RULE_SL_COMMENT=8;
     public static final int T__19=19;
     public static final int T__15=15;
+    public static final int T__37=37;
     public static final int T__16=16;
+    public static final int T__38=38;
     public static final int T__17=17;
+    public static final int T__39=39;
     public static final int T__18=18;
     public static final int T__11=11;
+    public static final int T__33=33;
     public static final int T__12=12;
+    public static final int T__34=34;
     public static final int T__13=13;
+    public static final int T__35=35;
     public static final int T__14=14;
+    public static final int T__36=36;
+    public static final int EOF=-1;
+    public static final int T__30=30;
+    public static final int T__31=31;
+    public static final int T__32=32;
     public static final int RULE_ID=5;
+    public static final int RULE_WS=9;
+    public static final int RULE_ANY_OTHER=10;
     public static final int T__26=26;
     public static final int T__27=27;
     public static final int T__28=28;
@@ -44,28 +59,10 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
     public static final int T__23=23;
     public static final int T__24=24;
     public static final int T__25=25;
-    public static final int T__20=20;
-    public static final int T__21=21;
-    public static final int RULE_STRING=6;
-    public static final int RULE_SL_COMMENT=8;
-    public static final int T__37=37;
-    public static final int T__38=38;
-    public static final int T__39=39;
-    public static final int T__33=33;
-    public static final int T__34=34;
-    public static final int T__35=35;
-    public static final int T__36=36;
-    public static final int EOF=-1;
-    public static final int T__30=30;
-    public static final int T__31=31;
-    public static final int T__32=32;
-    public static final int RULE_WS=9;
-    public static final int RULE_ANY_OTHER=10;
-    public static final int T__44=44;
     public static final int T__40=40;
     public static final int T__41=41;
-    public static final int T__42=42;
-    public static final int T__43=43;
+    public static final int T__20=20;
+    public static final int T__21=21;
 
     // delegates
     // delegators
@@ -163,7 +160,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
                 int alt1=2;
                 int LA1_0 = input.LA(1);
 
-                if ( (LA1_0==13||LA1_0==15||LA1_0==17||(LA1_0>=24 && LA1_0<=26)||LA1_0==28||LA1_0==37) ) {
+                if ( (LA1_0==13||LA1_0==15||LA1_0==17||(LA1_0>=24 && LA1_0<=25)||LA1_0==27||LA1_0==36) ) {
                     alt1=1;
                 }
 
@@ -301,12 +298,12 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
                 alt2=2;
                 }
                 break;
-            case 26:
+            case 25:
                 {
                 alt2=3;
                 }
                 break;
-            case 28:
+            case 27:
                 {
                 alt2=4;
                 }
@@ -317,12 +314,11 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
                 }
                 break;
             case 24:
-            case 25:
                 {
                 alt2=6;
                 }
                 break;
-            case 37:
+            case 36:
                 {
                 alt2=7;
                 }
@@ -1790,78 +1786,32 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleConfigCommand"
-    // InternalDomainmodel.g:732:1: ruleConfigCommand returns [EObject current=null] : (this_SetupCommand_0= ruleSetupCommand | this_DimensionCommand_1= ruleDimensionCommand ) ;
+    // InternalDomainmodel.g:732:1: ruleConfigCommand returns [EObject current=null] : this_SetupCommand_0= ruleSetupCommand ;
     public final EObject ruleConfigCommand() throws RecognitionException {
         EObject current = null;
 
         EObject this_SetupCommand_0 = null;
-
-        EObject this_DimensionCommand_1 = null;
 
 
 
         	enterRule();
 
         try {
-            // InternalDomainmodel.g:738:2: ( (this_SetupCommand_0= ruleSetupCommand | this_DimensionCommand_1= ruleDimensionCommand ) )
-            // InternalDomainmodel.g:739:2: (this_SetupCommand_0= ruleSetupCommand | this_DimensionCommand_1= ruleDimensionCommand )
+            // InternalDomainmodel.g:738:2: (this_SetupCommand_0= ruleSetupCommand )
+            // InternalDomainmodel.g:739:2: this_SetupCommand_0= ruleSetupCommand
             {
-            // InternalDomainmodel.g:739:2: (this_SetupCommand_0= ruleSetupCommand | this_DimensionCommand_1= ruleDimensionCommand )
-            int alt12=2;
-            int LA12_0 = input.LA(1);
 
-            if ( (LA12_0==24) ) {
-                alt12=1;
-            }
-            else if ( (LA12_0==25) ) {
-                alt12=2;
-            }
-            else {
-                NoViableAltException nvae =
-                    new NoViableAltException("", 12, 0, input);
+            		newCompositeNode(grammarAccess.getConfigCommandAccess().getSetupCommandParserRuleCall());
+            	
+            pushFollow(FOLLOW_2);
+            this_SetupCommand_0=ruleSetupCommand();
 
-                throw nvae;
-            }
-            switch (alt12) {
-                case 1 :
-                    // InternalDomainmodel.g:740:3: this_SetupCommand_0= ruleSetupCommand
-                    {
-
-                    			newCompositeNode(grammarAccess.getConfigCommandAccess().getSetupCommandParserRuleCall_0());
-                    		
-                    pushFollow(FOLLOW_2);
-                    this_SetupCommand_0=ruleSetupCommand();
-
-                    state._fsp--;
+            state._fsp--;
 
 
-                    			current = this_SetupCommand_0;
-                    			afterParserOrEnumRuleCall();
-                    		
-
-                    }
-                    break;
-                case 2 :
-                    // InternalDomainmodel.g:749:3: this_DimensionCommand_1= ruleDimensionCommand
-                    {
-
-                    			newCompositeNode(grammarAccess.getConfigCommandAccess().getDimensionCommandParserRuleCall_1());
-                    		
-                    pushFollow(FOLLOW_2);
-                    this_DimensionCommand_1=ruleDimensionCommand();
-
-                    state._fsp--;
-
-
-                    			current = this_DimensionCommand_1;
-                    			afterParserOrEnumRuleCall();
-                    		
-
-                    }
-                    break;
-
-            }
-
+            		current = this_SetupCommand_0;
+            		afterParserOrEnumRuleCall();
+            	
 
             }
 
@@ -1882,7 +1832,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleSetupCommand"
-    // InternalDomainmodel.g:761:1: entryRuleSetupCommand returns [EObject current=null] : iv_ruleSetupCommand= ruleSetupCommand EOF ;
+    // InternalDomainmodel.g:750:1: entryRuleSetupCommand returns [EObject current=null] : iv_ruleSetupCommand= ruleSetupCommand EOF ;
     public final EObject entryRuleSetupCommand() throws RecognitionException {
         EObject current = null;
 
@@ -1890,8 +1840,8 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalDomainmodel.g:761:53: (iv_ruleSetupCommand= ruleSetupCommand EOF )
-            // InternalDomainmodel.g:762:2: iv_ruleSetupCommand= ruleSetupCommand EOF
+            // InternalDomainmodel.g:750:53: (iv_ruleSetupCommand= ruleSetupCommand EOF )
+            // InternalDomainmodel.g:751:2: iv_ruleSetupCommand= ruleSetupCommand EOF
             {
              newCompositeNode(grammarAccess.getSetupCommandRule()); 
             pushFollow(FOLLOW_1);
@@ -1918,7 +1868,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleSetupCommand"
-    // InternalDomainmodel.g:768:1: ruleSetupCommand returns [EObject current=null] : (otherlv_0= 'config setup' ( (lv_setupType_1_0= ruleSetupType ) ) ) ;
+    // InternalDomainmodel.g:757:1: ruleSetupCommand returns [EObject current=null] : (otherlv_0= 'config setup' ( (lv_setupType_1_0= ruleSetupType ) ) ) ;
     public final EObject ruleSetupCommand() throws RecognitionException {
         EObject current = null;
 
@@ -1930,21 +1880,21 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalDomainmodel.g:774:2: ( (otherlv_0= 'config setup' ( (lv_setupType_1_0= ruleSetupType ) ) ) )
-            // InternalDomainmodel.g:775:2: (otherlv_0= 'config setup' ( (lv_setupType_1_0= ruleSetupType ) ) )
+            // InternalDomainmodel.g:763:2: ( (otherlv_0= 'config setup' ( (lv_setupType_1_0= ruleSetupType ) ) ) )
+            // InternalDomainmodel.g:764:2: (otherlv_0= 'config setup' ( (lv_setupType_1_0= ruleSetupType ) ) )
             {
-            // InternalDomainmodel.g:775:2: (otherlv_0= 'config setup' ( (lv_setupType_1_0= ruleSetupType ) ) )
-            // InternalDomainmodel.g:776:3: otherlv_0= 'config setup' ( (lv_setupType_1_0= ruleSetupType ) )
+            // InternalDomainmodel.g:764:2: (otherlv_0= 'config setup' ( (lv_setupType_1_0= ruleSetupType ) ) )
+            // InternalDomainmodel.g:765:3: otherlv_0= 'config setup' ( (lv_setupType_1_0= ruleSetupType ) )
             {
             otherlv_0=(Token)match(input,24,FOLLOW_18); 
 
             			newLeafNode(otherlv_0, grammarAccess.getSetupCommandAccess().getConfigSetupKeyword_0());
             		
-            // InternalDomainmodel.g:780:3: ( (lv_setupType_1_0= ruleSetupType ) )
-            // InternalDomainmodel.g:781:4: (lv_setupType_1_0= ruleSetupType )
+            // InternalDomainmodel.g:769:3: ( (lv_setupType_1_0= ruleSetupType ) )
+            // InternalDomainmodel.g:770:4: (lv_setupType_1_0= ruleSetupType )
             {
-            // InternalDomainmodel.g:781:4: (lv_setupType_1_0= ruleSetupType )
-            // InternalDomainmodel.g:782:5: lv_setupType_1_0= ruleSetupType
+            // InternalDomainmodel.g:770:4: (lv_setupType_1_0= ruleSetupType )
+            // InternalDomainmodel.g:771:5: lv_setupType_1_0= ruleSetupType
             {
 
             					newCompositeNode(grammarAccess.getSetupCommandAccess().getSetupTypeSetupTypeEnumRuleCall_1_0());
@@ -1993,120 +1943,8 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
     // $ANTLR end "ruleSetupCommand"
 
 
-    // $ANTLR start "entryRuleDimensionCommand"
-    // InternalDomainmodel.g:803:1: entryRuleDimensionCommand returns [EObject current=null] : iv_ruleDimensionCommand= ruleDimensionCommand EOF ;
-    public final EObject entryRuleDimensionCommand() throws RecognitionException {
-        EObject current = null;
-
-        EObject iv_ruleDimensionCommand = null;
-
-
-        try {
-            // InternalDomainmodel.g:803:57: (iv_ruleDimensionCommand= ruleDimensionCommand EOF )
-            // InternalDomainmodel.g:804:2: iv_ruleDimensionCommand= ruleDimensionCommand EOF
-            {
-             newCompositeNode(grammarAccess.getDimensionCommandRule()); 
-            pushFollow(FOLLOW_1);
-            iv_ruleDimensionCommand=ruleDimensionCommand();
-
-            state._fsp--;
-
-             current =iv_ruleDimensionCommand; 
-            match(input,EOF,FOLLOW_2); 
-
-            }
-
-        }
-
-            catch (RecognitionException re) {
-                recover(input,re);
-                appendSkippedTokens();
-            }
-        finally {
-        }
-        return current;
-    }
-    // $ANTLR end "entryRuleDimensionCommand"
-
-
-    // $ANTLR start "ruleDimensionCommand"
-    // InternalDomainmodel.g:810:1: ruleDimensionCommand returns [EObject current=null] : (otherlv_0= 'config dimension' ( (lv_dimension_1_0= ruleDimensionType ) ) ) ;
-    public final EObject ruleDimensionCommand() throws RecognitionException {
-        EObject current = null;
-
-        Token otherlv_0=null;
-        Enumerator lv_dimension_1_0 = null;
-
-
-
-        	enterRule();
-
-        try {
-            // InternalDomainmodel.g:816:2: ( (otherlv_0= 'config dimension' ( (lv_dimension_1_0= ruleDimensionType ) ) ) )
-            // InternalDomainmodel.g:817:2: (otherlv_0= 'config dimension' ( (lv_dimension_1_0= ruleDimensionType ) ) )
-            {
-            // InternalDomainmodel.g:817:2: (otherlv_0= 'config dimension' ( (lv_dimension_1_0= ruleDimensionType ) ) )
-            // InternalDomainmodel.g:818:3: otherlv_0= 'config dimension' ( (lv_dimension_1_0= ruleDimensionType ) )
-            {
-            otherlv_0=(Token)match(input,25,FOLLOW_19); 
-
-            			newLeafNode(otherlv_0, grammarAccess.getDimensionCommandAccess().getConfigDimensionKeyword_0());
-            		
-            // InternalDomainmodel.g:822:3: ( (lv_dimension_1_0= ruleDimensionType ) )
-            // InternalDomainmodel.g:823:4: (lv_dimension_1_0= ruleDimensionType )
-            {
-            // InternalDomainmodel.g:823:4: (lv_dimension_1_0= ruleDimensionType )
-            // InternalDomainmodel.g:824:5: lv_dimension_1_0= ruleDimensionType
-            {
-
-            					newCompositeNode(grammarAccess.getDimensionCommandAccess().getDimensionDimensionTypeEnumRuleCall_1_0());
-            				
-            pushFollow(FOLLOW_2);
-            lv_dimension_1_0=ruleDimensionType();
-
-            state._fsp--;
-
-
-            					if (current==null) {
-            						current = createModelElementForParent(grammarAccess.getDimensionCommandRule());
-            					}
-            					set(
-            						current,
-            						"dimension",
-            						lv_dimension_1_0,
-            						"mde.coursework.group_ad.Domainmodel.DimensionType");
-            					afterParserOrEnumRuleCall();
-            				
-
-            }
-
-
-            }
-
-
-            }
-
-
-            }
-
-
-            	leaveRule();
-
-        }
-
-            catch (RecognitionException re) {
-                recover(input,re);
-                appendSkippedTokens();
-            }
-        finally {
-        }
-        return current;
-    }
-    // $ANTLR end "ruleDimensionCommand"
-
-
     // $ANTLR start "entryRuleCreateObstacle"
-    // InternalDomainmodel.g:845:1: entryRuleCreateObstacle returns [EObject current=null] : iv_ruleCreateObstacle= ruleCreateObstacle EOF ;
+    // InternalDomainmodel.g:792:1: entryRuleCreateObstacle returns [EObject current=null] : iv_ruleCreateObstacle= ruleCreateObstacle EOF ;
     public final EObject entryRuleCreateObstacle() throws RecognitionException {
         EObject current = null;
 
@@ -2114,8 +1952,8 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalDomainmodel.g:845:55: (iv_ruleCreateObstacle= ruleCreateObstacle EOF )
-            // InternalDomainmodel.g:846:2: iv_ruleCreateObstacle= ruleCreateObstacle EOF
+            // InternalDomainmodel.g:792:55: (iv_ruleCreateObstacle= ruleCreateObstacle EOF )
+            // InternalDomainmodel.g:793:2: iv_ruleCreateObstacle= ruleCreateObstacle EOF
             {
              newCompositeNode(grammarAccess.getCreateObstacleRule()); 
             pushFollow(FOLLOW_1);
@@ -2142,7 +1980,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleCreateObstacle"
-    // InternalDomainmodel.g:852:1: ruleCreateObstacle returns [EObject current=null] : ( (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' ) | (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) ) ) ;
+    // InternalDomainmodel.g:799:1: ruleCreateObstacle returns [EObject current=null] : ( (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' ) | (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) ) ) ;
     public final EObject ruleCreateObstacle() throws RecognitionException {
         EObject current = null;
 
@@ -2161,61 +1999,61 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalDomainmodel.g:858:2: ( ( (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' ) | (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) ) ) )
-            // InternalDomainmodel.g:859:2: ( (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' ) | (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) ) )
+            // InternalDomainmodel.g:805:2: ( ( (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' ) | (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) ) ) )
+            // InternalDomainmodel.g:806:2: ( (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' ) | (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) ) )
             {
-            // InternalDomainmodel.g:859:2: ( (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' ) | (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) ) )
-            int alt14=2;
-            int LA14_0 = input.LA(1);
+            // InternalDomainmodel.g:806:2: ( (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' ) | (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) ) )
+            int alt13=2;
+            int LA13_0 = input.LA(1);
 
-            if ( (LA14_0==26) ) {
-                int LA14_1 = input.LA(2);
+            if ( (LA13_0==25) ) {
+                int LA13_1 = input.LA(2);
 
-                if ( (LA14_1==RULE_ID) ) {
-                    int LA14_2 = input.LA(3);
+                if ( (LA13_1==RULE_ID) ) {
+                    int LA13_2 = input.LA(3);
 
-                    if ( (LA14_2==11) ) {
-                        alt14=1;
+                    if ( (LA13_2==11) ) {
+                        alt13=1;
                     }
-                    else if ( (LA14_2==27) ) {
-                        alt14=2;
+                    else if ( (LA13_2==26) ) {
+                        alt13=2;
                     }
                     else {
                         NoViableAltException nvae =
-                            new NoViableAltException("", 14, 2, input);
+                            new NoViableAltException("", 13, 2, input);
 
                         throw nvae;
                     }
                 }
                 else {
                     NoViableAltException nvae =
-                        new NoViableAltException("", 14, 1, input);
+                        new NoViableAltException("", 13, 1, input);
 
                     throw nvae;
                 }
             }
             else {
                 NoViableAltException nvae =
-                    new NoViableAltException("", 14, 0, input);
+                    new NoViableAltException("", 13, 0, input);
 
                 throw nvae;
             }
-            switch (alt14) {
+            switch (alt13) {
                 case 1 :
-                    // InternalDomainmodel.g:860:3: (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' )
+                    // InternalDomainmodel.g:807:3: (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' )
                     {
-                    // InternalDomainmodel.g:860:3: (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' )
-                    // InternalDomainmodel.g:861:4: otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')'
+                    // InternalDomainmodel.g:807:3: (otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')' )
+                    // InternalDomainmodel.g:808:4: otherlv_0= 'create obstacle' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= '(' ( (lv_coordinates_3_0= ruleCoordinates ) )+ otherlv_4= ')'
                     {
-                    otherlv_0=(Token)match(input,26,FOLLOW_6); 
+                    otherlv_0=(Token)match(input,25,FOLLOW_6); 
 
                     				newLeafNode(otherlv_0, grammarAccess.getCreateObstacleAccess().getCreateObstacleKeyword_0_0());
                     			
-                    // InternalDomainmodel.g:865:4: ( (lv_name_1_0= RULE_ID ) )
-                    // InternalDomainmodel.g:866:5: (lv_name_1_0= RULE_ID )
+                    // InternalDomainmodel.g:812:4: ( (lv_name_1_0= RULE_ID ) )
+                    // InternalDomainmodel.g:813:5: (lv_name_1_0= RULE_ID )
                     {
-                    // InternalDomainmodel.g:866:5: (lv_name_1_0= RULE_ID )
-                    // InternalDomainmodel.g:867:6: lv_name_1_0= RULE_ID
+                    // InternalDomainmodel.g:813:5: (lv_name_1_0= RULE_ID )
+                    // InternalDomainmodel.g:814:6: lv_name_1_0= RULE_ID
                     {
                     lv_name_1_0=(Token)match(input,RULE_ID,FOLLOW_7); 
 
@@ -2241,29 +2079,29 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
                     				newLeafNode(otherlv_2, grammarAccess.getCreateObstacleAccess().getLeftParenthesisKeyword_0_2());
                     			
-                    // InternalDomainmodel.g:887:4: ( (lv_coordinates_3_0= ruleCoordinates ) )+
-                    int cnt13=0;
-                    loop13:
+                    // InternalDomainmodel.g:834:4: ( (lv_coordinates_3_0= ruleCoordinates ) )+
+                    int cnt12=0;
+                    loop12:
                     do {
-                        int alt13=2;
-                        int LA13_0 = input.LA(1);
+                        int alt12=2;
+                        int LA12_0 = input.LA(1);
 
-                        if ( (LA13_0==11) ) {
-                            alt13=1;
+                        if ( (LA12_0==11) ) {
+                            alt12=1;
                         }
 
 
-                        switch (alt13) {
+                        switch (alt12) {
                     	case 1 :
-                    	    // InternalDomainmodel.g:888:5: (lv_coordinates_3_0= ruleCoordinates )
+                    	    // InternalDomainmodel.g:835:5: (lv_coordinates_3_0= ruleCoordinates )
                     	    {
-                    	    // InternalDomainmodel.g:888:5: (lv_coordinates_3_0= ruleCoordinates )
-                    	    // InternalDomainmodel.g:889:6: lv_coordinates_3_0= ruleCoordinates
+                    	    // InternalDomainmodel.g:835:5: (lv_coordinates_3_0= ruleCoordinates )
+                    	    // InternalDomainmodel.g:836:6: lv_coordinates_3_0= ruleCoordinates
                     	    {
 
                     	    						newCompositeNode(grammarAccess.getCreateObstacleAccess().getCoordinatesCoordinatesParserRuleCall_0_3_0());
                     	    					
-                    	    pushFollow(FOLLOW_20);
+                    	    pushFollow(FOLLOW_19);
                     	    lv_coordinates_3_0=ruleCoordinates();
 
                     	    state._fsp--;
@@ -2287,12 +2125,12 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
                     	    break;
 
                     	default :
-                    	    if ( cnt13 >= 1 ) break loop13;
+                    	    if ( cnt12 >= 1 ) break loop12;
                                 EarlyExitException eee =
-                                    new EarlyExitException(13, input);
+                                    new EarlyExitException(12, input);
                                 throw eee;
                         }
-                        cnt13++;
+                        cnt12++;
                     } while (true);
 
                     otherlv_4=(Token)match(input,12,FOLLOW_2); 
@@ -2306,22 +2144,22 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalDomainmodel.g:912:3: (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) )
+                    // InternalDomainmodel.g:859:3: (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) )
                     {
-                    // InternalDomainmodel.g:912:3: (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) )
-                    // InternalDomainmodel.g:913:4: otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) )
+                    // InternalDomainmodel.g:859:3: (otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) ) )
+                    // InternalDomainmodel.g:860:4: otherlv_5= 'create obstacle' ( (lv_name_6_0= RULE_ID ) ) otherlv_7= 'from' ( (lv_path_8_0= RULE_STRING ) )
                     {
-                    otherlv_5=(Token)match(input,26,FOLLOW_6); 
+                    otherlv_5=(Token)match(input,25,FOLLOW_6); 
 
                     				newLeafNode(otherlv_5, grammarAccess.getCreateObstacleAccess().getCreateObstacleKeyword_1_0());
                     			
-                    // InternalDomainmodel.g:917:4: ( (lv_name_6_0= RULE_ID ) )
-                    // InternalDomainmodel.g:918:5: (lv_name_6_0= RULE_ID )
+                    // InternalDomainmodel.g:864:4: ( (lv_name_6_0= RULE_ID ) )
+                    // InternalDomainmodel.g:865:5: (lv_name_6_0= RULE_ID )
                     {
-                    // InternalDomainmodel.g:918:5: (lv_name_6_0= RULE_ID )
-                    // InternalDomainmodel.g:919:6: lv_name_6_0= RULE_ID
+                    // InternalDomainmodel.g:865:5: (lv_name_6_0= RULE_ID )
+                    // InternalDomainmodel.g:866:6: lv_name_6_0= RULE_ID
                     {
-                    lv_name_6_0=(Token)match(input,RULE_ID,FOLLOW_21); 
+                    lv_name_6_0=(Token)match(input,RULE_ID,FOLLOW_20); 
 
                     						newLeafNode(lv_name_6_0, grammarAccess.getCreateObstacleAccess().getNameIDTerminalRuleCall_1_1_0());
                     					
@@ -2341,15 +2179,15 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    otherlv_7=(Token)match(input,27,FOLLOW_11); 
+                    otherlv_7=(Token)match(input,26,FOLLOW_11); 
 
                     				newLeafNode(otherlv_7, grammarAccess.getCreateObstacleAccess().getFromKeyword_1_2());
                     			
-                    // InternalDomainmodel.g:939:4: ( (lv_path_8_0= RULE_STRING ) )
-                    // InternalDomainmodel.g:940:5: (lv_path_8_0= RULE_STRING )
+                    // InternalDomainmodel.g:886:4: ( (lv_path_8_0= RULE_STRING ) )
+                    // InternalDomainmodel.g:887:5: (lv_path_8_0= RULE_STRING )
                     {
-                    // InternalDomainmodel.g:940:5: (lv_path_8_0= RULE_STRING )
-                    // InternalDomainmodel.g:941:6: lv_path_8_0= RULE_STRING
+                    // InternalDomainmodel.g:887:5: (lv_path_8_0= RULE_STRING )
+                    // InternalDomainmodel.g:888:6: lv_path_8_0= RULE_STRING
                     {
                     lv_path_8_0=(Token)match(input,RULE_STRING,FOLLOW_2); 
 
@@ -2400,7 +2238,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleBuildEnvironment"
-    // InternalDomainmodel.g:962:1: entryRuleBuildEnvironment returns [EObject current=null] : iv_ruleBuildEnvironment= ruleBuildEnvironment EOF ;
+    // InternalDomainmodel.g:909:1: entryRuleBuildEnvironment returns [EObject current=null] : iv_ruleBuildEnvironment= ruleBuildEnvironment EOF ;
     public final EObject entryRuleBuildEnvironment() throws RecognitionException {
         EObject current = null;
 
@@ -2408,8 +2246,8 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalDomainmodel.g:962:57: (iv_ruleBuildEnvironment= ruleBuildEnvironment EOF )
-            // InternalDomainmodel.g:963:2: iv_ruleBuildEnvironment= ruleBuildEnvironment EOF
+            // InternalDomainmodel.g:909:57: (iv_ruleBuildEnvironment= ruleBuildEnvironment EOF )
+            // InternalDomainmodel.g:910:2: iv_ruleBuildEnvironment= ruleBuildEnvironment EOF
             {
              newCompositeNode(grammarAccess.getBuildEnvironmentRule()); 
             pushFollow(FOLLOW_1);
@@ -2436,7 +2274,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleBuildEnvironment"
-    // InternalDomainmodel.g:969:1: ruleBuildEnvironment returns [EObject current=null] : (otherlv_0= 'run environment' otherlv_1= '(' ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+ {...}?) ) ) otherlv_23= ')' ) ;
+    // InternalDomainmodel.g:916:1: ruleBuildEnvironment returns [EObject current=null] : (otherlv_0= 'run environment' otherlv_1= '(' ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+ {...}?) ) ) otherlv_23= ')' ) ;
     public final EObject ruleBuildEnvironment() throws RecognitionException {
         EObject current = null;
 
@@ -2469,98 +2307,98 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalDomainmodel.g:975:2: ( (otherlv_0= 'run environment' otherlv_1= '(' ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+ {...}?) ) ) otherlv_23= ')' ) )
-            // InternalDomainmodel.g:976:2: (otherlv_0= 'run environment' otherlv_1= '(' ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+ {...}?) ) ) otherlv_23= ')' )
+            // InternalDomainmodel.g:922:2: ( (otherlv_0= 'run environment' otherlv_1= '(' ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+ {...}?) ) ) otherlv_23= ')' ) )
+            // InternalDomainmodel.g:923:2: (otherlv_0= 'run environment' otherlv_1= '(' ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+ {...}?) ) ) otherlv_23= ')' )
             {
-            // InternalDomainmodel.g:976:2: (otherlv_0= 'run environment' otherlv_1= '(' ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+ {...}?) ) ) otherlv_23= ')' )
-            // InternalDomainmodel.g:977:3: otherlv_0= 'run environment' otherlv_1= '(' ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+ {...}?) ) ) otherlv_23= ')'
+            // InternalDomainmodel.g:923:2: (otherlv_0= 'run environment' otherlv_1= '(' ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+ {...}?) ) ) otherlv_23= ')' )
+            // InternalDomainmodel.g:924:3: otherlv_0= 'run environment' otherlv_1= '(' ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+ {...}?) ) ) otherlv_23= ')'
             {
-            otherlv_0=(Token)match(input,28,FOLLOW_7); 
+            otherlv_0=(Token)match(input,27,FOLLOW_7); 
 
             			newLeafNode(otherlv_0, grammarAccess.getBuildEnvironmentAccess().getRunEnvironmentKeyword_0());
             		
-            otherlv_1=(Token)match(input,11,FOLLOW_22); 
+            otherlv_1=(Token)match(input,11,FOLLOW_21); 
 
             			newLeafNode(otherlv_1, grammarAccess.getBuildEnvironmentAccess().getLeftParenthesisKeyword_1());
             		
-            // InternalDomainmodel.g:985:3: ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+ {...}?) ) )
-            // InternalDomainmodel.g:986:4: ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+ {...}?) )
+            // InternalDomainmodel.g:932:3: ( ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+ {...}?) ) )
+            // InternalDomainmodel.g:933:4: ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+ {...}?) )
             {
-            // InternalDomainmodel.g:986:4: ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+ {...}?) )
-            // InternalDomainmodel.g:987:5: ( ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+ {...}?)
+            // InternalDomainmodel.g:933:4: ( ( ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+ {...}?) )
+            // InternalDomainmodel.g:934:5: ( ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+ {...}?)
             {
              
             				  getUnorderedGroupHelper().enter(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2());
             				
-            // InternalDomainmodel.g:990:5: ( ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+ {...}?)
-            // InternalDomainmodel.g:991:6: ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+ {...}?
+            // InternalDomainmodel.g:937:5: ( ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+ {...}?)
+            // InternalDomainmodel.g:938:6: ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+ {...}?
             {
-            // InternalDomainmodel.g:991:6: ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+
-            int cnt17=0;
-            loop17:
+            // InternalDomainmodel.g:938:6: ( ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) ) | ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) ) | ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) ) )+
+            int cnt16=0;
+            loop16:
             do {
-                int alt17=5;
-                int LA17_0 = input.LA(1);
+                int alt16=5;
+                int LA16_0 = input.LA(1);
 
-                if ( LA17_0 == 29 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 0) ) {
-                    alt17=1;
+                if ( LA16_0 == 28 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 0) ) {
+                    alt16=1;
                 }
-                else if ( LA17_0 == 31 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 1) ) {
-                    alt17=2;
+                else if ( LA16_0 == 30 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 1) ) {
+                    alt16=2;
                 }
-                else if ( LA17_0 == 35 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 2) ) {
-                    alt17=3;
+                else if ( LA16_0 == 34 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 2) ) {
+                    alt16=3;
                 }
-                else if ( LA17_0 == 36 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 3) ) {
-                    alt17=4;
+                else if ( LA16_0 == 35 && getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 3) ) {
+                    alt16=4;
                 }
 
 
-                switch (alt17) {
+                switch (alt16) {
             	case 1 :
-            	    // InternalDomainmodel.g:992:4: ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) )
+            	    // InternalDomainmodel.g:939:4: ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) )
             	    {
-            	    // InternalDomainmodel.g:992:4: ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) )
-            	    // InternalDomainmodel.g:993:5: {...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) )
+            	    // InternalDomainmodel.g:939:4: ({...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) ) )
+            	    // InternalDomainmodel.g:940:5: {...}? => ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) )
             	    {
             	    if ( ! getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 0) ) {
             	        throw new FailedPredicateException(input, "ruleBuildEnvironment", "getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 0)");
             	    }
-            	    // InternalDomainmodel.g:993:113: ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) )
-            	    // InternalDomainmodel.g:994:6: ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) )
+            	    // InternalDomainmodel.g:940:113: ( ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) ) )
+            	    // InternalDomainmodel.g:941:6: ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) )
             	    {
 
             	    						getUnorderedGroupHelper().select(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 0);
             	    					
-            	    // InternalDomainmodel.g:997:9: ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) )
-            	    // InternalDomainmodel.g:997:10: {...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) )
+            	    // InternalDomainmodel.g:944:9: ({...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) ) )
+            	    // InternalDomainmodel.g:944:10: {...}? => (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) )
             	    {
             	    if ( !((true)) ) {
             	        throw new FailedPredicateException(input, "ruleBuildEnvironment", "true");
             	    }
-            	    // InternalDomainmodel.g:997:19: (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) )
-            	    // InternalDomainmodel.g:997:20: otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) )
+            	    // InternalDomainmodel.g:944:19: (otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) ) )
+            	    // InternalDomainmodel.g:944:20: otherlv_3= 'map' otherlv_4= '=' ( (otherlv_5= RULE_ID ) )
             	    {
-            	    otherlv_3=(Token)match(input,29,FOLLOW_23); 
+            	    otherlv_3=(Token)match(input,28,FOLLOW_22); 
 
             	    									newLeafNode(otherlv_3, grammarAccess.getBuildEnvironmentAccess().getMapKeyword_2_0_0());
             	    								
-            	    otherlv_4=(Token)match(input,30,FOLLOW_6); 
+            	    otherlv_4=(Token)match(input,29,FOLLOW_6); 
 
             	    									newLeafNode(otherlv_4, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_0_1());
             	    								
-            	    // InternalDomainmodel.g:1005:9: ( (otherlv_5= RULE_ID ) )
-            	    // InternalDomainmodel.g:1006:10: (otherlv_5= RULE_ID )
+            	    // InternalDomainmodel.g:952:9: ( (otherlv_5= RULE_ID ) )
+            	    // InternalDomainmodel.g:953:10: (otherlv_5= RULE_ID )
             	    {
-            	    // InternalDomainmodel.g:1006:10: (otherlv_5= RULE_ID )
-            	    // InternalDomainmodel.g:1007:11: otherlv_5= RULE_ID
+            	    // InternalDomainmodel.g:953:10: (otherlv_5= RULE_ID )
+            	    // InternalDomainmodel.g:954:11: otherlv_5= RULE_ID
             	    {
 
             	    											if (current==null) {
             	    												current = createModelElement(grammarAccess.getBuildEnvironmentRule());
             	    											}
             	    										
-            	    otherlv_5=(Token)match(input,RULE_ID,FOLLOW_24); 
+            	    otherlv_5=(Token)match(input,RULE_ID,FOLLOW_23); 
 
             	    											newLeafNode(otherlv_5, grammarAccess.getBuildEnvironmentAccess().getMapCreateMapCrossReference_2_0_2_0());
             	    										
@@ -2589,53 +2427,53 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 2 :
-            	    // InternalDomainmodel.g:1024:4: ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) )
+            	    // InternalDomainmodel.g:971:4: ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) )
             	    {
-            	    // InternalDomainmodel.g:1024:4: ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) )
-            	    // InternalDomainmodel.g:1025:5: {...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) )
+            	    // InternalDomainmodel.g:971:4: ({...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) ) )
+            	    // InternalDomainmodel.g:972:5: {...}? => ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) )
             	    {
             	    if ( ! getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 1) ) {
             	        throw new FailedPredicateException(input, "ruleBuildEnvironment", "getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 1)");
             	    }
-            	    // InternalDomainmodel.g:1025:113: ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) )
-            	    // InternalDomainmodel.g:1026:6: ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) )
+            	    // InternalDomainmodel.g:972:113: ( ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) ) )
+            	    // InternalDomainmodel.g:973:6: ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) )
             	    {
 
             	    						getUnorderedGroupHelper().select(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 1);
             	    					
-            	    // InternalDomainmodel.g:1029:9: ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) )
-            	    // InternalDomainmodel.g:1029:10: {...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' )
+            	    // InternalDomainmodel.g:976:9: ({...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' ) )
+            	    // InternalDomainmodel.g:976:10: {...}? => (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' )
             	    {
             	    if ( !((true)) ) {
             	        throw new FailedPredicateException(input, "ruleBuildEnvironment", "true");
             	    }
-            	    // InternalDomainmodel.g:1029:19: (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' )
-            	    // InternalDomainmodel.g:1029:20: otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']'
+            	    // InternalDomainmodel.g:976:19: (otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']' )
+            	    // InternalDomainmodel.g:976:20: otherlv_6= 'obstacles' otherlv_7= '=' otherlv_8= '[' ( (otherlv_9= RULE_ID ) ) (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )* otherlv_12= ']'
             	    {
-            	    otherlv_6=(Token)match(input,31,FOLLOW_23); 
+            	    otherlv_6=(Token)match(input,30,FOLLOW_22); 
 
             	    									newLeafNode(otherlv_6, grammarAccess.getBuildEnvironmentAccess().getObstaclesKeyword_2_1_0());
             	    								
-            	    otherlv_7=(Token)match(input,30,FOLLOW_25); 
+            	    otherlv_7=(Token)match(input,29,FOLLOW_24); 
 
             	    									newLeafNode(otherlv_7, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_1_1());
             	    								
-            	    otherlv_8=(Token)match(input,32,FOLLOW_6); 
+            	    otherlv_8=(Token)match(input,31,FOLLOW_6); 
 
             	    									newLeafNode(otherlv_8, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_1_2());
             	    								
-            	    // InternalDomainmodel.g:1041:9: ( (otherlv_9= RULE_ID ) )
-            	    // InternalDomainmodel.g:1042:10: (otherlv_9= RULE_ID )
+            	    // InternalDomainmodel.g:988:9: ( (otherlv_9= RULE_ID ) )
+            	    // InternalDomainmodel.g:989:10: (otherlv_9= RULE_ID )
             	    {
-            	    // InternalDomainmodel.g:1042:10: (otherlv_9= RULE_ID )
-            	    // InternalDomainmodel.g:1043:11: otherlv_9= RULE_ID
+            	    // InternalDomainmodel.g:989:10: (otherlv_9= RULE_ID )
+            	    // InternalDomainmodel.g:990:11: otherlv_9= RULE_ID
             	    {
 
             	    											if (current==null) {
             	    												current = createModelElement(grammarAccess.getBuildEnvironmentRule());
             	    											}
             	    										
-            	    otherlv_9=(Token)match(input,RULE_ID,FOLLOW_26); 
+            	    otherlv_9=(Token)match(input,RULE_ID,FOLLOW_25); 
 
             	    											newLeafNode(otherlv_9, grammarAccess.getBuildEnvironmentAccess().getObstaclesCreateObstacleCrossReference_2_1_3_0());
             	    										
@@ -2645,37 +2483,37 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
             	    }
 
-            	    // InternalDomainmodel.g:1054:9: (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )*
-            	    loop15:
+            	    // InternalDomainmodel.g:1001:9: (otherlv_10= ',' ( (otherlv_11= RULE_ID ) ) )*
+            	    loop14:
             	    do {
-            	        int alt15=2;
-            	        int LA15_0 = input.LA(1);
+            	        int alt14=2;
+            	        int LA14_0 = input.LA(1);
 
-            	        if ( (LA15_0==33) ) {
-            	            alt15=1;
+            	        if ( (LA14_0==32) ) {
+            	            alt14=1;
             	        }
 
 
-            	        switch (alt15) {
+            	        switch (alt14) {
             	    	case 1 :
-            	    	    // InternalDomainmodel.g:1055:10: otherlv_10= ',' ( (otherlv_11= RULE_ID ) )
+            	    	    // InternalDomainmodel.g:1002:10: otherlv_10= ',' ( (otherlv_11= RULE_ID ) )
             	    	    {
-            	    	    otherlv_10=(Token)match(input,33,FOLLOW_6); 
+            	    	    otherlv_10=(Token)match(input,32,FOLLOW_6); 
 
             	    	    										newLeafNode(otherlv_10, grammarAccess.getBuildEnvironmentAccess().getCommaKeyword_2_1_4_0());
             	    	    									
-            	    	    // InternalDomainmodel.g:1059:10: ( (otherlv_11= RULE_ID ) )
-            	    	    // InternalDomainmodel.g:1060:11: (otherlv_11= RULE_ID )
+            	    	    // InternalDomainmodel.g:1006:10: ( (otherlv_11= RULE_ID ) )
+            	    	    // InternalDomainmodel.g:1007:11: (otherlv_11= RULE_ID )
             	    	    {
-            	    	    // InternalDomainmodel.g:1060:11: (otherlv_11= RULE_ID )
-            	    	    // InternalDomainmodel.g:1061:12: otherlv_11= RULE_ID
+            	    	    // InternalDomainmodel.g:1007:11: (otherlv_11= RULE_ID )
+            	    	    // InternalDomainmodel.g:1008:12: otherlv_11= RULE_ID
             	    	    {
 
             	    	    												if (current==null) {
             	    	    													current = createModelElement(grammarAccess.getBuildEnvironmentRule());
             	    	    												}
             	    	    											
-            	    	    otherlv_11=(Token)match(input,RULE_ID,FOLLOW_26); 
+            	    	    otherlv_11=(Token)match(input,RULE_ID,FOLLOW_25); 
 
             	    	    												newLeafNode(otherlv_11, grammarAccess.getBuildEnvironmentAccess().getObstaclesCreateObstacleCrossReference_2_1_4_1_0());
             	    	    											
@@ -2690,11 +2528,11 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
             	    	    break;
 
             	    	default :
-            	    	    break loop15;
+            	    	    break loop14;
             	        }
             	    } while (true);
 
-            	    otherlv_12=(Token)match(input,34,FOLLOW_24); 
+            	    otherlv_12=(Token)match(input,33,FOLLOW_23); 
 
             	    									newLeafNode(otherlv_12, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_1_5());
             	    								
@@ -2717,53 +2555,53 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 3 :
-            	    // InternalDomainmodel.g:1083:4: ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) )
+            	    // InternalDomainmodel.g:1030:4: ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) )
             	    {
-            	    // InternalDomainmodel.g:1083:4: ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) )
-            	    // InternalDomainmodel.g:1084:5: {...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) )
+            	    // InternalDomainmodel.g:1030:4: ({...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) ) )
+            	    // InternalDomainmodel.g:1031:5: {...}? => ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) )
             	    {
             	    if ( ! getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 2) ) {
             	        throw new FailedPredicateException(input, "ruleBuildEnvironment", "getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 2)");
             	    }
-            	    // InternalDomainmodel.g:1084:113: ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) )
-            	    // InternalDomainmodel.g:1085:6: ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) )
+            	    // InternalDomainmodel.g:1031:113: ( ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) ) )
+            	    // InternalDomainmodel.g:1032:6: ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) )
             	    {
 
             	    						getUnorderedGroupHelper().select(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 2);
             	    					
-            	    // InternalDomainmodel.g:1088:9: ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) )
-            	    // InternalDomainmodel.g:1088:10: {...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' )
+            	    // InternalDomainmodel.g:1035:9: ({...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' ) )
+            	    // InternalDomainmodel.g:1035:10: {...}? => (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' )
             	    {
             	    if ( !((true)) ) {
             	        throw new FailedPredicateException(input, "ruleBuildEnvironment", "true");
             	    }
-            	    // InternalDomainmodel.g:1088:19: (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' )
-            	    // InternalDomainmodel.g:1088:20: otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']'
+            	    // InternalDomainmodel.g:1035:19: (otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']' )
+            	    // InternalDomainmodel.g:1035:20: otherlv_13= 'drones' otherlv_14= '=' otherlv_15= '[' ( (otherlv_16= RULE_ID ) ) (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )* otherlv_19= ']'
             	    {
-            	    otherlv_13=(Token)match(input,35,FOLLOW_23); 
+            	    otherlv_13=(Token)match(input,34,FOLLOW_22); 
 
             	    									newLeafNode(otherlv_13, grammarAccess.getBuildEnvironmentAccess().getDronesKeyword_2_2_0());
             	    								
-            	    otherlv_14=(Token)match(input,30,FOLLOW_25); 
+            	    otherlv_14=(Token)match(input,29,FOLLOW_24); 
 
             	    									newLeafNode(otherlv_14, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_2_1());
             	    								
-            	    otherlv_15=(Token)match(input,32,FOLLOW_6); 
+            	    otherlv_15=(Token)match(input,31,FOLLOW_6); 
 
             	    									newLeafNode(otherlv_15, grammarAccess.getBuildEnvironmentAccess().getLeftSquareBracketKeyword_2_2_2());
             	    								
-            	    // InternalDomainmodel.g:1100:9: ( (otherlv_16= RULE_ID ) )
-            	    // InternalDomainmodel.g:1101:10: (otherlv_16= RULE_ID )
+            	    // InternalDomainmodel.g:1047:9: ( (otherlv_16= RULE_ID ) )
+            	    // InternalDomainmodel.g:1048:10: (otherlv_16= RULE_ID )
             	    {
-            	    // InternalDomainmodel.g:1101:10: (otherlv_16= RULE_ID )
-            	    // InternalDomainmodel.g:1102:11: otherlv_16= RULE_ID
+            	    // InternalDomainmodel.g:1048:10: (otherlv_16= RULE_ID )
+            	    // InternalDomainmodel.g:1049:11: otherlv_16= RULE_ID
             	    {
 
             	    											if (current==null) {
             	    												current = createModelElement(grammarAccess.getBuildEnvironmentRule());
             	    											}
             	    										
-            	    otherlv_16=(Token)match(input,RULE_ID,FOLLOW_26); 
+            	    otherlv_16=(Token)match(input,RULE_ID,FOLLOW_25); 
 
             	    											newLeafNode(otherlv_16, grammarAccess.getBuildEnvironmentAccess().getDronesCreateDroneCrossReference_2_2_3_0());
             	    										
@@ -2773,37 +2611,37 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
             	    }
 
-            	    // InternalDomainmodel.g:1113:9: (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )*
-            	    loop16:
+            	    // InternalDomainmodel.g:1060:9: (otherlv_17= ',' ( (otherlv_18= RULE_ID ) ) )*
+            	    loop15:
             	    do {
-            	        int alt16=2;
-            	        int LA16_0 = input.LA(1);
+            	        int alt15=2;
+            	        int LA15_0 = input.LA(1);
 
-            	        if ( (LA16_0==33) ) {
-            	            alt16=1;
+            	        if ( (LA15_0==32) ) {
+            	            alt15=1;
             	        }
 
 
-            	        switch (alt16) {
+            	        switch (alt15) {
             	    	case 1 :
-            	    	    // InternalDomainmodel.g:1114:10: otherlv_17= ',' ( (otherlv_18= RULE_ID ) )
+            	    	    // InternalDomainmodel.g:1061:10: otherlv_17= ',' ( (otherlv_18= RULE_ID ) )
             	    	    {
-            	    	    otherlv_17=(Token)match(input,33,FOLLOW_6); 
+            	    	    otherlv_17=(Token)match(input,32,FOLLOW_6); 
 
             	    	    										newLeafNode(otherlv_17, grammarAccess.getBuildEnvironmentAccess().getCommaKeyword_2_2_4_0());
             	    	    									
-            	    	    // InternalDomainmodel.g:1118:10: ( (otherlv_18= RULE_ID ) )
-            	    	    // InternalDomainmodel.g:1119:11: (otherlv_18= RULE_ID )
+            	    	    // InternalDomainmodel.g:1065:10: ( (otherlv_18= RULE_ID ) )
+            	    	    // InternalDomainmodel.g:1066:11: (otherlv_18= RULE_ID )
             	    	    {
-            	    	    // InternalDomainmodel.g:1119:11: (otherlv_18= RULE_ID )
-            	    	    // InternalDomainmodel.g:1120:12: otherlv_18= RULE_ID
+            	    	    // InternalDomainmodel.g:1066:11: (otherlv_18= RULE_ID )
+            	    	    // InternalDomainmodel.g:1067:12: otherlv_18= RULE_ID
             	    	    {
 
             	    	    												if (current==null) {
             	    	    													current = createModelElement(grammarAccess.getBuildEnvironmentRule());
             	    	    												}
             	    	    											
-            	    	    otherlv_18=(Token)match(input,RULE_ID,FOLLOW_26); 
+            	    	    otherlv_18=(Token)match(input,RULE_ID,FOLLOW_25); 
 
             	    	    												newLeafNode(otherlv_18, grammarAccess.getBuildEnvironmentAccess().getDronesCreateDroneCrossReference_2_2_4_1_0());
             	    	    											
@@ -2818,11 +2656,11 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
             	    	    break;
 
             	    	default :
-            	    	    break loop16;
+            	    	    break loop15;
             	        }
             	    } while (true);
 
-            	    otherlv_19=(Token)match(input,34,FOLLOW_24); 
+            	    otherlv_19=(Token)match(input,33,FOLLOW_23); 
 
             	    									newLeafNode(otherlv_19, grammarAccess.getBuildEnvironmentAccess().getRightSquareBracketKeyword_2_2_5());
             	    								
@@ -2845,47 +2683,47 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 4 :
-            	    // InternalDomainmodel.g:1142:4: ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) )
+            	    // InternalDomainmodel.g:1089:4: ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) )
             	    {
-            	    // InternalDomainmodel.g:1142:4: ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) )
-            	    // InternalDomainmodel.g:1143:5: {...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) )
+            	    // InternalDomainmodel.g:1089:4: ({...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) ) )
+            	    // InternalDomainmodel.g:1090:5: {...}? => ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) )
             	    {
             	    if ( ! getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 3) ) {
             	        throw new FailedPredicateException(input, "ruleBuildEnvironment", "getUnorderedGroupHelper().canSelect(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 3)");
             	    }
-            	    // InternalDomainmodel.g:1143:113: ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) )
-            	    // InternalDomainmodel.g:1144:6: ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) )
+            	    // InternalDomainmodel.g:1090:113: ( ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) ) )
+            	    // InternalDomainmodel.g:1091:6: ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) )
             	    {
 
             	    						getUnorderedGroupHelper().select(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2(), 3);
             	    					
-            	    // InternalDomainmodel.g:1147:9: ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) )
-            	    // InternalDomainmodel.g:1147:10: {...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) )
+            	    // InternalDomainmodel.g:1094:9: ({...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) ) )
+            	    // InternalDomainmodel.g:1094:10: {...}? => (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) )
             	    {
             	    if ( !((true)) ) {
             	        throw new FailedPredicateException(input, "ruleBuildEnvironment", "true");
             	    }
-            	    // InternalDomainmodel.g:1147:19: (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) )
-            	    // InternalDomainmodel.g:1147:20: otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) )
+            	    // InternalDomainmodel.g:1094:19: (otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) ) )
+            	    // InternalDomainmodel.g:1094:20: otherlv_20= 'stats' otherlv_21= '=' ( (lv_stats_22_0= ruleBOOL ) )
             	    {
-            	    otherlv_20=(Token)match(input,36,FOLLOW_23); 
+            	    otherlv_20=(Token)match(input,35,FOLLOW_22); 
 
             	    									newLeafNode(otherlv_20, grammarAccess.getBuildEnvironmentAccess().getStatsKeyword_2_3_0());
             	    								
-            	    otherlv_21=(Token)match(input,30,FOLLOW_27); 
+            	    otherlv_21=(Token)match(input,29,FOLLOW_26); 
 
             	    									newLeafNode(otherlv_21, grammarAccess.getBuildEnvironmentAccess().getEqualsSignKeyword_2_3_1());
             	    								
-            	    // InternalDomainmodel.g:1155:9: ( (lv_stats_22_0= ruleBOOL ) )
-            	    // InternalDomainmodel.g:1156:10: (lv_stats_22_0= ruleBOOL )
+            	    // InternalDomainmodel.g:1102:9: ( (lv_stats_22_0= ruleBOOL ) )
+            	    // InternalDomainmodel.g:1103:10: (lv_stats_22_0= ruleBOOL )
             	    {
-            	    // InternalDomainmodel.g:1156:10: (lv_stats_22_0= ruleBOOL )
-            	    // InternalDomainmodel.g:1157:11: lv_stats_22_0= ruleBOOL
+            	    // InternalDomainmodel.g:1103:10: (lv_stats_22_0= ruleBOOL )
+            	    // InternalDomainmodel.g:1104:11: lv_stats_22_0= ruleBOOL
             	    {
 
             	    											newCompositeNode(grammarAccess.getBuildEnvironmentAccess().getStatsBOOLParserRuleCall_2_3_2_0());
             	    										
-            	    pushFollow(FOLLOW_24);
+            	    pushFollow(FOLLOW_23);
             	    lv_stats_22_0=ruleBOOL();
 
             	    state._fsp--;
@@ -2927,12 +2765,12 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
             	    break;
 
             	default :
-            	    if ( cnt17 >= 1 ) break loop17;
+            	    if ( cnt16 >= 1 ) break loop16;
                         EarlyExitException eee =
-                            new EarlyExitException(17, input);
+                            new EarlyExitException(16, input);
                         throw eee;
                 }
-                cnt17++;
+                cnt16++;
             } while (true);
 
             if ( ! getUnorderedGroupHelper().canLeave(grammarAccess.getBuildEnvironmentAccess().getUnorderedGroup_2()) ) {
@@ -2977,7 +2815,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRulePrintStatsCommand"
-    // InternalDomainmodel.g:1196:1: entryRulePrintStatsCommand returns [EObject current=null] : iv_rulePrintStatsCommand= rulePrintStatsCommand EOF ;
+    // InternalDomainmodel.g:1143:1: entryRulePrintStatsCommand returns [EObject current=null] : iv_rulePrintStatsCommand= rulePrintStatsCommand EOF ;
     public final EObject entryRulePrintStatsCommand() throws RecognitionException {
         EObject current = null;
 
@@ -2985,8 +2823,8 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalDomainmodel.g:1196:58: (iv_rulePrintStatsCommand= rulePrintStatsCommand EOF )
-            // InternalDomainmodel.g:1197:2: iv_rulePrintStatsCommand= rulePrintStatsCommand EOF
+            // InternalDomainmodel.g:1143:58: (iv_rulePrintStatsCommand= rulePrintStatsCommand EOF )
+            // InternalDomainmodel.g:1144:2: iv_rulePrintStatsCommand= rulePrintStatsCommand EOF
             {
              newCompositeNode(grammarAccess.getPrintStatsCommandRule()); 
             pushFollow(FOLLOW_1);
@@ -3013,7 +2851,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "rulePrintStatsCommand"
-    // InternalDomainmodel.g:1203:1: rulePrintStatsCommand returns [EObject current=null] : (otherlv_0= 'print stats for drones' otherlv_1= '[' ( (otherlv_2= RULE_ID ) ) (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )* otherlv_5= ']' ) ;
+    // InternalDomainmodel.g:1150:1: rulePrintStatsCommand returns [EObject current=null] : (otherlv_0= 'print stats for drones' otherlv_1= '[' ( (otherlv_2= RULE_ID ) ) (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )* otherlv_5= ']' ) ;
     public final EObject rulePrintStatsCommand() throws RecognitionException {
         EObject current = null;
 
@@ -3028,32 +2866,32 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalDomainmodel.g:1209:2: ( (otherlv_0= 'print stats for drones' otherlv_1= '[' ( (otherlv_2= RULE_ID ) ) (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )* otherlv_5= ']' ) )
-            // InternalDomainmodel.g:1210:2: (otherlv_0= 'print stats for drones' otherlv_1= '[' ( (otherlv_2= RULE_ID ) ) (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )* otherlv_5= ']' )
+            // InternalDomainmodel.g:1156:2: ( (otherlv_0= 'print stats for drones' otherlv_1= '[' ( (otherlv_2= RULE_ID ) ) (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )* otherlv_5= ']' ) )
+            // InternalDomainmodel.g:1157:2: (otherlv_0= 'print stats for drones' otherlv_1= '[' ( (otherlv_2= RULE_ID ) ) (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )* otherlv_5= ']' )
             {
-            // InternalDomainmodel.g:1210:2: (otherlv_0= 'print stats for drones' otherlv_1= '[' ( (otherlv_2= RULE_ID ) ) (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )* otherlv_5= ']' )
-            // InternalDomainmodel.g:1211:3: otherlv_0= 'print stats for drones' otherlv_1= '[' ( (otherlv_2= RULE_ID ) ) (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )* otherlv_5= ']'
+            // InternalDomainmodel.g:1157:2: (otherlv_0= 'print stats for drones' otherlv_1= '[' ( (otherlv_2= RULE_ID ) ) (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )* otherlv_5= ']' )
+            // InternalDomainmodel.g:1158:3: otherlv_0= 'print stats for drones' otherlv_1= '[' ( (otherlv_2= RULE_ID ) ) (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )* otherlv_5= ']'
             {
-            otherlv_0=(Token)match(input,37,FOLLOW_25); 
+            otherlv_0=(Token)match(input,36,FOLLOW_24); 
 
             			newLeafNode(otherlv_0, grammarAccess.getPrintStatsCommandAccess().getPrintStatsForDronesKeyword_0());
             		
-            otherlv_1=(Token)match(input,32,FOLLOW_6); 
+            otherlv_1=(Token)match(input,31,FOLLOW_6); 
 
             			newLeafNode(otherlv_1, grammarAccess.getPrintStatsCommandAccess().getLeftSquareBracketKeyword_1());
             		
-            // InternalDomainmodel.g:1219:3: ( (otherlv_2= RULE_ID ) )
-            // InternalDomainmodel.g:1220:4: (otherlv_2= RULE_ID )
+            // InternalDomainmodel.g:1166:3: ( (otherlv_2= RULE_ID ) )
+            // InternalDomainmodel.g:1167:4: (otherlv_2= RULE_ID )
             {
-            // InternalDomainmodel.g:1220:4: (otherlv_2= RULE_ID )
-            // InternalDomainmodel.g:1221:5: otherlv_2= RULE_ID
+            // InternalDomainmodel.g:1167:4: (otherlv_2= RULE_ID )
+            // InternalDomainmodel.g:1168:5: otherlv_2= RULE_ID
             {
 
             					if (current==null) {
             						current = createModelElement(grammarAccess.getPrintStatsCommandRule());
             					}
             				
-            otherlv_2=(Token)match(input,RULE_ID,FOLLOW_26); 
+            otherlv_2=(Token)match(input,RULE_ID,FOLLOW_25); 
 
             					newLeafNode(otherlv_2, grammarAccess.getPrintStatsCommandAccess().getDronesCreateDroneCrossReference_2_0());
             				
@@ -3063,37 +2901,37 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalDomainmodel.g:1232:3: (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )*
-            loop18:
+            // InternalDomainmodel.g:1179:3: (otherlv_3= ',' ( (otherlv_4= RULE_ID ) ) )*
+            loop17:
             do {
-                int alt18=2;
-                int LA18_0 = input.LA(1);
+                int alt17=2;
+                int LA17_0 = input.LA(1);
 
-                if ( (LA18_0==33) ) {
-                    alt18=1;
+                if ( (LA17_0==32) ) {
+                    alt17=1;
                 }
 
 
-                switch (alt18) {
+                switch (alt17) {
             	case 1 :
-            	    // InternalDomainmodel.g:1233:4: otherlv_3= ',' ( (otherlv_4= RULE_ID ) )
+            	    // InternalDomainmodel.g:1180:4: otherlv_3= ',' ( (otherlv_4= RULE_ID ) )
             	    {
-            	    otherlv_3=(Token)match(input,33,FOLLOW_6); 
+            	    otherlv_3=(Token)match(input,32,FOLLOW_6); 
 
             	    				newLeafNode(otherlv_3, grammarAccess.getPrintStatsCommandAccess().getCommaKeyword_3_0());
             	    			
-            	    // InternalDomainmodel.g:1237:4: ( (otherlv_4= RULE_ID ) )
-            	    // InternalDomainmodel.g:1238:5: (otherlv_4= RULE_ID )
+            	    // InternalDomainmodel.g:1184:4: ( (otherlv_4= RULE_ID ) )
+            	    // InternalDomainmodel.g:1185:5: (otherlv_4= RULE_ID )
             	    {
-            	    // InternalDomainmodel.g:1238:5: (otherlv_4= RULE_ID )
-            	    // InternalDomainmodel.g:1239:6: otherlv_4= RULE_ID
+            	    // InternalDomainmodel.g:1185:5: (otherlv_4= RULE_ID )
+            	    // InternalDomainmodel.g:1186:6: otherlv_4= RULE_ID
             	    {
 
             	    						if (current==null) {
             	    							current = createModelElement(grammarAccess.getPrintStatsCommandRule());
             	    						}
             	    					
-            	    otherlv_4=(Token)match(input,RULE_ID,FOLLOW_26); 
+            	    otherlv_4=(Token)match(input,RULE_ID,FOLLOW_25); 
 
             	    						newLeafNode(otherlv_4, grammarAccess.getPrintStatsCommandAccess().getDronesCreateDroneCrossReference_3_1_0());
             	    					
@@ -3108,11 +2946,11 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
             	    break;
 
             	default :
-            	    break loop18;
+            	    break loop17;
                 }
             } while (true);
 
-            otherlv_5=(Token)match(input,34,FOLLOW_2); 
+            otherlv_5=(Token)match(input,33,FOLLOW_2); 
 
             			newLeafNode(otherlv_5, grammarAccess.getPrintStatsCommandAccess().getRightSquareBracketKeyword_4());
             		
@@ -3139,7 +2977,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleBOOL"
-    // InternalDomainmodel.g:1259:1: entryRuleBOOL returns [String current=null] : iv_ruleBOOL= ruleBOOL EOF ;
+    // InternalDomainmodel.g:1206:1: entryRuleBOOL returns [String current=null] : iv_ruleBOOL= ruleBOOL EOF ;
     public final String entryRuleBOOL() throws RecognitionException {
         String current = null;
 
@@ -3147,8 +2985,8 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalDomainmodel.g:1259:44: (iv_ruleBOOL= ruleBOOL EOF )
-            // InternalDomainmodel.g:1260:2: iv_ruleBOOL= ruleBOOL EOF
+            // InternalDomainmodel.g:1206:44: (iv_ruleBOOL= ruleBOOL EOF )
+            // InternalDomainmodel.g:1207:2: iv_ruleBOOL= ruleBOOL EOF
             {
              newCompositeNode(grammarAccess.getBOOLRule()); 
             pushFollow(FOLLOW_1);
@@ -3175,7 +3013,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleBOOL"
-    // InternalDomainmodel.g:1266:1: ruleBOOL returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= 'true' | kw= 'false' ) ;
+    // InternalDomainmodel.g:1213:1: ruleBOOL returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (kw= 'true' | kw= 'false' ) ;
     public final AntlrDatatypeRuleToken ruleBOOL() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -3185,30 +3023,30 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalDomainmodel.g:1272:2: ( (kw= 'true' | kw= 'false' ) )
-            // InternalDomainmodel.g:1273:2: (kw= 'true' | kw= 'false' )
+            // InternalDomainmodel.g:1219:2: ( (kw= 'true' | kw= 'false' ) )
+            // InternalDomainmodel.g:1220:2: (kw= 'true' | kw= 'false' )
             {
-            // InternalDomainmodel.g:1273:2: (kw= 'true' | kw= 'false' )
-            int alt19=2;
-            int LA19_0 = input.LA(1);
+            // InternalDomainmodel.g:1220:2: (kw= 'true' | kw= 'false' )
+            int alt18=2;
+            int LA18_0 = input.LA(1);
 
-            if ( (LA19_0==38) ) {
-                alt19=1;
+            if ( (LA18_0==37) ) {
+                alt18=1;
             }
-            else if ( (LA19_0==39) ) {
-                alt19=2;
+            else if ( (LA18_0==38) ) {
+                alt18=2;
             }
             else {
                 NoViableAltException nvae =
-                    new NoViableAltException("", 19, 0, input);
+                    new NoViableAltException("", 18, 0, input);
 
                 throw nvae;
             }
-            switch (alt19) {
+            switch (alt18) {
                 case 1 :
-                    // InternalDomainmodel.g:1274:3: kw= 'true'
+                    // InternalDomainmodel.g:1221:3: kw= 'true'
                     {
-                    kw=(Token)match(input,38,FOLLOW_2); 
+                    kw=(Token)match(input,37,FOLLOW_2); 
 
                     			current.merge(kw);
                     			newLeafNode(kw, grammarAccess.getBOOLAccess().getTrueKeyword_0());
@@ -3217,9 +3055,9 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalDomainmodel.g:1280:3: kw= 'false'
+                    // InternalDomainmodel.g:1227:3: kw= 'false'
                     {
-                    kw=(Token)match(input,39,FOLLOW_2); 
+                    kw=(Token)match(input,38,FOLLOW_2); 
 
                     			current.merge(kw);
                     			newLeafNode(kw, grammarAccess.getBOOLAccess().getFalseKeyword_1());
@@ -3250,7 +3088,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleFLOAT"
-    // InternalDomainmodel.g:1289:1: entryRuleFLOAT returns [String current=null] : iv_ruleFLOAT= ruleFLOAT EOF ;
+    // InternalDomainmodel.g:1236:1: entryRuleFLOAT returns [String current=null] : iv_ruleFLOAT= ruleFLOAT EOF ;
     public final String entryRuleFLOAT() throws RecognitionException {
         String current = null;
 
@@ -3258,8 +3096,8 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalDomainmodel.g:1289:45: (iv_ruleFLOAT= ruleFLOAT EOF )
-            // InternalDomainmodel.g:1290:2: iv_ruleFLOAT= ruleFLOAT EOF
+            // InternalDomainmodel.g:1236:45: (iv_ruleFLOAT= ruleFLOAT EOF )
+            // InternalDomainmodel.g:1237:2: iv_ruleFLOAT= ruleFLOAT EOF
             {
              newCompositeNode(grammarAccess.getFLOATRule()); 
             pushFollow(FOLLOW_1);
@@ -3286,7 +3124,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleFLOAT"
-    // InternalDomainmodel.g:1296:1: ruleFLOAT returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_INT_0= RULE_INT (kw= '.' (this_INT_2= RULE_INT )? )? ) ;
+    // InternalDomainmodel.g:1243:1: ruleFLOAT returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_INT_0= RULE_INT (kw= '.' (this_INT_2= RULE_INT )? )? ) ;
     public final AntlrDatatypeRuleToken ruleFLOAT() throws RecognitionException {
         AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
 
@@ -3298,45 +3136,45 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalDomainmodel.g:1302:2: ( (this_INT_0= RULE_INT (kw= '.' (this_INT_2= RULE_INT )? )? ) )
-            // InternalDomainmodel.g:1303:2: (this_INT_0= RULE_INT (kw= '.' (this_INT_2= RULE_INT )? )? )
+            // InternalDomainmodel.g:1249:2: ( (this_INT_0= RULE_INT (kw= '.' (this_INT_2= RULE_INT )? )? ) )
+            // InternalDomainmodel.g:1250:2: (this_INT_0= RULE_INT (kw= '.' (this_INT_2= RULE_INT )? )? )
             {
-            // InternalDomainmodel.g:1303:2: (this_INT_0= RULE_INT (kw= '.' (this_INT_2= RULE_INT )? )? )
-            // InternalDomainmodel.g:1304:3: this_INT_0= RULE_INT (kw= '.' (this_INT_2= RULE_INT )? )?
+            // InternalDomainmodel.g:1250:2: (this_INT_0= RULE_INT (kw= '.' (this_INT_2= RULE_INT )? )? )
+            // InternalDomainmodel.g:1251:3: this_INT_0= RULE_INT (kw= '.' (this_INT_2= RULE_INT )? )?
             {
-            this_INT_0=(Token)match(input,RULE_INT,FOLLOW_28); 
+            this_INT_0=(Token)match(input,RULE_INT,FOLLOW_27); 
 
             			current.merge(this_INT_0);
             		
 
             			newLeafNode(this_INT_0, grammarAccess.getFLOATAccess().getINTTerminalRuleCall_0());
             		
-            // InternalDomainmodel.g:1311:3: (kw= '.' (this_INT_2= RULE_INT )? )?
-            int alt21=2;
-            int LA21_0 = input.LA(1);
+            // InternalDomainmodel.g:1258:3: (kw= '.' (this_INT_2= RULE_INT )? )?
+            int alt20=2;
+            int LA20_0 = input.LA(1);
 
-            if ( (LA21_0==40) ) {
-                alt21=1;
+            if ( (LA20_0==39) ) {
+                alt20=1;
             }
-            switch (alt21) {
+            switch (alt20) {
                 case 1 :
-                    // InternalDomainmodel.g:1312:4: kw= '.' (this_INT_2= RULE_INT )?
+                    // InternalDomainmodel.g:1259:4: kw= '.' (this_INT_2= RULE_INT )?
                     {
-                    kw=(Token)match(input,40,FOLLOW_29); 
+                    kw=(Token)match(input,39,FOLLOW_28); 
 
                     				current.merge(kw);
                     				newLeafNode(kw, grammarAccess.getFLOATAccess().getFullStopKeyword_1_0());
                     			
-                    // InternalDomainmodel.g:1317:4: (this_INT_2= RULE_INT )?
-                    int alt20=2;
-                    int LA20_0 = input.LA(1);
+                    // InternalDomainmodel.g:1264:4: (this_INT_2= RULE_INT )?
+                    int alt19=2;
+                    int LA19_0 = input.LA(1);
 
-                    if ( (LA20_0==RULE_INT) ) {
-                        alt20=1;
+                    if ( (LA19_0==RULE_INT) ) {
+                        alt19=1;
                     }
-                    switch (alt20) {
+                    switch (alt19) {
                         case 1 :
-                            // InternalDomainmodel.g:1318:5: this_INT_2= RULE_INT
+                            // InternalDomainmodel.g:1265:5: this_INT_2= RULE_INT
                             {
                             this_INT_2=(Token)match(input,RULE_INT,FOLLOW_2); 
 
@@ -3380,7 +3218,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleSetupType"
-    // InternalDomainmodel.g:1331:1: ruleSetupType returns [Enumerator current=null] : ( (enumLiteral_0= 'automatic' ) | (enumLiteral_1= 'manual' ) ) ;
+    // InternalDomainmodel.g:1278:1: ruleSetupType returns [Enumerator current=null] : ( (enumLiteral_0= 'automatic' ) | (enumLiteral_1= 'manual' ) ) ;
     public final Enumerator ruleSetupType() throws RecognitionException {
         Enumerator current = null;
 
@@ -3391,33 +3229,33 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalDomainmodel.g:1337:2: ( ( (enumLiteral_0= 'automatic' ) | (enumLiteral_1= 'manual' ) ) )
-            // InternalDomainmodel.g:1338:2: ( (enumLiteral_0= 'automatic' ) | (enumLiteral_1= 'manual' ) )
+            // InternalDomainmodel.g:1284:2: ( ( (enumLiteral_0= 'automatic' ) | (enumLiteral_1= 'manual' ) ) )
+            // InternalDomainmodel.g:1285:2: ( (enumLiteral_0= 'automatic' ) | (enumLiteral_1= 'manual' ) )
             {
-            // InternalDomainmodel.g:1338:2: ( (enumLiteral_0= 'automatic' ) | (enumLiteral_1= 'manual' ) )
-            int alt22=2;
-            int LA22_0 = input.LA(1);
+            // InternalDomainmodel.g:1285:2: ( (enumLiteral_0= 'automatic' ) | (enumLiteral_1= 'manual' ) )
+            int alt21=2;
+            int LA21_0 = input.LA(1);
 
-            if ( (LA22_0==41) ) {
-                alt22=1;
+            if ( (LA21_0==40) ) {
+                alt21=1;
             }
-            else if ( (LA22_0==42) ) {
-                alt22=2;
+            else if ( (LA21_0==41) ) {
+                alt21=2;
             }
             else {
                 NoViableAltException nvae =
-                    new NoViableAltException("", 22, 0, input);
+                    new NoViableAltException("", 21, 0, input);
 
                 throw nvae;
             }
-            switch (alt22) {
+            switch (alt21) {
                 case 1 :
-                    // InternalDomainmodel.g:1339:3: (enumLiteral_0= 'automatic' )
+                    // InternalDomainmodel.g:1286:3: (enumLiteral_0= 'automatic' )
                     {
-                    // InternalDomainmodel.g:1339:3: (enumLiteral_0= 'automatic' )
-                    // InternalDomainmodel.g:1340:4: enumLiteral_0= 'automatic'
+                    // InternalDomainmodel.g:1286:3: (enumLiteral_0= 'automatic' )
+                    // InternalDomainmodel.g:1287:4: enumLiteral_0= 'automatic'
                     {
-                    enumLiteral_0=(Token)match(input,41,FOLLOW_2); 
+                    enumLiteral_0=(Token)match(input,40,FOLLOW_2); 
 
                     				current = grammarAccess.getSetupTypeAccess().getAutomaticEnumLiteralDeclaration_0().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_0, grammarAccess.getSetupTypeAccess().getAutomaticEnumLiteralDeclaration_0());
@@ -3429,12 +3267,12 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalDomainmodel.g:1347:3: (enumLiteral_1= 'manual' )
+                    // InternalDomainmodel.g:1294:3: (enumLiteral_1= 'manual' )
                     {
-                    // InternalDomainmodel.g:1347:3: (enumLiteral_1= 'manual' )
-                    // InternalDomainmodel.g:1348:4: enumLiteral_1= 'manual'
+                    // InternalDomainmodel.g:1294:3: (enumLiteral_1= 'manual' )
+                    // InternalDomainmodel.g:1295:4: enumLiteral_1= 'manual'
                     {
-                    enumLiteral_1=(Token)match(input,42,FOLLOW_2); 
+                    enumLiteral_1=(Token)match(input,41,FOLLOW_2); 
 
                     				current = grammarAccess.getSetupTypeAccess().getManualEnumLiteralDeclaration_1().getEnumLiteral().getInstance();
                     				newLeafNode(enumLiteral_1, grammarAccess.getSetupTypeAccess().getManualEnumLiteralDeclaration_1());
@@ -3466,94 +3304,6 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
     }
     // $ANTLR end "ruleSetupType"
 
-
-    // $ANTLR start "ruleDimensionType"
-    // InternalDomainmodel.g:1358:1: ruleDimensionType returns [Enumerator current=null] : ( (enumLiteral_0= '2D' ) | (enumLiteral_1= '3D' ) ) ;
-    public final Enumerator ruleDimensionType() throws RecognitionException {
-        Enumerator current = null;
-
-        Token enumLiteral_0=null;
-        Token enumLiteral_1=null;
-
-
-        	enterRule();
-
-        try {
-            // InternalDomainmodel.g:1364:2: ( ( (enumLiteral_0= '2D' ) | (enumLiteral_1= '3D' ) ) )
-            // InternalDomainmodel.g:1365:2: ( (enumLiteral_0= '2D' ) | (enumLiteral_1= '3D' ) )
-            {
-            // InternalDomainmodel.g:1365:2: ( (enumLiteral_0= '2D' ) | (enumLiteral_1= '3D' ) )
-            int alt23=2;
-            int LA23_0 = input.LA(1);
-
-            if ( (LA23_0==43) ) {
-                alt23=1;
-            }
-            else if ( (LA23_0==44) ) {
-                alt23=2;
-            }
-            else {
-                NoViableAltException nvae =
-                    new NoViableAltException("", 23, 0, input);
-
-                throw nvae;
-            }
-            switch (alt23) {
-                case 1 :
-                    // InternalDomainmodel.g:1366:3: (enumLiteral_0= '2D' )
-                    {
-                    // InternalDomainmodel.g:1366:3: (enumLiteral_0= '2D' )
-                    // InternalDomainmodel.g:1367:4: enumLiteral_0= '2D'
-                    {
-                    enumLiteral_0=(Token)match(input,43,FOLLOW_2); 
-
-                    				current = grammarAccess.getDimensionTypeAccess().get_2DEnumLiteralDeclaration_0().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_0, grammarAccess.getDimensionTypeAccess().get_2DEnumLiteralDeclaration_0());
-                    			
-
-                    }
-
-
-                    }
-                    break;
-                case 2 :
-                    // InternalDomainmodel.g:1374:3: (enumLiteral_1= '3D' )
-                    {
-                    // InternalDomainmodel.g:1374:3: (enumLiteral_1= '3D' )
-                    // InternalDomainmodel.g:1375:4: enumLiteral_1= '3D'
-                    {
-                    enumLiteral_1=(Token)match(input,44,FOLLOW_2); 
-
-                    				current = grammarAccess.getDimensionTypeAccess().get_3DEnumLiteralDeclaration_1().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_1, grammarAccess.getDimensionTypeAccess().get_3DEnumLiteralDeclaration_1());
-                    			
-
-                    }
-
-
-                    }
-                    break;
-
-            }
-
-
-            }
-
-
-            	leaveRule();
-
-        }
-
-            catch (RecognitionException re) {
-                recover(input,re);
-                appendSkippedTokens();
-            }
-        finally {
-        }
-        return current;
-    }
-    // $ANTLR end "ruleDimensionType"
-
     // Delegated rules
 
 
@@ -3561,7 +3311,7 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
 
     public static final BitSet FOLLOW_1 = new BitSet(new long[]{0x0000000000000000L});
     public static final BitSet FOLLOW_2 = new BitSet(new long[]{0x0000000000000002L});
-    public static final BitSet FOLLOW_3 = new BitSet(new long[]{0x000000201702A002L});
+    public static final BitSet FOLLOW_3 = new BitSet(new long[]{0x000000100B02A002L});
     public static final BitSet FOLLOW_4 = new BitSet(new long[]{0x0000000000000010L});
     public static final BitSet FOLLOW_5 = new BitSet(new long[]{0x0000000000001000L});
     public static final BitSet FOLLOW_6 = new BitSet(new long[]{0x0000000000000020L});
@@ -3576,17 +3326,16 @@ public class InternalDomainmodelParser extends AbstractInternalAntlrParser {
     public static final BitSet FOLLOW_15 = new BitSet(new long[]{0x0000000000E01000L});
     public static final BitSet FOLLOW_16 = new BitSet(new long[]{0x0000000000C01000L});
     public static final BitSet FOLLOW_17 = new BitSet(new long[]{0x0000000000801000L});
-    public static final BitSet FOLLOW_18 = new BitSet(new long[]{0x0000060000000000L});
-    public static final BitSet FOLLOW_19 = new BitSet(new long[]{0x0000180000000000L});
-    public static final BitSet FOLLOW_20 = new BitSet(new long[]{0x0000000000001800L});
-    public static final BitSet FOLLOW_21 = new BitSet(new long[]{0x0000000008000000L});
-    public static final BitSet FOLLOW_22 = new BitSet(new long[]{0x00000018A0000000L});
-    public static final BitSet FOLLOW_23 = new BitSet(new long[]{0x0000000040000000L});
-    public static final BitSet FOLLOW_24 = new BitSet(new long[]{0x00000018A0001000L});
-    public static final BitSet FOLLOW_25 = new BitSet(new long[]{0x0000000100000000L});
-    public static final BitSet FOLLOW_26 = new BitSet(new long[]{0x0000000600000000L});
-    public static final BitSet FOLLOW_27 = new BitSet(new long[]{0x000000C000000000L});
-    public static final BitSet FOLLOW_28 = new BitSet(new long[]{0x0000010000000002L});
-    public static final BitSet FOLLOW_29 = new BitSet(new long[]{0x0000000000000012L});
+    public static final BitSet FOLLOW_18 = new BitSet(new long[]{0x0000030000000000L});
+    public static final BitSet FOLLOW_19 = new BitSet(new long[]{0x0000000000001800L});
+    public static final BitSet FOLLOW_20 = new BitSet(new long[]{0x0000000004000000L});
+    public static final BitSet FOLLOW_21 = new BitSet(new long[]{0x0000000C50000000L});
+    public static final BitSet FOLLOW_22 = new BitSet(new long[]{0x0000000020000000L});
+    public static final BitSet FOLLOW_23 = new BitSet(new long[]{0x0000000C50001000L});
+    public static final BitSet FOLLOW_24 = new BitSet(new long[]{0x0000000080000000L});
+    public static final BitSet FOLLOW_25 = new BitSet(new long[]{0x0000000300000000L});
+    public static final BitSet FOLLOW_26 = new BitSet(new long[]{0x0000006000000000L});
+    public static final BitSet FOLLOW_27 = new BitSet(new long[]{0x0000008000000002L});
+    public static final BitSet FOLLOW_28 = new BitSet(new long[]{0x0000000000000012L});
 
 }

@@ -40,16 +40,9 @@
     <eLiterals name="Automatic" literal="automatic"/>
     <eLiterals name="Manual" value="1" literal="manual"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EEnum" name="DimensionType">
-    <eLiterals name="_2D" literal="2D"/>
-    <eLiterals name="_3D" value="1" literal="3D"/>
-  </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ConfigCommand" eSuperTypes="#//Element"/>
   <eClassifiers xsi:type="ecore:EClass" name="SetupCommand" eSuperTypes="#//ConfigCommand">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="setupType" eType="#//SetupType"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="DimensionCommand" eSuperTypes="#//ConfigCommand">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dimension" eType="#//DimensionType"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="CreateObstacle" eSuperTypes="#//Element">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>

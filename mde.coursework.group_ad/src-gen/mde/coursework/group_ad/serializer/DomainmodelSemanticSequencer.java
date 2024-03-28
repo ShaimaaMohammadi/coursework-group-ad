@@ -12,7 +12,6 @@ import mde.coursework.group_ad.domainmodel.CreateDrone;
 import mde.coursework.group_ad.domainmodel.CreateMap;
 import mde.coursework.group_ad.domainmodel.CreateObstacle;
 import mde.coursework.group_ad.domainmodel.CreatePayload;
-import mde.coursework.group_ad.domainmodel.DimensionCommand;
 import mde.coursework.group_ad.domainmodel.DomainmodelPackage;
 import mde.coursework.group_ad.domainmodel.DroneProgram;
 import mde.coursework.group_ad.domainmodel.PrintStatsCommand;
@@ -62,9 +61,6 @@ public class DomainmodelSemanticSequencer extends AbstractDelegatingSemanticSequ
 				return; 
 			case DomainmodelPackage.CREATE_PAYLOAD:
 				sequence_CreatePayload(context, (CreatePayload) semanticObject); 
-				return; 
-			case DomainmodelPackage.DIMENSION_COMMAND:
-				sequence_DimensionCommand(context, (DimensionCommand) semanticObject); 
 				return; 
 			case DomainmodelPackage.DRONE_PROGRAM:
 				sequence_DroneProgram(context, (DroneProgram) semanticObject); 
@@ -226,28 +222,6 @@ public class DomainmodelSemanticSequencer extends AbstractDelegatingSemanticSequ
 	 */
 	protected void sequence_CreatePayload(ISerializationContext context, CreatePayload semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
-	}
-	
-	
-	/**
-	 * <pre>
-	 * Contexts:
-	 *     Element returns DimensionCommand
-	 *     ConfigCommand returns DimensionCommand
-	 *     DimensionCommand returns DimensionCommand
-	 *
-	 * Constraint:
-	 *     dimension=DimensionType
-	 * </pre>
-	 */
-	protected void sequence_DimensionCommand(ISerializationContext context, DimensionCommand semanticObject) {
-		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, DomainmodelPackage.Literals.DIMENSION_COMMAND__DIMENSION) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DomainmodelPackage.Literals.DIMENSION_COMMAND__DIMENSION));
-		}
-		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getDimensionCommandAccess().getDimensionDimensionTypeEnumRuleCall_1_0(), semanticObject.getDimension());
-		feeder.finish();
 	}
 	
 	

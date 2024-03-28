@@ -56,18 +56,12 @@ enum SetupType:
     Automatic='automatic' |
     Manual='manual';
 
-enum DimensionType:
-    _2D='2D' |
-    _3D='3D';
 
 ConfigCommand:
-    SetupCommand | DimensionCommand;
+    SetupCommand;
 
 SetupCommand:
     'config setup' setupType=SetupType;
-
-DimensionCommand: 
-    'config dimension' dimension=DimensionType;
 
 CreateObstacle:
     'create obstacle' name=ID '(' coordinates+=Coordinates+ ')' |

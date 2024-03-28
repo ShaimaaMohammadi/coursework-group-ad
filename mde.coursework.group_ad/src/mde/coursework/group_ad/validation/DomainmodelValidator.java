@@ -73,6 +73,52 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
         }
     }
     
+    private boolean is3DCoordinates(Coordinates coordinates) {
+        return coordinates instanceof Coordinates3D;
+    }
+    
+    @Check
+    public void checkCoordinatesConsistencyInBuildEnvironment(BuildEnvironment environment) {
+        Boolean is3D = null; // This will be set based on the first encountered coordinate system.
+
+        // Check map dimension
+        if (environment.getMap() != null && environment.getMap().getArea() != null) {
+            boolean mapIs3D = is3DCoordinates(environment.getMap().getArea());
+            is3D = mapIs3D; // Initialize dimensionality based on the map
+        }
+
+        // Check drones dimension
+        for (CreateDrone drone : environment.getDrones()) {
+            if (is3D == null) {
+                is3D = is3DCoordinates(drone.getStart()); // Initialize if not already set
+            } else {
+                if (is3D != is3DCoordinates(drone.getStart())) {
+                    error("All coordinates within the environment must be of the same dimension.", 
+                          DomainmodelPackage.Literals.BUILD_ENVIRONMENT__DRONES, 
+                          "coordinate-dimension-inconsistency");
+                    return; // Exit after finding the first inconsistency
+                }
+            }
+            // Repeat for drone.getEnd() if your model allows drones to have end coordinates
+        }
+
+        // Check obstacles dimension
+        for (CreateObstacle obstacle : environment.getObstacles()) {
+            for (Coordinates coord : obstacle.getCoordinates()) {
+                if (is3D == null) {
+                    is3D = is3DCoordinates(coord); // Initialize if not already set
+                } else {
+                    if (is3D != is3DCoordinates(coord)) {
+                        error("All coordinates within the environment must be of the same dimension.", 
+                              DomainmodelPackage.Literals.BUILD_ENVIRONMENT__OBSTACLES, 
+                              "coordinate-dimension-inconsistency");
+                        return; // Exit after finding the first inconsistency
+                    }
+                }
+            }
+        }
+    }
+    
     @Check
     public void checkDroneCoordinatesNotOnObstacles(CreateDrone drone) {
     	DroneProgram model = (DroneProgram) drone.eContainer();
@@ -444,56 +490,7 @@ public class DomainmodelValidator extends AbstractDomainmodelValidator {
                   "environment-elements-missing");
         }
     }
-    
-    @Check
-    public void checkCoordinateConsistency(BuildEnvironment environment) {
-        CreateMap map = environment.getMap();
-        if (map == null) return; 
-        boolean isMap3D = isMap3D(map);
-        for (CreateDrone drone : environment.getDrones()) {
-            if (isCoordinateDimensionInconsistent(drone.getStart(), isMap3D)) {
-                error("Drone start coordinates dimensionality does not match map's",
-                      DomainmodelPackage.Literals.CREATE_DRONE__START,
-                      ValidationMessageAcceptor.INSIGNIFICANT_INDEX,
-                      "drone-start-coordinate-consistency-error");
-            }
-            if (isCoordinateDimensionInconsistent(drone.getEnd(), isMap3D)) {
-                error("Drone end coordinates dimensionality does not match map's",
-                      DomainmodelPackage.Literals.CREATE_DRONE__END,
-                      ValidationMessageAcceptor.INSIGNIFICANT_INDEX,
-                      "drone-end-coordinate-consistency-error");
-            }
-        }
-        for (CreateObstacle obstacle : environment.getObstacles()) {
-            for (Coordinates coord : obstacle.getCoordinates()) {
-                if (isCoordinateDimensionInconsistent(coord, isMap3D)) {
-                    error("Obstacle coordinates dimensionality does not match map's",
-                          DomainmodelPackage.Literals.CREATE_OBSTACLE__COORDINATES,
-                          ValidationMessageAcceptor.INSIGNIFICANT_INDEX,
-                          "obstacle-coordinate-consistency-error");
-                }
-            }
-        }
-    }
-    
-    
-    
-    private boolean isMap3D(CreateMap map) {
-        if (map.getArea() instanceof Coordinates3D) {
-            Integer mapZ = extractZ((Coordinates3D) map.getArea());
-            return mapZ != null;
-        }
-        return false;
-    }
-
-    
-    private boolean isCoordinateDimensionInconsistent(Coordinates coord, boolean isMap3D) {
-        boolean isCoord3D = coord instanceof Coordinates3D;
-        return isMap3D != isCoord3D;
-    }
-
-
-    
+     
     private Integer extractX(Coordinates c) {
         return c.getX();
     }

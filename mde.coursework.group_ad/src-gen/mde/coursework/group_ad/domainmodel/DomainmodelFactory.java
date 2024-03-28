@@ -114,15 +114,6 @@ public interface DomainmodelFactory extends EFactory
   SetupCommand createSetupCommand();
 
   /**
-   * Returns a new object of class '<em>Dimension Command</em>'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return a new object of class '<em>Dimension Command</em>'.
-   * @generated
-   */
-  DimensionCommand createDimensionCommand();
-
-  /**
    * Returns a new object of class '<em>Create Obstacle</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->

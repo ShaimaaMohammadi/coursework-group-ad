@@ -126,11 +126,6 @@ public class DomainmodelAdapterFactory extends AdapterFactoryImpl
         return createSetupCommandAdapter();
       }
       @Override
-      public Adapter caseDimensionCommand(DimensionCommand object)
-      {
-        return createDimensionCommandAdapter();
-      }
-      @Override
       public Adapter caseCreateObstacle(CreateObstacle object)
       {
         return createCreateObstacleAdapter();
@@ -313,21 +308,6 @@ public class DomainmodelAdapterFactory extends AdapterFactoryImpl
    * @generated
    */
   public Adapter createSetupCommandAdapter()
-  {
-    return null;
-  }
-
-  /**
-   * Creates a new adapter for an object of class '{@link mde.coursework.group_ad.domainmodel.DimensionCommand <em>Dimension Command</em>}'.
-   * <!-- begin-user-doc -->
-   * This default implementation returns null so that we can easily ignore cases;
-   * it's useful to ignore a case when inheritance will catch all the cases anyway.
-   * <!-- end-user-doc -->
-   * @return the new adapter.
-   * @see mde.coursework.group_ad.domainmodel.DimensionCommand
-   * @generated
-   */
-  public Adapter createDimensionCommandAdapter()
   {
     return null;
   }

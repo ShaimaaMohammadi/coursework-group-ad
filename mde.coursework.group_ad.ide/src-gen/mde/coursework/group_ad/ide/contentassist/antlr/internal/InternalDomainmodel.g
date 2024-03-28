@@ -265,9 +265,9 @@ ruleConfigCommand
 	}
 	:
 	(
-		{ before(grammarAccess.getConfigCommandAccess().getAlternatives()); }
-		(rule__ConfigCommand__Alternatives)
-		{ after(grammarAccess.getConfigCommandAccess().getAlternatives()); }
+		{ before(grammarAccess.getConfigCommandAccess().getSetupCommandParserRuleCall()); }
+		ruleSetupCommand
+		{ after(grammarAccess.getConfigCommandAccess().getSetupCommandParserRuleCall()); }
 	)
 ;
 finally {
@@ -293,31 +293,6 @@ ruleSetupCommand
 		{ before(grammarAccess.getSetupCommandAccess().getGroup()); }
 		(rule__SetupCommand__Group__0)
 		{ after(grammarAccess.getSetupCommandAccess().getGroup()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-// Entry rule entryRuleDimensionCommand
-entryRuleDimensionCommand
-:
-{ before(grammarAccess.getDimensionCommandRule()); }
-	 ruleDimensionCommand
-{ after(grammarAccess.getDimensionCommandRule()); } 
-	 EOF 
-;
-
-// Rule DimensionCommand
-ruleDimensionCommand 
-	@init {
-		int stackSize = keepStackSize();
-	}
-	:
-	(
-		{ before(grammarAccess.getDimensionCommandAccess().getGroup()); }
-		(rule__DimensionCommand__Group__0)
-		{ after(grammarAccess.getDimensionCommandAccess().getGroup()); }
 	)
 ;
 finally {
@@ -465,22 +440,6 @@ finally {
 	restoreStackSize(stackSize);
 }
 
-// Rule DimensionType
-ruleDimensionType
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getDimensionTypeAccess().getAlternatives()); }
-		(rule__DimensionType__Alternatives)
-		{ after(grammarAccess.getDimensionTypeAccess().getAlternatives()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
 rule__Element__Alternatives
 	@init {
 		int stackSize = keepStackSize();
@@ -553,27 +512,6 @@ finally {
 	restoreStackSize(stackSize);
 }
 
-rule__ConfigCommand__Alternatives
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getConfigCommandAccess().getSetupCommandParserRuleCall_0()); }
-		ruleSetupCommand
-		{ after(grammarAccess.getConfigCommandAccess().getSetupCommandParserRuleCall_0()); }
-	)
-	|
-	(
-		{ before(grammarAccess.getConfigCommandAccess().getDimensionCommandParserRuleCall_1()); }
-		ruleDimensionCommand
-		{ after(grammarAccess.getConfigCommandAccess().getDimensionCommandParserRuleCall_1()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
 rule__CreateObstacle__Alternatives
 	@init {
 		int stackSize = keepStackSize();
@@ -631,27 +569,6 @@ rule__SetupType__Alternatives
 		{ before(grammarAccess.getSetupTypeAccess().getManualEnumLiteralDeclaration_1()); }
 		('manual')
 		{ after(grammarAccess.getSetupTypeAccess().getManualEnumLiteralDeclaration_1()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__DimensionType__Alternatives
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getDimensionTypeAccess().get_2DEnumLiteralDeclaration_0()); }
-		('2D')
-		{ after(grammarAccess.getDimensionTypeAccess().get_2DEnumLiteralDeclaration_0()); }
-	)
-	|
-	(
-		{ before(grammarAccess.getDimensionTypeAccess().get_3DEnumLiteralDeclaration_1()); }
-		('3D')
-		{ after(grammarAccess.getDimensionTypeAccess().get_3DEnumLiteralDeclaration_1()); }
 	)
 ;
 finally {
@@ -1974,60 +1891,6 @@ rule__SetupCommand__Group__1__Impl
 	{ before(grammarAccess.getSetupCommandAccess().getSetupTypeAssignment_1()); }
 	(rule__SetupCommand__SetupTypeAssignment_1)
 	{ after(grammarAccess.getSetupCommandAccess().getSetupTypeAssignment_1()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-
-rule__DimensionCommand__Group__0
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__DimensionCommand__Group__0__Impl
-	rule__DimensionCommand__Group__1
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__DimensionCommand__Group__0__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getDimensionCommandAccess().getConfigDimensionKeyword_0()); }
-	'config dimension'
-	{ after(grammarAccess.getDimensionCommandAccess().getConfigDimensionKeyword_0()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__DimensionCommand__Group__1
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__DimensionCommand__Group__1__Impl
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__DimensionCommand__Group__1__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getDimensionCommandAccess().getDimensionAssignment_1()); }
-	(rule__DimensionCommand__DimensionAssignment_1)
-	{ after(grammarAccess.getDimensionCommandAccess().getDimensionAssignment_1()); }
 )
 ;
 finally {
@@ -3704,21 +3567,6 @@ rule__SetupCommand__SetupTypeAssignment_1
 		{ before(grammarAccess.getSetupCommandAccess().getSetupTypeSetupTypeEnumRuleCall_1_0()); }
 		ruleSetupType
 		{ after(grammarAccess.getSetupCommandAccess().getSetupTypeSetupTypeEnumRuleCall_1_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__DimensionCommand__DimensionAssignment_1
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getDimensionCommandAccess().getDimensionDimensionTypeEnumRuleCall_1_0()); }
-		ruleDimensionType
-		{ after(grammarAccess.getDimensionCommandAccess().getDimensionDimensionTypeEnumRuleCall_1_0()); }
 	)
 ;
 finally {

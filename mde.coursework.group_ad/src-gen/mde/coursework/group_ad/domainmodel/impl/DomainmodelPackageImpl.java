@@ -12,8 +12,6 @@ import mde.coursework.group_ad.domainmodel.CreateDrone;
 import mde.coursework.group_ad.domainmodel.CreateMap;
 import mde.coursework.group_ad.domainmodel.CreateObstacle;
 import mde.coursework.group_ad.domainmodel.CreatePayload;
-import mde.coursework.group_ad.domainmodel.DimensionCommand;
-import mde.coursework.group_ad.domainmodel.DimensionType;
 import mde.coursework.group_ad.domainmodel.DomainmodelFactory;
 import mde.coursework.group_ad.domainmodel.DomainmodelPackage;
 import mde.coursework.group_ad.domainmodel.DroneProgram;
@@ -113,13 +111,6 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * <!-- end-user-doc -->
    * @generated
    */
-  private EClass dimensionCommandEClass = null;
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
   private EClass createObstacleEClass = null;
 
   /**
@@ -142,13 +133,6 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   private EEnum setupTypeEEnum = null;
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  private EEnum dimensionTypeEEnum = null;
 
   /**
    * Creates an instance of the model <b>Package</b>, registered with
@@ -515,28 +499,6 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
-  public EClass getDimensionCommand()
-  {
-    return dimensionCommandEClass;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EAttribute getDimensionCommand_Dimension()
-  {
-    return (EAttribute)dimensionCommandEClass.getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EClass getCreateObstacle()
   {
     return createObstacleEClass;
@@ -669,17 +631,6 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
    * @generated
    */
   @Override
-  public EEnum getDimensionType()
-  {
-    return dimensionTypeEEnum;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public DomainmodelFactory getDomainmodelFactory()
   {
     return (DomainmodelFactory)getEFactoryInstance();
@@ -742,9 +693,6 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
     setupCommandEClass = createEClass(SETUP_COMMAND);
     createEAttribute(setupCommandEClass, SETUP_COMMAND__SETUP_TYPE);
 
-    dimensionCommandEClass = createEClass(DIMENSION_COMMAND);
-    createEAttribute(dimensionCommandEClass, DIMENSION_COMMAND__DIMENSION);
-
     createObstacleEClass = createEClass(CREATE_OBSTACLE);
     createEAttribute(createObstacleEClass, CREATE_OBSTACLE__NAME);
     createEReference(createObstacleEClass, CREATE_OBSTACLE__COORDINATES);
@@ -761,7 +709,6 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
 
     // Create enums
     setupTypeEEnum = createEEnum(SETUP_TYPE);
-    dimensionTypeEEnum = createEEnum(DIMENSION_TYPE);
   }
 
   /**
@@ -800,7 +747,6 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
     createDroneEClass.getESuperTypes().add(this.getElement());
     configCommandEClass.getESuperTypes().add(this.getElement());
     setupCommandEClass.getESuperTypes().add(this.getConfigCommand());
-    dimensionCommandEClass.getESuperTypes().add(this.getConfigCommand());
     createObstacleEClass.getESuperTypes().add(this.getElement());
     buildEnvironmentEClass.getESuperTypes().add(this.getElement());
     printStatsCommandEClass.getESuperTypes().add(this.getElement());
@@ -843,9 +789,6 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
     initEClass(setupCommandEClass, SetupCommand.class, "SetupCommand", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEAttribute(getSetupCommand_SetupType(), this.getSetupType(), "setupType", null, 0, 1, SetupCommand.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
-    initEClass(dimensionCommandEClass, DimensionCommand.class, "DimensionCommand", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEAttribute(getDimensionCommand_Dimension(), this.getDimensionType(), "dimension", null, 0, 1, DimensionCommand.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-
     initEClass(createObstacleEClass, CreateObstacle.class, "CreateObstacle", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEAttribute(getCreateObstacle_Name(), ecorePackage.getEString(), "name", null, 0, 1, CreateObstacle.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getCreateObstacle_Coordinates(), this.getCoordinates(), null, "coordinates", null, 0, -1, CreateObstacle.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
@@ -864,10 +807,6 @@ public class DomainmodelPackageImpl extends EPackageImpl implements DomainmodelP
     initEEnum(setupTypeEEnum, SetupType.class, "SetupType");
     addEEnumLiteral(setupTypeEEnum, SetupType.AUTOMATIC);
     addEEnumLiteral(setupTypeEEnum, SetupType.MANUAL);
-
-    initEEnum(dimensionTypeEEnum, DimensionType.class, "DimensionType");
-    addEEnumLiteral(dimensionTypeEEnum, DimensionType._2D);
-    addEEnumLiteral(dimensionTypeEEnum, DimensionType._3D);
 
     // Create resource
     createResource(eNS_URI);

@@ -10,10 +10,6 @@
       <genEnumLiterals ecoreEnumLiteral="Domainmodel.ecore#//SetupType/Automatic"/>
       <genEnumLiterals ecoreEnumLiteral="Domainmodel.ecore#//SetupType/Manual"/>
     </genEnums>
-    <genEnums typeSafeEnumCompatible="false" ecoreEnum="Domainmodel.ecore#//DimensionType">
-      <genEnumLiterals ecoreEnumLiteral="Domainmodel.ecore#//DimensionType/_2D"/>
-      <genEnumLiterals ecoreEnumLiteral="Domainmodel.ecore#//DimensionType/_3D"/>
-    </genEnums>
     <genClasses ecoreClass="Domainmodel.ecore#//DroneProgram">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Domainmodel.ecore#//DroneProgram/elements"/>
     </genClasses>
@@ -47,9 +43,6 @@
     <genClasses ecoreClass="Domainmodel.ecore#//ConfigCommand"/>
     <genClasses ecoreClass="Domainmodel.ecore#//SetupCommand">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//SetupCommand/setupType"/>
-    </genClasses>
-    <genClasses ecoreClass="Domainmodel.ecore#//DimensionCommand">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//DimensionCommand/dimension"/>
     </genClasses>
     <genClasses ecoreClass="Domainmodel.ecore#//CreateObstacle">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Domainmodel.ecore#//CreateObstacle/name"/>

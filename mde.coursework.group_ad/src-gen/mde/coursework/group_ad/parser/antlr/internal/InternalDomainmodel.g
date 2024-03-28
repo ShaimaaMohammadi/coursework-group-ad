@@ -736,25 +736,14 @@ ruleConfigCommand returns [EObject current=null]
 @after {
 	leaveRule();
 }:
-	(
-		{
-			newCompositeNode(grammarAccess.getConfigCommandAccess().getSetupCommandParserRuleCall_0());
-		}
-		this_SetupCommand_0=ruleSetupCommand
-		{
-			$current = $this_SetupCommand_0.current;
-			afterParserOrEnumRuleCall();
-		}
-		    |
-		{
-			newCompositeNode(grammarAccess.getConfigCommandAccess().getDimensionCommandParserRuleCall_1());
-		}
-		this_DimensionCommand_1=ruleDimensionCommand
-		{
-			$current = $this_DimensionCommand_1.current;
-			afterParserOrEnumRuleCall();
-		}
-	)
+	{
+		newCompositeNode(grammarAccess.getConfigCommandAccess().getSetupCommandParserRuleCall());
+	}
+	this_SetupCommand_0=ruleSetupCommand
+	{
+		$current = $this_SetupCommand_0.current;
+		afterParserOrEnumRuleCall();
+	}
 ;
 
 // Entry rule entryRuleSetupCommand
@@ -792,48 +781,6 @@ ruleSetupCommand returns [EObject current=null]
 						"setupType",
 						lv_setupType_1_0,
 						"mde.coursework.group_ad.Domainmodel.SetupType");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-	)
-;
-
-// Entry rule entryRuleDimensionCommand
-entryRuleDimensionCommand returns [EObject current=null]:
-	{ newCompositeNode(grammarAccess.getDimensionCommandRule()); }
-	iv_ruleDimensionCommand=ruleDimensionCommand
-	{ $current=$iv_ruleDimensionCommand.current; }
-	EOF;
-
-// Rule DimensionCommand
-ruleDimensionCommand returns [EObject current=null]
-@init {
-	enterRule();
-}
-@after {
-	leaveRule();
-}:
-	(
-		otherlv_0='config dimension'
-		{
-			newLeafNode(otherlv_0, grammarAccess.getDimensionCommandAccess().getConfigDimensionKeyword_0());
-		}
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getDimensionCommandAccess().getDimensionDimensionTypeEnumRuleCall_1_0());
-				}
-				lv_dimension_1_0=ruleDimensionType
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getDimensionCommandRule());
-					}
-					set(
-						$current,
-						"dimension",
-						lv_dimension_1_0,
-						"mde.coursework.group_ad.Domainmodel.DimensionType");
 					afterParserOrEnumRuleCall();
 				}
 			)
@@ -1349,33 +1296,6 @@ ruleSetupType returns [Enumerator current=null]
 			{
 				$current = grammarAccess.getSetupTypeAccess().getManualEnumLiteralDeclaration_1().getEnumLiteral().getInstance();
 				newLeafNode(enumLiteral_1, grammarAccess.getSetupTypeAccess().getManualEnumLiteralDeclaration_1());
-			}
-		)
-	)
-;
-
-// Rule DimensionType
-ruleDimensionType returns [Enumerator current=null]
-@init {
-	enterRule();
-}
-@after {
-	leaveRule();
-}:
-	(
-		(
-			enumLiteral_0='2D'
-			{
-				$current = grammarAccess.getDimensionTypeAccess().get_2DEnumLiteralDeclaration_0().getEnumLiteral().getInstance();
-				newLeafNode(enumLiteral_0, grammarAccess.getDimensionTypeAccess().get_2DEnumLiteralDeclaration_0());
-			}
-		)
-		    |
-		(
-			enumLiteral_1='3D'
-			{
-				$current = grammarAccess.getDimensionTypeAccess().get_3DEnumLiteralDeclaration_1().getEnumLiteral().getInstance();
-				newLeafNode(enumLiteral_1, grammarAccess.getDimensionTypeAccess().get_3DEnumLiteralDeclaration_1());
 			}
 		)
 	)

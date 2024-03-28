@@ -76,7 +76,6 @@ public class DomainmodelFactoryImpl extends EFactoryImpl implements DomainmodelF
       case DomainmodelPackage.CREATE_DRONE: return createCreateDrone();
       case DomainmodelPackage.CONFIG_COMMAND: return createConfigCommand();
       case DomainmodelPackage.SETUP_COMMAND: return createSetupCommand();
-      case DomainmodelPackage.DIMENSION_COMMAND: return createDimensionCommand();
       case DomainmodelPackage.CREATE_OBSTACLE: return createCreateObstacle();
       case DomainmodelPackage.BUILD_ENVIRONMENT: return createBuildEnvironment();
       case DomainmodelPackage.PRINT_STATS_COMMAND: return createPrintStatsCommand();
@@ -97,8 +96,6 @@ public class DomainmodelFactoryImpl extends EFactoryImpl implements DomainmodelF
     {
       case DomainmodelPackage.SETUP_TYPE:
         return createSetupTypeFromString(eDataType, initialValue);
-      case DomainmodelPackage.DIMENSION_TYPE:
-        return createDimensionTypeFromString(eDataType, initialValue);
       default:
         throw new IllegalArgumentException("The datatype '" + eDataType.getName() + "' is not a valid classifier");
     }
@@ -116,8 +113,6 @@ public class DomainmodelFactoryImpl extends EFactoryImpl implements DomainmodelF
     {
       case DomainmodelPackage.SETUP_TYPE:
         return convertSetupTypeToString(eDataType, instanceValue);
-      case DomainmodelPackage.DIMENSION_TYPE:
-        return convertDimensionTypeToString(eDataType, instanceValue);
       default:
         throw new IllegalArgumentException("The datatype '" + eDataType.getName() + "' is not a valid classifier");
     }
@@ -249,18 +244,6 @@ public class DomainmodelFactoryImpl extends EFactoryImpl implements DomainmodelF
    * @generated
    */
   @Override
-  public DimensionCommand createDimensionCommand()
-  {
-    DimensionCommandImpl dimensionCommand = new DimensionCommandImpl();
-    return dimensionCommand;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public CreateObstacle createCreateObstacle()
   {
     CreateObstacleImpl createObstacle = new CreateObstacleImpl();
@@ -309,28 +292,6 @@ public class DomainmodelFactoryImpl extends EFactoryImpl implements DomainmodelF
    * @generated
    */
   public String convertSetupTypeToString(EDataType eDataType, Object instanceValue)
-  {
-    return instanceValue == null ? null : instanceValue.toString();
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public DimensionType createDimensionTypeFromString(EDataType eDataType, String initialValue)
-  {
-    DimensionType result = DimensionType.get(initialValue);
-    if (result == null) throw new IllegalArgumentException("The value '" + initialValue + "' is not a valid enumerator of '" + eDataType.getName() + "'");
-    return result;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public String convertDimensionTypeToString(EDataType eDataType, Object instanceValue)
   {
     return instanceValue == null ? null : instanceValue.toString();
   }
