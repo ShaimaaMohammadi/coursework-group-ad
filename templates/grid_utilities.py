@@ -1,11 +1,11 @@
 import numpy as np
 
 
-def create_grid(grid_sizes, shapes):
+def create_grid(env_sizes, shapes):
     if shapes == 2:
-        return np.ones((grid_sizes[0], grid_sizes[1]))
+        return np.ones((env_sizes[0], env_sizes[1]))
     elif shapes == 3:
-        return np.ones((grid_sizes[0], grid_sizes[1], grid_sizes[2]))
+        return np.ones((env_sizes[0], env_sizes[1], env_sizes[2]))
 
 
 def set_obstacles_2d(env, obstacles):
@@ -29,10 +29,10 @@ def set_obstacles(env, obstacles, shapes):
         set_obstacles_3d(env, obstacles)
 
 
-def set_environment(grid_sizes, obstacles):
-    shapes = len(grid_sizes)
+def set_environment(env_sizes, obstacles):
+    shapes = len(env_sizes)
 
-    env = create_grid(grid_sizes, shapes)
+    env = create_grid(env_sizes, shapes)
     set_obstacles(env, obstacles, shapes)
 
     return env

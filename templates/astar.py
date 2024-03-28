@@ -5,7 +5,6 @@ Node2 = namedtuple('Node2', 'x y')
 Node3 = namedtuple('Node3', 'x y z')
 
 def heuristic_2d(node, goal):
-    """Calculate the heuristic based on Euclidean distance for 2D space."""
     return ((node.x - goal.x) ** 2 + (node.y - goal.y) ** 2) ** 0.5
 
 
@@ -20,12 +19,11 @@ def get_neighbors_2d(node, grid, grid_size):
 
 
 def reconstruct_path(came_from, current):
-    """Reconstruct the path from the came_from map."""
     path = []
     while current in came_from:
         path.append(current)
         current = came_from[current]
-    path.append(current)  # Add the start node
+    path.append(current)
     path.reverse()
     return path
 
@@ -47,7 +45,7 @@ def a_star_2d(start, goal, grid, grid_size):
             return reconstruct_path(came_from, current)
 
         for neighbor in get_neighbors_2d(current, grid, grid_size):
-            tentative_g_score = g_score[current] + 1  # Assuming uniform cost for simplicity
+            tentative_g_score = g_score[current] + 1
             if tentative_g_score < g_score.get(neighbor, float('inf')):
                 came_from[neighbor] = current
                 g_score[neighbor] = tentative_g_score
@@ -94,7 +92,7 @@ def a_star_3d(start, goal, grid, grid_size):
             return reconstruct_path(came_from, current)
 
         for neighbor in get_neighbors_3d(current, grid, grid_size):
-            tentative_g_score = g_score[current] + 1  # Assuming uniform cost
+            tentative_g_score = g_score[current] + 1
             if tentative_g_score < g_score.get(neighbor, float('inf')):
                 came_from[neighbor] = current
                 g_score[neighbor] = tentative_g_score

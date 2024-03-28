@@ -20,6 +20,9 @@ def print_used_energy(name, distance, speed, energy, mass):
     used_energy = calculate_used_energy(distance, speed, energy, mass)
 
     print(f"During the flight, the drone {name} consumed {str(round(used_energy, 2))}% of its battery charge.")
+    if used_energy > 100:
+        print(f"During the flight, the drone {name} consumed more than 100% of its battery charge.")
+        print(f"In real life scenario the drone will not be able to reach the destination!!!")
 
 
 def print_drone_statistic(drone, path):
