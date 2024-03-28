@@ -56,7 +56,6 @@ enum SetupType:
     Automatic='automatic' |
     Manual='manual';
 
-
 ConfigCommand:
     SetupCommand;
 
